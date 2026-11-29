@@ -8,14 +8,22 @@ public static class DatabaseExtensions
 {
 	extension(IDatabase database)
 	{
-		public async Task AddChildTagsAsync(IEnumerable<string> parentTags, IEnumerable<string> tags, CancellationToken cancellationToken)
+		public async Task AddChildTagsAsync(IEnumerable<string> parentTags, IEnumerable<string> tags, TimeSpan expiration, CancellationToken cancellationToken)
 		{
 			var childTags = tags.Select(p => new RedisValue(p)).ToArray();
 
 			foreach (var parentTag in parentTags)
 			{
+				var dependencyKey = CacheUtilities.GetDependencyKey(parentTag);
+
 				await database
-					.SetAddAsync(CacheUtilities.GetDependencyKey(parentTag), childTags)
+					.SetAddAsync(dependencyKey, childTags)
+					.WaitAsync(cancellationToken);
+				await database
+					.KeyExpireAsync(dependencyKey, expiration, ExpireWhen.HasNoExpiry)
+					.WaitAsync(cancellationToken);
+				await database
+					.KeyExpireAsync(dependencyKey, expiration, ExpireWhen.GreaterThanCurrentExpiry)
 					.WaitAsync(cancellationToken);
 			}
 		}

@@ -40,7 +40,7 @@ internal class CacheHandler : ICacheHandler
 	public async Task SetAsync<T>(string key, T value, TimeSpan expiration, IEnumerable<string> tags, IEnumerable<string> parentTags, CancellationToken cancellationToken)
 	{
 		await _fusionCache.SetAsync(key, value, expiration, [.. tags, .. parentTags], cancellationToken);
-		await _database.AddChildTagsAsync(parentTags, tags, cancellationToken);
+		await _database.AddChildTagsAsync(parentTags, tags, expiration, cancellationToken);
 	}
 
 	public async Task RemoveByTagAsync(string tag, CancellationToken cancellationToken)
