@@ -1,3 +1,189 @@
+x-mongo-replica: &mongo-replica
+  image: mongo:latest
+  restart: unless-stopped
+  entrypoint:
+    - bash
+    - -c
+    - |
+      printf "%s" "$$MONGODB_PASSWORD" | sha256sum | cut -d" " -f1 > /etc/mongo-keyfile
+      chmod 400 /etc/mongo-keyfile
+      chown mongodb:mongodb /etc/mongo-keyfile
+      exec docker-entrypoint.sh "$$@"
+    - mongo-entrypoint
+  command: ["--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo-keyfile"]
+  environment:
+    MONGODB_PASSWORD: ${MONGO_PASSWORD}
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+    start_period: 20s
+  networks:
+    - instaconnect
+
+x-redis-node: &redis-node
+  image: redis:latest
+  restart: always
+  command:
+    - sh
+    - -c
+    - >-
+      exec redis-server
+      --requirepass "$$REDIS_PASSWORD"
+      --masterauth "$$REDIS_PASSWORD"
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --cluster-announce-hostname "$$(hostname)"
+      --cluster-preferred-endpoint-type hostname
+      --appendonly yes
+  environment:
+    REDIS_PASSWORD: ${REDIS_PASSWORD}
+  healthcheck:
+    test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 10s
+  networks:
+    - instaconnect
+
+x-kafka-broker-environment: &kafka-broker-environment
+  CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:SASL_PLAINTEXT
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093,2@kafka-2:9093,3@kafka-3:9093
+  KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+  KAFKA_SASL_ENABLED_MECHANISMS: PLAIN
+  KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: PLAIN
+  KAFKA_LISTENER_NAME_INTERNAL_PLAIN_SASL_JAAS_CONFIG: >-
+    org.apache.kafka.common.security.plain.PlainLoginModule required
+    username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}" user_${KAFKA_USERNAME}="${KAFKA_PASSWORD}";
+  KAFKA_LISTENER_NAME_EXTERNAL_PLAIN_SASL_JAAS_CONFIG: >-
+    org.apache.kafka.common.security.plain.PlainLoginModule required
+    user_${KAFKA_USERNAME}="${KAFKA_PASSWORD}";
+  KAFKA_LOG_DIRS: /var/lib/kafka/data
+  KAFKA_NUM_PARTITIONS: 6
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  KAFKA_MIN_INSYNC_REPLICAS: 2
+  KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+  KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  KAFKA_LOG_RETENTION_HOURS: 168
+  KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
+
+x-kafka-broker: &kafka-broker
+  image: apache/kafka:latest
+  restart: unless-stopped
+  healthcheck:
+    test:
+      - CMD-SHELL
+      - >-
+        printf 'security.protocol=SASL_PLAINTEXT\nsasl.mechanism=PLAIN\nsasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="%s" password="%s";\n'
+        "${KAFKA_USERNAME}" "${KAFKA_PASSWORD}" > /tmp/healthcheck.properties &&
+        /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server "$$(hostname)":9092 --command-config /tmp/healthcheck.properties > /dev/null 2>&1
+    interval: 10s
+    timeout: 15s
+    retries: 10
+    start_period: 30s
+  networks:
+    - instaconnect
+
+x-kafka-connect-worker: &kafka-connect-worker
+  image: quay.io/debezium/connect:3.0
+  restart: unless-stopped
+  entrypoint:
+    - bash
+    - -c
+    - |
+      /docker-entrypoint.sh start &
+      until curl -sf -o /dev/null -X PUT -H "Content-Type: application/json" --data @/kafka-connect/outbox-connector.json http://localhost:8083/connectors/outbox/config; do sleep 2; done
+      wait
+  environment:
+    BOOTSTRAP_SERVERS: kafka:9092,kafka-2:9092,kafka-3:9092
+    GROUP_ID: kafka-connect
+    CONFIG_STORAGE_TOPIC: kafka-connect-configs
+    OFFSET_STORAGE_TOPIC: kafka-connect-offsets
+    STATUS_STORAGE_TOPIC: kafka-connect-statuses
+    CONFIG_STORAGE_REPLICATION_FACTOR: 3
+    OFFSET_STORAGE_REPLICATION_FACTOR: 3
+    STATUS_STORAGE_REPLICATION_FACTOR: 3
+    CONNECT_SECURITY_PROTOCOL: SASL_PLAINTEXT
+    CONNECT_SASL_MECHANISM: PLAIN
+    CONNECT_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}";
+    CONNECT_PRODUCER_SECURITY_PROTOCOL: SASL_PLAINTEXT
+    CONNECT_PRODUCER_SASL_MECHANISM: PLAIN
+    CONNECT_PRODUCER_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}";
+    CONNECT_CONFIG_PROVIDERS: env
+    CONNECT_CONFIG_PROVIDERS_ENV_CLASS: org.apache.kafka.common.config.provider.EnvVarConfigProvider
+    MONGO_USERNAME: ${MONGO_USERNAME}
+    MONGO_PASSWORD: ${MONGO_PASSWORD}
+  volumes:
+    - ./kafka-connect:/kafka-connect:ro
+  healthcheck:
+    test: ["CMD-SHELL", "curl -s http://localhost:8083/connectors/outbox/status | grep -q RUNNING"]
+    interval: 10s
+    timeout: 10s
+    retries: 20
+    start_period: 30s
+  depends_on:
+    kafka:
+      condition: service_healthy
+    kafka-2:
+      condition: service_healthy
+    kafka-3:
+      condition: service_healthy
+    mongo:
+      condition: service_healthy
+  networks:
+    - instaconnect
+
+x-service-environment: &service-environment
+  ASPNETCORE_ENVIRONMENT: Docker
+  ASPNETCORE_URLS: http://+:80
+  AccessTokenConfiguration__SecurityKey: "${ACCESS_TOKEN_SECURITY_KEY}"
+  KafkaConfiguration__ConnectionString: "kafka:9092,kafka-2:9092,kafka-3:9092"
+  KafkaConfiguration__Username: "${KAFKA_USERNAME}"
+  KafkaConfiguration__Password: "${KAFKA_PASSWORD}"
+  RedisConfiguration__ConnectionString: "redis:6379,redis-2:6379,redis-3:6379,redis-4:6379,redis-5:6379,redis-6:6379,password=${REDIS_PASSWORD},abortConnect=False"
+
+x-cloudinary-environment: &cloudinary-environment
+  CloudinaryConfiguration__CloudName: ${CLOUDINARY_CLOUD_NAME}
+  CloudinaryConfiguration__ApiKey: ${CLOUDINARY_API_KEY}
+  CloudinaryConfiguration__ApiSecret: ${CLOUDINARY_API_SECRET}
+
+x-anthropic-environment: &anthropic-environment
+  AnthropicConfiguration__ApiKey: ${ANTHROPIC_API_KEY}
+  AnthropicConfiguration__Model: ${ANTHROPIC_MODEL}
+
+x-service: &service
+  healthcheck:
+    test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
+    interval: 15s
+    timeout: 15s
+    retries: 5
+    start_period: 30s
+  depends_on:
+    observability:
+      condition: service_healthy
+    mongo:
+      condition: service_healthy
+    kafka:
+      condition: service_healthy
+    kafka-2:
+      condition: service_healthy
+    kafka-3:
+      condition: service_healthy
+    redis-cluster:
+      condition: service_completed_successfully
+  networks:
+    - instaconnect
+
 networks:
   instaconnect:
 
@@ -23,20 +209,9 @@ services:
       - instaconnect
 
   mongo:
-    image: mongo:latest
+    <<: *mongo-replica
     container_name: mongo
     hostname: mongo
-    restart: unless-stopped
-    entrypoint:
-      - bash
-      - -c
-      - |
-        head -c 756 /dev/urandom | base64 -w0 > /etc/mongo-keyfile
-        chmod 400 /etc/mongo-keyfile
-        chown mongodb:mongodb /etc/mongo-keyfile
-        exec docker-entrypoint.sh "$$@"
-      - mongo-entrypoint
-    command: ["--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo-keyfile"]
     volumes:
       - ./.containers/mongo/data/db:/data/db
       - ./mongo/scripts:/docker-entrypoint-initdb.d:ro
@@ -48,283 +223,209 @@ services:
     ports:
       - "27017:27017"
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "-u", "${MONGO_USERNAME}", "-p", "${MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }) } quit(db.hello().isWritablePrimary ? 0 : 1)"]
+      test: ["CMD", "mongosh", "--quiet", "-u", "${MONGO_USERNAME}", "-p", "${MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017', priority: 2 }] }) } if (db.hello().isWritablePrimary) { const hosts = rs.conf().members.map(m => m.host); ['mongo-2:27017', 'mongo-3:27017'].filter(h => !hosts.includes(h)).forEach(h => rs.add({ host: h, priority: 1 })) } quit(rs.status().members.some(m => m.stateStr === 'PRIMARY') ? 0 : 1)"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 30s
-    networks:
-      - instaconnect
+    depends_on:
+      mongo-2:
+        condition: service_healthy
+      mongo-3:
+        condition: service_healthy
+
+  mongo-2:
+    <<: *mongo-replica
+    container_name: mongo-2
+    hostname: mongo-2
+    volumes:
+      - ./.containers/mongo-2/data/db:/data/db
+
+  mongo-3:
+    <<: *mongo-replica
+    container_name: mongo-3
+    hostname: mongo-3
+    volumes:
+      - ./.containers/mongo-3/data/db:/data/db
 
   redis:
-    image: redis:latest
+    <<: *redis-node
     container_name: redis
     hostname: redis
-    restart: always
-    command: >
-      redis-server --requirepass ${REDIS_PASSWORD} --masterauth ${REDIS_PASSWORD}
     ports:
       - "6379:6379"
     volumes:
       - ./.containers/redis/data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
+
+  redis-2:
+    <<: *redis-node
+    container_name: redis-2
+    hostname: redis-2
+    volumes:
+      - ./.containers/redis-2/data:/data
+
+  redis-3:
+    <<: *redis-node
+    container_name: redis-3
+    hostname: redis-3
+    volumes:
+      - ./.containers/redis-3/data:/data
+
+  redis-4:
+    <<: *redis-node
+    container_name: redis-4
+    hostname: redis-4
+    volumes:
+      - ./.containers/redis-4/data:/data
+
+  redis-5:
+    <<: *redis-node
+    container_name: redis-5
+    hostname: redis-5
+    volumes:
+      - ./.containers/redis-5/data:/data
+
+  redis-6:
+    <<: *redis-node
+    container_name: redis-6
+    hostname: redis-6
+    volumes:
+      - ./.containers/redis-6/data:/data
+
+  redis-cluster:
+    image: redis:latest
+    container_name: redis-cluster
+    restart: "no"
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        nodes="redis redis-2 redis-3 redis-4 redis-5 redis-6"
+        if redis-cli -h redis cluster info | grep -q cluster_state:ok; then exit 0; fi
+        for node in $$nodes; do redis-cli -h $$node flushall; done
+        redis-cli --cluster create $$(for node in $$nodes; do echo "$$(getent hosts $$node | awk '{print $$1}'):6379"; done) --cluster-replicas 1 --cluster-yes
+    depends_on:
+      redis:
+        condition: service_healthy
+      redis-2:
+        condition: service_healthy
+      redis-3:
+        condition: service_healthy
+      redis-4:
+        condition: service_healthy
+      redis-5:
+        condition: service_healthy
+      redis-6:
+        condition: service_healthy
     networks:
       - instaconnect
 
   kafka:
-    image: apache/kafka:latest
+    <<: *kafka-broker
     container_name: kafka
     hostname: kafka
-    restart: unless-stopped
     environment:
-      CLUSTER_ID: ${KAFKA_CLUSTER_ID}
+      <<: *kafka-broker-environment
       KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094
       KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:9094
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:SASL_PLAINTEXT
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
-      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
-      KAFKA_SASL_ENABLED_MECHANISMS: PLAIN
-      KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: PLAIN
-      KAFKA_LISTENER_NAME_INTERNAL_PLAIN_SASL_JAAS_CONFIG: >-
-        org.apache.kafka.common.security.plain.PlainLoginModule required
-        username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}" user_${KAFKA_USERNAME}="${KAFKA_PASSWORD}";
-      KAFKA_LISTENER_NAME_EXTERNAL_PLAIN_SASL_JAAS_CONFIG: >-
-        org.apache.kafka.common.security.plain.PlainLoginModule required
-        user_${KAFKA_USERNAME}="${KAFKA_PASSWORD}";
-      KAFKA_LOG_DIRS: /var/lib/kafka/data
-      KAFKA_NUM_PARTITIONS: 6
-      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_MIN_INSYNC_REPLICAS: 1
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
-      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
-      KAFKA_LOG_RETENTION_HOURS: 168
-      KAFKA_HEAP_OPTS: "-Xms512m -Xmx512m"
     ports:
       - "9094:9094"
     volumes:
       - ./.containers/kafka/data:/var/lib/kafka/data
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          printf 'security.protocol=SASL_PLAINTEXT\nsasl.mechanism=PLAIN\nsasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="%s" password="%s";\n'
-          "${KAFKA_USERNAME}" "${KAFKA_PASSWORD}" > /tmp/healthcheck.properties &&
-          /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server kafka:9092 --command-config /tmp/healthcheck.properties > /dev/null 2>&1
-      interval: 10s
-      timeout: 15s
-      retries: 10
-      start_period: 30s
-    networks:
-      - instaconnect
+
+  kafka-2:
+    <<: *kafka-broker
+    container_name: kafka-2
+    hostname: kafka-2
+    environment:
+      <<: *kafka-broker-environment
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-2:9092,EXTERNAL://localhost:9095
+    ports:
+      - "9095:9094"
+    volumes:
+      - ./.containers/kafka-2/data:/var/lib/kafka/data
+
+  kafka-3:
+    <<: *kafka-broker
+    container_name: kafka-3
+    hostname: kafka-3
+    environment:
+      <<: *kafka-broker-environment
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-3:9092,EXTERNAL://localhost:9096
+    ports:
+      - "9096:9094"
+    volumes:
+      - ./.containers/kafka-3/data:/var/lib/kafka/data
 
   kafka-connect:
-    image: quay.io/debezium/connect:3.0
+    <<: *kafka-connect-worker
     container_name: kafka-connect
     hostname: kafka-connect
-    restart: unless-stopped
-    entrypoint:
-      - bash
-      - -c
-      - |
-        /docker-entrypoint.sh start &
-        until curl -sf -o /dev/null -X PUT -H "Content-Type: application/json" --data @/kafka-connect/outbox-connector.json http://localhost:8083/connectors/outbox/config; do sleep 2; done
-        wait
-    environment:
-      BOOTSTRAP_SERVERS: kafka:9092
-      GROUP_ID: kafka-connect
-      CONFIG_STORAGE_TOPIC: kafka-connect-configs
-      OFFSET_STORAGE_TOPIC: kafka-connect-offsets
-      STATUS_STORAGE_TOPIC: kafka-connect-statuses
-      CONFIG_STORAGE_REPLICATION_FACTOR: 1
-      OFFSET_STORAGE_REPLICATION_FACTOR: 1
-      STATUS_STORAGE_REPLICATION_FACTOR: 1
-      CONNECT_SECURITY_PROTOCOL: SASL_PLAINTEXT
-      CONNECT_SASL_MECHANISM: PLAIN
-      CONNECT_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}";
-      CONNECT_PRODUCER_SECURITY_PROTOCOL: SASL_PLAINTEXT
-      CONNECT_PRODUCER_SASL_MECHANISM: PLAIN
-      CONNECT_PRODUCER_SASL_JAAS_CONFIG: org.apache.kafka.common.security.plain.PlainLoginModule required username="${KAFKA_USERNAME}" password="${KAFKA_PASSWORD}";
-      CONNECT_CONFIG_PROVIDERS: env
-      CONNECT_CONFIG_PROVIDERS_ENV_CLASS: org.apache.kafka.common.config.provider.EnvVarConfigProvider
-      MONGO_USERNAME: ${MONGO_USERNAME}
-      MONGO_PASSWORD: ${MONGO_PASSWORD}
-    volumes:
-      - ./kafka-connect:/kafka-connect:ro
-    healthcheck:
-      test: ["CMD-SHELL", "curl -s http://localhost:8083/connectors/outbox/status | grep -q RUNNING"]
-      interval: 10s
-      timeout: 10s
-      retries: 20
-      start_period: 30s
-    depends_on:
-      kafka:
-        condition: service_healthy
-      mongo:
-        condition: service_healthy
-    networks:
-      - instaconnect
+
+  kafka-connect-2:
+    <<: *kafka-connect-worker
+    container_name: kafka-connect-2
+    hostname: kafka-connect-2
 
   identity-svc:
+    <<: *service
     image: ${DOCKER_REGISTRY-}identity-svc
     deploy:
-      replicas: ${IDENTITY_REPLICAS:-1}
+      replicas: ${IDENTITY_REPLICAS:-2}
     build:
       context: ..
       dockerfile: src/Services/Identity/InstaConnect.Identity.Presentation/Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Docker
-      ASPNETCORE_URLS: http://+:80
+      <<: [*service-environment, *cloudinary-environment]
       AdminConfiguration__Email: "${ADMIN_EMAIL}"
       AdminConfiguration__Password: "${ADMIN_PASSWORD}"
       SendGridConfiguration__Sender: "${SEND_GRID_SENDER}"
       SendGridConfiguration__ApiKey: "${SEND_GRID_API_KEY}"
-      AccessTokenConfiguration__SecurityKey: "${ACCESS_TOKEN_SECURITY_KEY}"
       MongoConfiguration__Name: "instaconnect_identity"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017/instaconnect_identity?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
-      KafkaConfiguration__ConnectionString: "kafka:9092"
-      KafkaConfiguration__Username: "${KAFKA_USERNAME}"
-      KafkaConfiguration__Password: "${KAFKA_PASSWORD}"
-      RedisConfiguration__ConnectionString: "redis:6379,password=${REDIS_PASSWORD},abortConnect=False"
-      CloudinaryConfiguration__CloudName: ${CLOUDINARY_CLOUD_NAME}
-      CloudinaryConfiguration__ApiKey: ${CLOUDINARY_API_KEY}
-      CloudinaryConfiguration__ApiSecret: ${CLOUDINARY_API_SECRET}
-    healthcheck:
-      test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
-      interval: 15s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
-    depends_on:
-      observability:
-        condition: service_healthy
-      mongo:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - instaconnect
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_identity?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   posts-svc:
+    <<: *service
     image: ${DOCKER_REGISTRY-}posts-svc
     deploy:
-      replicas: ${POSTS_REPLICAS:-1}
+      replicas: ${POSTS_REPLICAS:-2}
     build:
       context: ..
       dockerfile: src/Services/Posts/InstaConnect.Posts.Presentation/Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Docker
-      ASPNETCORE_URLS: http://+:80
-      AccessTokenConfiguration__SecurityKey: "${ACCESS_TOKEN_SECURITY_KEY}"
+      <<: [*service-environment, *cloudinary-environment, *anthropic-environment]
       MongoConfiguration__Name: "instaconnect_posts"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017/instaconnect_posts?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
-      KafkaConfiguration__ConnectionString: "kafka:9092"
-      KafkaConfiguration__Username: "${KAFKA_USERNAME}"
-      KafkaConfiguration__Password: "${KAFKA_PASSWORD}"
-      RedisConfiguration__ConnectionString: "redis:6379,password=${REDIS_PASSWORD},abortConnect=False"
-      CloudinaryConfiguration__CloudName: ${CLOUDINARY_CLOUD_NAME}
-      CloudinaryConfiguration__ApiKey: ${CLOUDINARY_API_KEY}
-      CloudinaryConfiguration__ApiSecret: ${CLOUDINARY_API_SECRET}
-      AnthropicConfiguration__ApiKey: ${ANTHROPIC_API_KEY}
-      AnthropicConfiguration__Model: ${ANTHROPIC_MODEL}
-    healthcheck:
-      test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
-      interval: 15s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
-    depends_on:
-      observability:
-        condition: service_healthy
-      mongo:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-    networks:
-      - instaconnect
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_posts?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   chats-svc:
+    <<: *service
     image: ${DOCKER_REGISTRY-}chats-svc
     deploy:
-      replicas: ${CHATS_REPLICAS:-1}
+      replicas: ${CHATS_REPLICAS:-2}
     build:
       context: ..
       dockerfile: src/Services/Chats/InstaConnect.Chats.Presentation/Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Docker
-      ASPNETCORE_URLS: http://+:80
-      AccessTokenConfiguration__SecurityKey: "${ACCESS_TOKEN_SECURITY_KEY}"
+      <<: [*service-environment, *cloudinary-environment, *anthropic-environment]
       MongoConfiguration__Name: "instaconnect_chats"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017/instaconnect_chats?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
-      KafkaConfiguration__ConnectionString: "kafka:9092"
-      KafkaConfiguration__Username: "${KAFKA_USERNAME}"
-      KafkaConfiguration__Password: "${KAFKA_PASSWORD}"
-      RedisConfiguration__ConnectionString: "redis:6379,password=${REDIS_PASSWORD},abortConnect=False"
-      CloudinaryConfiguration__CloudName: ${CLOUDINARY_CLOUD_NAME}
-      CloudinaryConfiguration__ApiKey: ${CLOUDINARY_API_KEY}
-      CloudinaryConfiguration__ApiSecret: ${CLOUDINARY_API_SECRET}
-      AnthropicConfiguration__ApiKey: ${ANTHROPIC_API_KEY}
-      AnthropicConfiguration__Model: ${ANTHROPIC_MODEL}
-    healthcheck:
-      test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
-      interval: 15s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
-    depends_on:
-      observability:
-        condition: service_healthy
-      mongo:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-    networks:
-      - instaconnect
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_chats?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   follows-svc:
+    <<: *service
     image: ${DOCKER_REGISTRY-}follows-svc
     deploy:
-      replicas: ${FOLLOWS_REPLICAS:-1}
+      replicas: ${FOLLOWS_REPLICAS:-2}
     build:
       context: ..
       dockerfile: src/Services/Follows/InstaConnect.Follows.Presentation/Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Docker
-      ASPNETCORE_URLS: http://+:80
-      AccessTokenConfiguration__SecurityKey: "${ACCESS_TOKEN_SECURITY_KEY}"
+      <<: *service-environment
       MongoConfiguration__Name: "instaconnect_follows"
-      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017/instaconnect_follows?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
-      KafkaConfiguration__ConnectionString: "kafka:9092"
-      KafkaConfiguration__Username: "${KAFKA_USERNAME}"
-      KafkaConfiguration__Password: "${KAFKA_PASSWORD}"
-      RedisConfiguration__ConnectionString: "redis:6379,password=${REDIS_PASSWORD},abortConnect=False"
-    healthcheck:
-      test: ["CMD-SHELL", "wget --spider --tries=1 --no-verbose http://127.0.0.1:80/healthz || exit 1"]
-      interval: 15s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
-    depends_on:
-      observability:
-        condition: service_healthy
-      mongo:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-    networks:
-      - instaconnect
+      MongoConfiguration__ConnectionString: "mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/instaconnect_follows?replicaSet=rs0&authSource=admin&maxPoolSize=200&minPoolSize=10&retryWrites=true&retryReads=true&connectTimeoutMS=5000&serverSelectionTimeoutMS=5000"
 
   gateway-svc:
     image: nginx:alpine
