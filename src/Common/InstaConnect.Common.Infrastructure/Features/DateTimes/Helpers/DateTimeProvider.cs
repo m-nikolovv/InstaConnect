@@ -15,6 +15,16 @@ public class DateTimeProvider : IDateTimeProvider
 		return DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.ToUnixTimeSeconds() + seconds);
 	}
 
+	public long GetUnixUtcNow()
+	{
+		return DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+	}
+
+	public long GetUnixUtcNow(int seconds)
+	{
+		return DateTimeOffset.UtcNow.AddSeconds(seconds).ToUnixTimeMilliseconds();
+	}
+
 	public DateTime GetUtcNow()
 	{
 		return DateTime.UtcNow;

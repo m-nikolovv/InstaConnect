@@ -38,7 +38,9 @@ public static class ServiceCollectionExtensions
 								 ConnectionMultiplexerFactory = () => Task.FromResult(sp.GetRequiredService<IConnectionMultiplexer>())
 							 }));
 
-			serviceCollection.AddScoped<ICacheHandler, CacheHandler>();
+			serviceCollection
+				.AddScoped<ICacheHandler, CacheHandler>()
+				.AddScoped<ICacheDependencyHandler, CacheDependencyHandler>();
 
 			serviceCollection.AddHealthChecks()
 							 .AddRedis(sp => sp.GetRequiredService<IConnectionMultiplexer>());

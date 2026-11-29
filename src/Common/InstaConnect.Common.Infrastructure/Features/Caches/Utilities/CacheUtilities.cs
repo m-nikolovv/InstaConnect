@@ -4,7 +4,7 @@ public static class CacheUtilities
 {
 	public static string GetDependencyKey(string tag)
 	{
-		const string Format = "cache:dependencies:{0}";
+		const string Format = "cache:tag-dependencies:{0}";
 
 		return Format.FormatCurrentCulture(tag);
 	}
