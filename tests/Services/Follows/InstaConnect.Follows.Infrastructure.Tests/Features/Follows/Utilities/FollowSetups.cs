@@ -22,13 +22,11 @@ public static class FollowSetups
 			return await serviceScope.GetFollowCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task SetupDeleteFollowAsync(
-			User follower,
-			User following,
+		public async Task SetupDeleteFollowCacheAsync(
 			Follow follow,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteFollowAsync(follower, following, follow, follow.Id.FollowerId, cancellationToken);
+			await serviceScope.SetupDeleteFollowCacheAsync(follow, follow.Id.FollowerId, cancellationToken);
 		}
 	}
 

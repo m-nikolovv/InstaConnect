@@ -19,6 +19,7 @@ public class UpdateChatMessageCommandRepositoryIntegrationTests : BaseChatMessag
 			ChatMessage,
 			ChatMessageChatMessageImages,
 			CancellationToken);
+		await ServiceScope.SetupUpdateChatMessageCacheAsync(ChatMessage, CancellationToken);
 	}
 
 	[Fact]

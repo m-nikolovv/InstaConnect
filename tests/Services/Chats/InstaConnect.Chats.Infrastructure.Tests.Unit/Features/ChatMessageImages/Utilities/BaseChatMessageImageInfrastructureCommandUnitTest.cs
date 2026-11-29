@@ -13,13 +13,10 @@ public abstract class BaseChatMessageImageInfrastructureCommandUnitTest : BaseCh
 
 	protected IChatMessageCacheHandler MessageCacheHandler { get; }
 
-	protected IChatMessageImageCacheHandler MessageImageCacheHandler { get; }
-
 	protected BaseChatMessageImageInfrastructureCommandUnitTest()
 	{
 		Fluent = ChatMessageImageInfrastructureMockFactory.CreateFluent();
 		Collection = ChatMessageImageInfrastructureMockFactory.CreateCollection();
 		MessageCacheHandler = ChatMessageInfrastructureMockFactory.CreateCacheHandler();
-		MessageImageCacheHandler = ChatMessageImageInfrastructureMockFactory.CreateCacheHandler();
 	}
 }

@@ -30,6 +30,12 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 			UserFollowFollowers,
 			UserFollowFollowings,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(
+			_command,
+			User,
+			UserFollowFollowers,
+			UserFollowFollowings,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -95,6 +101,62 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowers_WhenCommandIsValid()
+	{
+		// Act
+		await UserService.DeleteAsync(_command, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(_command, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowers_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(command, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await UserService.DeleteAsync(command, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(command, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowings_WhenCommandIsValid()
+	{
+		// Act
+		await UserService.DeleteAsync(_command, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(_command, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowings_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(command, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await UserService.DeleteAsync(command, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(command, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
 	}
 
 	[Fact]

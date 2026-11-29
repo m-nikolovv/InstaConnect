@@ -13,6 +13,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserCacheAsync(
+			User,
+			UserFollowFollowers,
+			UserFollowFollowings,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -41,5 +46,33 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedUserFollowFollowers_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedUser, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(updatedUser, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedUserFollowFollowings_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedUser, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(updatedUser, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
 	}
 }

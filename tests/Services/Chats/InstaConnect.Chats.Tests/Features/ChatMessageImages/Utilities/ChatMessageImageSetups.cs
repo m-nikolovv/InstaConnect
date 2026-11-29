@@ -16,11 +16,6 @@ public static class ChatMessageImageSetups
 		{
 			return serviceProvider.GetRequiredService<IChatMessageImageCollection>();
 		}
-
-		public IChatMessageImageCacheHandler GetMessageImageCacheHandler()
-		{
-			return serviceProvider.GetRequiredService<IChatMessageImageCacheHandler>();
-		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -28,11 +23,6 @@ public static class ChatMessageImageSetups
 		public IChatMessageImageCommandRepository GetMessageImageCommandRepository()
 		{
 			return serviceScope.ServiceProvider.GetMessageImageCommandRepository();
-		}
-
-		public IChatMessageImageCacheHandler GetMessageImageCacheHandler()
-		{
-			return serviceScope.ServiceProvider.GetMessageImageCacheHandler();
 		}
 
 		public async Task<ChatMessageImage?> GetByIdAsync(
@@ -72,12 +62,10 @@ public static class ChatMessageImageSetups
 			CancellationToken cancellationToken)
 		{
 			var messageCacheHandler = serviceScope.GetMessageCacheHandler();
-			var messageImageCacheHandler = serviceScope.GetMessageImageCacheHandler();
 			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
 
 			await messageImageRepository.DeleteAsync(chatMessageImage, cancellationToken);
 			await messageCacheHandler.DeleteResponseAsync(chatMessageImage.Id.Id, cancellationToken);
-			await messageImageCacheHandler.DeleteAsync(chatMessageImage.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
@@ -85,12 +73,10 @@ public static class ChatMessageImageSetups
 			CancellationToken cancellationToken)
 		{
 			var messageCacheHandler = serviceScope.GetMessageCacheHandler();
-			var messageImageCacheHandler = serviceScope.GetMessageImageCacheHandler();
 			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
 
 			await messageImageRepository.DeleteRangeAsync(chatMessageImages, cancellationToken);
 			await messageCacheHandler.DeleteResponseRangeAsync(chatMessageImages.Select(p => p.Id.Id), cancellationToken);
-			await messageImageCacheHandler.DeleteRangeAsync(chatMessageImages.Select(p => p.Id), cancellationToken);
 		}
 
 		public async Task SetupAddChatMessageImageAsync(
@@ -98,25 +84,28 @@ public static class ChatMessageImageSetups
 			User participantTwo,
 			Chat chat,
 			ChatMessage chatMessage,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(participantOne, cancellationToken);
 			await serviceScope.AddAsync(participantTwo, cancellationToken);
 			await serviceScope.AddAsync(chat, cancellationToken);
 			await serviceScope.AddAsync(chatMessage, cancellationToken);
+		}
+
+		public async Task SetupAddChatMessageImageCacheAsync(
+			ChatMessage chatMessage,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
 			await serviceScope.AddChatMessageCacheAsync(chatMessage, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupAddChatMessageImageAsync(
-			User participantOne,
-			User participantTwo,
-			Chat chat,
+		public async Task SetupAddChatMessageImageCacheAsync(
 			ChatMessage chatMessage,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddChatMessageImageAsync(participantOne, participantTwo, chat, chatMessage, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupAddChatMessageImageCacheAsync(chatMessage, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupDeleteChatMessageImageAsync(
@@ -125,7 +114,6 @@ public static class ChatMessageImageSetups
 			Chat chat,
 			ChatMessage chatMessage,
 			ChatMessageImage chatMessageImage,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(participantOne, cancellationToken);
@@ -133,19 +121,22 @@ public static class ChatMessageImageSetups
 			await serviceScope.AddAsync(chat, cancellationToken);
 			await serviceScope.AddAsync(chatMessage, cancellationToken);
 			await serviceScope.AddAsync(chatMessageImage, cancellationToken);
+		}
+
+		public async Task SetupDeleteChatMessageImageCacheAsync(
+			ChatMessage chatMessage,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
 			await serviceScope.AddChatMessageCacheAsync(chatMessage, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeleteChatMessageImageAsync(
-			User participantOne,
-			User participantTwo,
-			Chat chat,
+		public async Task SetupDeleteChatMessageImageCacheAsync(
 			ChatMessage chatMessage,
-			ChatMessageImage chatMessageImage,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteChatMessageImageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImage, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteChatMessageImageCacheAsync(chatMessage, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllChatMessageImagesAsync(

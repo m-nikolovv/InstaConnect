@@ -15,6 +15,11 @@ public static class PostLikeCacheUtilities
 			currentUserId.Id);
 	}
 
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostLikeId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
+	}
+
 	public static string GetTag(PostLikeId id)
 	{
 		const string Format = "posts:tags:post-likes:{0}:{1}";

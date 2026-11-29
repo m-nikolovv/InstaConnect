@@ -33,6 +33,11 @@ public class AddChatMessageCommandServiceIntegrationTests : BaseChatMessageDomai
 			ParticipantTwo,
 			Chat,
 			CancellationToken);
+		await ServiceScope.SetupAddCacheAsync(
+			_command,
+			Chat,
+			ChatMessages,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -223,6 +228,68 @@ public class AddChatMessageCommandServiceIntegrationTests : BaseChatMessageDomai
 
 		// Assert
 		cachedChat.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandIsValid()
+	{
+		// Act
+		await Service.AddAsync(_command, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(_command, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithParticipantOneId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(command, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Service.AddAsync(command, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(command, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithParticipantTwoId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(command, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Service.AddAsync(command, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(command, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[ChatMessageImagesEmptyData]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(command, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Service.AddAsync(command, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(command, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
 	}
 
 	[Fact]

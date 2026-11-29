@@ -19,6 +19,7 @@ public class DeleteChatMessageImageCommandRepositoryIntegrationTests : BaseChatM
 			ChatMessage,
 			ChatMessageImage,
 			CancellationToken);
+		await ServiceScope.SetupDeleteChatMessageImageCacheAsync(ChatMessage, CancellationToken);
 	}
 
 	[Fact]

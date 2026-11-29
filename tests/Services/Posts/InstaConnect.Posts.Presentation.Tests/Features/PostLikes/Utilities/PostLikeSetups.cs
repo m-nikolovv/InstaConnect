@@ -1,3 +1,6 @@
+using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Responses;
+using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.ValueObjects;
+using InstaConnect.Posts.Domain.Features.PostComments.Models.Responses;
 using InstaConnect.Posts.Domain.Features.PostImages.Models.Entities;
 using InstaConnect.Posts.Domain.Features.PostLikes.Models.Responses;
 using InstaConnect.Posts.Domain.Features.PostLikes.Models.ValueObjects;
@@ -96,7 +99,18 @@ public static class PostLikeSetups
 			Post post,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddPostLikeAsync(user, post, request.UserId, cancellationToken);
+			await serviceScope.SetupAddPostLikeAsync(user, post, cancellationToken);
+		}
+
+		public async Task SetupAddCacheAsync(
+			AddPostLikeApiRequest request,
+			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupAddPostLikeCacheAsync(post, postLikes, postComments, postCommentLikes, request.UserId, cancellationToken);
 		}
 
 		public async Task AddPostCacheAsync(
@@ -122,7 +136,19 @@ public static class PostLikeSetups
 			PostLike postLike,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeletePostLikeAsync(user, post, postLike, request.UserId, cancellationToken);
+			await serviceScope.SetupDeletePostLikeAsync(user, post, postLike, cancellationToken);
+		}
+
+		public async Task SetupDeleteCacheAsync(
+			DeletePostLikeApiRequest request,
+			Post post,
+			PostLike postLike,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeletePostLikeCacheAsync(post, postLike, postLikes, postComments, postCommentLikes, request.UserId, cancellationToken);
 		}
 
 		public async Task AddPostLikeCacheAsync(
@@ -167,6 +193,102 @@ public static class PostLikeSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.SetupGetPostLikeByIdAsync(users, post, postLike, postImages, postComments, cancellationToken);
+		}
+
+		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(
+			AddPostLikeApiRequest request,
+			IEnumerable<PostLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostLikeCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(
+			DeletePostLikeApiRequest request,
+			IEnumerable<PostLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostLikeCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostLikeCacheRangeAsync(
+			AddPostLikeApiRequest request,
+			ICollection<PostLike> postLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostLikeCacheRangeAsync(
+			DeletePostLikeApiRequest request,
+			ICollection<PostLike> postLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, request.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentResponse>> GetPostCommentCacheByIdRangeAsync(
+			AddPostLikeApiRequest request,
+			IEnumerable<PostCommentId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCommentCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentResponse>> GetPostCommentCacheByIdRangeAsync(
+			DeletePostLikeApiRequest request,
+			IEnumerable<PostCommentId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCommentCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostCommentCacheRangeAsync(
+			AddPostLikeApiRequest request,
+			ICollection<PostComment> postComments,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostCommentCacheRangeAsync(
+			DeletePostLikeApiRequest request,
+			ICollection<PostComment> postComments,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, request.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(
+			AddPostLikeApiRequest request,
+			IEnumerable<PostCommentLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCommentLikeCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(
+			DeletePostLikeApiRequest request,
+			IEnumerable<PostCommentLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCommentLikeCacheByIdRangeAsync(ids, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostCommentLikeCacheRangeAsync(
+			AddPostLikeApiRequest request,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, request.UserId, cancellationToken);
+		}
+
+		public async Task AddPostCommentLikeCacheRangeAsync(
+			DeletePostLikeApiRequest request,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, request.UserId, cancellationToken);
 		}
 	}
 }

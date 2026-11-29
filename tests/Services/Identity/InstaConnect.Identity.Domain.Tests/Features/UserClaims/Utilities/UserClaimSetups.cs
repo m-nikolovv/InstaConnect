@@ -50,7 +50,15 @@ public static class UserClaimDomainSetups
 			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserClaimAsync(user, userClaim, command.Id.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserClaimAsync(user, userClaim, cancellationToken);
+		}
+
+		public async Task SetupDeleteCacheAsync(
+			DeleteUserClaimCommand command,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserClaimCacheAsync(userClaim, command.Id.Id, cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheAsync(

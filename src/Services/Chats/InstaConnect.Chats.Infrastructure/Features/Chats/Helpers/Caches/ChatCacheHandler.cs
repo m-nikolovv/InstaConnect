@@ -21,6 +21,11 @@ internal class ChatCacheHandler : IChatCacheHandler
 		return await _cacheHandler.GetAsync<ChatResponse>(ChatCacheUtilities.GetResponseByIdKey(id, currentUserId), cancellationToken);
 	}
 
+	public async Task<ICollection<ChatResponse>> GetByIdRangeAsync(IEnumerable<ChatId> ids, UserId currentUserId, CancellationToken cancellationToken)
+	{
+		return await _cacheHandler.GetRangeAsync<ChatResponse>(ChatCacheUtilities.GetResponseByIdKeyRange(ids, currentUserId), cancellationToken);
+	}
+
 	public async Task AddAsync(ChatResponse response, UserId currentUserId, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.SetAsync(

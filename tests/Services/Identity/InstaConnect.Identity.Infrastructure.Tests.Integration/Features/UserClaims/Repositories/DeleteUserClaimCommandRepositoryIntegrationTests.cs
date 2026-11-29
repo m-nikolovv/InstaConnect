@@ -12,6 +12,7 @@ public class DeleteUserClaimCommandRepositoryIntegrationTests : BaseUserClaimInf
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserClaimAsync(User, UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimCacheAsync(UserClaim, CancellationToken);
 	}
 
 	[Fact]

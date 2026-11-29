@@ -1,3 +1,5 @@
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.ValueObjects;
 using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
 using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,15 +25,20 @@ public static class ChatSetups
 			return await serviceScope.GetChatCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task SetupDeleteChatAsync(
-			User participantOne,
-			User participantTwo,
+		public async Task SetupDeleteChatCacheAsync(
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,
-			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteChatAsync(participantOne, participantTwo, chat, chatMessages, chatMessageImages, chat.Id.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupDeleteChatCacheAsync(chat, chatMessages, chat.Id.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
+			Chat chat,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, chat.Id.ParticipantOneId, cancellationToken);
 		}
 	}
 

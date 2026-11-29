@@ -28,6 +28,13 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 			PostCommentPostCommentLikes,
 			PostCommentPostCommentImages,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(
+			_command,
+			Post,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
+			CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -185,6 +192,68 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 	}
 
 	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(_command, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, PostCommentPostCommentLikes, CancellationToken);
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, PostCommentPostCommentLikes, CancellationToken);
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, PostCommentPostCommentLikes, CancellationToken);
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Fact]
 	public async Task DeleteAsync_ShouldDeleteCachedPost_WhenCommandIsValid()
 	{
 		// Act
@@ -241,6 +310,183 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 		// Assert
 		cachedPost.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(_command, PostPostLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostLikes.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(_command, PostPostCommentIds, CancellationToken);
+
+		// Assert
+		cachedPostPostComments.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+
+		// Assert
+		cachedPostPostComments.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+
+		// Assert
+		cachedPostPostComments.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+
+		// Assert
+		cachedPostPostComments.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(_command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
 	}
 
 	[Fact]

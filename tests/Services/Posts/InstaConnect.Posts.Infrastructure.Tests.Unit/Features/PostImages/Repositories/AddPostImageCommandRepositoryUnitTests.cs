@@ -8,7 +8,7 @@ public class AddPostImageCommandRepositoryUnitTests : BasePostImageInfrastructur
 
 	public AddPostImageCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, ImageCacheHandler);
+		_repository = new(CacheHandler, Collection);
 	}
 
 	[Fact]

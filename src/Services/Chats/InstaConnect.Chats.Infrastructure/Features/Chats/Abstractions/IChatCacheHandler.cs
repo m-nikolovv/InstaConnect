@@ -4,6 +4,8 @@ public interface IChatCacheHandler
 {
 	public Task<ChatResponse?> GetByIdAsync(ChatId id, UserId currentUserId, CancellationToken cancellationToken);
 
+	public Task<ICollection<ChatResponse>> GetByIdRangeAsync(IEnumerable<ChatId> ids, UserId currentUserId, CancellationToken cancellationToken);
+
 	public Task AddAsync(ChatResponse response, UserId currentUserId, CancellationToken cancellationToken);
 
 	public Task AddRangeAsync(IEnumerable<ChatResponse> responses, UserId currentUserId, CancellationToken cancellationToken);

@@ -16,6 +16,13 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 			Post,
 			PostLike,
 			CancellationToken);
+		await ServiceScope.SetupDeletePostLikeCacheAsync(
+			Post,
+			PostLike,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -49,5 +56,38 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 
 		// Assert
 		cachedPost.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostLike, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(PostLike, PostPostLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostLikes.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostLike, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(PostLike, PostPostCommentIds, CancellationToken);
+
+		// Assert
+		cachedPostPostComments.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostLike, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(PostLike, PostPostCommentsPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
 	}
 }

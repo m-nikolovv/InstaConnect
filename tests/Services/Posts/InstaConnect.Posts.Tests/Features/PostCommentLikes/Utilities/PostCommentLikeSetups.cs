@@ -145,23 +145,30 @@ public static class PostCommentLikeSetups
 			User user,
 			Post post,
 			PostComment postComment,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddAsync(postComment, cancellationToken);
-			await serviceScope.AddPostCommentCacheAsync(postComment, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupAddPostCommentLikeAsync(
-			User user,
-			Post post,
+		public async Task SetupAddPostCommentLikeCacheAsync(
 			PostComment postComment,
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentCacheAsync(postComment, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupAddPostCommentLikeCacheAsync(
+			PostComment postComment,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddPostCommentLikeAsync(user, post, postComment, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupAddPostCommentLikeCacheAsync(postComment, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupDeletePostCommentLikeAsync(
@@ -169,26 +176,34 @@ public static class PostCommentLikeSetups
 			Post post,
 			PostComment postComment,
 			PostCommentLike postCommentLike,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddAsync(postComment, cancellationToken);
 			await serviceScope.AddAsync(postCommentLike, cancellationToken);
-			await serviceScope.AddPostCommentCacheAsync(postComment, currentUserId, cancellationToken);
-			await serviceScope.AddPostCommentLikeCacheAsync(postCommentLike, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeletePostCommentLikeAsync(
-			User user,
-			Post post,
+		public async Task SetupDeletePostCommentLikeCacheAsync(
 			PostComment postComment,
 			PostCommentLike postCommentLike,
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentCacheAsync(postComment, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheAsync(postCommentLike, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeletePostCommentLikeCacheAsync(
+			PostComment postComment,
+			PostCommentLike postCommentLike,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeletePostCommentLikeAsync(user, post, postComment, postCommentLike, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeletePostCommentLikeCacheAsync(postComment, postCommentLike, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllPostCommentLikesAsync(
@@ -260,6 +275,43 @@ public static class PostCommentLikeSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddPostCommentLikeCacheAsync(postCommentLike, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(
+			IEnumerable<PostCommentLikeId> ids,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetPostCommentLikeCacheHandler();
+
+			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(
+			IEnumerable<PostCommentLikeId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCommentLikeCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddPostCommentLikeCacheRangeAsync(
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetPostCommentLikeCacheHandler();
+			var responses = postCommentLikes.ToFullResponse(currentUserId);
+
+			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddPostCommentLikeCacheRangeAsync(
+			ICollection<PostCommentLike> postCommentLikes,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 	}
 }

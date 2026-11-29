@@ -1,3 +1,4 @@
+
 namespace InstaConnect.Posts.Infrastructure.Features.Posts.Utilities;
 
 public static class PostCacheUtilities
@@ -12,6 +13,11 @@ public static class PostCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.Id,
 			currentUserId.Id);
+	}
+
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
 	}
 
 	public static string GetTag(PostId id)

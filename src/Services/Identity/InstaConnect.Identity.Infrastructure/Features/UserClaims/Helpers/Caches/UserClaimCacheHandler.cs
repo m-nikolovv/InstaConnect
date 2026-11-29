@@ -21,6 +21,11 @@ internal class UserClaimCacheHandler : IUserClaimCacheHandler
 		return await _cacheHandler.GetAsync<UserClaimResponse>(UserClaimCacheUtilities.GetResponseByIdKey(id, currentUserId), cancellationToken);
 	}
 
+	public async Task<ICollection<UserClaimResponse>> GetByIdRangeAsync(IEnumerable<UserClaimId> ids, UserId currentUserId, CancellationToken cancellationToken)
+	{
+		return await _cacheHandler.GetRangeAsync<UserClaimResponse>(UserClaimCacheUtilities.GetResponseByIdKeyRange(ids, currentUserId), cancellationToken);
+	}
+
 	public async Task AddAsync(UserClaimResponse response, UserId currentUserId, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.SetAsync(

@@ -1,4 +1,6 @@
 using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Models.Entities;
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.ValueObjects;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Controllers.v1;
 
@@ -42,7 +44,16 @@ public static class ForgotPasswordTokenSetups
 			ICollection<ForgotPasswordToken> forgotPasswordTokens,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyForgotPasswordTokenAsync(user, forgotPasswordTokens, request.Id, cancellationToken);
+			await serviceScope.SetupVerifyForgotPasswordTokenAsync(user, forgotPasswordTokens, cancellationToken);
+		}
+
+		public async Task SetupVerifyCacheAsync(
+			VerifyForgotPasswordTokenApiRequest request,
+			User user,
+			ICollection<UserClaim> userUserClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userUserClaims, request.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -51,6 +62,22 @@ public static class ForgotPasswordTokenSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, request.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+			VerifyForgotPasswordTokenApiRequest request,
+			IEnumerable<UserClaimId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			VerifyForgotPasswordTokenApiRequest request,
+			ICollection<UserClaim> userClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, request.Id, cancellationToken);
 		}
 	}
 }

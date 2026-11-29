@@ -25,6 +25,11 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 			UserForgotPasswordTokens,
 			UserEmailConfirmationTokens,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(
+			_request,
+			User,
+			UserUserClaims,
+			CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -185,6 +190,34 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	{
+		// Act
+		await ApiClient.DeleteAsync(_request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
 	}
 
 	[Fact]

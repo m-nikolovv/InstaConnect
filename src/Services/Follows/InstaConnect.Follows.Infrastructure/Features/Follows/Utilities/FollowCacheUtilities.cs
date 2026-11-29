@@ -15,6 +15,11 @@ public static class FollowCacheUtilities
 			currentUserId.Id);
 	}
 
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<FollowId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
+	}
+
 	public static string GetTag(FollowId id)
 	{
 		const string Format = "follows:tags:follows:{0}:{1}";

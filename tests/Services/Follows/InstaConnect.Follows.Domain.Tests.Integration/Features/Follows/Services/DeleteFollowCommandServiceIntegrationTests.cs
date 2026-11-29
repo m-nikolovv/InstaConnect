@@ -25,6 +25,7 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 			Following,
 			Follow,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(_command, Follow, CancellationToken);
 		await base.InitializeAsync();
 	}
 

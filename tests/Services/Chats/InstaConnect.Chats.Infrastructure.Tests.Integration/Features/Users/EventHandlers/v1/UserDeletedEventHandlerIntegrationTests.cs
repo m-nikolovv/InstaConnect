@@ -26,7 +26,17 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupDeleteUserAsync(
+			User,
+			UserChats,
+			UserChatMessages,
+			UserChatMessagesChatMessageImages,
+			CancellationToken);
+		await ServiceScope.SetupDeleteUserCacheAsync(
+			User,
+			UserChats,
+			UserChatsChatMessages,
+			CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -80,6 +90,87 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Assert
 		user.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task Consume_ShouldDeleteCachedUser_WhenRequestIsValid()
+	{
+		// Act
+		await _handler.Consume(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(User, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task Consume_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await _handler.Consume(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(User, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task Consume_ShouldDeleteCachedUserChats_WhenRequestIsValid()
+	{
+		// Act
+		await _handler.Consume(_request, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetChatCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+
+		// Assert
+		cachedUserChats.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task Consume_ShouldDeleteCachedUserChats_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await _handler.Consume(request, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetChatCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+
+		// Assert
+		cachedUserChats.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task Consume_ShouldDeleteCachedUserChatsChatMessages_WhenRequestIsValid()
+	{
+		// Act
+		await _handler.Consume(_request, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedUserChatsChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task Consume_ShouldDeleteCachedUserChatsChatMessages_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await _handler.Consume(request, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedUserChatsChatMessages.ShouldBeEmpty();
 	}
 
 	[Fact]

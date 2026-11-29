@@ -8,7 +8,7 @@ public class DeleteRangePostCommentImagesCommandRepositoryUnitTests : BasePostCo
 
 	public DeleteRangePostCommentImagesCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentImageCacheHandler);
+		_repository = new(Collection, CommentCacheHandler);
 	}
 
 	[Fact]
@@ -29,15 +29,5 @@ public class DeleteRangePostCommentImagesCommandRepositoryUnitTests : BasePostCo
 
 		// Assert
 		await CommentCacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(PostCommentImages, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteRangeAsync_ShouldCallTheCommentImageCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteRangeAsync(PostCommentImages, CancellationToken);
-
-		// Assert
-		await CommentImageCacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostCommentImages, CancellationToken);
 	}
 }

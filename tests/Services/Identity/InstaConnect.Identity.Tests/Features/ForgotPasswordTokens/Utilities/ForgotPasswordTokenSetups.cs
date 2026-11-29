@@ -21,11 +21,6 @@ public static class ForgotPasswordTokenSetups
 		{
 			return serviceProvider.GetRequiredService<IForgotPasswordTokenCollection>();
 		}
-
-		public IForgotPasswordTokenCacheHandler GetForgotPasswordTokenCacheHandler()
-		{
-			return serviceProvider.GetRequiredService<IForgotPasswordTokenCacheHandler>();
-		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -38,11 +33,6 @@ public static class ForgotPasswordTokenSetups
 		public IForgotPasswordTokenIncludeBuilderFactory GetForgotPasswordTokenIncludeBuilderFactory()
 		{
 			return serviceScope.ServiceProvider.GetForgotPasswordTokenIncludeBuilderFactory();
-		}
-
-		public IForgotPasswordTokenCacheHandler GetForgotPasswordTokenCacheHandler()
-		{
-			return serviceScope.ServiceProvider.GetForgotPasswordTokenCacheHandler();
 		}
 
 		public async Task<ForgotPasswordToken?> GetByIdAsync(
@@ -92,22 +82,18 @@ public static class ForgotPasswordTokenSetups
 			ForgotPasswordToken forgotPasswordToken,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetForgotPasswordTokenCacheHandler();
 			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
 
 			await forgotPasswordTokenRepository.DeleteAsync(forgotPasswordToken, cancellationToken);
-			await cacheHandler.DeleteAsync(forgotPasswordToken.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<ForgotPasswordToken> forgotPasswordTokens,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetForgotPasswordTokenCacheHandler();
 			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
 
 			await forgotPasswordTokenRepository.DeleteRangeAsync(forgotPasswordTokens, cancellationToken);
-			await cacheHandler.DeleteRangeAsync(forgotPasswordTokens.Select(p => p.Id), cancellationToken);
 		}
 
 		public async Task SetupAddForgotPasswordTokenAsync(
@@ -156,21 +142,29 @@ public static class ForgotPasswordTokenSetups
 		public async Task SetupVerifyForgotPasswordTokenAsync(
 			User user,
 			ICollection<ForgotPasswordToken> forgotPasswordTokens,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddRangeAsync(forgotPasswordTokens, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupVerifyForgotPasswordTokenAsync(
+		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
 			User user,
-			ICollection<ForgotPasswordToken> forgotPasswordTokens,
+			ICollection<UserClaim> userUserClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userUserClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyForgotPasswordTokenAsync(user, forgotPasswordTokens, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
 		}
 	}
 }

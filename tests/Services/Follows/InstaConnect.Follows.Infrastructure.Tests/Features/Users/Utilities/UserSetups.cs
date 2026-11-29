@@ -1,3 +1,4 @@
+using InstaConnect.Follows.Domain.Features.Follows.Models.Responses;
 using InstaConnect.Follows.Domain.Features.Users.Models.Responses;
 using InstaConnect.Follows.Infrastructure.Features.Users.EventHandlers;
 
@@ -57,22 +58,30 @@ public static class UserSetups
 			return await serviceScope.GetUserCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task SetupUpdateUserAsync(
+		public async Task SetupUpdateUserCacheAsync(
 			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserAsync(user, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userFollowFollowers, userFollowFollowings, user.Id, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserAsync(
+		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
 			User user,
-			User follower,
-			User following,
-			ICollection<Follow> followFollowers,
-			ICollection<Follow> followFollowings,
+			IEnumerable<FollowId> ids,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, follower, following, followFollowers, followFollowings, user.Id, cancellationToken);
+			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, userFollowFollowers, userFollowFollowings, user.Id, cancellationToken);
 		}
 	}
 }

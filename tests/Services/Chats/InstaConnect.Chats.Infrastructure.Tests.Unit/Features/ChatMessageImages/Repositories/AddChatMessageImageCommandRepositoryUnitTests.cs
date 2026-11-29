@@ -8,7 +8,7 @@ public class AddChatMessageImageCommandRepositoryUnitTests : BaseChatMessageImag
 
 	public AddChatMessageImageCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, MessageCacheHandler, MessageImageCacheHandler);
+		_repository = new(Collection, MessageCacheHandler);
 	}
 
 	[Fact]

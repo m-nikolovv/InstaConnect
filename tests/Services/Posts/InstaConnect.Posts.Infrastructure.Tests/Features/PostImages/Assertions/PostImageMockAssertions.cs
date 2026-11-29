@@ -79,23 +79,6 @@ public static class PostImageMockAssertions
 		}
 	}
 
-	extension(IPostImageCacheHandler cacheHandler)
-	{
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			PostImage postImage,
-			CancellationToken cancellationToken)
-		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(postImage.Id, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
-			ICollection<PostImage> postImages,
-			CancellationToken cancellationToken)
-		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(postImages.Select(p => p.Id), cancellationToken);
-		}
-	}
-
 	extension(IPostCacheHandler cacheHandler)
 	{
 		public async Task ShouldHaveReceivedOneDeleteResponseAsync(

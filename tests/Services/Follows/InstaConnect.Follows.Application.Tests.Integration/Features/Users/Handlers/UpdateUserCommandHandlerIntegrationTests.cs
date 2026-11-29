@@ -30,6 +30,12 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupUpdateCacheAsync(
+			_request,
+			User,
+			UserFollowFollowers,
+			UserFollowFollowings,
+			CancellationToken);
 	}
 
 	[Theory]
@@ -619,5 +625,293 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(_request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageEmptyData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowers_WhenRequestAndProfileImageAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowers.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(_request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageEmptyData]
+	public async Task SendAsync_ShouldDeleteCachedUserFollowFollowings_WhenRequestAndProfileImageAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetFollowCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+
+		// Assert
+		cachedUserFollowFollowings.ShouldBeEmpty();
 	}
 }

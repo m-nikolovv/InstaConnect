@@ -13,13 +13,10 @@ public abstract class BasePostCommentImageInfrastructureCommandUnitTest : BasePo
 
 	protected IPostCommentCacheHandler CommentCacheHandler { get; }
 
-	protected IPostCommentImageCacheHandler CommentImageCacheHandler { get; }
-
 	protected BasePostCommentImageInfrastructureCommandUnitTest()
 	{
 		Fluent = PostCommentImageInfrastructureMockFactory.CreateFluent();
 		Collection = PostCommentImageInfrastructureMockFactory.CreateCollection();
 		CommentCacheHandler = PostCommentInfrastructureMockFactory.CreateCacheHandler();
-		CommentImageCacheHandler = PostCommentImageInfrastructureMockFactory.CreateCacheHandler();
 	}
 }

@@ -15,6 +15,11 @@ public static class ChatCacheUtilities
 			currentUserId.Id);
 	}
 
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<ChatId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
+	}
+
 	public static string GetTag(ChatId id)
 	{
 		const string Format = "chats:tags:chats:{0}:{1}";

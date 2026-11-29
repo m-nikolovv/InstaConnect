@@ -13,13 +13,10 @@ public abstract class BasePostImageInfrastructureCommandUnitTest : BasePostImage
 
 	protected IPostImageCollection Collection { get; }
 
-	protected IPostImageCacheHandler ImageCacheHandler { get; }
-
 	protected BasePostImageInfrastructureCommandUnitTest()
 	{
 		Fluent = PostImageInfrastructureMockFactory.CreateFluent();
 		CacheHandler = PostInfrastructureMockFactory.CreateCacheHandler();
 		Collection = PostImageInfrastructureMockFactory.CreateCollection();
-		ImageCacheHandler = PostImageInfrastructureMockFactory.CreateCacheHandler();
 	}
 }

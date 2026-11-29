@@ -22,12 +22,11 @@ public static class UserClaimSetups
 			return await serviceScope.GetUserClaimCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserClaimAsync(
-			User user,
+		public async Task SetupDeleteUserClaimCacheAsync(
 			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserClaimAsync(user, userClaim, userClaim.Id.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserClaimCacheAsync(userClaim, userClaim.Id.Id, cancellationToken);
 		}
 	}
 

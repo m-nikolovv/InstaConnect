@@ -33,6 +33,12 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 			ChatMessage,
 			ChatMessageChatMessageImages,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(
+			_request,
+			Chat,
+			ChatMessage,
+			ChatMessages,
+			CancellationToken);
 	}
 
 	[Theory]
@@ -293,6 +299,68 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 		// Assert
 		cachedChat.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedChatChatMessages_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(_request, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedChatChatMessages_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(request, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(request, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedChatChatMessages_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(request, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(request, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedChatChatMessages_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheRangeAsync(request, ChatChatMessages, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(request, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
 	}
 
 	[Fact]

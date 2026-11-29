@@ -200,23 +200,36 @@ public static class PostSetups
 			User user,
 			Post post,
 			ICollection<PostImage> postImages,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddRangeAsync(postImages, cancellationToken);
-			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupUpdatePostAsync(
-			User user,
+		public async Task SetupUpdatePostCacheAsync(
 			Post post,
-			ICollection<PostImage> postImages,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupUpdatePostCacheAsync(
+			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdatePostAsync(user, post, postImages, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupUpdatePostCacheAsync(post, postLikes, postComments, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupDeletePostAsync(
@@ -227,7 +240,6 @@ public static class PostSetups
 			ICollection<PostComment> postComments,
 			ICollection<PostCommentLike> postCommentLikes,
 			ICollection<PostCommentImage> postCommentImages,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddRangeAsync(users, cancellationToken);
@@ -237,21 +249,31 @@ public static class PostSetups
 			await serviceScope.AddRangeAsync(postComments, cancellationToken);
 			await serviceScope.AddRangeAsync(postCommentLikes, cancellationToken);
 			await serviceScope.AddRangeAsync(postCommentImages, cancellationToken);
-			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeletePostAsync(
-			ICollection<User> users,
+		public async Task SetupDeletePostCacheAsync(
 			Post post,
 			ICollection<PostLike> postLikes,
-			ICollection<PostImage> postImages,
 			ICollection<PostComment> postComments,
 			ICollection<PostCommentLike> postCommentLikes,
-			ICollection<PostCommentImage> postCommentImages,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeletePostCacheAsync(
+			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeletePostAsync(users, post, postLikes, postImages, postComments, postCommentLikes, postCommentImages, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeletePostCacheAsync(post, postLikes, postComments, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetPostByIdAsync(
@@ -311,11 +333,6 @@ public static class PostSetups
 			await serviceScope.AddRangeAsync(postCommentImages, cancellationToken);
 		}
 
-
-
-
-
-
 		public async Task DeleteAsync(
 			Post post,
 			CancellationToken cancellationToken)
@@ -334,6 +351,24 @@ public static class PostSetups
 
 			await postRepository.DeleteRangeAsync(posts, cancellationToken);
 			await serviceScope.DeletePostCacheRangeAsync(posts, cancellationToken);
+		}
+
+		public async Task<ICollection<PostResponse>> GetPostCacheByIdRangeAsync(
+			IEnumerable<PostId> ids,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetPostCacheHandler();
+
+			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
+		}
+
+		public async Task<ICollection<PostResponse>> GetPostCacheByIdRangeAsync(
+			IEnumerable<PostId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetPostCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
 		}
 	}
 }

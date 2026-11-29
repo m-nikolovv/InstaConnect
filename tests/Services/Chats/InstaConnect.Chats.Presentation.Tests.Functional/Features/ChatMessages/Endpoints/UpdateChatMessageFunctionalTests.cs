@@ -35,6 +35,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 			ChatMessage,
 			ChatMessageChatMessageImages,
 			CancellationToken);
+		await ServiceScope.SetupUpdateCacheAsync(_request, ChatMessage, CancellationToken);
 	}
 
 	[Fact]

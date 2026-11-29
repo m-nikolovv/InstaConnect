@@ -28,6 +28,7 @@ public class DeleteUserClaimCommandServiceIntegrationTests : BaseUserClaimDomain
 			User,
 			UserClaim,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(_command, UserClaim, CancellationToken);
 		await base.InitializeAsync();
 	}
 

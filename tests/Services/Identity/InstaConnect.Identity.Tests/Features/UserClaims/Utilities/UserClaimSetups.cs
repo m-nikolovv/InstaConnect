@@ -132,21 +132,26 @@ public static class UserClaimSetups
 		public async Task SetupDeleteUserClaimAsync(
 			User user,
 			UserClaim userClaim,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(userClaim, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserClaimCacheAsync(
+			UserClaim userClaim,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
 			await serviceScope.AddUserClaimCacheAsync(userClaim, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserClaimAsync(
-			User user,
+		public async Task SetupDeleteUserClaimCacheAsync(
 			UserClaim userClaim,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserClaimAsync(user, userClaim, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserClaimCacheAsync(userClaim, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllUserClaimsAsync(
@@ -183,6 +188,43 @@ public static class UserClaimSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserClaimCacheAsync(userClaim, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			ICollection<UserClaim> userClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetClaimCacheHandler();
+			var responses = userClaims.ToFullResponse();
+
+			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			ICollection<UserClaim> userClaims,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+			IEnumerable<UserClaimId> ids,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetClaimCacheHandler();
+
+			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
+		}
+
+		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+			IEnumerable<UserClaimId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
 		}
 	}
 }

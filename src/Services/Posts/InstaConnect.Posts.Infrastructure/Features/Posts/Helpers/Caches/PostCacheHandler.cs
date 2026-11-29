@@ -21,6 +21,11 @@ internal class PostCacheHandler : IPostCacheHandler
 		return await _cacheHandler.GetAsync<PostResponse>(PostCacheUtilities.GetResponseByIdKey(id, currentUserId), cancellationToken);
 	}
 
+	public async Task<ICollection<PostResponse>> GetByIdRangeAsync(IEnumerable<PostId> ids, UserId currentUserId, CancellationToken cancellationToken)
+	{
+		return await _cacheHandler.GetRangeAsync<PostResponse>(PostCacheUtilities.GetResponseByIdKeyRange(ids, currentUserId), cancellationToken);
+	}
+
 	public async Task AddAsync(PostResponse response, UserId currentUserId, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.SetAsync(

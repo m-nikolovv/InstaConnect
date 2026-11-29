@@ -16,11 +16,6 @@ public static class PostImageSetups
 		{
 			return serviceProvider.GetRequiredService<IPostImageCollection>();
 		}
-
-		public IPostImageCacheHandler GetPostImageCacheHandler()
-		{
-			return serviceProvider.GetRequiredService<IPostImageCacheHandler>();
-		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -28,11 +23,6 @@ public static class PostImageSetups
 		public IPostImageCommandRepository GetPostImageCommandRepository()
 		{
 			return serviceScope.ServiceProvider.GetPostImageCommandRepository();
-		}
-
-		public IPostImageCacheHandler GetPostImageCacheHandler()
-		{
-			return serviceScope.ServiceProvider.GetPostImageCacheHandler();
 		}
 
 		public async Task<PostImage?> GetByIdAsync(
@@ -72,12 +62,10 @@ public static class PostImageSetups
 			CancellationToken cancellationToken)
 		{
 			var cacheHandler = serviceScope.GetPostCacheHandler();
-			var imageCacheHandler = serviceScope.GetPostImageCacheHandler();
 			var postImageRepository = serviceScope.GetPostImageCommandRepository();
 
 			await postImageRepository.DeleteAsync(postImage, cancellationToken);
 			await cacheHandler.DeleteResponseAsync(postImage.Id.Id, cancellationToken);
-			await imageCacheHandler.DeleteAsync(postImage.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
@@ -85,55 +73,80 @@ public static class PostImageSetups
 			CancellationToken cancellationToken)
 		{
 			var cacheHandler = serviceScope.GetPostCacheHandler();
-			var imageCacheHandler = serviceScope.GetPostImageCacheHandler();
 			var postImageRepository = serviceScope.GetPostImageCommandRepository();
 
 			await postImageRepository.DeleteRangeAsync(postImages, cancellationToken);
 			await cacheHandler.DeleteResponseRangeAsync(postImages.Select(p => p.Id.Id), cancellationToken);
-			await imageCacheHandler.DeleteRangeAsync(postImages.Select(p => p.Id), cancellationToken);
 		}
 
 		public async Task SetupAddPostImageAsync(
 			User user,
 			Post post,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
-			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupAddPostImageAsync(
-			User user,
+		public async Task SetupAddPostImageCacheAsync(
 			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupAddPostImageCacheAsync(
+			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddPostImageAsync(user, post, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupAddPostImageCacheAsync(post, postLikes, postComments, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupDeletePostImageAsync(
 			User user,
 			Post post,
 			PostImage postImage,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddAsync(postImage, cancellationToken);
-			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeletePostImageAsync(
-			User user,
+		public async Task SetupDeletePostImageCacheAsync(
 			Post post,
-			PostImage postImage,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddPostCacheAsync(post, currentUserId, cancellationToken);
+			await serviceScope.AddPostLikeCacheRangeAsync(postLikes, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentCacheRangeAsync(postComments, currentUserId, cancellationToken);
+			await serviceScope.AddPostCommentLikeCacheRangeAsync(postCommentLikes, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeletePostImageCacheAsync(
+			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeletePostImageAsync(user, post, postImage, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeletePostImageCacheAsync(post, postLikes, postComments, postCommentLikes, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllPostImagesAsync(

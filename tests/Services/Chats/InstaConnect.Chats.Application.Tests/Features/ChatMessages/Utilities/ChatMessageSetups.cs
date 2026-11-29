@@ -82,7 +82,16 @@ public static class ChatMessageSetups
 			Chat chat,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddChatMessageAsync(participantOne, participantTwo, chat, request.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupAddChatMessageAsync(participantOne, participantTwo, chat, cancellationToken);
+		}
+
+		public async Task SetupAddCacheAsync(
+			AddChatMessageCommandRequest request,
+			Chat chat,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupAddChatMessageCacheAsync(chat, chatMessages, request.ParticipantOneId, cancellationToken);
 		}
 
 		public async Task AddChatCacheAsync(
@@ -110,7 +119,17 @@ public static class ChatMessageSetups
 			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, request.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupDeleteChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, cancellationToken);
+		}
+
+		public async Task SetupDeleteCacheAsync(
+			DeleteChatMessageCommandRequest request,
+			Chat chat,
+			ChatMessage chatMessage,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteChatMessageCacheAsync(chat, chatMessage, chatMessages, request.ParticipantOneId, cancellationToken);
 		}
 
 		public async Task AddChatMessageCacheAsync(
@@ -162,7 +181,47 @@ public static class ChatMessageSetups
 			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, request.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupUpdateChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, cancellationToken);
+		}
+
+		public async Task SetupUpdateCacheAsync(
+			UpdateChatMessageCommandRequest request,
+			ChatMessage chatMessage,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupUpdateChatMessageCacheAsync(chatMessage, request.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
+			AddChatMessageCommandRequest request,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, request.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
+			DeleteChatMessageCommandRequest request,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, request.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task AddChatMessageCacheRangeAsync(
+			AddChatMessageCommandRequest request,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddChatMessageCacheRangeAsync(chatMessages, request.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task AddChatMessageCacheRangeAsync(
+			DeleteChatMessageCommandRequest request,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddChatMessageCacheRangeAsync(chatMessages, request.ParticipantOneId, cancellationToken);
 		}
 	}
 }

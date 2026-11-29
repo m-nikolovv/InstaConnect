@@ -79,23 +79,6 @@ public static class PostCommentImageMockAssertions
 		}
 	}
 
-	extension(IPostCommentImageCacheHandler cacheHandler)
-	{
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			PostCommentImage postCommentImage,
-			CancellationToken cancellationToken)
-		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(postCommentImage.Id, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
-			ICollection<PostCommentImage> postCommentImages,
-			CancellationToken cancellationToken)
-		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(postCommentImages.Select(p => p.Id), cancellationToken);
-		}
-	}
-
 	extension(IPostCommentCacheHandler cacheHandler)
 	{
 		public async Task ShouldHaveReceivedOneDeleteResponseAsync(

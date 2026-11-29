@@ -145,23 +145,27 @@ public static class FollowSetups
 			User follower,
 			User following,
 			Follow follow,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(follower, cancellationToken);
 			await serviceScope.AddAsync(following, cancellationToken);
 			await serviceScope.AddAsync(follow, cancellationToken);
+		}
+
+		public async Task SetupDeleteFollowCacheAsync(
+			Follow follow,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
 			await serviceScope.AddFollowCacheAsync(follow, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeleteFollowAsync(
-			User follower,
-			User following,
+		public async Task SetupDeleteFollowCacheAsync(
 			Follow follow,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteFollowAsync(follower, following, follow, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteFollowCacheAsync(follow, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllFollowsAsync(
@@ -202,6 +206,43 @@ public static class FollowSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddFollowCacheAsync(follow, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddFollowCacheRangeAsync(
+			ICollection<Follow> follows,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetFollowCacheHandler();
+			var responses = follows.ToFullResponse(currentUserId);
+
+			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddFollowCacheRangeAsync(
+			ICollection<Follow> follows,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddFollowCacheRangeAsync(follows, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+			IEnumerable<FollowId> ids,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var cacheHandler = serviceScope.GetFollowCacheHandler();
+
+			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
+		}
+
+		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+			IEnumerable<FollowId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
 		}
 	}
 }

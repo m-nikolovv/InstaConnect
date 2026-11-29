@@ -8,7 +8,7 @@ public class DeletePostCommentImageCommandRepositoryUnitTests : BasePostCommentI
 
 	public DeletePostCommentImageCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentImageCacheHandler);
+		_repository = new(Collection, CommentCacheHandler);
 	}
 
 	[Fact]
@@ -29,15 +29,5 @@ public class DeletePostCommentImageCommandRepositoryUnitTests : BasePostCommentI
 
 		// Assert
 		await CommentCacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostCommentImage, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldCallTheCommentImageCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteAsync(PostCommentImage, CancellationToken);
-
-		// Assert
-		await CommentImageCacheHandler.ShouldHaveReceivedOneDeleteAsync(PostCommentImage, CancellationToken);
 	}
 }

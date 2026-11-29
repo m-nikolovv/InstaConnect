@@ -18,6 +18,7 @@ public class AddPostCommentImageCommandRepositoryIntegrationTests : BasePostComm
 			Post,
 			PostComment,
 			CancellationToken);
+		await ServiceScope.SetupAddPostCommentImageCacheAsync(PostComment, PostCommentLikes, CancellationToken);
 	}
 
 	[Fact]
@@ -40,5 +41,16 @@ public class AddPostCommentImageCommandRepositoryIntegrationTests : BasePostComm
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(PostCommentImage, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(PostComment, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 }

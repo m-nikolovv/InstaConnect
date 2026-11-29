@@ -9,7 +9,7 @@ public class GetPostImageByIdCommandRepositoryUnitTests : BasePostImageInfrastru
 
 	public GetPostImageByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, ImageCacheHandler);
+		_repository = new(CacheHandler, Collection);
 
 		Collection.SetupAggregateFluent(PostImageId, Fluent);
 		Fluent.SetupMatch(PostImageId);

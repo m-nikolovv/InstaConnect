@@ -18,6 +18,7 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 			UserForgotPasswordTokens,
 			UserEmailConfirmationTokens,
 			CancellationToken);
+		await ServiceScope.SetupDeleteUserCacheAsync(User, UserUserClaims, CancellationToken);
 	}
 
 	[Fact]
@@ -40,6 +41,17 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(User, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(User, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
 	}
 
 	[Fact]

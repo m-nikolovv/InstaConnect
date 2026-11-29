@@ -24,6 +24,7 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 			Following,
 			Follow,
 			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(_request, Follow, CancellationToken);
 		await base.InitializeAsync();
 	}
 

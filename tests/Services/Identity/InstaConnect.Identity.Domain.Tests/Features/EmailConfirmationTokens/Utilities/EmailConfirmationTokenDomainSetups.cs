@@ -1,3 +1,4 @@
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
 
 namespace InstaConnect.Identity.Domain.Tests.Features.EmailConfirmationTokens.Utilities;
 
@@ -39,7 +40,16 @@ public static class EmailConfirmationTokenDomainSetups
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyEmailConfirmationTokenAsync(user, emailConfirmationTokens, command.Id.Id, cancellationToken);
+			await serviceScope.SetupVerifyEmailConfirmationTokenAsync(user, emailConfirmationTokens, cancellationToken);
+		}
+
+		public async Task SetupVerifyCacheAsync(
+			VerifyEmailConfirmationTokenCommand command,
+			User user,
+			ICollection<UserClaim> userUserClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userUserClaims, command.Id.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -48,6 +58,22 @@ public static class EmailConfirmationTokenDomainSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, command.Id.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+			VerifyEmailConfirmationTokenCommand command,
+			IEnumerable<UserClaimId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, command.Id.Id, cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			VerifyEmailConfirmationTokenCommand command,
+			ICollection<UserClaim> userClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, command.Id.Id, cancellationToken);
 		}
 	}
 }

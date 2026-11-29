@@ -31,35 +31,36 @@ public static class ChatMessageSetups
 			return await serviceScope.GetChatCacheByIdAsync(chatMessage.Id.Id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
-		public async Task SetupAddChatMessageAsync(
-			User participantOne,
-			User participantTwo,
+		public async Task SetupAddChatMessageCacheAsync(
 			Chat chat,
+			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddChatMessageAsync(participantOne, participantTwo, chat, chat.Id.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupAddChatMessageCacheAsync(chat, chatMessages, chat.Id.ParticipantOneId, cancellationToken);
 		}
 
-		public async Task SetupUpdateChatMessageAsync(
-			User participantOne,
-			User participantTwo,
-			Chat chat,
+		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
 			ChatMessage chatMessage,
-			ICollection<ChatMessageImage> chatMessageImages,
+			IEnumerable<ChatMessageId> ids,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
-		public async Task SetupDeleteChatMessageAsync(
-			User participantOne,
-			User participantTwo,
-			Chat chat,
+		public async Task SetupUpdateChatMessageCacheAsync(
 			ChatMessage chatMessage,
-			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteChatMessageAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+			await serviceScope.SetupUpdateChatMessageCacheAsync(chatMessage, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+		}
+
+		public async Task SetupDeleteChatMessageCacheAsync(
+			Chat chat,
+			ChatMessage chatMessage,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteChatMessageCacheAsync(chat, chatMessage, chatMessages, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 	}
 

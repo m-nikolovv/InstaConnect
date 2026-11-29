@@ -17,6 +17,7 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 			Post,
 			PostComment,
 			CancellationToken);
+		await ServiceScope.SetupUpdatePostCommentCacheAsync(PostComment, PostCommentLikes, CancellationToken);
 	}
 
 	[Fact]
@@ -44,5 +45,19 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedPostComment = PostCommentBuilderFactory.Create(Post, User).WithCommentId(PostCommentId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedPostComment, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(updatedPostComment, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 }

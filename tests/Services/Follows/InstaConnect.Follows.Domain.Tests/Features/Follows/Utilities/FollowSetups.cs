@@ -59,7 +59,15 @@ public static class FollowDomainSetups
 			Follow follow,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteFollowAsync(follower, following, follow, command.Id.FollowerId, cancellationToken);
+			await serviceScope.SetupDeleteFollowAsync(follower, following, follow, cancellationToken);
+		}
+
+		public async Task SetupDeleteCacheAsync(
+			DeleteFollowCommand command,
+			Follow follow,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteFollowCacheAsync(follow, command.Id.FollowerId, cancellationToken);
 		}
 
 		public async Task AddFollowCacheAsync(
@@ -89,7 +97,6 @@ public static class FollowDomainSetups
 		{
 			await serviceScope.SetupGetAllFollowsAsync(followers, followings, follows, cancellationToken);
 		}
-
 
 		public async Task SetupGetByIdAsync(
 			GetFollowByIdQuery query,

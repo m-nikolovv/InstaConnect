@@ -6,21 +6,24 @@ public static class PostImageSetups
 {
 	extension(IServiceScope serviceScope)
 	{
-		public async Task SetupAddPostImageAsync(
-			User user,
+		public async Task SetupAddPostImageCacheAsync(
 			Post post,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupAddPostImageAsync(user, post, post.UserId, cancellationToken);
+			await serviceScope.SetupAddPostImageCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
 		}
 
-		public async Task SetupDeletePostImageAsync(
-			User user,
+		public async Task SetupDeletePostImageCacheAsync(
 			Post post,
-			PostImage postImage,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeletePostImageAsync(user, post, postImage, post.UserId, cancellationToken);
+			await serviceScope.SetupDeletePostImageCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
 		}
 	}
 }

@@ -22,6 +22,11 @@ internal class PostCommentCacheHandler : IPostCommentCacheHandler
 		return await _cacheHandler.GetAsync<PostCommentResponse>(PostCommentCacheUtilities.GetResponseByIdKey(id, currentUserId), cancellationToken);
 	}
 
+	public async Task<ICollection<PostCommentResponse>> GetByIdRangeAsync(IEnumerable<PostCommentId> ids, UserId currentUserId, CancellationToken cancellationToken)
+	{
+		return await _cacheHandler.GetRangeAsync<PostCommentResponse>(PostCommentCacheUtilities.GetResponseByIdKeyRange(ids, currentUserId), cancellationToken);
+	}
+
 	public async Task AddAsync(PostCommentResponse response, UserId currentUserId, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.SetAsync(

@@ -29,6 +29,11 @@ public class VerifyEmailConfirmationTokenCommandServiceIntegrationTests : BaseEm
 			User,
 			EmailConfirmationTokens,
 			CancellationToken);
+		await ServiceScope.SetupVerifyCacheAsync(
+			_command,
+			User,
+			UserUserClaims,
+			CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -160,6 +165,51 @@ public class VerifyEmailConfirmationTokenCommandServiceIntegrationTests : BaseEm
 
 		// Assert
 		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	{
+		// Act
+		await Service.VerifyAsync(_command, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(_command, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
+
+		// Act
+		await Service.VerifyAsync(command, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[EmailConfirmationTokenValueDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndValueAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithValue(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
+
+		// Act
+		await Service.VerifyAsync(command, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
 	}
 
 	[Fact]

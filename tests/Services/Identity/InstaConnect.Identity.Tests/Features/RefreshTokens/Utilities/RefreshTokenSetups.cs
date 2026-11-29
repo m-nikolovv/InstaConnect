@@ -21,11 +21,6 @@ public static class RefreshTokenSetups
 		{
 			return serviceProvider.GetRequiredService<IRefreshTokenCollection>();
 		}
-
-		public IRefreshTokenCacheHandler GetRefreshTokenCacheHandler()
-		{
-			return serviceProvider.GetRequiredService<IRefreshTokenCacheHandler>();
-		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -38,11 +33,6 @@ public static class RefreshTokenSetups
 		public IRefreshTokenIncludeBuilderFactory GetRefreshTokenIncludeBuilderFactory()
 		{
 			return serviceScope.ServiceProvider.GetRefreshTokenIncludeBuilderFactory();
-		}
-
-		public IRefreshTokenCacheHandler GetRefreshTokenCacheHandler()
-		{
-			return serviceScope.ServiceProvider.GetRefreshTokenCacheHandler();
 		}
 
 		public async Task<RefreshToken?> GetByIdAsync(
@@ -92,11 +82,9 @@ public static class RefreshTokenSetups
 			RefreshToken refreshToken,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetRefreshTokenCacheHandler();
 			var refreshTokenRepository = serviceScope.GetRefreshTokenCommandRepository();
 
 			await refreshTokenRepository.DeleteAsync(refreshToken, cancellationToken);
-			await cacheHandler.DeleteAsync(refreshToken.Id, cancellationToken);
 		}
 
 		public async Task SetupAddRefreshTokenAsync(

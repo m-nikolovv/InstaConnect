@@ -25,6 +25,13 @@ internal class CacheHandler : ICacheHandler
 		return await _fusionCache.GetOrDefaultAsync<T>(key, token: cancellationToken);
 	}
 
+	public async Task<ICollection<T>> GetRangeAsync<T>(IEnumerable<string> keys, CancellationToken cancellationToken)
+	{
+		var values = await Task.WhenAll(keys.Select(key => _fusionCache.GetOrDefaultAsync<T>(key, token: cancellationToken).AsTask()));
+
+		return [.. values.OfType<T>()];
+	}
+
 	public async Task SetAsync<T>(string key, T value, TimeSpan expiration, IEnumerable<string> tags, CancellationToken cancellationToken)
 	{
 		await _fusionCache.SetAsync(key, value, expiration, tags, cancellationToken);

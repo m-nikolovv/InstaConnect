@@ -9,7 +9,7 @@ public class GetPostCommentImageByIdCommandRepositoryUnitTests : BasePostComment
 
 	public GetPostCommentImageByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentImageCacheHandler);
+		_repository = new(Collection, CommentCacheHandler);
 
 		Collection.SetupAggregateFluent(PostCommentImageId, Fluent);
 		Fluent.SetupMatch(PostCommentImageId);

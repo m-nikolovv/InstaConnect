@@ -15,6 +15,11 @@ public static class UserClaimCacheUtilities
 			currentUserId.Id);
 	}
 
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<UserClaimId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
+	}
+
 	public static string GetTag(UserClaimId id)
 	{
 		const string Format = "identity:tags:user-claims:{0}:{1}";

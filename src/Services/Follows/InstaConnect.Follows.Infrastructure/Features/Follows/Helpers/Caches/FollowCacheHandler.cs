@@ -21,6 +21,11 @@ internal class FollowCacheHandler : IFollowCacheHandler
 		return await _cacheHandler.GetAsync<FollowResponse>(FollowCacheUtilities.GetResponseByIdKey(id, currentUserId), cancellationToken);
 	}
 
+	public async Task<ICollection<FollowResponse>> GetByIdRangeAsync(IEnumerable<FollowId> ids, UserId currentUserId, CancellationToken cancellationToken)
+	{
+		return await _cacheHandler.GetRangeAsync<FollowResponse>(FollowCacheUtilities.GetResponseByIdKeyRange(ids, currentUserId), cancellationToken);
+	}
+
 	public async Task AddAsync(FollowResponse response, UserId currentUserId, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.SetAsync(

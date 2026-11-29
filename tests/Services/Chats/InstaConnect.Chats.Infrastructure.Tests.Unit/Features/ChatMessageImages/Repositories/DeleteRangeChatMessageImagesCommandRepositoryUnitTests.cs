@@ -8,7 +8,7 @@ public class DeleteRangeChatMessageImagesCommandRepositoryUnitTests : BaseChatMe
 
 	public DeleteRangeChatMessageImagesCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, MessageCacheHandler, MessageImageCacheHandler);
+		_repository = new(Collection, MessageCacheHandler);
 	}
 
 	[Fact]
@@ -29,15 +29,5 @@ public class DeleteRangeChatMessageImagesCommandRepositoryUnitTests : BaseChatMe
 
 		// Assert
 		await MessageCacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(ChatMessageImages, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteRangeAsync_ShouldCallTheMessageImageCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteRangeAsync(ChatMessageImages, CancellationToken);
-
-		// Assert
-		await MessageImageCacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(ChatMessageImages, CancellationToken);
 	}
 }

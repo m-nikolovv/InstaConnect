@@ -157,7 +157,6 @@ public static class UserSetups
 			ICollection<RefreshToken> refreshTokens,
 			ICollection<ForgotPasswordToken> forgotPasswordTokens,
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
@@ -165,19 +164,25 @@ public static class UserSetups
 			await serviceScope.AddRangeAsync(refreshTokens, cancellationToken);
 			await serviceScope.AddRangeAsync(forgotPasswordTokens, cancellationToken);
 			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserAsync(
+		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
-			ICollection<RefreshToken> refreshTokens,
-			ICollection<ForgotPasswordToken> forgotPasswordTokens,
-			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			ICollection<UserClaim> userUserClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<UserClaim> userUserClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, userClaims, refreshTokens, forgotPasswordTokens, emailConfirmationTokens, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllUsersAsync(
@@ -194,25 +199,32 @@ public static class UserSetups
 			await serviceScope.AddAsync(user, cancellationToken);
 		}
 
-
 		public async Task SetupUpdateUserAsync(
 			User user,
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupUpdateUserAsync(
+		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			ICollection<UserClaim> userUserClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<UserClaim> userUserClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserAsync(user, emailConfirmationTokens, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

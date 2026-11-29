@@ -1,8 +1,6 @@
 using InstaConnect.Posts.Infrastructure.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Infrastructure.Tests.Features.PostComments.Utilities;
 
-
-
 namespace InstaConnect.Posts.Infrastructure.Tests.Integration.Features.PostCommentImages.Repositories;
 
 public class DeletePostCommentImageCommandRepositoryIntegrationTests : BasePostCommentImageInfrastructureCommandIntegrationTest
@@ -20,6 +18,7 @@ public class DeletePostCommentImageCommandRepositoryIntegrationTests : BasePostC
 			PostComment,
 			PostCommentImage,
 			CancellationToken);
+		await ServiceScope.SetupDeletePostCommentImageCacheAsync(PostComment, PostCommentLikes, CancellationToken);
 	}
 
 	[Fact]
@@ -42,5 +41,16 @@ public class DeletePostCommentImageCommandRepositoryIntegrationTests : BasePostC
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostCommentImage, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(PostComment, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 }

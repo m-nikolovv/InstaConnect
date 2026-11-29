@@ -21,11 +21,6 @@ public static class EmailConfirmationTokenSetups
 		{
 			return serviceProvider.GetRequiredService<IEmailConfirmationTokenCollection>();
 		}
-
-		public IEmailConfirmationTokenCacheHandler GetEmailConfirmationTokenCacheHandler()
-		{
-			return serviceProvider.GetRequiredService<IEmailConfirmationTokenCacheHandler>();
-		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -38,11 +33,6 @@ public static class EmailConfirmationTokenSetups
 		public IEmailConfirmationTokenIncludeBuilderFactory GetEmailConfirmationTokenIncludeBuilderFactory()
 		{
 			return serviceScope.ServiceProvider.GetEmailConfirmationTokenIncludeBuilderFactory();
-		}
-
-		public IEmailConfirmationTokenCacheHandler GetEmailConfirmationTokenCacheHandler()
-		{
-			return serviceScope.ServiceProvider.GetEmailConfirmationTokenCacheHandler();
 		}
 
 		public async Task<EmailConfirmationToken?> GetByIdAsync(
@@ -92,22 +82,18 @@ public static class EmailConfirmationTokenSetups
 			EmailConfirmationToken emailConfirmationToken,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetEmailConfirmationTokenCacheHandler();
 			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
 
 			await emailConfirmationTokenRepository.DeleteAsync(emailConfirmationToken, cancellationToken);
-			await cacheHandler.DeleteAsync(emailConfirmationToken.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetEmailConfirmationTokenCacheHandler();
 			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
 
 			await emailConfirmationTokenRepository.DeleteRangeAsync(emailConfirmationTokens, cancellationToken);
-			await cacheHandler.DeleteRangeAsync(emailConfirmationTokens.Select(p => p.Id), cancellationToken);
 		}
 
 		public async Task SetupAddEmailConfirmationTokenAsync(
@@ -156,21 +142,29 @@ public static class EmailConfirmationTokenSetups
 		public async Task SetupVerifyEmailConfirmationTokenAsync(
 			User user,
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupVerifyEmailConfirmationTokenAsync(
+		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
 			User user,
-			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			ICollection<UserClaim> userUserClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userUserClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyEmailConfirmationTokenAsync(user, emailConfirmationTokens, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
 		}
 	}
 }

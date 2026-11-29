@@ -17,6 +17,7 @@ public class AddChatMessageCommandRepositoryIntegrationTests : BaseChatMessageIn
 			ParticipantTwo,
 			Chat,
 			CancellationToken);
+		await ServiceScope.SetupAddChatMessageCacheAsync(Chat, ChatMessages, CancellationToken);
 	}
 
 	[Fact]
@@ -39,5 +40,16 @@ public class AddChatMessageCommandRepositoryIntegrationTests : BaseChatMessageIn
 
 		// Assert
 		cachedChat.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(ChatMessage, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(ChatMessage, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
 	}
 }

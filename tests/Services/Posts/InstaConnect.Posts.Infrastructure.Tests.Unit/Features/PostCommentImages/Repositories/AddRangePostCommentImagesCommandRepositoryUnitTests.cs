@@ -8,7 +8,7 @@ public class AddRangePostCommentImagesCommandRepositoryUnitTests : BasePostComme
 
 	public AddRangePostCommentImagesCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentImageCacheHandler);
+		_repository = new(Collection, CommentCacheHandler);
 	}
 
 	[Fact]

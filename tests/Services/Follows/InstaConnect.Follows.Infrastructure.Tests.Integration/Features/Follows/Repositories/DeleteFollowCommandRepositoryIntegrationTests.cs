@@ -16,6 +16,7 @@ public class DeleteFollowCommandRepositoryIntegrationTests : BaseFollowInfrastru
 			Following,
 			Follow,
 			CancellationToken);
+		await ServiceScope.SetupDeleteFollowCacheAsync(Follow, CancellationToken);
 	}
 
 	[Fact]

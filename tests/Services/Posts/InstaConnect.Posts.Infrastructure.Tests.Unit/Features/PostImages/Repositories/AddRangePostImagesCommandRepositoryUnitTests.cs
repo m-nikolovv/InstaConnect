@@ -8,7 +8,7 @@ public class AddRangePostImagesCommandRepositoryUnitTests : BasePostImageInfrast
 
 	public AddRangePostImagesCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, ImageCacheHandler);
+		_repository = new(CacheHandler, Collection);
 	}
 
 	[Fact]

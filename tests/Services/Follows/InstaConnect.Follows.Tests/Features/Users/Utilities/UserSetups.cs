@@ -160,7 +160,6 @@ public static class UserSetups
 			User following,
 			ICollection<Follow> followFollowers,
 			ICollection<Follow> followFollowings,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
@@ -168,19 +167,28 @@ public static class UserSetups
 			await serviceScope.AddAsync(following, cancellationToken);
 			await serviceScope.AddRangeAsync(followFollowers, cancellationToken);
 			await serviceScope.AddRangeAsync(followFollowings, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserAsync(
+		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			User follower,
-			User following,
-			ICollection<Follow> followFollowers,
-			ICollection<Follow> followFollowings,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(userFollowFollowers, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(userFollowFollowings, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, follower, following, followFollowers, followFollowings, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userFollowFollowers, userFollowFollowings, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetUserByIdAsync(
@@ -192,19 +200,31 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserAsync(
 			User user,
-			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
-			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
 		}
 
-		public async Task SetupUpdateUserAsync(
+		public async Task SetupUpdateUserCacheAsync(
 			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(userFollowFollowers, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(userFollowFollowings, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserAsync(user, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userFollowFollowers, userFollowFollowings, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

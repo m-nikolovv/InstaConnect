@@ -8,16 +8,13 @@ internal class PostImageCommandRepository : IPostImageCommandRepository
 {
 	private readonly IPostCacheHandler _cacheHandler;
 	private readonly IPostImageCollection _collection;
-	private readonly IPostImageCacheHandler _imageCacheHandler;
 
 	public PostImageCommandRepository(
 		IPostCacheHandler cacheHandler,
-		IPostImageCollection collection,
-		IPostImageCacheHandler imageCacheHandler)
+		IPostImageCollection collection)
 	{
 		_cacheHandler = cacheHandler;
 		_collection = collection;
-		_imageCacheHandler = imageCacheHandler;
 	}
 
 	public async Task<PostImage?> GetByIdAsync(
@@ -56,13 +53,11 @@ internal class PostImageCommandRepository : IPostImageCommandRepository
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
 		await _cacheHandler.DeleteResponseAsync(entity.Id.Id, cancellationToken);
-		await _imageCacheHandler.DeleteAsync(entity.Id, cancellationToken);
 	}
 
 	public async Task DeleteRangeAsync(IEnumerable<PostImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteRangeAsync(entities, cancellationToken);
 		await _cacheHandler.DeleteResponseRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
-		await _imageCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id), cancellationToken);
 	}
 }

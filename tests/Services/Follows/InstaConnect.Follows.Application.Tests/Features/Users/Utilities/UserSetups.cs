@@ -1,4 +1,6 @@
 using InstaConnect.Follows.Application.Features.Users.Models;
+using InstaConnect.Follows.Domain.Features.Follows.Models.Responses;
+using InstaConnect.Follows.Domain.Features.Follows.Models.ValueObjects;
 using InstaConnect.Follows.Domain.Features.Users.Models.Responses;
 
 namespace InstaConnect.Follows.Application.Tests.Features.Users.Utilities;
@@ -57,7 +59,17 @@ public static class UserSetups
 			ICollection<Follow> followFollowings,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, follower, following, followFollowers, followFollowings, request.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserAsync(user, follower, following, followFollowers, followFollowings, cancellationToken);
+		}
+
+		public async Task SetupDeleteCacheAsync(
+			DeleteUserCommandRequest request,
+			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, userFollowFollowers, userFollowFollowings, request.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -81,7 +93,49 @@ public static class UserSetups
 			User user,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserAsync(user, request.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserAsync(user, cancellationToken);
+		}
+
+		public async Task SetupUpdateCacheAsync(
+			UpdateUserCommandRequest request,
+			User user,
+			ICollection<Follow> userFollowFollowers,
+			ICollection<Follow> userFollowFollowings,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupUpdateUserCacheAsync(user, userFollowFollowers, userFollowFollowings, request.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+			UpdateUserCommandRequest request,
+			IEnumerable<FollowId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+			DeleteUserCommandRequest request,
+			IEnumerable<FollowId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+		}
+
+		public async Task AddFollowCacheRangeAsync(
+			UpdateUserCommandRequest request,
+			ICollection<Follow> follows,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddFollowCacheRangeAsync(follows, request.Id, cancellationToken);
+		}
+
+		public async Task AddFollowCacheRangeAsync(
+			DeleteUserCommandRequest request,
+			ICollection<Follow> follows,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddFollowCacheRangeAsync(follows, request.Id, cancellationToken);
 		}
 	}
 }

@@ -15,6 +15,11 @@ public static class PostCommentCacheUtilities
 			currentUserId.Id);
 	}
 
+	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostCommentId> ids, UserId currentUserId)
+	{
+		return ids.Select(id => GetResponseByIdKey(id, currentUserId));
+	}
+
 	public static string GetTag(PostCommentId id)
 	{
 		const string Format = "posts:tags:post-comments:{0}:{1}";

@@ -1,6 +1,4 @@
-using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Entities;
-using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Models.Entities;
-using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.Entities;
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -25,23 +23,28 @@ public static class UserSetups
 			return await serviceScope.GetUserCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task SetupUpdateUserAsync(
+		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			ICollection<UserClaim> userUserClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserAsync(user, emailConfirmationTokens, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, user.Id, cancellationToken);
 		}
 
-		public async Task SetupDeleteUserAsync(
+		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
-			ICollection<RefreshToken> refreshTokens,
-			ICollection<ForgotPasswordToken> forgotPasswordTokens,
-			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, userClaims, refreshTokens, forgotPasswordTokens, emailConfirmationTokens, user.Id, cancellationToken);
+			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<UserClaim> userUserClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, user.Id, cancellationToken);
 		}
 	}
 

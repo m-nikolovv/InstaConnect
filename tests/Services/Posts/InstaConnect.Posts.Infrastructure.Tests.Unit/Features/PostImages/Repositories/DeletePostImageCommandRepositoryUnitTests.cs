@@ -8,7 +8,7 @@ public class DeletePostImageCommandRepositoryUnitTests : BasePostImageInfrastruc
 
 	public DeletePostImageCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, ImageCacheHandler);
+		_repository = new(CacheHandler, Collection);
 	}
 
 	[Fact]
@@ -29,15 +29,5 @@ public class DeletePostImageCommandRepositoryUnitTests : BasePostImageInfrastruc
 
 		// Assert
 		await CacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostImage, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldCallTheImageCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteAsync(PostImage, CancellationToken);
-
-		// Assert
-		await ImageCacheHandler.ShouldHaveReceivedOneDeleteAsync(PostImage, CancellationToken);
 	}
 }

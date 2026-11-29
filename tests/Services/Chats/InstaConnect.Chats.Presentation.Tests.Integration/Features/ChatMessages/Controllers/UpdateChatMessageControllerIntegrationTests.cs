@@ -33,6 +33,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 			ChatMessage,
 			ChatMessageChatMessageImages,
 			CancellationToken);
+		await ServiceScope.SetupUpdateCacheAsync(_request, ChatMessage, CancellationToken);
 	}
 
 	[Theory]
