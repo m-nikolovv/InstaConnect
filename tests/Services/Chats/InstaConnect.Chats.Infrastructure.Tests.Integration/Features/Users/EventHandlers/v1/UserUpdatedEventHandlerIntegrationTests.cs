@@ -35,8 +35,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

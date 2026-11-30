@@ -35,12 +35,12 @@ public class DeleteUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostsPostImages,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostCommentsPostCommentImages,
+			Posts,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

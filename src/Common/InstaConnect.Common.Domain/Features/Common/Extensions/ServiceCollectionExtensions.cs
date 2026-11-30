@@ -15,15 +15,10 @@ public static class ServiceCollectionExtensions
 	{
 		public IServiceCollection AddServicesWithMatchingInterfaces(params Assembly[] assemblies)
 		{
-			return serviceCollection.AddServicesWithMatchingInterfaces([], assemblies);
-		}
-
-		public IServiceCollection AddServicesWithMatchingInterfaces(IEnumerable<Type> excludedTypes, params Assembly[] assemblies)
-		{
 			serviceCollection
 				.Scan(selector => selector
 					.FromAssemblies(assemblies)
-					.AddClasses(classes => classes.Where(type => !type.GetInterfaces().Any(i => excludedTypes.Contains(i.IsGenericType ? i.GetGenericTypeDefinition() : i))), false)
+					.AddClasses(false)
 					.UsingRegistrationStrategy(RegistrationStrategy.Skip)
 					.AsMatchingInterface()
 					.WithScopedLifetime());

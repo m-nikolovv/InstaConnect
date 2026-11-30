@@ -25,7 +25,7 @@ public class GetPostCommentLikeByIdQueryRepositoryIntegrationTests : BasePostCom
 			PostLikes,
 			PostImages,
 			PostComments,
-			PostCommentPostCommentLikes,
+			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

@@ -33,7 +33,7 @@ public class VerifyForgotPasswordTokenCommandServiceIntegrationTests : BaseForgo
 		await ServiceScope.SetupVerifyCacheAsync(
 			_command,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

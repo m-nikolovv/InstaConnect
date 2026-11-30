@@ -29,8 +29,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupUpdateCacheAsync(
 			_command,
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 	}
 

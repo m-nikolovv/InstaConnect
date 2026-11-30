@@ -28,14 +28,14 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserChats,
-			UserChatMessages,
-			UserChatMessagesChatMessageImages,
+			Chats,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

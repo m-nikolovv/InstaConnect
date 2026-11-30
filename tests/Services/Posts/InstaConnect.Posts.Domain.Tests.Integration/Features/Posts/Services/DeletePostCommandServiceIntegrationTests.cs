@@ -24,11 +24,11 @@ public class DeletePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 			_command,
 			Users,
 			Post,
-			PostPostLikes,
-			PostPostImages,
-			PostPostComments,
-			PostPostCommentsPostCommentLikes,
-			PostPostCommentsPostCommentImages,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_command,

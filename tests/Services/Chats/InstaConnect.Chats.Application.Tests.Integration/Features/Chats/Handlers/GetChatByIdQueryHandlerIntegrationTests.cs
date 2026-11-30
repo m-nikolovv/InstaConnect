@@ -31,7 +31,7 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
+			ChatMessages,
 			CancellationToken);
 	}
 

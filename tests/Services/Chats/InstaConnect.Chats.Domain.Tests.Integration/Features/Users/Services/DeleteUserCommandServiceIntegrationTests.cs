@@ -26,15 +26,15 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupDeleteAsync(
 			_command,
 			User,
-			UserChats,
-			UserChatMessages,
-			UserChatMessagesChatMessageImages,
+			Chats,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_command,
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 	}
 

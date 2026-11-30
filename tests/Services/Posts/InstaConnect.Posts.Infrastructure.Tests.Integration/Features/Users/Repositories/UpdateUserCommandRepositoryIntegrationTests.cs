@@ -15,14 +15,10 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostsPostLikes,
-			UserPostsPostComments,
-			UserPostsPostCommentsPostCommentLikes,
-			UserPostCommentsPostCommentLikes,
+			Posts,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
 			CancellationToken);
 	}
 

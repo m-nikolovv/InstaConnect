@@ -20,15 +20,15 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		await ServiceScope.SetupDeleteAsync(
 			_request,
 			User,
-			UserUserClaims,
-			UserRefreshTokens,
-			UserForgotPasswordTokens,
-			UserEmailConfirmationTokens,
+			UserClaims,
+			RefreshTokens,
+			ForgotPasswordTokens,
+			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

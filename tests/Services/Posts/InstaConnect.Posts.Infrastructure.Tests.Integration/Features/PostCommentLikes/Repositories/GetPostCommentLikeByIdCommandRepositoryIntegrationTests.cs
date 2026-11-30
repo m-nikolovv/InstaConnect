@@ -20,7 +20,7 @@ public class GetPostCommentLikeByIdCommandRepositoryIntegrationTests : BasePostC
 			PostLikes,
 			PostImages,
 			PostComments,
-			PostCommentPostCommentLikes,
+			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

@@ -25,14 +25,12 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 			User,
 			Follower,
 			Following,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,
 			User,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 	}
 

@@ -28,23 +28,19 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostsPostImages,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostCommentsPostCommentImages,
+			Posts,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostsPostLikes,
-			UserPostsPostComments,
-			UserPostsPostCommentsPostCommentLikes,
-			UserPostCommentsPostCommentLikes,
+			Posts,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

@@ -17,11 +17,11 @@ public class GetPostByIdCommandRepositoryIntegrationTests : BasePostInfrastructu
 		await ServiceScope.SetupGetPostByIdAsync(
 			Users,
 			Post,
-			PostPostLikes,
-			PostPostImages,
-			PostPostComments,
-			PostPostCommentsPostCommentLikes,
-			PostPostCommentsPostCommentImages,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 	}
 

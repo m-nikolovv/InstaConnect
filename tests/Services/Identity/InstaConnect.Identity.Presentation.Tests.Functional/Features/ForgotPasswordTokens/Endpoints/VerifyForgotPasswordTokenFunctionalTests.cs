@@ -37,7 +37,7 @@ public class VerifyForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenP
 		await ServiceScope.SetupVerifyCacheAsync(
 			_request,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

@@ -26,24 +26,20 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupDeleteAsync(
 			_command,
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostsPostImages,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostCommentsPostCommentImages,
+			Posts,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_command,
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostsPostLikes,
-			UserPostsPostComments,
-			UserPostsPostCommentsPostCommentLikes,
-			UserPostCommentsPostCommentLikes,
+			Posts,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

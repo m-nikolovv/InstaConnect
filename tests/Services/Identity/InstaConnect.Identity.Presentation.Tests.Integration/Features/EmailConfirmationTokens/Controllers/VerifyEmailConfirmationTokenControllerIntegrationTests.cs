@@ -31,7 +31,7 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 		await ServiceScope.SetupVerifyCacheAsync(
 			_request,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

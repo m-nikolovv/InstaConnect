@@ -15,8 +15,8 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 	}
 

@@ -63,11 +63,11 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<Chat> userChats,
-			ICollection<ChatMessage> userChatsChatMessages,
+			ICollection<Chat> chats,
+			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userChats, userChatsChatMessages, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, chats, chatMessages, user.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<ChatResponse>> GetChatCacheByIdRangeAsync(
@@ -88,11 +88,11 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<Chat> userChats,
-			ICollection<ChatMessage> userChatsChatMessages,
+			ICollection<Chat> chats,
+			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userChats, userChatsChatMessages, user.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, chats, chatMessages, user.Id, cancellationToken);
 		}
 	}
 }

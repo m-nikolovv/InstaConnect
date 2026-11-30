@@ -46,10 +46,10 @@ public static class ForgotPasswordTokenDomainSetups
 		public async Task SetupVerifyCacheAsync(
 			VerifyForgotPasswordTokenCommand command,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userUserClaims, command.Id.Id, cancellationToken);
+			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userClaims, command.Id.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

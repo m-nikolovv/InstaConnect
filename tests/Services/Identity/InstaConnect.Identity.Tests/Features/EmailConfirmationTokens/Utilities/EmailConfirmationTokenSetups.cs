@@ -150,21 +150,21 @@ public static class EmailConfirmationTokenSetups
 
 		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
-			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
 		}
 	}
 }

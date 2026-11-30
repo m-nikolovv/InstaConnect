@@ -168,21 +168,21 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
-			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task SetupGetAllUsersAsync(
@@ -210,21 +210,21 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
-			await serviceScope.AddUserClaimCacheRangeAsync(userUserClaims, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

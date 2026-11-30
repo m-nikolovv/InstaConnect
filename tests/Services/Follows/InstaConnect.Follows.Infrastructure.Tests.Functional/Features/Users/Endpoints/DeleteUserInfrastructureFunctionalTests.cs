@@ -32,8 +32,7 @@ public class DeleteUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 			User,
 			Follower,
 			Following,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

@@ -152,19 +152,19 @@ public static class UserSetups
 		public async Task SetupDeleteCacheAsync(
 			DeleteCurrentUserApiRequest request,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, request.CurrentId, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, request.CurrentId, cancellationToken);
 		}
 
 		public async Task SetupDeleteCacheAsync(
 			DeleteUserApiRequest request,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, request.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, request.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -243,10 +243,10 @@ public static class UserSetups
 		public async Task SetupUpdateCacheAsync(
 			UpdateCurrentUserApiRequest request,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, request.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, request.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(

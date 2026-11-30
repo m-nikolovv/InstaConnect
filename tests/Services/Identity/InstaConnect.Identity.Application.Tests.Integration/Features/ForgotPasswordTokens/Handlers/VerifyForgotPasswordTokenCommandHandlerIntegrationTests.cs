@@ -35,7 +35,7 @@ public class VerifyForgotPasswordTokenCommandHandlerIntegrationTests : BaseForgo
 		await ServiceScope.SetupVerifyCacheAsync(
 			_request,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

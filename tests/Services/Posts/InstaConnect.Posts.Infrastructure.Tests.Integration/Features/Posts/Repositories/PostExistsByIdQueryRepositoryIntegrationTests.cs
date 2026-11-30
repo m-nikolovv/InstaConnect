@@ -14,11 +14,11 @@ public class PostExistsByIdQueryRepositoryIntegrationTests : BasePostInfrastruct
 		await ServiceScope.SetupGetPostByIdAsync(
 			Users,
 			Post,
-			PostPostLikes,
-			PostPostImages,
-			PostPostComments,
-			PostPostCommentsPostCommentLikes,
-			PostPostCommentsPostCommentImages,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 	}
 

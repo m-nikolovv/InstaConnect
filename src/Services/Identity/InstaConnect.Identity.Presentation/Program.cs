@@ -1,4 +1,5 @@
 using InstaConnect.Common.Infrastructure.Features.Telemetries.Extensions;
+using InstaConnect.Common.Presentation.Features.Common.Extensions;
 using InstaConnect.Common.Presentation.Features.Telemetries.Extensions;
 using InstaConnect.Identity.Application.Features.Common.Extensions;
 using InstaConnect.Identity.Domain.Features.Common.Extensions;
@@ -13,7 +14,9 @@ builder.Services
 	.AddInfrastructure(builder.Configuration, builder.Environment)
 	.AddPresentation(builder.Configuration);
 
-builder.Host.UseTelemetries();
+builder.Host
+	.UseTelemetries()
+	.UseServiceProviders();
 
 builder.Logging.AddTelemetries(builder.Configuration, builder.Environment);
 

@@ -24,7 +24,7 @@ public class UpdatePostCommandHandlerIntegrationTests : BasePostApplicationComma
 			_request,
 			User,
 			Post,
-			PostPostImages,
+			PostImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,

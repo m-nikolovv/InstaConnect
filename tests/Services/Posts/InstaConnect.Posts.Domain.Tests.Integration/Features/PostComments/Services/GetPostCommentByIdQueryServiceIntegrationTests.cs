@@ -26,8 +26,8 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 			PostLikes,
 			PostImages,
 			PostComments,
-			PostCommentPostCommentLikes,
-			PostCommentPostCommentImages,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 	}
 

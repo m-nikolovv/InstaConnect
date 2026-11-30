@@ -13,12 +13,12 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserUserClaims,
-			UserRefreshTokens,
-			UserForgotPasswordTokens,
-			UserEmailConfirmationTokens,
+			UserClaims,
+			RefreshTokens,
+			ForgotPasswordTokens,
+			EmailConfirmationTokens,
 			CancellationToken);
-		await ServiceScope.SetupDeleteUserCacheAsync(User, UserUserClaims, CancellationToken);
+		await ServiceScope.SetupDeleteUserCacheAsync(User, UserClaims, CancellationToken);
 	}
 
 	[Fact]

@@ -31,7 +31,7 @@ public class GetChatByIdControllerIntegrationTests : BaseChatPresentationQueryIn
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
+			ChatMessages,
 			CancellationToken);
 	}
 

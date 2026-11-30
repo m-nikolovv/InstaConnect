@@ -30,8 +30,8 @@ public class GetChatMessageByIdFunctionalTests : BaseChatMessagePresentationQuer
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
-			ChatMessageChatMessageImages,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 	}
 

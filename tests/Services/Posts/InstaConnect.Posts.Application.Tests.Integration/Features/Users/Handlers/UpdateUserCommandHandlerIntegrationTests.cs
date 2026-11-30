@@ -31,14 +31,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostsPostLikes,
-			UserPostsPostComments,
-			UserPostsPostCommentsPostCommentLikes,
-			UserPostCommentsPostCommentLikes,
+			Posts,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

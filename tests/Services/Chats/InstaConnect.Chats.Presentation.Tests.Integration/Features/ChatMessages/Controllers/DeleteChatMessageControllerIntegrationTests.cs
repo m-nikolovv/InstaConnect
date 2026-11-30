@@ -30,7 +30,7 @@ public class DeleteChatMessageControllerIntegrationTests : BaseChatMessagePresen
 			ParticipantTwo,
 			Chat,
 			ChatMessage,
-			ChatMessageChatMessageImages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,

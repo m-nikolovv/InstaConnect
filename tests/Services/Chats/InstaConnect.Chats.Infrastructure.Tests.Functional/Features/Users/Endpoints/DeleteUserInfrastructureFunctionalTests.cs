@@ -32,9 +32,9 @@ public class DeleteUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserChats,
-			UserChatMessages,
-			UserChatMessagesChatMessageImages,
+			Chats,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

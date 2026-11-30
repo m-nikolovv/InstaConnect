@@ -23,15 +23,15 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		await ServiceScope.SetupDeleteAsync(
 			_request,
 			User,
-			UserChats,
-			UserChatMessages,
-			UserChatMessagesChatMessageImages,
+			Chats,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 	}
 

@@ -29,8 +29,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupUpdateCacheAsync(
 			_command,
 			User,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 	}
 

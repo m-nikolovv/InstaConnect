@@ -23,8 +23,8 @@ public class DeletePostCommentControllerIntegrationTests : BasePostCommentPresen
 			Users,
 			Post,
 			PostComment,
-			PostCommentPostCommentLikes,
-			PostCommentPostCommentImages,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,

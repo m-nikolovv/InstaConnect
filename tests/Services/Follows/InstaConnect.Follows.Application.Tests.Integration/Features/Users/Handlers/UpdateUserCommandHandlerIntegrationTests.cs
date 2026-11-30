@@ -33,8 +33,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,
 			User,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 	}
 

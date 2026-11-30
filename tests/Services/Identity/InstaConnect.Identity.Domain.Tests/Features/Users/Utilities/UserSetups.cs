@@ -73,10 +73,10 @@ public static class UserSetups
 		public async Task SetupDeleteCacheAsync(
 			DeleteUserCommand command,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, command.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, command.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -123,10 +123,10 @@ public static class UserSetups
 		public async Task SetupUpdateCacheAsync(
 			UpdateUserCommand command,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, command.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, command.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(

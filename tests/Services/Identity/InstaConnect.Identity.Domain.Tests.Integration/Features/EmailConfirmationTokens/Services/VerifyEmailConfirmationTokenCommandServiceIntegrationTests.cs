@@ -32,7 +32,7 @@ public class VerifyEmailConfirmationTokenCommandServiceIntegrationTests : BaseEm
 		await ServiceScope.SetupVerifyCacheAsync(
 			_command,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

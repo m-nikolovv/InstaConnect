@@ -39,21 +39,19 @@ public static class UserSetups
 			User user,
 			User follower,
 			User following,
-			ICollection<Follow> followFollowers,
-			ICollection<Follow> followFollowings,
+			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserAsync(user, follower, following, followFollowers, followFollowings, cancellationToken);
+			await serviceScope.SetupDeleteUserAsync(user, follower, following, follows, cancellationToken);
 		}
 
 		public async Task SetupDeleteCacheAsync(
 			DeleteUserCommand command,
 			User user,
-			ICollection<Follow> userFollowFollowers,
-			ICollection<Follow> userFollowFollowings,
+			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userFollowFollowers, userFollowFollowings, command.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, follows, command.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -83,11 +81,10 @@ public static class UserSetups
 		public async Task SetupUpdateCacheAsync(
 			UpdateUserCommand command,
 			User user,
-			ICollection<Follow> userFollowFollowers,
-			ICollection<Follow> userFollowFollowings,
+			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userFollowFollowers, userFollowFollowings, command.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, follows, command.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(

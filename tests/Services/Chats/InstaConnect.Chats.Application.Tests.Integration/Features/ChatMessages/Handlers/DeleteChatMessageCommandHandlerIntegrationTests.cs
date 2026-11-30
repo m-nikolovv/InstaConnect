@@ -31,7 +31,7 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 			ParticipantTwo,
 			Chat,
 			ChatMessage,
-			ChatMessageChatMessageImages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,

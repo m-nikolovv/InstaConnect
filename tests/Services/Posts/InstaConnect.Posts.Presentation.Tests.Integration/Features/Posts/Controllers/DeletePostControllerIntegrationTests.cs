@@ -22,11 +22,11 @@ public class DeletePostControllerIntegrationTests : BasePostPresentationCommandI
 			_request,
 			Users,
 			Post,
-			PostPostLikes,
-			PostPostImages,
-			PostPostComments,
-			PostPostCommentsPostCommentLikes,
-			PostPostCommentsPostCommentImages,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,

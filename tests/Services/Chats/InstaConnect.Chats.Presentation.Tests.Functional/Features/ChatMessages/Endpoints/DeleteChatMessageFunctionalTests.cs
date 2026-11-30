@@ -32,7 +32,7 @@ public class DeleteChatMessageFunctionalTests : BaseChatMessagePresentationComma
 			ParticipantTwo,
 			Chat,
 			ChatMessage,
-			ChatMessageChatMessageImages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_request,

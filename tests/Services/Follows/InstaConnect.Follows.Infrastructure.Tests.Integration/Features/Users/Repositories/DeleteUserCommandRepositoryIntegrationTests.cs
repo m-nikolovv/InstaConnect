@@ -15,13 +15,11 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 			User,
 			Follower,
 			Following,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 	}
 

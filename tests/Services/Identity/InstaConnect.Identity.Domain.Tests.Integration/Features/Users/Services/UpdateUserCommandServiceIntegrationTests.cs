@@ -28,12 +28,12 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupUpdateAsync(
 			_command,
 			User,
-			UserEmailConfirmationTokens,
+			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_command,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

@@ -24,15 +24,15 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupDeleteAsync(
 			_command,
 			User,
-			UserUserClaims,
-			UserRefreshTokens,
-			UserForgotPasswordTokens,
-			UserEmailConfirmationTokens,
+			UserClaims,
+			RefreshTokens,
+			ForgotPasswordTokens,
+			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupDeleteCacheAsync(
 			_command,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

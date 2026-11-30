@@ -25,7 +25,7 @@ public class UpdatePostCommentFunctionalTests : BasePostCommentPresentationComma
 			User,
 			Post,
 			PostComment,
-			PostCommentPostCommentImages,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,

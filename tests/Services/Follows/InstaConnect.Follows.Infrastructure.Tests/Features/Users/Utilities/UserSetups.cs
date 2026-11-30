@@ -60,11 +60,10 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<Follow> userFollowFollowers,
-			ICollection<Follow> userFollowFollowings,
+			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userFollowFollowers, userFollowFollowings, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, follows, user.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
@@ -77,11 +76,10 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<Follow> userFollowFollowers,
-			ICollection<Follow> userFollowFollowings,
+			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userFollowFollowers, userFollowFollowings, user.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, follows, user.Id, cancellationToken);
 		}
 	}
 }

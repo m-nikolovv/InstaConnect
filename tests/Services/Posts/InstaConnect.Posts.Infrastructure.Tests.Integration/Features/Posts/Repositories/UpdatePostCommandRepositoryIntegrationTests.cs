@@ -14,7 +14,7 @@ public class UpdatePostCommandRepositoryIntegrationTests : BasePostInfrastructur
 		await ServiceScope.SetupUpdatePostAsync(
 			User,
 			Post,
-			PostPostImages,
+			PostImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdatePostCacheAsync(
 			Post,

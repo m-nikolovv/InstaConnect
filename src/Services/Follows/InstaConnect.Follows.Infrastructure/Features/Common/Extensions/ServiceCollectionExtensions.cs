@@ -35,7 +35,7 @@ public static class ServiceCollectionExtensions
 				.AddTelemetries(configuration, webHostEnvironment)
 				.AddMappers(FollowsInfrastructureReference.Assembly)
 				.AddValidations(FollowsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
-				.AddServicesWithMatchingInterfaces([typeof(IMongoDbFluent<,>), typeof(IMongoDbResponseFluent<>)], FollowsInfrastructureReference.Assembly)
+				.AddServicesWithMatchingInterfaces(FollowsInfrastructureReference.Assembly)
 				.AddDatabases(configuration, FollowsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapFollowEventProducer(), (context, kafkaConfigurator) => kafkaConfigurator.MapUserEventHandler(context, FollowsEventHandlerUtilities.Prefix), FollowsInfrastructureReference.Assembly)
 				.AddOutboxEvents()

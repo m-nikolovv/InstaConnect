@@ -33,8 +33,8 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,
 			User,
-			UserChats,
-			UserChatsChatMessages,
+			Chats,
+			ChatMessages,
 			CancellationToken);
 	}
 

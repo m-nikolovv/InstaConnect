@@ -26,12 +26,12 @@ public class UpdateCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		await ServiceScope.SetupUpdateAsync(
 			_request,
 			User,
-			UserEmailConfirmationTokens,
+			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,
 			User,
-			UserUserClaims,
+			UserClaims,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

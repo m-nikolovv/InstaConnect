@@ -73,17 +73,13 @@ public static class UserSetups
 		public async Task SetupDeleteCacheAsync(
 			DeleteUserCommandRequest request,
 			User user,
-			ICollection<Post> userPosts,
-			ICollection<PostLike> userPostLikes,
-			ICollection<PostComment> userPostComments,
-			ICollection<PostCommentLike> userPostCommentLikes,
-			ICollection<PostLike> userPostsPostLikes,
-			ICollection<PostComment> userPostsPostComments,
-			ICollection<PostCommentLike> userPostsPostCommentsPostCommentLikes,
-			ICollection<PostCommentLike> userPostCommentsPostCommentLikes,
+			ICollection<Post> posts,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userPosts, userPostLikes, userPostComments, userPostCommentLikes, userPostsPostLikes, userPostsPostComments, userPostsPostCommentsPostCommentLikes, userPostCommentsPostCommentLikes, request.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, posts, postLikes, postComments, postCommentLikes, request.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(
@@ -113,17 +109,13 @@ public static class UserSetups
 		public async Task SetupUpdateCacheAsync(
 			UpdateUserCommandRequest request,
 			User user,
-			ICollection<Post> userPosts,
-			ICollection<PostLike> userPostLikes,
-			ICollection<PostComment> userPostComments,
-			ICollection<PostCommentLike> userPostCommentLikes,
-			ICollection<PostLike> userPostsPostLikes,
-			ICollection<PostComment> userPostsPostComments,
-			ICollection<PostCommentLike> userPostsPostCommentsPostCommentLikes,
-			ICollection<PostCommentLike> userPostCommentsPostCommentLikes,
+			ICollection<Post> posts,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userPosts, userPostLikes, userPostComments, userPostCommentLikes, userPostsPostLikes, userPostsPostComments, userPostsPostCommentsPostCommentLikes, userPostCommentsPostCommentLikes, request.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, posts, postLikes, postComments, postCommentLikes, request.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<PostResponse>> GetPostCacheByIdRangeAsync(

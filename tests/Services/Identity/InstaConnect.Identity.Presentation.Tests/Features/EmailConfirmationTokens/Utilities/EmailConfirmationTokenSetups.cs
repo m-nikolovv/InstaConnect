@@ -49,10 +49,10 @@ public static class EmailConfirmationTokenSetups
 		public async Task SetupVerifyCacheAsync(
 			VerifyEmailConfirmationTokenApiRequest request,
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userUserClaims, request.Id, cancellationToken);
+			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userClaims, request.Id, cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

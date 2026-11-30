@@ -28,14 +28,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		await ServiceScope.SetupUpdateCacheAsync(
 			_command,
 			User,
-			UserPosts,
-			UserPostLikes,
-			UserPostComments,
-			UserPostCommentLikes,
-			UserPostsPostLikes,
-			UserPostsPostComments,
-			UserPostsPostCommentsPostCommentLikes,
-			UserPostCommentsPostCommentLikes,
+			Posts,
+			PostLikes,
+			PostComments,
+			PostCommentLikes,
 			CancellationToken);
 		await base.InitializeAsync();
 	}

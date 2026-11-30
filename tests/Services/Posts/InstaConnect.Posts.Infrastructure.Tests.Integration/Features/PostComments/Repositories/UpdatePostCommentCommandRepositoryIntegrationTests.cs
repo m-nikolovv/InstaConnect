@@ -16,7 +16,7 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 			User,
 			Post,
 			PostComment,
-			PostCommentPostCommentImages,
+			PostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdatePostCommentCacheAsync(PostComment, PostCommentLikes, CancellationToken);
 	}

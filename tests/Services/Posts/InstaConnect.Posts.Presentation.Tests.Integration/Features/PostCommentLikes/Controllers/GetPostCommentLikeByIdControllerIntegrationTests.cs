@@ -24,7 +24,7 @@ public class GetPostCommentLikeByIdControllerIntegrationTests : BasePostCommentL
 			PostLikes,
 			PostImages,
 			PostComments,
-			PostCommentPostCommentLikes,
+			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

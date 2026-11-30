@@ -23,7 +23,7 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 			_command,
 			User,
 			Post,
-			PostPostImages,
+			PostImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_command,

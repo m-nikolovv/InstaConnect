@@ -29,8 +29,8 @@ public class GetChatMessageByIdControllerIntegrationTests : BaseChatMessagePrese
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
-			ChatMessageChatMessageImages,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 	}
 

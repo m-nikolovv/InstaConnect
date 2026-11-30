@@ -15,8 +15,8 @@ public class DeleteChatCommandRepositoryIntegrationTests : BaseChatInfrastructur
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
-			ChatChatMessagesChatMessageImages,
+			ChatMessages,
+			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteChatCacheAsync(Chat, ChatMessages, CancellationToken);
 	}

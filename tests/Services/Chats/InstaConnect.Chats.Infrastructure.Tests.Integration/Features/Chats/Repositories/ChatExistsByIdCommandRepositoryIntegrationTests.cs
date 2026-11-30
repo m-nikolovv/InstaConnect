@@ -15,7 +15,7 @@ public class ChatExistsByIdCommandRepositoryIntegrationTests : BaseChatInfrastru
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatChatMessages,
+			ChatMessages,
 			CancellationToken);
 	}
 

@@ -17,7 +17,7 @@ public class PostCommentLikeExistsByIdCommandRepositoryIntegrationTests : BasePo
 			PostLikes,
 			PostImages,
 			PostComments,
-			PostCommentPostCommentLikes,
+			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

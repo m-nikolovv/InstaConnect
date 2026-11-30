@@ -35,8 +35,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserFollowFollowers,
-			UserFollowFollowings,
+			Follows,
 			CancellationToken);
 	}
 

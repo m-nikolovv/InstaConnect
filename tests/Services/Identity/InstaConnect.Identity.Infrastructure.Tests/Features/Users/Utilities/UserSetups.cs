@@ -25,10 +25,10 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userUserClaims, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, user.Id, cancellationToken);
 		}
 
 		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
@@ -41,10 +41,10 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userUserClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userUserClaims, user.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, user.Id, cancellationToken);
 		}
 	}
 
