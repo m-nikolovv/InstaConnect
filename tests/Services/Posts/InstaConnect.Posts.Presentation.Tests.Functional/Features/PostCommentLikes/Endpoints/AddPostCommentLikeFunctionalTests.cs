@@ -649,19 +649,6 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		eventRequest.ShouldSatisfy(_request, postCommentLike);
 	}
 
-	[Fact]
-	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await CommentLikeApiClient.AddAsync(_request, CancellationToken);
-		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, postCommentLike);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenRequestAndIdAreValid(
@@ -678,6 +665,55 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, postCommentLike);
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenRequestAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		var response = await CommentLikeApiClient.AddAsync(request, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var eventRequest = await CommentLikeEventClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, postCommentLike);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await CommentLikeApiClient.AddAsync(request, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var eventRequest = await CommentLikeEventClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, postCommentLike);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await CommentLikeApiClient.AddAsync(_request, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, postCommentLike);
 	}
 
 	[Theory]
@@ -700,24 +736,6 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenRequestAndCommentIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCommentId(transformer).Build();
-
-		// Act
-		var response = await CommentLikeApiClient.AddAsync(request, CancellationToken);
-		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await CommentLikeEventClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(request, postCommentLike);
-	}
-
-	[Theory]
-	[PostCommentIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -732,24 +750,6 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, postCommentLike);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await CommentLikeApiClient.AddAsync(request, CancellationToken);
-		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await CommentLikeEventClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(request, postCommentLike);
 	}
 
 	[Theory]

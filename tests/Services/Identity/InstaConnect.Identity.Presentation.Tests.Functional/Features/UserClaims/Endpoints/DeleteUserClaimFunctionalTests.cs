@@ -257,17 +257,6 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		eventRequest.ShouldSatisfy(_request, UserClaim);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestIsValid()
-	{
-		// Act
-		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
-		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, UserClaim);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishUserClaimDeletedEvent_WhenRequestAndIdAreValid(
@@ -282,6 +271,17 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, UserClaim);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, UserClaim);
 	}
 
 	[Theory]

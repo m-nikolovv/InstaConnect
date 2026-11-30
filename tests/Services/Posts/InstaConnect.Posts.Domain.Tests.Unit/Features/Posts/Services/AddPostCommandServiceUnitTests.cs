@@ -169,16 +169,6 @@ public class AddPostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, Post, CancellationToken);
 	}
 
-	[Fact]
-	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _service.AddAsync(_command, CancellationToken);
-
-		// Assert
-		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, Post, CancellationToken);
-	}
-
 	[Theory]
 	[PostImagesEmptyData]
 	public async Task AddAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandAndImagesAreValid(
@@ -192,6 +182,16 @@ public class AddPostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, Post, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, Post, CancellationToken);
 	}
 
 	[Theory]

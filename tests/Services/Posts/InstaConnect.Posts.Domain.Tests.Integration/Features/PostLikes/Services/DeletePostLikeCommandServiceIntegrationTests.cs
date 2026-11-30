@@ -336,18 +336,6 @@ public class DeletePostLikeCommandServiceIntegrationTests : BasePostLikeDomainCo
 		eventRequest.ShouldSatisfy(_command, PostLike);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenCommandIsValid()
-	{
-		// Act
-		await Service.DeleteAsync(_command, CancellationToken);
-
-		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_command, PostLike);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostLikeDeletedEvent_WhenCommandAndIdAreValid(
@@ -366,23 +354,6 @@ public class DeletePostLikeCommandServiceIntegrationTests : BasePostLikeDomainCo
 	}
 
 	[Theory]
-	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenCommandAndIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithId(transformer).Build();
-
-		// Act
-		await Service.DeleteAsync(command, CancellationToken);
-
-		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(command, PostLike);
-	}
-
-	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostLikeDeletedEvent_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -397,6 +368,35 @@ public class DeletePostLikeCommandServiceIntegrationTests : BasePostLikeDomainCo
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, PostLike);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, PostLike);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, PostLike);
 	}
 
 	[Theory]

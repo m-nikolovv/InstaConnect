@@ -322,19 +322,6 @@ public class UpdatePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 		eventRequest.ShouldSatisfy(_command, postComment);
 	}
 
-	[Fact]
-	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedNotification_WhenCommandIsValid()
-	{
-		// Act
-		var response = await Service.UpdateAsync(_command, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_command, postComment);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedEvent_WhenCommandAndIdAreValid(
@@ -351,6 +338,55 @@ public class UpdatePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, postComment);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedEvent_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var eventRequest = await CommentEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, postComment);
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedEvent_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var eventRequest = await CommentEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, postComment);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.UpdateAsync(_command, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, postComment);
 	}
 
 	[Theory]
@@ -373,24 +409,6 @@ public class UpdatePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedEvent_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await CommentEventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, postComment);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedNotification_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -405,24 +423,6 @@ public class UpdatePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 		// Assert
 		notificationRequest.ShouldSatisfy(command, postComment);
-	}
-
-	[Theory]
-	[PostCommentIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishPostCommentUpdatedEvent_WhenCommandAndCommentIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithCommentId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await CommentEventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, postComment);
 	}
 
 	[Theory]

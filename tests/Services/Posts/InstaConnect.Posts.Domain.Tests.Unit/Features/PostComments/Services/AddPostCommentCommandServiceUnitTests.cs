@@ -209,16 +209,6 @@ public class AddPostCommentCommandServiceUnitTests : BasePostCommentDomainComman
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostComment, CancellationToken);
 	}
 
-	[Fact]
-	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _service.AddAsync(_command, CancellationToken);
-
-		// Assert
-		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, PostComment, CancellationToken);
-	}
-
 	[Theory]
 	[PostCommentImagesEmptyData]
 	public async Task AddAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandAndImagesAreValid(
@@ -232,6 +222,16 @@ public class AddPostCommentCommandServiceUnitTests : BasePostCommentDomainComman
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, PostComment, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, PostComment, CancellationToken);
 	}
 
 	[Theory]

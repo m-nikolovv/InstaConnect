@@ -286,17 +286,6 @@ public class DeleteUserControllerIntegrationTests : BaseUserPresentationCommandI
 		eventRequest.ShouldSatisfy(_request, User);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRequestIsValid()
-	{
-		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, User);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishUserDeletedEvent_WhenRequestAndIdAreValid(
@@ -311,6 +300,17 @@ public class DeleteUserControllerIntegrationTests : BaseUserPresentationCommandI
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, User);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, User);
 	}
 
 	[Theory]

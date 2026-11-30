@@ -512,18 +512,6 @@ public class DeletePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 		eventRequest.ShouldSatisfy(_command, Post);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenCommandIsValid()
-	{
-		// Act
-		await Service.DeleteAsync(_command, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_command, Post);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenCommandAndIdAreValid(
@@ -542,23 +530,6 @@ public class DeletePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	}
 
 	[Theory]
-	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenCommandAndIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithId(transformer).Build();
-
-		// Act
-		await Service.DeleteAsync(command, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(command, Post);
-	}
-
-	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -573,6 +544,35 @@ public class DeletePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, Post);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, Post);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, Post);
 	}
 
 	[Theory]

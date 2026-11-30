@@ -312,18 +312,6 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	}
 
 	[Fact]
-	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, chatMessage);
-	}
-
-	[Fact]
 	public async Task SendAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestIsValid()
 	{
 		// Act
@@ -333,23 +321,6 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 		// Assert
 		eventRequest.ShouldSatisfy(_request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Theory]
@@ -371,23 +342,6 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -405,23 +359,6 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 	[Theory]
 	[ChatMessageIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestAndMessageIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -435,6 +372,69 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Fact]

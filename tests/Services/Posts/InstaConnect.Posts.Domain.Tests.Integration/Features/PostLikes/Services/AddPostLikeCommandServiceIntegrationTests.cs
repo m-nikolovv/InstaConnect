@@ -369,19 +369,6 @@ public class AddPostLikeCommandServiceIntegrationTests : BasePostLikeDomainComma
 		eventRequest.ShouldSatisfy(_command, postLike);
 	}
 
-	[Fact]
-	public async Task AddAsync_ShouldPublishPostLikeAddedNotification_WhenCommandIsValid()
-	{
-		// Act
-		var response = await Service.AddAsync(_command, CancellationToken);
-		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_command, postLike);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostLikeAddedEvent_WhenCommandAndIdAreValid(
@@ -401,24 +388,6 @@ public class AddPostLikeCommandServiceIntegrationTests : BasePostLikeDomainComma
 	}
 
 	[Theory]
-	[PostIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishPostLikeAddedNotification_WhenCommandAndIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithId(transformer).Build();
-
-		// Act
-		var response = await Service.AddAsync(command, CancellationToken);
-		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(command, postLike);
-	}
-
-	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostLikeAddedEvent_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -434,6 +403,37 @@ public class AddPostLikeCommandServiceIntegrationTests : BasePostLikeDomainComma
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, postLike);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishPostLikeAddedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.AddAsync(_command, CancellationToken);
+		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, postLike);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostLikeAddedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, postLike);
 	}
 
 	[Theory]

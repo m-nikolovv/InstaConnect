@@ -831,18 +831,6 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		eventRequest.ShouldSatisfy(_request, PostComment);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenRequestIsValid()
-	{
-		// Act
-		await CommentApiClient.DeleteAsync(_request, CancellationToken);
-
-		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, PostComment);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestAndIdAreValid(
@@ -858,6 +846,52 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, PostComment);
+	}
+
+	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await CommentApiClient.DeleteAsync(request, CancellationToken);
+
+		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, PostComment);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await CommentApiClient.DeleteAsync(request, CancellationToken);
+
+		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, PostComment);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await CommentApiClient.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, PostComment);
 	}
 
 	[Theory]
@@ -879,23 +913,6 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestAndCommentIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCommentId(transformer).Build();
-
-		// Act
-		await CommentApiClient.DeleteAsync(request, CancellationToken);
-
-		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(request, PostComment);
-	}
-
-	[Theory]
-	[PostCommentIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -909,23 +926,6 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, PostComment);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		await CommentApiClient.DeleteAsync(request, CancellationToken);
-
-		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(request, PostComment);
 	}
 
 	[Theory]

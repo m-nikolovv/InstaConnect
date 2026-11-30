@@ -253,13 +253,6 @@ public static class ChatMessageMatchAssertions
 		{
 			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
 		}
-
-		public void ShouldSatisfyInverted(
-			AddChatMessageApiRequest request,
-			ChatMessage chatMessage)
-		{
-			r.ShouldSatisfy(f => f.MatchesInverted(request, chatMessage));
-		}
 	}
 
 	extension(ChatMessageUpdatedEventRequest r)
@@ -270,13 +263,6 @@ public static class ChatMessageMatchAssertions
 		{
 			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
 		}
-
-		public void ShouldSatisfyInverted(
-			UpdateChatMessageApiRequest request,
-			ChatMessage chatMessage)
-		{
-			r.ShouldSatisfy(f => f.MatchesInverted(request, chatMessage));
-		}
 	}
 
 	extension(ChatMessageDeletedEventRequest r)
@@ -286,13 +272,6 @@ public static class ChatMessageMatchAssertions
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
-		}
-
-		public void ShouldSatisfyInverted(
-			DeleteChatMessageApiRequest request,
-			ChatMessage chatMessage)
-		{
-			r.ShouldSatisfy(f => f.MatchesInverted(request, chatMessage));
 		}
 	}
 }

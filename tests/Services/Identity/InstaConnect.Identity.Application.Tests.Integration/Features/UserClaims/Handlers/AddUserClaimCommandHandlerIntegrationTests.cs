@@ -152,18 +152,6 @@ public class AddUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplicati
 		eventRequest.ShouldSatisfy(_request, userClaim);
 	}
 
-	[Fact]
-	public async Task SendAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_request, CancellationToken);
-		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, userClaim);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishUserClaimAddedEvent_WhenRequestAndIdAreValid(
@@ -179,6 +167,18 @@ public class AddUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplicati
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, userClaim);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, userClaim);
 	}
 
 	[Theory]

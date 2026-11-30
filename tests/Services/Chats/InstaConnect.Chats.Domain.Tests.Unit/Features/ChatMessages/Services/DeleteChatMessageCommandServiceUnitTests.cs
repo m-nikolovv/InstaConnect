@@ -94,16 +94,6 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _service.DeleteAsync(_command, CancellationToken);
-
-		// Assert
-		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, ChatMessage, CancellationToken);
-	}
-
-	[Fact]
 	public async Task DeleteAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandIsValid()
 	{
 		// Act
@@ -111,5 +101,15 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, ChatMessage, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, ChatMessage, CancellationToken);
 	}
 }

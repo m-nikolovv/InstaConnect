@@ -401,19 +401,6 @@ public class UpdatePostCommandHandlerIntegrationTests : BasePostApplicationComma
 		eventRequest.ShouldSatisfy(_request, post);
 	}
 
-	[Fact]
-	public async Task SendAsync_ShouldPublishPostUpdatedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_request, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, post);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostUpdatedEvent_WhenRequestAndIdAreValid(
@@ -433,24 +420,6 @@ public class UpdatePostCommandHandlerIntegrationTests : BasePostApplicationComma
 	}
 
 	[Theory]
-	[PostIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishPostUpdatedNotification_WhenRequestAndIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, post);
-	}
-
-	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostUpdatedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -466,6 +435,37 @@ public class UpdatePostCommandHandlerIntegrationTests : BasePostApplicationComma
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, post);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishPostUpdatedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, post);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostUpdatedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, post);
 	}
 
 	[Theory]

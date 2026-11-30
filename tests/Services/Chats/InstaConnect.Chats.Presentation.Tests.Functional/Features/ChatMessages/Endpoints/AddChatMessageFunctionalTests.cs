@@ -542,18 +542,6 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, chatMessage);
-	}
-
-	[Fact]
 	public async Task AddAsync_ShouldPublishChatMessageAddedEvent_WhenRequestIsValid()
 	{
 		// Act
@@ -563,23 +551,6 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		eventRequest.ShouldSatisfy(_request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Theory]
@@ -597,23 +568,6 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Theory]
@@ -641,11 +595,57 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	[ChatMessageImagesJpegDifferentCaseData]
 	[ChatMessageImagesPngDifferentCaseData]
 	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldPublishChatMessageAddedEvent_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithImages(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
 
 		// Act
 		var response = await ApiClient.AddAsync(request, CancellationToken);
@@ -664,7 +664,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	[ChatMessageImagesJpegDifferentCaseData]
 	[ChatMessageImagesPngDifferentCaseData]
 	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldPublishChatMessageAddedEvent_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
@@ -673,10 +673,10 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		// Act
 		var response = await ApiClient.AddAsync(request, CancellationToken);
 		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await MessageEventClient.PublishedAddedAsync(CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(request, chatMessage);
+		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Fact]

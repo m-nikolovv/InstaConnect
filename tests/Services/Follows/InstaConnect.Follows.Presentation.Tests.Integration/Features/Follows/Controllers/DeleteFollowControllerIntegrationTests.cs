@@ -210,18 +210,6 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 		eventRequest.ShouldSatisfy(_request, Follow);
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
-	{
-		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, Follow);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowerIdAreValid(
@@ -241,23 +229,6 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithFollowerId(transformer).Build();
-
-		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, Follow);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -271,6 +242,35 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Follow);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Follow);
 	}
 
 	[Theory]

@@ -211,19 +211,6 @@ public class AddPostCommandHandlerIntegrationTests : BasePostApplicationCommandI
 		eventRequest.ShouldSatisfy(_request, post);
 	}
 
-	[Fact]
-	public async Task SendAsync_ShouldPublishPostAddedNotification_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_request, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, post);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostAddedEvent_WhenRequestAndUserIdAreValid(
@@ -240,24 +227,6 @@ public class AddPostCommandHandlerIntegrationTests : BasePostApplicationCommandI
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, post);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishPostAddedNotification_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, post);
 	}
 
 	[Theory]
@@ -282,6 +251,37 @@ public class AddPostCommandHandlerIntegrationTests : BasePostApplicationCommandI
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, post);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishPostAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, post);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostAddedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, post);
 	}
 
 	[Theory]

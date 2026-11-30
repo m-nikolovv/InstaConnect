@@ -543,18 +543,6 @@ public class DeletePostCommandHandlerIntegrationTests : BasePostApplicationComma
 		eventRequest.ShouldSatisfy(_request, Post);
 	}
 
-	[Fact]
-	public async Task SendAsync_ShouldPublishPostDeletedNotification_WhenRequestIsValid()
-	{
-		// Act
-		await Sender.SendAsync(_request, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_request, Post);
-	}
-
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostDeletedEvent_WhenRequestAndIdAreValid(
@@ -573,23 +561,6 @@ public class DeletePostCommandHandlerIntegrationTests : BasePostApplicationComma
 	}
 
 	[Theory]
-	[PostIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishPostDeletedNotification_WhenRequestAndIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithId(transformer).Build();
-
-		// Act
-		await Sender.SendAsync(request, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, Post);
-	}
-
-	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -604,6 +575,35 @@ public class DeletePostCommandHandlerIntegrationTests : BasePostApplicationComma
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Post);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishPostDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Post);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Post);
 	}
 
 	[Theory]

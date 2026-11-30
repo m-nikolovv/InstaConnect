@@ -125,16 +125,6 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _service.UpdateAsync(_command, CancellationToken);
-
-		// Assert
-		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, ChatMessage, CancellationToken);
-	}
-
-	[Fact]
 	public async Task UpdateAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandIsValid()
 	{
 		// Act
@@ -142,5 +132,15 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, ChatMessage, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.UpdateAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, ChatMessage, CancellationToken);
 	}
 }

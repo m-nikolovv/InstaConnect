@@ -672,18 +672,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		eventRequest.ShouldSatisfy(_command, user);
 	}
 
-	[Fact]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenCommandIsValid()
-	{
-		// Act
-		var response = await Service.UpdateAsync(_command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(_command, user);
-	}
-
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndIdAreValid(
@@ -699,6 +687,133 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(User.Name).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(User.Email).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithProfileImage(transformer).Build();
+
+		// Act
+		var response = await Service.UpdateAsync(command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(command, user);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.UpdateAsync(_command, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, user);
 	}
 
 	[Theory]
@@ -720,23 +835,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndNameAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithName(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
-	}
-
-	[Theory]
-	[UserNameDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenCommandAndNameAreValid(
 		IStringTransformer transformer)
 	{
@@ -753,21 +851,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameHasNotChanged()
-	{
-		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
-	}
-
-	[Fact]
 	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenNameHasNotChanged()
 	{
 		// Arrange
@@ -780,23 +863,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		notificationRequest.ShouldSatisfy(command, user);
-	}
-
-	[Theory]
-	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenNameIsValidAndHasNotChanged(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
 	}
 
 	[Theory]
@@ -818,23 +884,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndEmailAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithEmail(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
-	}
-
-	[Theory]
-	[UserEmailDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenCommandAndEmailAreValid(
 		IStringTransformer transformer)
 	{
@@ -848,21 +897,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		notificationRequest.ShouldSatisfy(command, user);
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailHasNotChanged()
-	{
-		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
 	}
 
 	[Fact]
@@ -882,23 +916,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenEmailIsValidAndHasNotChanged(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
-	}
-
-	[Theory]
-	[UserEmailDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishUserUpdatedNotification_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
@@ -912,23 +929,6 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		notificationRequest.ShouldSatisfy(command, user);
-	}
-
-	[Theory]
-	[UserProfileImageNullData]
-	public async Task UpdateAsync_ShouldPublishUserUpdatedEvent_WhenCommandAndProfileImageAreValid(
-		IFormFileTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithProfileImage(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, user);
 	}
 
 	[Theory]
