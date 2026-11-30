@@ -12,7 +12,7 @@ public static class PostCommentCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
 			id.CommentId,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostCommentId> ids, UserId currentUserId)

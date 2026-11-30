@@ -155,14 +155,16 @@ public static class PostCommentLikeSetups
 
 		public async Task SetupGetByIdAsync(
 			GetPostCommentLikeByIdQueryRequest request,
-			User user,
+			ICollection<User> users,
 			Post post,
-			PostComment postComment,
-			PostCommentLike postCommentLike,
+			ICollection<PostLike> postLikes,
+			ICollection<PostImage> postImages,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
 			ICollection<PostCommentImage> postCommentImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupGetPostCommentLikeByIdAsync(user, post, postComment, postCommentLike, postCommentImages, cancellationToken);
+			await serviceScope.SetupGetPostCommentLikeByIdAsync(users, post, postLikes, postImages, postComments, postCommentLikes, postCommentImages, cancellationToken);
 		}
 
 		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(

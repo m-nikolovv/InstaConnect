@@ -92,7 +92,7 @@ public static class PostImageMockAssertions
 			ICollection<PostImage> postImages,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(postImages.Select(p => p.Id.Id), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<PostId>>(p => p.SequenceEqual(postImages.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

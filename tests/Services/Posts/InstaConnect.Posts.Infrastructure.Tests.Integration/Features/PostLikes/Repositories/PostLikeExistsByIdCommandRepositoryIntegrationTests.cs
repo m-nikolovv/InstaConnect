@@ -14,7 +14,7 @@ public class PostLikeExistsByIdCommandRepositoryIntegrationTests : BasePostLikeI
 		await ServiceScope.SetupGetPostLikeByIdAsync(
 			Users,
 			Post,
-			PostLike,
+			PostLikes,
 			PostImages,
 			PostComments,
 			CancellationToken);

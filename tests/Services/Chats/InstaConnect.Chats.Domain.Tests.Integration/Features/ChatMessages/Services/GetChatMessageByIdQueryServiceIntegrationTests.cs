@@ -31,7 +31,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatMessage,
+			ChatChatMessages,
 			ChatMessageChatMessageImages,
 			CancellationToken);
 	}

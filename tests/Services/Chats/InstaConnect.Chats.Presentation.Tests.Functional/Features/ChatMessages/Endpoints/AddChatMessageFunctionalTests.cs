@@ -39,6 +39,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 			Chat,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

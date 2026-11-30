@@ -244,14 +244,14 @@ public static class PostLikeSetups
 		public async Task SetupGetPostLikeByIdAsync(
 			ICollection<User> users,
 			Post post,
-			PostLike postLike,
+			ICollection<PostLike> postLikes,
 			ICollection<PostImage> postImages,
 			ICollection<PostComment> postComments,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddRangeAsync(users, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
-			await serviceScope.AddAsync(postLike, cancellationToken);
+			await serviceScope.AddRangeAsync(postLikes, cancellationToken);
 			await serviceScope.AddRangeAsync(postImages, cancellationToken);
 			await serviceScope.AddRangeAsync(postComments, cancellationToken);
 		}

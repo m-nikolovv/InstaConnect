@@ -41,6 +41,7 @@ public class DeleteChatMessageCommandServiceIntegrationTests : BaseChatMessageDo
 			ChatMessage,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

@@ -12,7 +12,7 @@ public static class UserCacheUtilities
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
 			id.Id,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static string GetTag(UserId id)

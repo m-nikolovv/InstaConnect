@@ -22,7 +22,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 			Post,
 			PostLikes,
 			PostImages,
-			PostComment,
+			PostComments,
 			PostCommentPostCommentLikes,
 			PostCommentPostCommentImages,
 			CancellationToken);

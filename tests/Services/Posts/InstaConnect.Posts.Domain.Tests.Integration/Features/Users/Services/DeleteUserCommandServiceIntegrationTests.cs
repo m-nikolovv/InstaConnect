@@ -45,6 +45,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 			UserPostsPostCommentsPostCommentLikes,
 			UserPostCommentsPostCommentLikes,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

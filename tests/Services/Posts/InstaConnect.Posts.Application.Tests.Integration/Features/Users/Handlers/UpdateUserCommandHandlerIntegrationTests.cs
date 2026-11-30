@@ -40,6 +40,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 			UserPostsPostCommentsPostCommentLikes,
 			UserPostCommentsPostCommentLikes,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

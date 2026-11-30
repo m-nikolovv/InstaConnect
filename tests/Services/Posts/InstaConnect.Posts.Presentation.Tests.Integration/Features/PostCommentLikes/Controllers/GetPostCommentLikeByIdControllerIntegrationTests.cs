@@ -19,10 +19,12 @@ public class GetPostCommentLikeByIdControllerIntegrationTests : BasePostCommentL
 	{
 		await ServiceScope.SetupGetByIdAsync(
 			_request,
-			User,
+			Users,
 			Post,
-			PostComment,
-			PostCommentLike,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentPostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

@@ -33,6 +33,7 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
+			ChatChatMessages,
 			CancellationToken);
 	}
 

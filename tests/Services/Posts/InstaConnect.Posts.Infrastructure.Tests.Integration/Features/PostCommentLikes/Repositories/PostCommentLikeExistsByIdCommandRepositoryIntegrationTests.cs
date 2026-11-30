@@ -12,10 +12,12 @@ public class PostCommentLikeExistsByIdCommandRepositoryIntegrationTests : BasePo
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupGetPostCommentLikeByIdAsync(
-			User,
+			Users,
 			Post,
-			PostComment,
-			PostCommentLike,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentPostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
 	}

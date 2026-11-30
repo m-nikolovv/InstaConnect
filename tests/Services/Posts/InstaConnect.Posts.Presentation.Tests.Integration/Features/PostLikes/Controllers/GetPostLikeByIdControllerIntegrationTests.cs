@@ -20,7 +20,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 			_request,
 			Users,
 			Post,
-			PostLike,
+			PostLikes,
 			PostImages,
 			PostComments,
 			CancellationToken);

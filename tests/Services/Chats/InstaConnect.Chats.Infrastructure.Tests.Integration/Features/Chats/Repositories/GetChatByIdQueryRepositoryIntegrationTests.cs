@@ -29,6 +29,7 @@ public class GetChatByIdQueryRepositoryIntegrationTests : BaseChatInfrastructure
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
+			ChatChatMessages,
 			CancellationToken);
 	}
 

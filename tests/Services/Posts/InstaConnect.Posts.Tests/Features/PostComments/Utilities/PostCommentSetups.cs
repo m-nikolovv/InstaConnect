@@ -251,11 +251,13 @@ public static class PostCommentSetups
 			User user,
 			Post post,
 			PostComment postComment,
+			ICollection<PostCommentImage> postCommentImages,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddAsync(postComment, cancellationToken);
+			await serviceScope.AddRangeAsync(postCommentImages, cancellationToken);
 		}
 
 		public async Task SetupUpdatePostCommentCacheAsync(
@@ -322,7 +324,7 @@ public static class PostCommentSetups
 			Post post,
 			ICollection<PostLike> postLikes,
 			ICollection<PostImage> postImages,
-			PostComment postComment,
+			ICollection<PostComment> postComments,
 			ICollection<PostCommentLike> postCommentLikes,
 			ICollection<PostCommentImage> postCommentImages,
 			CancellationToken cancellationToken)
@@ -331,7 +333,7 @@ public static class PostCommentSetups
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddRangeAsync(postLikes, cancellationToken);
 			await serviceScope.AddRangeAsync(postImages, cancellationToken);
-			await serviceScope.AddAsync(postComment, cancellationToken);
+			await serviceScope.AddRangeAsync(postComments, cancellationToken);
 			await serviceScope.AddRangeAsync(postCommentLikes, cancellationToken);
 			await serviceScope.AddRangeAsync(postCommentImages, cancellationToken);
 		}

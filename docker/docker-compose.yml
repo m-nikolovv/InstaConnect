@@ -16,7 +16,7 @@ x-mongo-replica: &mongo-replica
   healthcheck:
     test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
     interval: 10s
-    timeout: 5s
+    timeout: 15s
     retries: 10
     start_period: 20s
   networks:
@@ -225,7 +225,7 @@ services:
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "-u", "${MONGO_USERNAME}", "-p", "${MONGO_PASSWORD}", "--authenticationDatabase", "admin", "--eval", "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017', priority: 2 }] }) } if (db.hello().isWritablePrimary) { const hosts = rs.conf().members.map(m => m.host); ['mongo-2:27017', 'mongo-3:27017'].filter(h => !hosts.includes(h)).forEach(h => rs.add({ host: h, priority: 1 })) } quit(rs.status().members.some(m => m.stateStr === 'PRIMARY') ? 0 : 1)"]
       interval: 10s
-      timeout: 5s
+      timeout: 15s
       retries: 10
       start_period: 30s
     depends_on:

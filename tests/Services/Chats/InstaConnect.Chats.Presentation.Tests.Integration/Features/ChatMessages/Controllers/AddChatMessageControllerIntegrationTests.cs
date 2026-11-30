@@ -37,6 +37,7 @@ public class AddChatMessageControllerIntegrationTests : BaseChatMessagePresentat
 			Chat,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

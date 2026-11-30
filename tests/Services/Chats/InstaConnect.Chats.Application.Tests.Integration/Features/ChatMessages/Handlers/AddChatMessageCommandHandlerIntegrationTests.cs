@@ -38,6 +38,7 @@ public class AddChatMessageCommandHandlerIntegrationTests : BaseChatMessageAppli
 			Chat,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

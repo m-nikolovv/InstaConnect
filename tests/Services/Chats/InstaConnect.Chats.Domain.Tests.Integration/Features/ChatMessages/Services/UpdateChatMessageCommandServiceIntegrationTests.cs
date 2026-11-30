@@ -36,6 +36,7 @@ public class UpdateChatMessageCommandServiceIntegrationTests : BaseChatMessageDo
 			ChatMessageChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(_command, ChatMessage, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

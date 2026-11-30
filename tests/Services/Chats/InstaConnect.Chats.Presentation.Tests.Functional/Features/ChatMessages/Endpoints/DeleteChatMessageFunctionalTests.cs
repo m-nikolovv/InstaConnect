@@ -40,6 +40,7 @@ public class DeleteChatMessageFunctionalTests : BaseChatMessagePresentationComma
 			ChatMessage,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

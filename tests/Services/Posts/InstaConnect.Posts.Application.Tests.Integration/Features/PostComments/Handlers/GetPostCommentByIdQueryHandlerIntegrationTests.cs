@@ -25,7 +25,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 			Post,
 			PostLikes,
 			PostImages,
-			PostComment,
+			PostComments,
 			PostCommentPostCommentLikes,
 			PostCommentPostCommentImages,
 			CancellationToken);

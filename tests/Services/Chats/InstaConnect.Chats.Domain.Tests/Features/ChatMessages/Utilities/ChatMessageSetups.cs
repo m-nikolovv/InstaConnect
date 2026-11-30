@@ -154,11 +154,11 @@ public static class ChatMessageDomainSetups
 			User participantOne,
 			User participantTwo,
 			Chat chat,
-			ChatMessage chatMessage,
+			ICollection<ChatMessage> chatMessages,
 			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupGetChatMessageByIdAsync(participantOne, participantTwo, chat, chatMessage, chatMessageImages, cancellationToken);
+			await serviceScope.SetupGetChatMessageByIdAsync(participantOne, participantTwo, chat, chatMessages, chatMessageImages, cancellationToken);
 		}
 
 		public async Task SetupUpdateAsync(

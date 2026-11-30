@@ -24,7 +24,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 			Post,
 			PostLikes,
 			PostImages,
-			PostComment,
+			PostComments,
 			PostCommentPostCommentLikes,
 			PostCommentPostCommentImages,
 			CancellationToken);

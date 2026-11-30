@@ -22,7 +22,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 			_query,
 			Users,
 			Post,
-			PostLike,
+			PostLikes,
 			PostImages,
 			PostComments,
 			CancellationToken);

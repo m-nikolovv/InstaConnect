@@ -243,14 +243,14 @@ public static class ChatMessageSetups
 			User participantOne,
 			User participantTwo,
 			Chat chat,
-			ChatMessage chatMessage,
+			ICollection<ChatMessage> chatMessages,
 			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(participantOne, cancellationToken);
 			await serviceScope.AddAsync(participantTwo, cancellationToken);
 			await serviceScope.AddAsync(chat, cancellationToken);
-			await serviceScope.AddAsync(chatMessage, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessages, cancellationToken);
 			await serviceScope.AddRangeAsync(chatMessageImages, cancellationToken);
 		}
 

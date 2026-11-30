@@ -152,12 +152,12 @@ public static class PostLikeSetups
 			GetPostLikeByIdQuery query,
 			ICollection<User> users,
 			Post post,
-			PostLike postLike,
+			ICollection<PostLike> postLikes,
 			ICollection<PostImage> postImages,
 			ICollection<PostComment> postComments,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupGetPostLikeByIdAsync(users, post, postLike, postImages, postComments, cancellationToken);
+			await serviceScope.SetupGetPostLikeByIdAsync(users, post, postLikes, postImages, postComments, cancellationToken);
 		}
 
 		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(

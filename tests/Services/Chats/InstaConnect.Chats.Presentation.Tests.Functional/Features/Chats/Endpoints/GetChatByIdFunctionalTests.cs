@@ -32,6 +32,7 @@ public class GetChatByIdFunctionalTests : BaseChatPresentationQueryFunctionalTes
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
+			ChatChatMessages,
 			CancellationToken);
 	}
 

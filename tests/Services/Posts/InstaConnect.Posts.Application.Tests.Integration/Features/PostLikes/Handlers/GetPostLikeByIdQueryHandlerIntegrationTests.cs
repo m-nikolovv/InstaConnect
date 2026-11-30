@@ -22,7 +22,7 @@ public class GetPostLikeByIdQueryHandlerIntegrationTests : BasePostLikeApplicati
 			_request,
 			Users,
 			Post,
-			PostLike,
+			PostLikes,
 			PostImages,
 			PostComments,
 			CancellationToken);

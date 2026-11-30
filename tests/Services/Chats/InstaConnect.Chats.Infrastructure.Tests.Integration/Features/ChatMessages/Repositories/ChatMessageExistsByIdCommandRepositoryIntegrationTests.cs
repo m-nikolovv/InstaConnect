@@ -16,7 +16,7 @@ public class ChatMessageExistsByIdCommandRepositoryIntegrationTests : BaseChatMe
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatMessage,
+			ChatChatMessages,
 			ChatMessageChatMessageImages,
 			CancellationToken);
 	}

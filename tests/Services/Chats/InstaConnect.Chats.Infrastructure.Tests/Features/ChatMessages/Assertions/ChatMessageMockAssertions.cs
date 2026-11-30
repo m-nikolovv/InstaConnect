@@ -1,4 +1,5 @@
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.ValueObjects;
+using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
 using InstaConnect.Chats.Infrastructure.Features.ChatMessages.Abstractions;
 using InstaConnect.Chats.Infrastructure.Features.Chats.Abstractions;
 using InstaConnect.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities;
@@ -339,7 +340,7 @@ public static class ChatMessageMockAssertions
 			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(chatMessages.Select(p => p.Id.Id), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<ChatId>>(p => p.SequenceEqual(chatMessages.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

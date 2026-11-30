@@ -48,7 +48,7 @@ public static class ServiceCollectionExtensions
 				.AddValidations(IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddEmailSenders(configuration)
 				.AddCaches(configuration)
-				.AddServicesWithMatchingInterfaces(IdentityInfrastructureReference.Assembly)
+				.AddServicesWithMatchingInterfaces([typeof(IMongoDbFluent<,>), typeof(IMongoDbResponseFluent<>)], IdentityInfrastructureReference.Assembly)
 				.AddDatabases(configuration, IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddImages(configuration)
 				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapUserEventProducer().MapUserClaimEventProducer().MapEmailConfirmationTokenEventProducer().MapForgotPasswordTokenEventProducer(), null, IdentityInfrastructureReference.Assembly)

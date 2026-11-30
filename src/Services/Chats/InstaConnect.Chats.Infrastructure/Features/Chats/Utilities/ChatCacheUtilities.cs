@@ -12,7 +12,7 @@ public static class ChatCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.ParticipantOneId.Id,
 			id.ParticipantTwoId.Id,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<ChatId> ids, UserId currentUserId)

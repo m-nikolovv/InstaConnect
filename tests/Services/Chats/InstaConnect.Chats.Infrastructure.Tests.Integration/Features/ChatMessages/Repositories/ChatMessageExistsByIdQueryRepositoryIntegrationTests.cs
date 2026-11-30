@@ -16,7 +16,7 @@ public class ChatMessageExistsByIdQueryRepositoryIntegrationTests : BaseChatMess
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatMessage,
+			ChatChatMessages,
 			ChatMessageChatMessageImages,
 			CancellationToken);
 	}

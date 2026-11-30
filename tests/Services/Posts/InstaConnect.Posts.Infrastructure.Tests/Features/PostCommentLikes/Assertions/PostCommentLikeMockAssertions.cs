@@ -433,7 +433,7 @@ public static class PostCommentLikeMockAssertions
 			ICollection<PostCommentLike> postCommentLikes,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(postCommentLikes.Select(p => p.Id.CommentId), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<PostCommentId>>(p => p.SequenceEqual(postCommentLikes.Select(q => q.Id.CommentId))), cancellationToken);
 		}
 	}
 }

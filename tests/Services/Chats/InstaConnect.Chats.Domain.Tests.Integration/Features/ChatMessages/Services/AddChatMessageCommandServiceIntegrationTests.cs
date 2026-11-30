@@ -38,6 +38,7 @@ public class AddChatMessageCommandServiceIntegrationTests : BaseChatMessageDomai
 			Chat,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]

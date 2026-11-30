@@ -150,7 +150,7 @@ public static class PostCommentEquals
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.User.Matches(command, entity.User) &&
-				   request.PostCommentImages.Matches(command, entity.PostCommentImages) &&
+				   request.PostCommentImages.Matches(command, entity.PostCommentImages.To(command)) &&
 				   request.CreatedAtUtc == entity.CreatedAtUtc &&
 				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}

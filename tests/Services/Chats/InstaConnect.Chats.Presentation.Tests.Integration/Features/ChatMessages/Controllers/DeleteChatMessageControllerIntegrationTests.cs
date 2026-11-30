@@ -38,6 +38,7 @@ public class DeleteChatMessageControllerIntegrationTests : BaseChatMessagePresen
 			ChatMessage,
 			ChatMessages,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

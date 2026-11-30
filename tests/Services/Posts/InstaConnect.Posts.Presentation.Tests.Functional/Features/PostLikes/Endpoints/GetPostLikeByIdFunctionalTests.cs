@@ -20,7 +20,7 @@ public class GetPostLikeByIdFunctionalTests : BasePostLikePresentationQueryFunct
 			_request,
 			Users,
 			Post,
-			PostLike,
+			PostLikes,
 			PostImages,
 			PostComments,
 			CancellationToken);

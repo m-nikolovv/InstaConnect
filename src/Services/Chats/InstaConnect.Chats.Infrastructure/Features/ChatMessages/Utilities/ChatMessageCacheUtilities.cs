@@ -13,7 +13,7 @@ public static class ChatMessageCacheUtilities
 			id.Id.ParticipantOneId.Id,
 			id.Id.ParticipantTwoId.Id,
 			id.MessageId,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<ChatMessageId> ids, UserId currentUserId)

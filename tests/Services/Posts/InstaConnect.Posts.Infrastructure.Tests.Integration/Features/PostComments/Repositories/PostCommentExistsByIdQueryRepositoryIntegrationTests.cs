@@ -16,7 +16,7 @@ public class PostCommentExistsByIdQueryRepositoryIntegrationTests : BasePostComm
 			Post,
 			PostLikes,
 			PostImages,
-			PostComment,
+			PostComments,
 			PostCommentPostCommentLikes,
 			PostCommentPostCommentImages,
 			CancellationToken);

@@ -30,7 +30,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
-			ChatMessage,
+			ChatChatMessages,
 			ChatMessageChatMessageImages,
 			CancellationToken);
 	}

@@ -12,7 +12,7 @@ public static class UserClaimCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
 			id.Claim,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<UserClaimId> ids, UserId currentUserId)

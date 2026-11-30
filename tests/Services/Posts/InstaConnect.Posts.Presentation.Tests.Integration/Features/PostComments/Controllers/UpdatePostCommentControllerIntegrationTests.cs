@@ -24,6 +24,7 @@ public class UpdatePostCommentControllerIntegrationTests : BasePostCommentPresen
 			User,
 			Post,
 			PostComment,
+			PostCommentPostCommentImages,
 			CancellationToken);
 		await ServiceScope.SetupUpdateCacheAsync(
 			_request,

@@ -12,7 +12,7 @@ public static class FollowCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.FollowerId.Id,
 			id.FollowingId.Id,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<FollowId> ids, UserId currentUserId)

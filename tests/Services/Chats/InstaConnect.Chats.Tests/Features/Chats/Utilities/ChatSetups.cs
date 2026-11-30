@@ -199,11 +199,13 @@ public static class ChatSetups
 			User participantOne,
 			User participantTwo,
 			Chat chat,
+			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(participantOne, cancellationToken);
 			await serviceScope.AddAsync(participantTwo, cancellationToken);
 			await serviceScope.AddAsync(chat, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessages, cancellationToken);
 		}
 
 		public async Task AddChatCacheAsync(

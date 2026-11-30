@@ -46,6 +46,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 			UserPostsPostCommentsPostCommentLikes,
 			UserPostCommentsPostCommentLikes,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

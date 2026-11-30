@@ -58,9 +58,10 @@ public static class ChatSetups
 			User participantOne,
 			User participantTwo,
 			Chat chat,
+			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupGetChatByIdAsync(participantOne, participantTwo, chat, cancellationToken);
+			await serviceScope.SetupGetChatByIdAsync(participantOne, participantTwo, chat, chatMessages, cancellationToken);
 		}
 	}
 }

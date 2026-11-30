@@ -149,7 +149,7 @@ public static class PostEquals
 				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
 				   request.User.Matches(command, entity.User) &&
-				   request.PostImages.Matches(command, entity.PostImages) &&
+				   request.PostImages.Matches(command, entity.PostImages.To(command)) &&
 				   request.Title == command.Title &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&

@@ -43,6 +43,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 			UserPostsPostCommentsPostCommentLikes,
 			UserPostCommentsPostCommentLikes,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]

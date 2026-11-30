@@ -12,7 +12,7 @@ public static class PostCacheUtilities
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
 			id.Id,
-			currentUserId.Id);
+			currentUserId.Id).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostId> ids, UserId currentUserId)

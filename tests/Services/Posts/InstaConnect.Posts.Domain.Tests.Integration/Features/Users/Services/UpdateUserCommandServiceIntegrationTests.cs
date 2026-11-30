@@ -37,6 +37,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 			UserPostsPostCommentsPostCommentLikes,
 			UserPostCommentsPostCommentLikes,
 			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]
