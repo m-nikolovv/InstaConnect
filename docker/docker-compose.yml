@@ -179,8 +179,8 @@ x-service: &service
       condition: service_healthy
     kafka-3:
       condition: service_healthy
-    redis-cluster:
-      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
   networks:
     - instaconnect
 
@@ -256,6 +256,32 @@ services:
       - "6379:6379"
     volumes:
       - ./.containers/redis/data:/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          export REDISCLI_AUTH="$$REDIS_PASSWORD";
+          nodes="redis redis-2 redis-3 redis-4 redis-5 redis-6";
+          if ! redis-cli cluster info | grep -q cluster_state:ok; then
+          for node in $$nodes; do redis-cli -h $$node flushall > /dev/null; done;
+          redis-cli --cluster create $$(for node in $$nodes; do echo "$$(getent hosts $$node | awk '{print $$1}'):6379"; done) --cluster-replicas 1 --cluster-yes > /dev/null 2>&1;
+          fi;
+          redis-cli cluster info | grep -q cluster_state:ok
+      interval: 10s
+      timeout: 15s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      redis-2:
+        condition: service_healthy
+      redis-3:
+        condition: service_healthy
+      redis-4:
+        condition: service_healthy
+      redis-5:
+        condition: service_healthy
+      redis-6:
+        condition: service_healthy
 
   redis-2:
     <<: *redis-node
@@ -291,36 +317,6 @@ services:
     hostname: redis-6
     volumes:
       - ./.containers/redis-6/data:/data
-
-  redis-cluster:
-    image: redis:latest
-    container_name: redis-cluster
-    restart: "no"
-    environment:
-      REDISCLI_AUTH: ${REDIS_PASSWORD}
-    entrypoint:
-      - sh
-      - -c
-      - |
-        nodes="redis redis-2 redis-3 redis-4 redis-5 redis-6"
-        if redis-cli -h redis cluster info | grep -q cluster_state:ok; then exit 0; fi
-        for node in $$nodes; do redis-cli -h $$node flushall; done
-        redis-cli --cluster create $$(for node in $$nodes; do echo "$$(getent hosts $$node | awk '{print $$1}'):6379"; done) --cluster-replicas 1 --cluster-yes
-    depends_on:
-      redis:
-        condition: service_healthy
-      redis-2:
-        condition: service_healthy
-      redis-3:
-        condition: service_healthy
-      redis-4:
-        condition: service_healthy
-      redis-5:
-        condition: service_healthy
-      redis-6:
-        condition: service_healthy
-    networks:
-      - instaconnect
 
   kafka:
     <<: *kafka-broker
