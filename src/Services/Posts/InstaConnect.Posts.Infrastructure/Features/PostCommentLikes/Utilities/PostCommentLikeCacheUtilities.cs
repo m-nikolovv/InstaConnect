@@ -30,9 +30,4 @@ public static class PostCommentLikeCacheUtilities
 			id.CommentId.CommentId,
 			id.UserId.Id).ToLowerCurrentCulture();
 	}
-
-	public static IEnumerable<string> GetTagRange(IEnumerable<PostCommentLikeId> ids)
-	{
-		return ids.Select(GetTag);
-	}
 }

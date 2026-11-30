@@ -95,8 +95,7 @@ public static class PostLikeSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetPostLikeCommandRepository().DeleteAsync(postLike, cancellationToken);
-			await serviceScope.GetPostCacheHandler().DeleteResponseAsync(postLike.Id.Id, cancellationToken);
-			await serviceScope.GetPostLikeCacheHandler().DeleteAsync(postLike.Id, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteAsync(postLike.Id.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(

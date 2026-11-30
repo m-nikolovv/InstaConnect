@@ -20,22 +20,12 @@ public class DeletePostCommentCommandRepositoryUnitTests : BasePostCommentInfras
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.DeleteAsync(PostComment, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostComment, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldCallTheCommentCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteAsync(PostComment, CancellationToken);
-
-		// Assert
-		await CommentCacheHandler.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
 	}
 }

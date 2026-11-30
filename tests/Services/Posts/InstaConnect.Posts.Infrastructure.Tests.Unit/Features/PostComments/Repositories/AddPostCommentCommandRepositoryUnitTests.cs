@@ -20,12 +20,12 @@ public class AddPostCommentCommandRepositoryUnitTests : BasePostCommentInfrastru
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddAsync(PostComment, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostComment, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
 	}
 }

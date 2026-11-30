@@ -6,7 +6,7 @@ public class AddRangePostCommentLikesCommandRepositoryUnitTests : BasePostCommen
 
 	public AddRangePostCommentLikesCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentLikeCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, CommentCacheHandler, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -20,12 +20,12 @@ public class AddRangePostCommentLikesCommandRepositoryUnitTests : BasePostCommen
 	}
 
 	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCommentCacheHandlerDeleteResponseRangeAsync_WhenCommandIsValid()
+	public async Task AddRangeAsync_ShouldCallTheCommentCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddRangeAsync(PostCommentLikes, CancellationToken);
 
 		// Assert
-		await CommentCacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(PostCommentLikes, CancellationToken);
+		await CommentCacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostCommentLikes, CancellationToken);
 	}
 }

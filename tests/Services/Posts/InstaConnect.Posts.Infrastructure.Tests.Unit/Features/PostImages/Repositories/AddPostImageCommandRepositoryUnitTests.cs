@@ -22,12 +22,12 @@ public class AddPostImageCommandRepositoryUnitTests : BasePostImageInfrastructur
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddAsync(PostImage, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostImage, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostImage, CancellationToken);
 	}
 }

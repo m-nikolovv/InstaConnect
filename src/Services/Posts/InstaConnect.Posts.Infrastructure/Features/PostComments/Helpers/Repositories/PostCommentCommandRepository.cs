@@ -76,13 +76,13 @@ internal class PostCommentCommandRepository : IPostCommentCommandRepository
 	public async Task AddAsync(PostComment entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteResponseAsync(entity.Id.Id, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<PostComment> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _cacheHandler.DeleteResponseRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
+		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task UpdateAsync(PostComment entity, CancellationToken cancellationToken)
@@ -94,14 +94,12 @@ internal class PostCommentCommandRepository : IPostCommentCommandRepository
 	public async Task DeleteAsync(PostComment entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteResponseAsync(entity.Id.Id, cancellationToken);
-		await _commentCacheHandler.DeleteAsync(entity.Id, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task DeleteRangeAsync(IEnumerable<PostComment> entities, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteRangeAsync(entities, cancellationToken);
-		await _cacheHandler.DeleteResponseRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
-		await _commentCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id), cancellationToken);
+		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 }

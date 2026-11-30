@@ -104,8 +104,7 @@ public static class ChatMessageSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetMessageCommandRepository().DeleteAsync(chatMessage, cancellationToken);
-			await serviceScope.GetCacheHandler().DeleteResponseAsync(chatMessage.Id.Id, cancellationToken);
-			await serviceScope.GetMessageCacheHandler().DeleteAsync(chatMessage.Id, cancellationToken);
+			await serviceScope.GetCacheHandler().DeleteAsync(chatMessage.Id.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
@@ -115,8 +114,7 @@ public static class ChatMessageSetups
 			foreach (var chatMessage in chatMessages)
 			{
 				await serviceScope.GetMessageCommandRepository().DeleteAsync(chatMessage, cancellationToken);
-				await serviceScope.GetCacheHandler().DeleteResponseAsync(chatMessage.Id.Id, cancellationToken);
-				await serviceScope.GetMessageCacheHandler().DeleteAsync(chatMessage.Id, cancellationToken);
+				await serviceScope.GetCacheHandler().DeleteAsync(chatMessage.Id.Id, cancellationToken);
 			}
 		}
 

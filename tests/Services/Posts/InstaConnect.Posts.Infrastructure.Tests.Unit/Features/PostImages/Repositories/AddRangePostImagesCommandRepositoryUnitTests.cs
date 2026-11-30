@@ -22,12 +22,12 @@ public class AddRangePostImagesCommandRepositoryUnitTests : BasePostImageInfrast
 	}
 
 	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteResponseRangeAsync_WhenCommandIsValid()
+	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddRangeAsync(PostImages, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(PostImages, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostImages, CancellationToken);
 	}
 }

@@ -411,29 +411,22 @@ public static class PostLikeMockAssertions
 		{
 			await cacheHandler.ShouldHaveReceivedZero().AddAsync(postLike.IsPostLikeResponse(currentUserQuery), currentUserQuery.Id, cancellationToken);
 		}
-
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			PostLike postLike,
-			CancellationToken cancellationToken)
-		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(postLike.Id, cancellationToken);
-		}
 	}
 
 	extension(IPostCacheHandler cacheHandler)
 	{
-		public async Task ShouldHaveReceivedOneDeleteResponseAsync(
+		public async Task ShouldHaveReceivedOneDeleteAsync(
 			PostLike postLike,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseAsync(postLike.Id.Id, cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(postLike.Id.Id, cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteResponseRangeAsync(
+		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
 			ICollection<PostLike> postLikes,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<PostId>>(p => p.SequenceEqual(postLikes.Select(q => q.Id.Id))), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(Matcher.Is<IEnumerable<PostId>>(p => p.SequenceEqual(postLikes.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

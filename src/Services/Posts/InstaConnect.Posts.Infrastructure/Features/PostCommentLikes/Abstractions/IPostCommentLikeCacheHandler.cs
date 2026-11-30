@@ -9,8 +9,4 @@ public interface IPostCommentLikeCacheHandler
 	public Task AddAsync(PostCommentLikeResponse response, UserId currentUserId, CancellationToken cancellationToken);
 
 	public Task AddRangeAsync(IEnumerable<PostCommentLikeResponse> responses, UserId currentUserId, CancellationToken cancellationToken);
-
-	public Task DeleteAsync(PostCommentLikeId id, CancellationToken cancellationToken);
-
-	public Task DeleteRangeAsync(IEnumerable<PostCommentLikeId> ids, CancellationToken cancellationToken);
 }

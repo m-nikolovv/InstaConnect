@@ -6,7 +6,7 @@ public class DeletePostLikeCommandRepositoryUnitTests : BasePostLikeInfrastructu
 
 	public DeletePostLikeCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, LikeCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -20,22 +20,12 @@ public class DeletePostLikeCommandRepositoryUnitTests : BasePostLikeInfrastructu
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.DeleteAsync(PostLike, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostLike, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldCallTheLikeCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteAsync(PostLike, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedOneDeleteAsync(PostLike, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostLike, CancellationToken);
 	}
 }

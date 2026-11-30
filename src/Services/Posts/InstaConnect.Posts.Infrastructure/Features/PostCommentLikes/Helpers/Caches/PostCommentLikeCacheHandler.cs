@@ -34,10 +34,9 @@ internal class PostCommentLikeCacheHandler : IPostCommentLikeCacheHandler
 			PostCommentLikeCacheUtilities.GetResponseByIdKey(response.Id, currentUserId),
 			response,
 			_cacheOptions.Expirations[PostCommentLikeCacheUtilities.GetResponseByIdKeyPrefix],
-			[PostCommentLikeCacheUtilities.GetTag(response.Id),
-			 PostCommentCacheUtilities.GetResponseTag(response.Id.CommentId),
-			 PostCacheUtilities.GetResponseTag(response.Id.CommentId.Id)],
-			[PostCommentCacheUtilities.GetTag(response.Id.CommentId),
+			[PostCommentLikeCacheUtilities.GetTag(response.Id)],
+			[PostCacheUtilities.GetTag(response.Id.CommentId.Id),
+			 PostCommentCacheUtilities.GetTag(response.Id.CommentId),
 			 UserCacheUtilities.GetTag(response.Id.UserId)],
 			cancellationToken);
 	}
@@ -48,15 +47,5 @@ internal class PostCommentLikeCacheHandler : IPostCommentLikeCacheHandler
 		{
 			await AddAsync(response, currentUserId, cancellationToken);
 		}
-	}
-
-	public async Task DeleteAsync(PostCommentLikeId id, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagAsync(PostCommentLikeCacheUtilities.GetTag(id), cancellationToken);
-	}
-
-	public async Task DeleteRangeAsync(IEnumerable<PostCommentLikeId> ids, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagRangeAsync(PostCommentLikeCacheUtilities.GetTagRange(ids), cancellationToken);
 	}
 }

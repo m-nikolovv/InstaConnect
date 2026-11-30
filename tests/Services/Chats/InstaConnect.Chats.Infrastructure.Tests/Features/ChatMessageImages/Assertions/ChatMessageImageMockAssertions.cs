@@ -82,18 +82,18 @@ public static class ChatMessageImageMockAssertions
 
 	extension(IChatMessageCacheHandler cacheHandler)
 	{
-		public async Task ShouldHaveReceivedOneDeleteResponseAsync(
+		public async Task ShouldHaveReceivedOneDeleteAsync(
 			ChatMessageImage chatMessageImage,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseAsync(chatMessageImage.Id.Id, cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(chatMessageImage.Id.Id, cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteResponseRangeAsync(
+		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
 			ICollection<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<ChatMessageId>>(p => p.SequenceEqual(chatMessageImages.Select(q => q.Id.Id))), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(Matcher.Is<IEnumerable<ChatMessageId>>(p => p.SequenceEqual(chatMessageImages.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

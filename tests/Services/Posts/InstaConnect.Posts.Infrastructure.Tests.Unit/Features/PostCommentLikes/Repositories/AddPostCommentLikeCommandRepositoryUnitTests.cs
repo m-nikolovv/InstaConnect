@@ -6,7 +6,7 @@ public class AddPostCommentLikeCommandRepositoryUnitTests : BasePostCommentLikeI
 
 	public AddPostCommentLikeCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, CommentLikeCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, CommentCacheHandler, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -20,12 +20,12 @@ public class AddPostCommentLikeCommandRepositoryUnitTests : BasePostCommentLikeI
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldCallTheCommentCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task AddAsync_ShouldCallTheCommentCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddAsync(PostCommentLike, CancellationToken);
 
 		// Assert
-		await CommentCacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(PostCommentLike, CancellationToken);
+		await CommentCacheHandler.ShouldHaveReceivedOneDeleteAsync(PostCommentLike, CancellationToken);
 	}
 }

@@ -13,8 +13,4 @@ public interface IPostCacheHandler
 	public Task DeleteAsync(PostId id, CancellationToken cancellationToken);
 
 	public Task DeleteRangeAsync(IEnumerable<PostId> ids, CancellationToken cancellationToken);
-
-	public Task DeleteResponseAsync(PostId id, CancellationToken cancellationToken);
-
-	public Task DeleteResponseRangeAsync(IEnumerable<PostId> ids, CancellationToken cancellationToken);
 }

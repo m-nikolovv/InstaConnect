@@ -32,8 +32,7 @@ internal class PostCacheHandler : IPostCacheHandler
 			PostCacheUtilities.GetResponseByIdKey(response.Id, currentUserId),
 			response,
 			_cacheOptions.Expirations[PostCacheUtilities.GetResponseByIdKeyPrefix],
-			[PostCacheUtilities.GetTag(response.Id),
-			 PostCacheUtilities.GetResponseTag(response.Id)],
+			[PostCacheUtilities.GetTag(response.Id)],
 			[UserCacheUtilities.GetTag(response.UserId)],
 			cancellationToken);
 	}
@@ -54,15 +53,5 @@ internal class PostCacheHandler : IPostCacheHandler
 	public async Task DeleteRangeAsync(IEnumerable<PostId> ids, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.RemoveByTagRangeAsync(PostCacheUtilities.GetTagRange(ids), cancellationToken);
-	}
-
-	public async Task DeleteResponseAsync(PostId id, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagAsync(PostCacheUtilities.GetResponseTag(id), cancellationToken);
-	}
-
-	public async Task DeleteResponseRangeAsync(IEnumerable<PostId> ids, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagRangeAsync(PostCacheUtilities.GetResponseTagRange(ids), cancellationToken);
 	}
 }

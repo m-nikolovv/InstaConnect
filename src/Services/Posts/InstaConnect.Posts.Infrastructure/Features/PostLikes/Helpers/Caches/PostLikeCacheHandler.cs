@@ -33,8 +33,7 @@ internal class PostLikeCacheHandler : IPostLikeCacheHandler
 			PostLikeCacheUtilities.GetResponseByIdKey(response.Id, currentUserId),
 			response,
 			_cacheOptions.Expirations[PostLikeCacheUtilities.GetResponseByIdKeyPrefix],
-			[PostLikeCacheUtilities.GetTag(response.Id),
-			 PostCacheUtilities.GetResponseTag(response.Id.Id)],
+			[PostLikeCacheUtilities.GetTag(response.Id)],
 			[PostCacheUtilities.GetTag(response.Id.Id),
 			 UserCacheUtilities.GetTag(response.Id.UserId)],
 			cancellationToken);
@@ -46,15 +45,5 @@ internal class PostLikeCacheHandler : IPostLikeCacheHandler
 		{
 			await AddAsync(response, currentUserId, cancellationToken);
 		}
-	}
-
-	public async Task DeleteAsync(PostLikeId id, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagAsync(PostLikeCacheUtilities.GetTag(id), cancellationToken);
-	}
-
-	public async Task DeleteRangeAsync(IEnumerable<PostLikeId> ids, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagRangeAsync(PostLikeCacheUtilities.GetTagRange(ids), cancellationToken);
 	}
 }

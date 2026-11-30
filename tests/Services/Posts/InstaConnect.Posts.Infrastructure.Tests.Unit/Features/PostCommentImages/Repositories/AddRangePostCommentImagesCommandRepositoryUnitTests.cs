@@ -22,12 +22,12 @@ public class AddRangePostCommentImagesCommandRepositoryUnitTests : BasePostComme
 	}
 
 	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCommentCacheHandlerDeleteResponseRangeAsync_WhenCommandIsValid()
+	public async Task AddRangeAsync_ShouldCallTheCommentCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddRangeAsync(PostCommentImages, CancellationToken);
 
 		// Assert
-		await CommentCacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(PostCommentImages, CancellationToken);
+		await CommentCacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostCommentImages, CancellationToken);
 	}
 }

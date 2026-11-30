@@ -13,8 +13,6 @@ public abstract class BasePostLikeInfrastructureCommandUnitTest : BasePostLikeCo
 
 	protected IPostCacheHandler CacheHandler { get; }
 
-	protected IPostLikeCacheHandler LikeCacheHandler { get; }
-
 	protected IPostLikeIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BasePostLikeInfrastructureCommandUnitTest()
@@ -22,7 +20,6 @@ public abstract class BasePostLikeInfrastructureCommandUnitTest : BasePostLikeCo
 		Fluent = PostLikeInfrastructureMockFactory.CreateFluent();
 		Collection = PostLikeInfrastructureMockFactory.CreateCollection();
 		CacheHandler = PostInfrastructureMockFactory.CreateCacheHandler();
-		LikeCacheHandler = PostLikeInfrastructureMockFactory.CreateCacheHandler();
 		IncludeBuilderFactory = PostLikeMockFactory.CreateIncludeBuilderFactory();
 	}
 }

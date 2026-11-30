@@ -329,18 +329,18 @@ public static class ChatMessageMockAssertions
 
 	extension(IChatCacheHandler cacheHandler)
 	{
-		public async Task ShouldHaveReceivedOneDeleteResponseAsync(
+		public async Task ShouldHaveReceivedOneDeleteAsync(
 			ChatMessage chatMessage,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseAsync(chatMessage.Id.Id, cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(chatMessage.Id.Id, cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteResponseRangeAsync(
+		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
 			ICollection<ChatMessage> chatMessages,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<ChatId>>(p => p.SequenceEqual(chatMessages.Select(q => q.Id.Id))), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(Matcher.Is<IEnumerable<ChatId>>(p => p.SequenceEqual(chatMessages.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

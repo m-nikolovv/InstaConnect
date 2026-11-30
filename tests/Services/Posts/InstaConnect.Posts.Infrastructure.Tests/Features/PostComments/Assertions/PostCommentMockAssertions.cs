@@ -428,18 +428,18 @@ public static class PostCommentMockAssertions
 
 	extension(IPostCacheHandler cacheHandler)
 	{
-		public async Task ShouldHaveReceivedOneDeleteResponseAsync(
+		public async Task ShouldHaveReceivedOneDeleteAsync(
 			PostComment postComment,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseAsync(postComment.Id.Id, cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteAsync(postComment.Id.Id, cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteResponseRangeAsync(
+		public async Task ShouldHaveReceivedOneDeleteRangeAsync(
 			ICollection<PostComment> postComments,
 			CancellationToken cancellationToken)
 		{
-			await cacheHandler.ShouldHaveReceivedOne().DeleteResponseRangeAsync(Matcher.Is<IEnumerable<PostId>>(p => p.SequenceEqual(postComments.Select(q => q.Id.Id))), cancellationToken);
+			await cacheHandler.ShouldHaveReceivedOne().DeleteRangeAsync(Matcher.Is<IEnumerable<PostId>>(p => p.SequenceEqual(postComments.Select(q => q.Id.Id))), cancellationToken);
 		}
 	}
 }

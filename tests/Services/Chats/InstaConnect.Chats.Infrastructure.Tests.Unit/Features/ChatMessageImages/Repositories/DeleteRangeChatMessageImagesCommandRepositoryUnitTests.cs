@@ -22,12 +22,12 @@ public class DeleteRangeChatMessageImagesCommandRepositoryUnitTests : BaseChatMe
 	}
 
 	[Fact]
-	public async Task DeleteRangeAsync_ShouldCallTheMessageCacheHandlerDeleteResponseRangeAsync_WhenCommandIsValid()
+	public async Task DeleteRangeAsync_ShouldCallTheMessageCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.DeleteRangeAsync(ChatMessageImages, CancellationToken);
 
 		// Assert
-		await MessageCacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(ChatMessageImages, CancellationToken);
+		await MessageCacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(ChatMessageImages, CancellationToken);
 	}
 }

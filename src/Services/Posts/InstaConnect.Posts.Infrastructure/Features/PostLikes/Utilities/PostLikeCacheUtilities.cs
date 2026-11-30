@@ -28,9 +28,4 @@ public static class PostLikeCacheUtilities
 			id.Id.Id,
 			id.UserId.Id).ToLowerCurrentCulture();
 	}
-
-	public static IEnumerable<string> GetTagRange(IEnumerable<PostLikeId> ids)
-	{
-		return ids.Select(GetTag);
-	}
 }

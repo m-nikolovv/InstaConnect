@@ -76,13 +76,13 @@ internal class ChatMessageCommandRepository : IChatMessageCommandRepository
 	public async Task AddAsync(ChatMessage entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteResponseAsync(entity.Id.Id, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<ChatMessage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _cacheHandler.DeleteResponseRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
+		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task UpdateAsync(ChatMessage entity, CancellationToken cancellationToken)
@@ -94,7 +94,6 @@ internal class ChatMessageCommandRepository : IChatMessageCommandRepository
 	public async Task DeleteAsync(ChatMessage entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteResponseAsync(entity.Id.Id, cancellationToken);
-		await _messageCacheHandler.DeleteAsync(entity.Id, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 }

@@ -13,8 +13,6 @@ public abstract class BasePostCommentLikeInfrastructureCommandUnitTest : BasePos
 
 	protected IPostCommentCacheHandler CommentCacheHandler { get; }
 
-	protected IPostCommentLikeCacheHandler CommentLikeCacheHandler { get; }
-
 	protected IPostCommentLikeIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BasePostCommentLikeInfrastructureCommandUnitTest()
@@ -22,7 +20,6 @@ public abstract class BasePostCommentLikeInfrastructureCommandUnitTest : BasePos
 		Fluent = PostCommentLikeInfrastructureMockFactory.CreateFluent();
 		Collection = PostCommentLikeInfrastructureMockFactory.CreateCollection();
 		CommentCacheHandler = PostCommentInfrastructureMockFactory.CreateCacheHandler();
-		CommentLikeCacheHandler = PostCommentLikeInfrastructureMockFactory.CreateCacheHandler();
 		IncludeBuilderFactory = PostCommentLikeMockFactory.CreateIncludeBuilderFactory();
 	}
 }

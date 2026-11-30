@@ -13,8 +13,4 @@ public interface IChatMessageCacheHandler
 	public Task DeleteAsync(ChatMessageId id, CancellationToken cancellationToken);
 
 	public Task DeleteRangeAsync(IEnumerable<ChatMessageId> ids, CancellationToken cancellationToken);
-
-	public Task DeleteResponseAsync(ChatMessageId id, CancellationToken cancellationToken);
-
-	public Task DeleteResponseRangeAsync(IEnumerable<ChatMessageId> ids, CancellationToken cancellationToken);
 }

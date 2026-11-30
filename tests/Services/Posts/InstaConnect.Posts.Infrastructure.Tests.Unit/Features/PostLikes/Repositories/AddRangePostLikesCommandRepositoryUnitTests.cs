@@ -6,7 +6,7 @@ public class AddRangePostLikesCommandRepositoryUnitTests : BasePostLikeInfrastru
 
 	public AddRangePostLikesCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, LikeCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -20,12 +20,12 @@ public class AddRangePostLikesCommandRepositoryUnitTests : BasePostLikeInfrastru
 	}
 
 	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteResponseRangeAsync_WhenCommandIsValid()
+	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.AddRangeAsync(PostLikes, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteResponseRangeAsync(PostLikes, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostLikes, CancellationToken);
 	}
 }

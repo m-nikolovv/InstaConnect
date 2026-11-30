@@ -136,16 +136,14 @@ public static class PostCommentSetups
 			PostComment postComment,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.GetPostCacheHandler().DeleteResponseAsync(postComment.Id.Id, cancellationToken);
-			await serviceScope.GetPostCommentCacheHandler().DeleteAsync(postComment.Id, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteAsync(postComment.Id.Id, cancellationToken);
 		}
 
 		public async Task DeletePostCommentCacheRangeAsync(
 			IEnumerable<PostComment> postComments,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.GetPostCacheHandler().DeleteResponseRangeAsync(postComments.Select(p => p.Id.Id), cancellationToken);
-			await serviceScope.GetPostCommentCacheHandler().DeleteRangeAsync(postComments.Select(p => p.Id), cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteRangeAsync(postComments.Select(p => p.Id.Id), cancellationToken);
 		}
 
 		public async Task SetupAddPostCommentAsync(

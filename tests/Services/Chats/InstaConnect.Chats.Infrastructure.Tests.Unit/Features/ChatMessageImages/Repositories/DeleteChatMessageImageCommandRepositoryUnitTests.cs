@@ -22,12 +22,12 @@ public class DeleteChatMessageImageCommandRepositoryUnitTests : BaseChatMessageI
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldCallTheMessageCacheHandlerDeleteResponseAsync_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldCallTheMessageCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
 		await _repository.DeleteAsync(ChatMessageImage, CancellationToken);
 
 		// Assert
-		await MessageCacheHandler.ShouldHaveReceivedOneDeleteResponseAsync(ChatMessageImage, CancellationToken);
+		await MessageCacheHandler.ShouldHaveReceivedOneDeleteAsync(ChatMessageImage, CancellationToken);
 	}
 }

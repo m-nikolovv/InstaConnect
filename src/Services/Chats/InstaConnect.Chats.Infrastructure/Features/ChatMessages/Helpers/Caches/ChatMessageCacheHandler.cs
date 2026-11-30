@@ -32,9 +32,7 @@ internal class ChatMessageCacheHandler : IChatMessageCacheHandler
 			ChatMessageCacheUtilities.GetResponseByIdKey(response.Id, currentUserId),
 			response,
 			_cacheOptions.Expirations[ChatMessageCacheUtilities.GetResponseByIdKeyPrefix],
-			[ChatMessageCacheUtilities.GetTag(response.Id),
-			 ChatMessageCacheUtilities.GetResponseTag(response.Id),
-			 ChatCacheUtilities.GetResponseTag(response.Id.Id)],
+			[ChatMessageCacheUtilities.GetTag(response.Id)],
 			[ChatCacheUtilities.GetTag(response.Id.Id)],
 			cancellationToken);
 	}
@@ -55,15 +53,5 @@ internal class ChatMessageCacheHandler : IChatMessageCacheHandler
 	public async Task DeleteRangeAsync(IEnumerable<ChatMessageId> ids, CancellationToken cancellationToken)
 	{
 		await _cacheHandler.RemoveByTagRangeAsync(ChatMessageCacheUtilities.GetTagRange(ids), cancellationToken);
-	}
-
-	public async Task DeleteResponseAsync(ChatMessageId id, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagAsync(ChatMessageCacheUtilities.GetResponseTag(id), cancellationToken);
-	}
-
-	public async Task DeleteResponseRangeAsync(IEnumerable<ChatMessageId> ids, CancellationToken cancellationToken)
-	{
-		await _cacheHandler.RemoveByTagRangeAsync(ChatMessageCacheUtilities.GetResponseTagRange(ids), cancellationToken);
 	}
 }
