@@ -79,7 +79,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(_command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -96,7 +96,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -107,7 +107,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(_command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_command, UserUserClaimIds, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -124,7 +124,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();

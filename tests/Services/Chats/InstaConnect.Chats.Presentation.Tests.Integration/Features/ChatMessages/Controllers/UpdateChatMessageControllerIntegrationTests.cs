@@ -434,7 +434,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 	{
 		// Act
 		await Controller.UpdateAsync(_request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(_request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -451,7 +451,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Act
 		await Controller.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -468,7 +468,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Act
 		await Controller.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -485,7 +485,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Act
 		await Controller.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();

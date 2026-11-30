@@ -38,7 +38,7 @@ public class AddChatMessageImageCommandRepositoryIntegrationTests : BaseChatMess
 	{
 		// Act
 		await Repository.AddAsync(ChatMessageImage, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(ChatMessage, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessage, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();

@@ -55,45 +55,35 @@ public static class ForgotPasswordTokenSetups
 			ForgotPasswordToken forgotPasswordToken,
 			CancellationToken cancellationToken)
 		{
-			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
-
-			await forgotPasswordTokenRepository.AddAsync(forgotPasswordToken, cancellationToken);
+			await serviceScope.GetForgotPasswordTokenCommandRepository().AddAsync(forgotPasswordToken, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<ForgotPasswordToken> forgotPasswordTokens,
 			CancellationToken cancellationToken)
 		{
-			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
-
-			await forgotPasswordTokenRepository.AddRangeAsync(forgotPasswordTokens, cancellationToken);
+			await serviceScope.GetForgotPasswordTokenCommandRepository().AddRangeAsync(forgotPasswordTokens, cancellationToken);
 		}
 
 		public async Task UpdateAsync(
 			ForgotPasswordToken forgotPasswordToken,
 			CancellationToken cancellationToken)
 		{
-			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
-
-			await forgotPasswordTokenRepository.UpdateAsync(forgotPasswordToken, cancellationToken);
+			await serviceScope.GetForgotPasswordTokenCommandRepository().UpdateAsync(forgotPasswordToken, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			ForgotPasswordToken forgotPasswordToken,
 			CancellationToken cancellationToken)
 		{
-			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
-
-			await forgotPasswordTokenRepository.DeleteAsync(forgotPasswordToken, cancellationToken);
+			await serviceScope.GetForgotPasswordTokenCommandRepository().DeleteAsync(forgotPasswordToken, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<ForgotPasswordToken> forgotPasswordTokens,
 			CancellationToken cancellationToken)
 		{
-			var forgotPasswordTokenRepository = serviceScope.GetForgotPasswordTokenCommandRepository();
-
-			await forgotPasswordTokenRepository.DeleteRangeAsync(forgotPasswordTokens, cancellationToken);
+			await serviceScope.GetForgotPasswordTokenCommandRepository().DeleteRangeAsync(forgotPasswordTokens, cancellationToken);
 		}
 
 		public async Task SetupAddForgotPasswordTokenAsync(

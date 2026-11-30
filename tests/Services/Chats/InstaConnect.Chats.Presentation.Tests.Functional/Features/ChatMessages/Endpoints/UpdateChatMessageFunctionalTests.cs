@@ -431,7 +431,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 	{
 		// Act
 		await ApiClient.UpdateAsync(_request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(_request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -448,7 +448,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 
 		// Act
 		await ApiClient.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -465,7 +465,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 
 		// Act
 		await ApiClient.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -482,7 +482,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 
 		// Act
 		await ApiClient.UpdateAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();

@@ -92,7 +92,7 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(_query, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(_query, Chat);
@@ -108,7 +108,7 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(query, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(query, Chat);
@@ -124,7 +124,7 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(query, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(query, Chat);

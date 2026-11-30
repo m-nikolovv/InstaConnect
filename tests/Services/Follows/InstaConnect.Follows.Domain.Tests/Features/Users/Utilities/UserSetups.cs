@@ -20,18 +20,18 @@ public static class UserSetups
 			return serviceScope.ServiceProvider.GetUserCommandService();
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UpdateUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
 		public async Task SetupDeleteAsync(
@@ -87,20 +87,20 @@ public static class UserSetups
 			await serviceScope.SetupUpdateUserCacheAsync(user, follows, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+		public async Task<ICollection<FollowResponse>> GetCacheByIdRangeAsync(
 			UpdateUserCommand command,
 			IEnumerable<FollowId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+		public async Task<ICollection<FollowResponse>> GetCacheByIdRangeAsync(
 			DeleteUserCommand command,
 			IEnumerable<FollowId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
 		public async Task AddFollowCacheRangeAsync(

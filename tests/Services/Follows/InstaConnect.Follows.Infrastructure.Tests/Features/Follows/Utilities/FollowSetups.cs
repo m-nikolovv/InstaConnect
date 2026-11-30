@@ -7,19 +7,19 @@ public static class FollowSetups
 {
 	extension(IServiceScope serviceScope)
 	{
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			Follow follow,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(follow.Id, follow.Id.FollowerId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(follow.Id, follow.Id.FollowerId, cancellationToken);
 		}
 
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			FollowId id,
 			CurrentUserQuery currentUserQuery,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
 		public async Task SetupDeleteFollowCacheAsync(

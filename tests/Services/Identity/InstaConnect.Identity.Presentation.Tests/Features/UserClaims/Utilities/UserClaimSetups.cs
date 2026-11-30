@@ -48,11 +48,11 @@ public static class UserClaimSetups
 				cancellationToken);
 		}
 
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
 			DeleteUserClaimApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdAsync(request.Id, request.Claim, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserClaimId(new UserId(request.Id), request.Claim), new UserId(request.Id), cancellationToken);
 		}
 
 		public async Task SetupAddAsync(

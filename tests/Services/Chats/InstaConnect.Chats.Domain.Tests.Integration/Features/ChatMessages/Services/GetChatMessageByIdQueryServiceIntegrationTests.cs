@@ -116,7 +116,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(_query, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(_query, ChatMessage);
@@ -132,7 +132,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(query, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);
@@ -148,7 +148,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(query, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);
@@ -164,7 +164,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(query, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);

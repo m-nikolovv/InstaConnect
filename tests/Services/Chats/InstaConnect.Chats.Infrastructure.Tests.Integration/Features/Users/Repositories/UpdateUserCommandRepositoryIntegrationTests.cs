@@ -42,7 +42,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(updatedUser, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(updatedUser, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -56,7 +56,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetChatCacheByIdRangeAsync(updatedUser, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -70,7 +70,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(updatedUser, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();

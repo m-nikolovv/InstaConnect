@@ -43,40 +43,30 @@ public static class ChatMessageImageSetups
 			ChatMessageImage chatMessageImage,
 			CancellationToken cancellationToken)
 		{
-			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
-
-			await messageImageRepository.AddAsync(chatMessageImage, cancellationToken);
+			await serviceScope.GetMessageImageCommandRepository().AddAsync(chatMessageImage, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
-
-			await messageImageRepository.AddRangeAsync(chatMessageImages, cancellationToken);
+			await serviceScope.GetMessageImageCommandRepository().AddRangeAsync(chatMessageImages, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			ChatMessageImage chatMessageImage,
 			CancellationToken cancellationToken)
 		{
-			var messageCacheHandler = serviceScope.GetMessageCacheHandler();
-			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
-
-			await messageImageRepository.DeleteAsync(chatMessageImage, cancellationToken);
-			await messageCacheHandler.DeleteResponseAsync(chatMessageImage.Id.Id, cancellationToken);
+			await serviceScope.GetMessageImageCommandRepository().DeleteAsync(chatMessageImage, cancellationToken);
+			await serviceScope.GetMessageCacheHandler().DeleteResponseAsync(chatMessageImage.Id.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<ChatMessageImage> chatMessageImages,
 			CancellationToken cancellationToken)
 		{
-			var messageCacheHandler = serviceScope.GetMessageCacheHandler();
-			var messageImageRepository = serviceScope.GetMessageImageCommandRepository();
-
-			await messageImageRepository.DeleteRangeAsync(chatMessageImages, cancellationToken);
-			await messageCacheHandler.DeleteResponseRangeAsync(chatMessageImages.Select(p => p.Id.Id), cancellationToken);
+			await serviceScope.GetMessageImageCommandRepository().DeleteRangeAsync(chatMessageImages, cancellationToken);
+			await serviceScope.GetMessageCacheHandler().DeleteResponseRangeAsync(chatMessageImages.Select(p => p.Id.Id), cancellationToken);
 		}
 
 		public async Task SetupAddChatMessageImageAsync(

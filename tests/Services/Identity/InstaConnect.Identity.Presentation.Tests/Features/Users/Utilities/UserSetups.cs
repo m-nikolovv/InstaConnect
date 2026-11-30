@@ -68,53 +68,53 @@ public static class UserSetups
 				cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UpdateCurrentUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteCurrentUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.CurrentId, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetUserByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.CurrentId), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetCurrentUserByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.CurrentId, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetUserDetailsByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.CurrentId), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetCurrentUserDetailsByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.CurrentId, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
 		}
 
 		public async Task SetupAddAsync(
@@ -249,28 +249,28 @@ public static class UserSetups
 			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, request.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			UpdateCurrentUserApiRequest request,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, new UserId(request.Id), cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			DeleteCurrentUserApiRequest request,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, request.CurrentId, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, new UserId(request.CurrentId), cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			DeleteUserApiRequest request,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, new UserId(request.Id), cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheRangeAsync(

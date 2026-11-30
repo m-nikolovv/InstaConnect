@@ -101,7 +101,7 @@ public class GetCurrentUserByIdControllerIntegrationTests : BaseUserPresentation
 	{
 		// Act
 		await Controller.GetCurrentByIdAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_request, User);
@@ -117,7 +117,7 @@ public class GetCurrentUserByIdControllerIntegrationTests : BaseUserPresentation
 
 		// Act
 		await Controller.GetCurrentByIdAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);

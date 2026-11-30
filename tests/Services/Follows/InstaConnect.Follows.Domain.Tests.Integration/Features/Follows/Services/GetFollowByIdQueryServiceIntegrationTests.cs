@@ -98,7 +98,7 @@ public class GetFollowByIdQueryServiceIntegrationTests : BaseFollowDomainQueryIn
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(_query, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_query, Follow);
@@ -114,7 +114,7 @@ public class GetFollowByIdQueryServiceIntegrationTests : BaseFollowDomainQueryIn
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(query, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(query, Follow);
@@ -130,7 +130,7 @@ public class GetFollowByIdQueryServiceIntegrationTests : BaseFollowDomainQueryIn
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(query, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(query, Follow);
@@ -148,7 +148,7 @@ public class GetFollowByIdQueryServiceIntegrationTests : BaseFollowDomainQueryIn
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(query, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(query, Follow);

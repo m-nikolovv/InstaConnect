@@ -41,7 +41,7 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 	{
 		// Act
 		await Repository.DeleteAsync(PostLike, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(PostLike, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLike, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldBeNull();
@@ -52,7 +52,7 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 	{
 		// Act
 		await Repository.DeleteAsync(PostLike, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(PostLike, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostLike, Post.Id, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -63,7 +63,7 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 	{
 		// Act
 		await Repository.DeleteAsync(PostLike, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(PostLike, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostLike, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -74,7 +74,7 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 	{
 		// Act
 		await Repository.DeleteAsync(PostLike, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(PostLike, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostLike, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -85,7 +85,7 @@ public class DeletePostLikeCommandRepositoryIntegrationTests : BasePostLikeInfra
 	{
 		// Act
 		await Repository.DeleteAsync(PostLike, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(PostLike, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostLike, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();

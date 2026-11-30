@@ -137,7 +137,7 @@ public class DeleteUserClaimControllerIntegrationTests : BaseUserClaimPresentati
 	{
 		// Act
 		await Controller.DeleteAsync(_request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetUserClaimCacheByIdAsync(_request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();
@@ -154,7 +154,7 @@ public class DeleteUserClaimControllerIntegrationTests : BaseUserClaimPresentati
 
 		// Act
 		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetUserClaimCacheByIdAsync(request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();

@@ -19,11 +19,11 @@ public static class EmailConfirmationTokenDomainSetups
 			return serviceScope.ServiceProvider.GetEmailConfirmationTokenCommandService();
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			VerifyEmailConfirmationTokenCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id.Id, command.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id.Id, command.Id.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(
@@ -60,12 +60,12 @@ public static class EmailConfirmationTokenDomainSetups
 			await serviceScope.AddUserCacheAsync(user, command.Id.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			VerifyEmailConfirmationTokenCommand command,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, command.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id.Id, cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheRangeAsync(

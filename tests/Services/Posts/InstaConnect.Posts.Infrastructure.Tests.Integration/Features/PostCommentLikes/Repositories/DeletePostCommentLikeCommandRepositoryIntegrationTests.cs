@@ -40,7 +40,7 @@ public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCo
 	{
 		// Act
 		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(PostCommentLike, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLike, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -51,7 +51,7 @@ public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCo
 	{
 		// Act
 		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(PostCommentLike, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentLike, PostComment.Id, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -62,7 +62,7 @@ public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCo
 	{
 		// Act
 		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(PostCommentLike, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentLike, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();

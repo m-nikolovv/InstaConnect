@@ -28,11 +28,11 @@ public static class ChatDomainSetups
 			return serviceScope.ServiceProvider.GetChatQueryService();
 		}
 
-		public async Task<ChatResponse?> GetChatCacheByIdAsync(
+		public async Task<ChatResponse?> GetCacheByIdAsync(
 			GetChatByIdQuery query,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(

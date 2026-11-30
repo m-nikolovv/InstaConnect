@@ -29,25 +29,25 @@ public static class UserSetups
 			return serviceScope.ServiceProvider.GetQueryService();
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UpdateUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetUserByIdQuery query,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(query.Id, query.Current.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.Current.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(
@@ -129,20 +129,20 @@ public static class UserSetups
 			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			UpdateUserCommand command,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			DeleteUserCommand command,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheRangeAsync(

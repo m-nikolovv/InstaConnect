@@ -218,7 +218,7 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 	{
 		// Act
 		await ApiClient.DeleteAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -235,7 +235,7 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 
 		// Act
 		await ApiClient.DeleteAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -252,7 +252,7 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 
 		// Act
 		await ApiClient.DeleteAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();

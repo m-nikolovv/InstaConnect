@@ -55,45 +55,35 @@ public static class EmailConfirmationTokenSetups
 			EmailConfirmationToken emailConfirmationToken,
 			CancellationToken cancellationToken)
 		{
-			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
-
-			await emailConfirmationTokenRepository.AddAsync(emailConfirmationToken, cancellationToken);
+			await serviceScope.GetEmailConfirmationTokenCommandRepository().AddAsync(emailConfirmationToken, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
-
-			await emailConfirmationTokenRepository.AddRangeAsync(emailConfirmationTokens, cancellationToken);
+			await serviceScope.GetEmailConfirmationTokenCommandRepository().AddRangeAsync(emailConfirmationTokens, cancellationToken);
 		}
 
 		public async Task UpdateAsync(
 			EmailConfirmationToken emailConfirmationToken,
 			CancellationToken cancellationToken)
 		{
-			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
-
-			await emailConfirmationTokenRepository.UpdateAsync(emailConfirmationToken, cancellationToken);
+			await serviceScope.GetEmailConfirmationTokenCommandRepository().UpdateAsync(emailConfirmationToken, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			EmailConfirmationToken emailConfirmationToken,
 			CancellationToken cancellationToken)
 		{
-			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
-
-			await emailConfirmationTokenRepository.DeleteAsync(emailConfirmationToken, cancellationToken);
+			await serviceScope.GetEmailConfirmationTokenCommandRepository().DeleteAsync(emailConfirmationToken, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			var emailConfirmationTokenRepository = serviceScope.GetEmailConfirmationTokenCommandRepository();
-
-			await emailConfirmationTokenRepository.DeleteRangeAsync(emailConfirmationTokens, cancellationToken);
+			await serviceScope.GetEmailConfirmationTokenCommandRepository().DeleteRangeAsync(emailConfirmationTokens, cancellationToken);
 		}
 
 		public async Task SetupAddEmailConfirmationTokenAsync(

@@ -44,7 +44,7 @@ public class UpdateChatMessageCommandRepositoryIntegrationTests : BaseChatMessag
 
 		// Act
 		await Repository.UpdateAsync(updatedChatMessage, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(updatedChatMessage, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(updatedChatMessage, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();

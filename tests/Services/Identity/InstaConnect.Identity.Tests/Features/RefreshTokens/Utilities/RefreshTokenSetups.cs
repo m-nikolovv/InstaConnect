@@ -55,36 +55,28 @@ public static class RefreshTokenSetups
 			RefreshToken refreshToken,
 			CancellationToken cancellationToken)
 		{
-			var refreshTokenRepository = serviceScope.GetRefreshTokenCommandRepository();
-
-			await refreshTokenRepository.AddAsync(refreshToken, cancellationToken);
+			await serviceScope.GetRefreshTokenCommandRepository().AddAsync(refreshToken, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<RefreshToken> refreshTokens,
 			CancellationToken cancellationToken)
 		{
-			var refreshTokenRepository = serviceScope.GetRefreshTokenCommandRepository();
-
-			await refreshTokenRepository.AddRangeAsync(refreshTokens, cancellationToken);
+			await serviceScope.GetRefreshTokenCommandRepository().AddRangeAsync(refreshTokens, cancellationToken);
 		}
 
 		public async Task UpdateAsync(
 			RefreshToken refreshToken,
 			CancellationToken cancellationToken)
 		{
-			var refreshTokenRepository = serviceScope.GetRefreshTokenCommandRepository();
-
-			await refreshTokenRepository.UpdateAsync(refreshToken, cancellationToken);
+			await serviceScope.GetRefreshTokenCommandRepository().UpdateAsync(refreshToken, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			RefreshToken refreshToken,
 			CancellationToken cancellationToken)
 		{
-			var refreshTokenRepository = serviceScope.GetRefreshTokenCommandRepository();
-
-			await refreshTokenRepository.DeleteAsync(refreshToken, cancellationToken);
+			await serviceScope.GetRefreshTokenCommandRepository().DeleteAsync(refreshToken, cancellationToken);
 		}
 
 		public async Task SetupAddRefreshTokenAsync(

@@ -293,7 +293,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 	{
 		// Act
 		await CommentApiClient.GetByIdAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(_request, PostComment);
@@ -309,7 +309,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 
 		// Act
 		await CommentApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -325,7 +325,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 
 		// Act
 		await CommentApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -342,7 +342,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 
 		// Act
 		await CommentApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);

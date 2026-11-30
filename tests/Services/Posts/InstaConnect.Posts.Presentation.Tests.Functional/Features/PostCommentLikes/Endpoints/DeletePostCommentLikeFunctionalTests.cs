@@ -338,7 +338,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 	{
 		// Act
 		await CommentLikeApiClient.DeleteAsync(_request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(_request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -355,7 +355,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -372,7 +372,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -389,7 +389,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -400,7 +400,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 	{
 		// Act
 		await CommentLikeApiClient.DeleteAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, PostComment.Id, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -417,7 +417,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -434,7 +434,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -451,7 +451,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -462,7 +462,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 	{
 		// Act
 		await CommentLikeApiClient.DeleteAsync(_request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(_request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -479,7 +479,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -496,7 +496,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -513,7 +513,7 @@ public class DeletePostCommentLikeFunctionalTests : BasePostCommentLikePresentat
 
 		// Act
 		await CommentLikeApiClient.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();

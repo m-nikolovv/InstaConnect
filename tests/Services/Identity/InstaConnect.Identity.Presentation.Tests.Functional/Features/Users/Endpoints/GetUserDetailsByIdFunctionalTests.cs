@@ -215,7 +215,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	{
 		// Act
 		await ApiClient.GetDetailsByIdAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_request, User);
@@ -231,7 +231,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 		// Act
 		await ApiClient.GetDetailsByIdAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);
@@ -248,7 +248,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 		// Act
 		await ApiClient.GetDetailsByIdAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);

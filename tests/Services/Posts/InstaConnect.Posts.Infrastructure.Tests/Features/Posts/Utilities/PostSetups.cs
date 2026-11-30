@@ -12,19 +12,19 @@ public static class PostSetups
 {
 	extension(IServiceScope serviceScope)
 	{
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
+		public async Task<PostResponse?> GetCacheByIdAsync(
 			PostId id,
 			CurrentUserQuery currentUserQuery,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
+		public async Task<PostResponse?> GetCacheByIdAsync(
 			Post post,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCacheByIdAsync(post, post.UserId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(post.Id, post.UserId, cancellationToken);
 		}
 
 		public async Task SetupUpdatePostCacheAsync(
@@ -47,28 +47,28 @@ public static class PostSetups
 			await serviceScope.SetupDeletePostCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
 		}
 
-		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(
+		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(
 			Post post,
 			IEnumerable<PostLikeId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostLikeCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
 		}
 
-		public async Task<ICollection<PostCommentResponse>> GetPostCommentCacheByIdRangeAsync(
+		public async Task<ICollection<PostCommentResponse>> GetCacheByIdRangeAsync(
 			Post post,
 			IEnumerable<PostCommentId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCommentCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
 		}
 
-		public async Task<ICollection<PostCommentLikeResponse>> GetPostCommentLikeCacheByIdRangeAsync(
+		public async Task<ICollection<PostCommentLikeResponse>> GetCacheByIdRangeAsync(
 			Post post,
 			IEnumerable<PostCommentLikeId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCommentLikeCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
 		}
 	}
 

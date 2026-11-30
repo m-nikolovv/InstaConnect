@@ -29,11 +29,11 @@ public static class UserClaimDomainSetups
 			return serviceScope.ServiceProvider.GetClaimQueryService();
 		}
 
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
 			DeleteUserClaimCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdAsync(command.Id, command.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(

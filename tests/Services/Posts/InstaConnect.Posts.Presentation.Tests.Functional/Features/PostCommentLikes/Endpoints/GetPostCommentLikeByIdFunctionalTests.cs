@@ -380,7 +380,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 	{
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(_request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(_request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(_request, PostCommentLike);
@@ -396,7 +396,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -412,7 +412,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -428,7 +428,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -445,7 +445,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetPostCommentLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);

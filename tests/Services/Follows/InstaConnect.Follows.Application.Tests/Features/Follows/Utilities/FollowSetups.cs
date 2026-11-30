@@ -28,18 +28,18 @@ public static class FollowSetups
 				cancellationToken);
 		}
 
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			DeleteFollowCommandRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(request.FollowerId, request.FollowingId, request.FollowerId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new FollowId(new UserId(request.FollowerId), new UserId(request.FollowingId)), new UserId(request.FollowerId), cancellationToken);
 		}
 
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			GetFollowByIdQueryRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(request.FollowerId, request.FollowingId, request.CurrentUserId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new FollowId(new UserId(request.FollowerId), new UserId(request.FollowingId)), new UserId(request.CurrentUserId), cancellationToken);
 		}
 
 		public async Task SetupAddAsync(

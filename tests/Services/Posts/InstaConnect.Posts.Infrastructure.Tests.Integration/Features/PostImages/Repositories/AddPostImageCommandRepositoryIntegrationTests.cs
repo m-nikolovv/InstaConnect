@@ -38,7 +38,7 @@ public class AddPostImageCommandRepositoryIntegrationTests : BasePostImageInfras
 	{
 		// Act
 		await Repository.AddAsync(PostImage, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(Post, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(Post, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -49,7 +49,7 @@ public class AddPostImageCommandRepositoryIntegrationTests : BasePostImageInfras
 	{
 		// Act
 		await Repository.AddAsync(PostImage, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(Post, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(Post, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -60,7 +60,7 @@ public class AddPostImageCommandRepositoryIntegrationTests : BasePostImageInfras
 	{
 		// Act
 		await Repository.AddAsync(PostImage, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(Post, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(Post, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -71,7 +71,7 @@ public class AddPostImageCommandRepositoryIntegrationTests : BasePostImageInfras
 	{
 		// Act
 		await Repository.AddAsync(PostImage, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(Post, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(Post, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();

@@ -87,7 +87,7 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(_command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -104,7 +104,7 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -121,7 +121,7 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();

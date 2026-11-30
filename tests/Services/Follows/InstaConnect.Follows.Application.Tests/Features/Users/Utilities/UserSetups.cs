@@ -36,18 +36,18 @@ public static class UserSetups
 				cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UpdateUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(request.Id, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 
 		public async Task SetupDeleteAsync(
@@ -103,20 +103,20 @@ public static class UserSetups
 			await serviceScope.SetupUpdateUserCacheAsync(user, follows, request.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+		public async Task<ICollection<FollowResponse>> GetCacheByIdRangeAsync(
 			UpdateUserCommandRequest request,
 			IEnumerable<FollowId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, new UserId(request.Id), cancellationToken);
 		}
 
-		public async Task<ICollection<FollowResponse>> GetFollowCacheByIdRangeAsync(
+		public async Task<ICollection<FollowResponse>> GetCacheByIdRangeAsync(
 			DeleteUserCommandRequest request,
 			IEnumerable<FollowId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdRangeAsync(ids, request.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, new UserId(request.Id), cancellationToken);
 		}
 
 		public async Task AddFollowCacheRangeAsync(

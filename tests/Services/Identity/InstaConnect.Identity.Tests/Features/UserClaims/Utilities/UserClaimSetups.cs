@@ -76,50 +76,30 @@ public static class UserClaimSetups
 			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			var claimRepository = serviceScope.GetClaimCommandRepository();
-
-			await claimRepository.AddAsync(userClaim, cancellationToken);
+			await serviceScope.GetClaimCommandRepository().AddAsync(userClaim, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
-			var claimRepository = serviceScope.GetClaimCommandRepository();
-
-			await claimRepository.AddRangeAsync(userClaims, cancellationToken);
+			await serviceScope.GetClaimCommandRepository().AddRangeAsync(userClaims, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
-			var claimRepository = serviceScope.GetClaimCommandRepository();
-
-			await claimRepository.DeleteAsync(userClaim, cancellationToken);
-			await cacheHandler.DeleteAsync(userClaim.Id, cancellationToken);
+			await serviceScope.GetClaimCommandRepository().DeleteAsync(userClaim, cancellationToken);
+			await serviceScope.GetClaimCacheHandler().DeleteAsync(userClaim.Id, cancellationToken);
 		}
 
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
-			string id,
-			ApplicationClaims claim,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(new(new(id), claim), new(currentUserId), cancellationToken);
-		}
-
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
 			UserClaimId id,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(id, currentUserId, cancellationToken);
+			return await serviceScope.GetClaimCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupAddUserClaimAsync(
@@ -177,9 +157,7 @@ public static class UserClaimSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
-
-			await cacheHandler.AddAsync(userClaim.ToFullResponse(), new(currentUserId), cancellationToken);
+			await serviceScope.GetClaimCacheHandler().AddAsync(userClaim.ToFullResponse(), new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheAsync(
@@ -195,10 +173,9 @@ public static class UserClaimSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
 			var responses = userClaims.ToFullResponse();
 
-			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+			await serviceScope.GetClaimCacheHandler().AddRangeAsync(responses, new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheRangeAsync(
@@ -209,22 +186,12 @@ public static class UserClaimSetups
 			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
-			IEnumerable<UserClaimId> ids,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetClaimCacheHandler();
-
-			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
-		}
-
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			IEnumerable<UserClaimId> ids,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
+			return await serviceScope.GetClaimCacheHandler().GetByIdRangeAsync(ids, currentUserId, cancellationToken);
 		}
 	}
 }

@@ -223,7 +223,7 @@ public class GetChatByIdFunctionalTests : BaseChatPresentationQueryFunctionalTes
 	{
 		// Act
 		await ApiClient.GetByIdAsync(_request, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(_request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(_request, Chat);
@@ -239,7 +239,7 @@ public class GetChatByIdFunctionalTests : BaseChatPresentationQueryFunctionalTes
 
 		// Act
 		await ApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);
@@ -255,7 +255,7 @@ public class GetChatByIdFunctionalTests : BaseChatPresentationQueryFunctionalTes
 
 		// Act
 		await ApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);

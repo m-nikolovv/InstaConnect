@@ -88,60 +88,38 @@ public static class UserSetups
 			User user,
 			CancellationToken cancellationToken)
 		{
-			var repository = serviceScope.GetCommandRepository();
-
-			await repository.AddAsync(user, cancellationToken);
+			await serviceScope.GetCommandRepository().AddAsync(user, cancellationToken);
 		}
 
 		public async Task UpdateAsync(
 			User user,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetCacheHandler();
-			var repository = serviceScope.GetCommandRepository();
-
-			await repository.UpdateAsync(user, cancellationToken);
-			await cacheHandler.DeleteAsync(user.Id, cancellationToken);
+			await serviceScope.GetCommandRepository().UpdateAsync(user, cancellationToken);
+			await serviceScope.GetCacheHandler().DeleteAsync(user.Id, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
-			var repository = serviceScope.GetCommandRepository();
-
-			await repository.AddRangeAsync(users, cancellationToken);
+			await serviceScope.GetCommandRepository().AddRangeAsync(users, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			User user,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetCacheHandler();
-			var repository = serviceScope.GetCommandRepository();
-
-			await repository.DeleteAsync(user, cancellationToken);
-			await cacheHandler.DeleteAsync(user.Id, cancellationToken);
+			await serviceScope.GetCommandRepository().DeleteAsync(user, cancellationToken);
+			await serviceScope.GetCacheHandler().DeleteAsync(user.Id, cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
-			string id,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(new(id), new(currentUserId), cancellationToken);
-		}
-
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UserId id,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(id, currentUserId, cancellationToken);
+			return await serviceScope.GetCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupAddUserAsync(
@@ -232,9 +210,7 @@ public static class UserSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetCacheHandler();
-
-			await cacheHandler.AddAsync(user.ToFullResponse(), new(currentUserId), cancellationToken);
+			await serviceScope.GetCacheHandler().AddAsync(user.ToFullResponse(), new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddUserCacheAsync(

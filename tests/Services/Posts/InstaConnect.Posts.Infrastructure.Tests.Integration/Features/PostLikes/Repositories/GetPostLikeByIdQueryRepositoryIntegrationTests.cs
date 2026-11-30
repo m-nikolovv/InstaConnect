@@ -103,7 +103,7 @@ public class GetPostLikeByIdQueryRepositoryIntegrationTests : BasePostLikeInfras
 	{
 		// Act
 		await Repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(PostLikeId, _currentUserQuery, PostLike);
@@ -119,7 +119,7 @@ public class GetPostLikeByIdQueryRepositoryIntegrationTests : BasePostLikeInfras
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(id, _currentUserQuery, PostLike);
@@ -135,7 +135,7 @@ public class GetPostLikeByIdQueryRepositoryIntegrationTests : BasePostLikeInfras
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(id, _currentUserQuery, PostLike);
@@ -153,7 +153,7 @@ public class GetPostLikeByIdQueryRepositoryIntegrationTests : BasePostLikeInfras
 
 		// Act
 		await Repository.GetByIdAsync(PostLikeId, currentUserQuery, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(PostLikeId, currentUserQuery, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(PostLikeId, currentUserQuery, PostLike);

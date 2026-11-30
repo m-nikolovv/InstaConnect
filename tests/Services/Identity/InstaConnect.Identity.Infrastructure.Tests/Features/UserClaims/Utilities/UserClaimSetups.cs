@@ -7,19 +7,19 @@ public static class UserClaimSetups
 {
 	extension(IServiceScope serviceScope)
 	{
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
 			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdAsync(userClaim.Id, userClaim.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(userClaim.Id, userClaim.Id.Id, cancellationToken);
 		}
 
-		public async Task<UserClaimResponse?> GetUserClaimCacheByIdAsync(
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
 			UserClaimId id,
 			CurrentUserQuery currentUserQuery,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
 		public async Task SetupDeleteUserClaimCacheAsync(

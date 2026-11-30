@@ -43,40 +43,30 @@ public static class PostCommentImageSetups
 			PostCommentImage postCommentImage,
 			CancellationToken cancellationToken)
 		{
-			var postCommentImageRepository = serviceScope.GetPostCommentImageCommandRepository();
-
-			await postCommentImageRepository.AddAsync(postCommentImage, cancellationToken);
+			await serviceScope.GetPostCommentImageCommandRepository().AddAsync(postCommentImage, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<PostCommentImage> postCommentImages,
 			CancellationToken cancellationToken)
 		{
-			var postCommentImageRepository = serviceScope.GetPostCommentImageCommandRepository();
-
-			await postCommentImageRepository.AddRangeAsync(postCommentImages, cancellationToken);
+			await serviceScope.GetPostCommentImageCommandRepository().AddRangeAsync(postCommentImages, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			PostCommentImage postCommentImage,
 			CancellationToken cancellationToken)
 		{
-			var commentCacheHandler = serviceScope.GetPostCommentCacheHandler();
-			var postCommentImageRepository = serviceScope.GetPostCommentImageCommandRepository();
-
-			await postCommentImageRepository.DeleteAsync(postCommentImage, cancellationToken);
-			await commentCacheHandler.DeleteResponseAsync(postCommentImage.Id.Id, cancellationToken);
+			await serviceScope.GetPostCommentImageCommandRepository().DeleteAsync(postCommentImage, cancellationToken);
+			await serviceScope.GetPostCommentCacheHandler().DeleteResponseAsync(postCommentImage.Id.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<PostCommentImage> postCommentImages,
 			CancellationToken cancellationToken)
 		{
-			var commentCacheHandler = serviceScope.GetPostCommentCacheHandler();
-			var postCommentImageRepository = serviceScope.GetPostCommentImageCommandRepository();
-
-			await postCommentImageRepository.DeleteRangeAsync(postCommentImages, cancellationToken);
-			await commentCacheHandler.DeleteResponseRangeAsync(postCommentImages.Select(p => p.Id.Id), cancellationToken);
+			await serviceScope.GetPostCommentImageCommandRepository().DeleteRangeAsync(postCommentImages, cancellationToken);
+			await serviceScope.GetPostCommentCacheHandler().DeleteResponseRangeAsync(postCommentImages.Select(p => p.Id.Id), cancellationToken);
 		}
 
 		public async Task SetupAddPostCommentImageAsync(

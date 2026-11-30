@@ -43,40 +43,30 @@ public static class PostImageSetups
 			PostImage postImage,
 			CancellationToken cancellationToken)
 		{
-			var postImageRepository = serviceScope.GetPostImageCommandRepository();
-
-			await postImageRepository.AddAsync(postImage, cancellationToken);
+			await serviceScope.GetPostImageCommandRepository().AddAsync(postImage, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			IEnumerable<PostImage> postImages,
 			CancellationToken cancellationToken)
 		{
-			var postImageRepository = serviceScope.GetPostImageCommandRepository();
-
-			await postImageRepository.AddRangeAsync(postImages, cancellationToken);
+			await serviceScope.GetPostImageCommandRepository().AddRangeAsync(postImages, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			PostImage postImage,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-			var postImageRepository = serviceScope.GetPostImageCommandRepository();
-
-			await postImageRepository.DeleteAsync(postImage, cancellationToken);
-			await cacheHandler.DeleteResponseAsync(postImage.Id.Id, cancellationToken);
+			await serviceScope.GetPostImageCommandRepository().DeleteAsync(postImage, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteResponseAsync(postImage.Id.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
 			IEnumerable<PostImage> postImages,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-			var postImageRepository = serviceScope.GetPostImageCommandRepository();
-
-			await postImageRepository.DeleteRangeAsync(postImages, cancellationToken);
-			await cacheHandler.DeleteResponseRangeAsync(postImages.Select(p => p.Id.Id), cancellationToken);
+			await serviceScope.GetPostImageCommandRepository().DeleteRangeAsync(postImages, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteResponseRangeAsync(postImages.Select(p => p.Id.Id), cancellationToken);
 		}
 
 		public async Task SetupAddPostImageAsync(

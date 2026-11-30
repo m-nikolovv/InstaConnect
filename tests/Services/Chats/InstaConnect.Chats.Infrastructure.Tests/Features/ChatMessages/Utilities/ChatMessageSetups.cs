@@ -1,6 +1,7 @@
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.ValueObjects;
 using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
+using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace InstaConnect.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities;
@@ -9,26 +10,27 @@ public static class ChatMessageSetups
 {
 	extension(IServiceScope serviceScope)
 	{
-		public async Task<ChatMessageResponse?> GetChatMessageCacheByIdAsync(
+		public async Task<ChatMessageResponse?> GetCacheByIdAsync(
 			ChatMessage chatMessage,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatMessageCacheByIdAsync(chatMessage.Id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(chatMessage.Id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
-		public async Task<ChatMessageResponse?> GetChatMessageCacheByIdAsync(
+		public async Task<ChatMessageResponse?> GetCacheByIdAsync(
 			ChatMessageId id,
 			CurrentUserQuery currentUserQuery,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatMessageCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
 		}
 
-		public async Task<ChatResponse?> GetChatCacheByIdAsync(
+		public async Task<ChatResponse?> GetCacheByIdAsync(
 			ChatMessage chatMessage,
+			ChatId id,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatCacheByIdAsync(chatMessage.Id.Id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
 		public async Task SetupAddChatMessageCacheAsync(
@@ -39,12 +41,12 @@ public static class ChatMessageSetups
 			await serviceScope.SetupAddChatMessageCacheAsync(chat, chatMessages, chat.Id.ParticipantOneId, cancellationToken);
 		}
 
-		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
+		public async Task<ICollection<ChatMessageResponse>> GetCacheByIdRangeAsync(
 			ChatMessage chatMessage,
 			IEnumerable<ChatMessageId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
 		public async Task SetupUpdateChatMessageCacheAsync(

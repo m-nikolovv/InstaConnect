@@ -42,7 +42,7 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 
 		// Act
 		await Repository.UpdateAsync(updatedPostComment, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(updatedPostComment, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(updatedPostComment, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -56,7 +56,7 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 
 		// Act
 		await Repository.UpdateAsync(updatedPostComment, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(updatedPostComment, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(updatedPostComment, PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();

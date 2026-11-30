@@ -29,18 +29,18 @@ public static class FollowDomainSetups
 			return serviceScope.ServiceProvider.GetFollowQueryService();
 		}
 
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			DeleteFollowCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(command.Id, command.Id.FollowerId, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id.FollowerId, cancellationToken);
 		}
 
-		public async Task<FollowResponse?> GetFollowCacheByIdAsync(
+		public async Task<FollowResponse?> GetCacheByIdAsync(
 			GetFollowByIdQuery query,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetFollowCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(

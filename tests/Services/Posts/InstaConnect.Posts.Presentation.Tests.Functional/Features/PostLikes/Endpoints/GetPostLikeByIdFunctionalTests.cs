@@ -289,7 +289,7 @@ public class GetPostLikeByIdFunctionalTests : BasePostLikePresentationQueryFunct
 	{
 		// Act
 		await LikeApiClient.GetByIdAsync(_request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(_request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(_request, PostLike);
@@ -305,7 +305,7 @@ public class GetPostLikeByIdFunctionalTests : BasePostLikePresentationQueryFunct
 
 		// Act
 		await LikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);
@@ -321,7 +321,7 @@ public class GetPostLikeByIdFunctionalTests : BasePostLikePresentationQueryFunct
 
 		// Act
 		await LikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);
@@ -338,7 +338,7 @@ public class GetPostLikeByIdFunctionalTests : BasePostLikePresentationQueryFunct
 
 		// Act
 		await LikeApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetPostLikeCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);

@@ -78,60 +78,22 @@ public static class PostSetups
 			Post post,
 			CancellationToken cancellationToken)
 		{
-			var postRepository = serviceScope.GetPostCommandRepository();
-
-			await postRepository.AddAsync(post, cancellationToken);
+			await serviceScope.GetPostCommandRepository().AddAsync(post, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			ICollection<Post> posts,
 			CancellationToken cancellationToken)
 		{
-			var postRepository = serviceScope.GetPostCommandRepository();
-
-			await postRepository.AddRangeAsync(posts, cancellationToken);
+			await serviceScope.GetPostCommandRepository().AddRangeAsync(posts, cancellationToken);
 		}
 
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
-			string id,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(new(id), new(currentUserId), cancellationToken);
-		}
-
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
-			PostId id,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetPostCacheByIdAsync(id.Id, currentUserId, cancellationToken);
-		}
-
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
+		public async Task<PostResponse?> GetCacheByIdAsync(
 			PostId id,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCacheByIdAsync(id, currentUserId.Id, cancellationToken);
-		}
-
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
-			Post post,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetPostCacheByIdAsync(post.Id, currentUserId, cancellationToken);
-		}
-
-		public async Task<PostResponse?> GetPostCacheByIdAsync(
-			Post post,
-			UserId currentUserId,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetPostCacheByIdAsync(post, currentUserId.Id, cancellationToken);
+			return await serviceScope.GetPostCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
 		public async Task AddPostCacheAsync(
@@ -139,9 +101,7 @@ public static class PostSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-
-			await cacheHandler.AddAsync(post.ToFullResponse(currentUserId), new(currentUserId), cancellationToken);
+			await serviceScope.GetPostCacheHandler().AddAsync(post.ToFullResponse(currentUserId), new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddPostCacheAsync(
@@ -157,10 +117,9 @@ public static class PostSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
 			var responses = posts.ToFullResponse(currentUserId);
 
-			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+			await serviceScope.GetPostCacheHandler().AddRangeAsync(responses, new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddPostCacheRangeAsync(
@@ -175,18 +134,14 @@ public static class PostSetups
 			Post post,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-
-			await cacheHandler.DeleteAsync(post.Id, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteAsync(post.Id, cancellationToken);
 		}
 
 		public async Task DeletePostCacheRangeAsync(
 			IEnumerable<Post> posts,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-
-			await cacheHandler.DeleteRangeAsync(posts.Select(p => p.Id), cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteRangeAsync(posts.Select(p => p.Id), cancellationToken);
 		}
 
 		public async Task SetupAddPostAsync(
@@ -337,9 +292,7 @@ public static class PostSetups
 			Post post,
 			CancellationToken cancellationToken)
 		{
-			var postRepository = serviceScope.GetPostCommandRepository();
-
-			await postRepository.DeleteAsync(post, cancellationToken);
+			await serviceScope.GetPostCommandRepository().DeleteAsync(post, cancellationToken);
 			await serviceScope.DeletePostCacheAsync(post, cancellationToken);
 		}
 
@@ -347,28 +300,16 @@ public static class PostSetups
 			IEnumerable<Post> posts,
 			CancellationToken cancellationToken)
 		{
-			var postRepository = serviceScope.GetPostCommandRepository();
-
-			await postRepository.DeleteRangeAsync(posts, cancellationToken);
+			await serviceScope.GetPostCommandRepository().DeleteRangeAsync(posts, cancellationToken);
 			await serviceScope.DeletePostCacheRangeAsync(posts, cancellationToken);
 		}
 
-		public async Task<ICollection<PostResponse>> GetPostCacheByIdRangeAsync(
-			IEnumerable<PostId> ids,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-
-			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
-		}
-
-		public async Task<ICollection<PostResponse>> GetPostCacheByIdRangeAsync(
+		public async Task<ICollection<PostResponse>> GetCacheByIdRangeAsync(
 			IEnumerable<PostId> ids,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
+			return await serviceScope.GetPostCacheHandler().GetByIdRangeAsync(ids, currentUserId, cancellationToken);
 		}
 	}
 }

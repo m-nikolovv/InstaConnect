@@ -37,7 +37,7 @@ public class DeleteChatCommandRepositoryIntegrationTests : BaseChatInfrastructur
 	{
 		// Act
 		await Repository.DeleteAsync(Chat, CancellationToken);
-		var cachedChat = await ServiceScope.GetChatCacheByIdAsync(Chat, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(Chat, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldBeNull();
@@ -48,7 +48,7 @@ public class DeleteChatCommandRepositoryIntegrationTests : BaseChatInfrastructur
 	{
 		// Act
 		await Repository.DeleteAsync(Chat, CancellationToken);
-		var cachedChatChatMessages = await ServiceScope.GetChatMessageCacheByIdRangeAsync(Chat, ChatChatMessageIds, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetCacheByIdRangeAsync(Chat, ChatChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedChatChatMessages.ShouldBeEmpty();

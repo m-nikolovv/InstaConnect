@@ -38,7 +38,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUser = await ServiceScope.GetUserCacheByIdAsync(updatedUser, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(updatedUser, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -52,7 +52,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetUserClaimCacheByIdRangeAsync(updatedUser, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserUserClaimIds, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();

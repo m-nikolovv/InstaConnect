@@ -31,7 +31,7 @@ public class DeleteUserClaimCommandRepositoryIntegrationTests : BaseUserClaimInf
 	{
 		// Act
 		await Repository.DeleteAsync(UserClaim, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetUserClaimCacheByIdAsync(UserClaim, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaim, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();

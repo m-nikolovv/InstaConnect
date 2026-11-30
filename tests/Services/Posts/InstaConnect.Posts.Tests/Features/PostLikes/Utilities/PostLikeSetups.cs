@@ -80,31 +80,23 @@ public static class PostLikeSetups
 			PostLike postLike,
 			CancellationToken cancellationToken)
 		{
-			var postLikeRepository = serviceScope.GetPostLikeCommandRepository();
-
-			await postLikeRepository.AddAsync(postLike, cancellationToken);
+			await serviceScope.GetPostLikeCommandRepository().AddAsync(postLike, cancellationToken);
 		}
 
 		public async Task AddRangeAsync(
 			ICollection<PostLike> postLikes,
 			CancellationToken cancellationToken)
 		{
-			var postLikeRepository = serviceScope.GetPostLikeCommandRepository();
-
-			await postLikeRepository.AddRangeAsync(postLikes, cancellationToken);
+			await serviceScope.GetPostLikeCommandRepository().AddRangeAsync(postLikes, cancellationToken);
 		}
 
 		public async Task DeleteAsync(
 			PostLike postLike,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostCacheHandler();
-			var likeCacheHandler = serviceScope.GetPostLikeCacheHandler();
-			var postLikeRepository = serviceScope.GetPostLikeCommandRepository();
-
-			await postLikeRepository.DeleteAsync(postLike, cancellationToken);
-			await cacheHandler.DeleteResponseAsync(postLike.Id.Id, cancellationToken);
-			await likeCacheHandler.DeleteAsync(postLike.Id, cancellationToken);
+			await serviceScope.GetPostLikeCommandRepository().DeleteAsync(postLike, cancellationToken);
+			await serviceScope.GetPostCacheHandler().DeleteResponseAsync(postLike.Id.Id, cancellationToken);
+			await serviceScope.GetPostLikeCacheHandler().DeleteAsync(postLike.Id, cancellationToken);
 		}
 
 		public async Task DeleteRangeAsync(
@@ -117,25 +109,12 @@ public static class PostLikeSetups
 			}
 		}
 
-		public async Task<PostLikeResponse?> GetPostLikeCacheByIdAsync(
-			string id,
-			string userId,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetPostLikeCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(new(new(id), new(userId)), new(currentUserId), cancellationToken);
-		}
-
-		public async Task<PostLikeResponse?> GetPostLikeCacheByIdAsync(
+		public async Task<PostLikeResponse?> GetCacheByIdAsync(
 			PostLikeId id,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostLikeCacheHandler();
-
-			return await cacheHandler.GetByIdAsync(id, currentUserId, cancellationToken);
+			return await serviceScope.GetPostLikeCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupAddPostLikeAsync(
@@ -261,9 +240,7 @@ public static class PostLikeSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostLikeCacheHandler();
-
-			await cacheHandler.AddAsync(postLike.ToFullResponse(currentUserId), new(currentUserId), cancellationToken);
+			await serviceScope.GetPostLikeCacheHandler().AddAsync(postLike.ToFullResponse(currentUserId), new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddPostLikeCacheAsync(
@@ -274,22 +251,12 @@ public static class PostLikeSetups
 			await serviceScope.AddPostLikeCacheAsync(postLike, currentUserId.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(
-			IEnumerable<PostLikeId> ids,
-			string currentUserId,
-			CancellationToken cancellationToken)
-		{
-			var cacheHandler = serviceScope.GetPostLikeCacheHandler();
-
-			return await cacheHandler.GetByIdRangeAsync(ids, new(currentUserId), cancellationToken);
-		}
-
-		public async Task<ICollection<PostLikeResponse>> GetPostLikeCacheByIdRangeAsync(
+		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(
 			IEnumerable<PostLikeId> ids,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetPostLikeCacheByIdRangeAsync(ids, currentUserId.Id, cancellationToken);
+			return await serviceScope.GetPostLikeCacheHandler().GetByIdRangeAsync(ids, currentUserId, cancellationToken);
 		}
 
 		public async Task AddPostLikeCacheRangeAsync(
@@ -297,10 +264,9 @@ public static class PostLikeSetups
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
-			var cacheHandler = serviceScope.GetPostLikeCacheHandler();
 			var responses = postLikes.ToFullResponse(currentUserId);
 
-			await cacheHandler.AddRangeAsync(responses, new(currentUserId), cancellationToken);
+			await serviceScope.GetPostLikeCacheHandler().AddRangeAsync(responses, new(currentUserId), cancellationToken);
 		}
 
 		public async Task AddPostLikeCacheRangeAsync(

@@ -20,18 +20,18 @@ public static class UserSetups
 			return serviceScope.ServiceProvider.GetUserCommandService();
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			UpdateUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			DeleteUserCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id, command.Id, cancellationToken);
 		}
 
 		public async Task SetupDeleteAsync(
@@ -89,20 +89,36 @@ public static class UserSetups
 			await serviceScope.SetupUpdateUserCacheAsync(user, chats, chatMessages, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<ChatResponse>> GetChatCacheByIdRangeAsync(
+		public async Task<ICollection<ChatResponse>> GetCacheByIdRangeAsync(
 			UpdateUserCommand command,
 			IEnumerable<ChatId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<ChatResponse>> GetChatCacheByIdRangeAsync(
+		public async Task<ICollection<ChatResponse>> GetCacheByIdRangeAsync(
 			DeleteUserCommand command,
 			IEnumerable<ChatId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetChatCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetCacheByIdRangeAsync(
+			UpdateUserCommand command,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetCacheByIdRangeAsync(
+			DeleteUserCommand command,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
 		public async Task AddChatCacheRangeAsync(
@@ -119,22 +135,6 @@ public static class UserSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddChatCacheRangeAsync(chats, command.Id, cancellationToken);
-		}
-
-		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
-			UpdateUserCommand command,
-			IEnumerable<ChatMessageId> ids,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, command.Id, cancellationToken);
-		}
-
-		public async Task<ICollection<ChatMessageResponse>> GetChatMessageCacheByIdRangeAsync(
-			DeleteUserCommand command,
-			IEnumerable<ChatMessageId> ids,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetChatMessageCacheByIdRangeAsync(ids, command.Id, cancellationToken);
 		}
 
 		public async Task AddChatMessageCacheRangeAsync(

@@ -87,7 +87,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(_query, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(_query, Post);
@@ -103,7 +103,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(query, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(query, Post);
@@ -121,7 +121,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(query, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(query, Post);

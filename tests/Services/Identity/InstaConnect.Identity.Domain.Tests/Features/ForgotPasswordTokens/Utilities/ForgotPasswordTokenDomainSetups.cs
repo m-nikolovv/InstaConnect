@@ -19,11 +19,11 @@ public static class ForgotPasswordTokenDomainSetups
 			return serviceScope.ServiceProvider.GetForgotPasswordTokenCommandService();
 		}
 
-		public async Task<UserResponse?> GetUserCacheByIdAsync(
+		public async Task<UserResponse?> GetCacheByIdAsync(
 			VerifyForgotPasswordTokenCommand command,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserCacheByIdAsync(command.Id.Id, command.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(command.Id.Id, command.Id.Id, cancellationToken);
 		}
 
 		public async Task SetupAddAsync(
@@ -60,12 +60,12 @@ public static class ForgotPasswordTokenDomainSetups
 			await serviceScope.AddUserCacheAsync(user, command.Id.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetUserClaimCacheByIdRangeAsync(
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
 			VerifyForgotPasswordTokenCommand command,
 			IEnumerable<UserClaimId> ids,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetUserClaimCacheByIdRangeAsync(ids, command.Id.Id, cancellationToken);
+			return await serviceScope.GetCacheByIdRangeAsync(ids, command.Id.Id, cancellationToken);
 		}
 
 		public async Task AddUserClaimCacheRangeAsync(

@@ -35,7 +35,7 @@ public class DeleteFollowCommandRepositoryIntegrationTests : BaseFollowInfrastru
 	{
 		// Act
 		await Repository.DeleteAsync(Follow, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(Follow, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(Follow, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();

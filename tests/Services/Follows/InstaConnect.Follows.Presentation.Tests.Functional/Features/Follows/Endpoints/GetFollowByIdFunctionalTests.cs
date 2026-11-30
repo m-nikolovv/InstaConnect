@@ -263,7 +263,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Act
 		await ApiClient.GetByIdAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_request, Follow);
@@ -279,7 +279,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 
 		// Act
 		await ApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -295,7 +295,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 
 		// Act
 		await ApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -312,7 +312,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 
 		// Act
 		await ApiClient.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetFollowCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);

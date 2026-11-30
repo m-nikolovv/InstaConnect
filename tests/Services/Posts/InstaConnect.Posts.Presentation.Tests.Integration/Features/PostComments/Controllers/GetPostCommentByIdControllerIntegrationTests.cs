@@ -210,7 +210,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 	{
 		// Act
 		await Controller.GetByIdAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(_request, PostComment);
@@ -226,7 +226,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -242,7 +242,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -259,7 +259,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);

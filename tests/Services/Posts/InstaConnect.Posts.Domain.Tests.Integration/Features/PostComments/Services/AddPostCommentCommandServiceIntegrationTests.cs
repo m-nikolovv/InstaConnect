@@ -179,7 +179,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 	{
 		// Act
 		await Service.AddAsync(_command, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(_command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(_command, Post.Id, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -195,7 +195,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(command, Post.Id, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -211,7 +211,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(command, Post.Id, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -227,7 +227,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPost = await ServiceScope.GetPostCacheByIdAsync(command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(command, Post.Id, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -238,7 +238,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 	{
 		// Act
 		await Service.AddAsync(_command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(_command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -254,7 +254,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -270,7 +270,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -286,7 +286,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetPostLikeCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -297,7 +297,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 	{
 		// Act
 		await Service.AddAsync(_command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(_command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -313,7 +313,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -329,7 +329,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -345,7 +345,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetPostCommentCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -356,7 +356,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 	{
 		// Act
 		await Service.AddAsync(_command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(_command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -372,7 +372,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -388,7 +388,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -404,7 +404,7 @@ public class AddPostCommentCommandServiceIntegrationTests : BasePostCommentDomai
 
 		// Act
 		await Service.AddAsync(command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetPostCommentLikeCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();

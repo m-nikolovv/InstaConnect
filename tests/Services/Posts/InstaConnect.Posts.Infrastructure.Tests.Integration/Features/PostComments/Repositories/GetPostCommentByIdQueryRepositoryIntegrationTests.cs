@@ -105,7 +105,7 @@ public class GetPostCommentByIdQueryRepositoryIntegrationTests : BasePostComment
 	{
 		// Act
 		await Repository.GetByIdAsync(PostCommentId, _currentUserQuery, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(PostCommentId, _currentUserQuery, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(PostCommentId, _currentUserQuery, PostComment);
@@ -121,7 +121,7 @@ public class GetPostCommentByIdQueryRepositoryIntegrationTests : BasePostComment
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(id, _currentUserQuery, PostComment);
@@ -137,7 +137,7 @@ public class GetPostCommentByIdQueryRepositoryIntegrationTests : BasePostComment
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(id, _currentUserQuery, PostComment);
@@ -155,7 +155,7 @@ public class GetPostCommentByIdQueryRepositoryIntegrationTests : BasePostComment
 
 		// Act
 		await Repository.GetByIdAsync(PostCommentId, currentUserQuery, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetPostCommentCacheByIdAsync(PostCommentId, currentUserQuery, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(PostCommentId, currentUserQuery, PostComment);

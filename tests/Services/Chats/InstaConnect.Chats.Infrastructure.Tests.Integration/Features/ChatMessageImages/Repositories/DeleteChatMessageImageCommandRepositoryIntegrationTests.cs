@@ -38,7 +38,7 @@ public class DeleteChatMessageImageCommandRepositoryIntegrationTests : BaseChatM
 	{
 		// Act
 		await Repository.DeleteAsync(ChatMessageImage, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetChatMessageCacheByIdAsync(ChatMessage, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessage, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
