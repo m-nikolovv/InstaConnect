@@ -80,7 +80,7 @@ public static class ChatMessageEquals
 				   request.MessageId.EqualsOrdinalIgnoreCase(entity.Id.MessageId) &&
 				   request.Sender.MatchesSender(command, entity.Sender) &&
 				   request.Chat.Matches(command, entity.Chat) &&
-				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages.To(command)) &&
+				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages) &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.CreatedAtUtc == entity.CreatedAtUtc &&
@@ -125,7 +125,7 @@ public static class ChatMessageEquals
 				   request.MessageId.EqualsOrdinalIgnoreCase(entity.Id.MessageId) &&
 				   request.Sender.MatchesSenderInverted(command, entity.Sender) &&
 				   request.Chat.MatchesInverted(command, entity.Chat) &&
-				   request.ChatMessageImages.MatchesInverted(command, entity.ChatMessageImages.To(command)) &&
+				   request.ChatMessageImages.MatchesInverted(command, entity.ChatMessageImages) &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.CreatedAtUtc == entity.CreatedAtUtc &&
@@ -807,7 +807,7 @@ public static class ChatMessageEquals
 				   request.MessageId.EqualsOrdinalIgnoreCase(entity.Id.MessageId) &&
 				   request.Sender.MatchesSender(command, entity.Sender) &&
 				   request.Chat.Matches(command, entity.Chat) &&
-				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages.To(command)) &&
+				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages) &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.CreatedAtUtc == entity.CreatedAtUtc &&
