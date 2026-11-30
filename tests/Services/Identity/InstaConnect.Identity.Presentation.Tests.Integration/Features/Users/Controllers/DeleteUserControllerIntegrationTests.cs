@@ -1,4 +1,3 @@
-
 namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.Users.Controllers;
 
 public class DeleteUserControllerIntegrationTests : BaseUserPresentationCommandIntegrationTest

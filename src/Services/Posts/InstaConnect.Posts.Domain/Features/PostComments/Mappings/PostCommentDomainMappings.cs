@@ -34,18 +34,6 @@ internal class PostCommentDomainMappings : IRegister
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
 
-		config.NewConfig<PostComment, PostCommentAddedNotificationRequest>()
-			.ConstructUsing(src => new(
-				src.Adapt<PostCommentNotificationRequest>(config)));
-
-		config.NewConfig<PostComment, PostCommentUpdatedNotificationRequest>()
-			.ConstructUsing(src => new(
-				src.Adapt<PostCommentNotificationRequest>(config)));
-
-		config.NewConfig<PostComment, PostCommentDeletedNotificationRequest>()
-			.ConstructUsing(src => new(
-				src.Adapt<PostCommentNotificationRequest>(config)));
-
 		config.NewConfig<PostComment, PostCommentNotificationRequest>()
 			.ConstructUsing(src => new(
 				src.Id.Id.Id,
@@ -58,5 +46,17 @@ internal class PostCommentDomainMappings : IRegister
 				src.PostCommentImages.Adapt<ICollection<PostCommentImageNotificationRequest>>(config),
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
+
+		config.NewConfig<PostComment, PostCommentAddedNotificationRequest>()
+			.ConstructUsing(src => new(
+				src.Adapt<PostCommentNotificationRequest>(config)));
+
+		config.NewConfig<PostComment, PostCommentUpdatedNotificationRequest>()
+			.ConstructUsing(src => new(
+				src.Adapt<PostCommentNotificationRequest>(config)));
+
+		config.NewConfig<PostComment, PostCommentDeletedNotificationRequest>()
+			.ConstructUsing(src => new(
+				src.Adapt<PostCommentNotificationRequest>(config)));
 	}
 }

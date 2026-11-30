@@ -22,12 +22,6 @@ internal class PostCommentLikeDomainMappings : IRegister
 				src.PostComment.Adapt<PostCommentEventRequest>(config)!,
 				src.CreatedAtUtc));
 
-		config.NewConfig<PostCommentLike, PostCommentLikeAddedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<PostCommentLikeNotificationRequest>(config)));
-
-		config.NewConfig<PostCommentLike, PostCommentLikeDeletedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<PostCommentLikeNotificationRequest>(config)));
-
 		config.NewConfig<PostCommentLike, PostCommentLikeNotificationRequest>()
 			.ConstructUsing(src => new(
 				src.Id.CommentId.Id.Id,
@@ -36,5 +30,11 @@ internal class PostCommentLikeDomainMappings : IRegister
 				src.User.Adapt<UserNotificationRequest>(config)!,
 				src.PostComment.Adapt<PostCommentNotificationRequest>(config)!,
 				src.CreatedAtUtc));
+
+		config.NewConfig<PostCommentLike, PostCommentLikeAddedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostCommentLikeNotificationRequest>(config)));
+
+		config.NewConfig<PostCommentLike, PostCommentLikeDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostCommentLikeNotificationRequest>(config)));
 	}
 }

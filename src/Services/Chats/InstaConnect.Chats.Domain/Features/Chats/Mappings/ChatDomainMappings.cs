@@ -18,9 +18,6 @@ internal class ChatDomainMappings : IRegister
 				src.ParticipantTwo.Adapt<UserEventRequest>(config)!,
 				src.CreatedAtUtc));
 
-		config.NewConfig<Chat, ChatAddedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<ChatNotificationRequest>(config)));
-
 		config.NewConfig<Chat, ChatNotificationRequest>()
 			.ConstructUsing(src => new(
 				src.Id.ParticipantOneId.Id,
@@ -28,5 +25,8 @@ internal class ChatDomainMappings : IRegister
 				src.ParticipantOne.Adapt<UserNotificationRequest>(config)!,
 				src.ParticipantTwo.Adapt<UserNotificationRequest>(config)!,
 				src.CreatedAtUtc));
+
+		config.NewConfig<Chat, ChatAddedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<ChatNotificationRequest>(config)));
 	}
 }

@@ -29,15 +29,6 @@ internal class PostDomainMappings : IRegister
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
 
-		config.NewConfig<Post, PostAddedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
-
-		config.NewConfig<Post, PostUpdatedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
-
-		config.NewConfig<Post, PostDeletedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
-
 		config.NewConfig<Post, PostNotificationRequest>()
 			.ConstructUsing(src => new(
 				src.Id.Id,
@@ -49,5 +40,14 @@ internal class PostDomainMappings : IRegister
 				src.PostImages.Adapt<ICollection<PostImageNotificationRequest>>(config),
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
+
+		config.NewConfig<Post, PostAddedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
+
+		config.NewConfig<Post, PostUpdatedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
+
+		config.NewConfig<Post, PostDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
 	}
 }

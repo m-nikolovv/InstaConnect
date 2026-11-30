@@ -24,12 +24,6 @@ internal class UserDomainMappings : IRegister
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
 
-		config.NewConfig<User, UserUpdatedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<UserNotificationRequest>(config)));
-
-		config.NewConfig<User, UserDeletedNotificationRequest>()
-			.ConstructUsing(src => new(src.Adapt<UserNotificationRequest>(config)));
-
 		config.NewConfig<User, UserNotificationRequest>()
 			.ConstructUsing(src => new(
 				src.Id.Id,
@@ -40,5 +34,11 @@ internal class UserDomainMappings : IRegister
 				src.ProfileImageUrl == null ? null : src.ProfileImageUrl.Value,
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
+
+		config.NewConfig<User, UserUpdatedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<UserNotificationRequest>(config)));
+
+		config.NewConfig<User, UserDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<UserNotificationRequest>(config)));
 	}
 }

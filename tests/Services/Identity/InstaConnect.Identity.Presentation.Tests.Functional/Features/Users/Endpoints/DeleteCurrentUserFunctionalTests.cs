@@ -1,4 +1,3 @@
-
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
 public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunctionalTest
