@@ -173,4 +173,25 @@ public static class UserMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, user));
 		}
 	}
+
+	extension(UserUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(UserDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeleteUserCommandRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+
+		public void ShouldSatisfy(DeleteCurrentUserCommandRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

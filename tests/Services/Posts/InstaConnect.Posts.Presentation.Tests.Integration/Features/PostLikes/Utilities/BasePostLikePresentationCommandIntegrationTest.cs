@@ -10,20 +10,25 @@ public abstract class BasePostLikePresentationCommandIntegrationTest : BasePostL
 
 	protected IPostLikeEventClient LikeEventClient { get; }
 
+	protected IPostLikeNotificationClient LikeNotificationClient { get; }
+
 	protected BasePostLikePresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetPostLikeController();
 		LikeEventClient = webApplicationFactory.CreateLikeEventClient();
+		LikeNotificationClient = webApplicationFactory.CreateLikeNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
 		await LikeEventClient.StartAsync(CancellationToken);
+		await LikeNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await LikeEventClient.StopAsync(CancellationToken);
+		await LikeNotificationClient.StopAsync(CancellationToken);
 	}
 }

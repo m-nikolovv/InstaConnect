@@ -373,4 +373,52 @@ public static class PostMockAssertions
 			await repository.ShouldHaveReceivedZero().AddRangeAsync(command.IsPostImages(), cancellationToken);
 		}
 	}
+
+	extension(IPostNotificationService notificationService)
+	{
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			AddPostCommand command,
+			Post post,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsPostAddedNotificationRequest(post), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			PostAddedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
+			UpdatePostCommand command,
+			Post post,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneUpdatedAsync(command.IsPostUpdatedNotificationRequest(post), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
+			PostUpdatedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().UpdatedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeletePostCommand command,
+			Post post,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsPostDeletedNotificationRequest(post), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			PostDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
+	}
 }

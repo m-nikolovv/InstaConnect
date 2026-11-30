@@ -1,3 +1,4 @@
+
 namespace InstaConnect.Identity.Domain.Tests.Features.Users.Assertions;
 
 public static class UserMatchAssertions
@@ -104,6 +105,22 @@ public static class UserMatchAssertions
 		public void ShouldSatisfy(UpdateUserCommand command, ICollection<EmailConfirmationToken> entities)
 		{
 			r.ShouldSatisfy(r => r.Matches(command, entities));
+		}
+	}
+
+	extension(UserUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdateUserCommand command, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(command, entity));
+		}
+	}
+
+	extension(UserDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeleteUserCommand command, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(command, entity));
 		}
 	}
 }

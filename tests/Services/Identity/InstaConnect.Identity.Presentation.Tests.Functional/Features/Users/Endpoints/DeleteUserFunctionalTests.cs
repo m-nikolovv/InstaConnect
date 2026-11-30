@@ -339,6 +339,17 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		eventRequest.ShouldSatisfy(_request, User);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await ApiClient.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, User);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishUserDeletedEvent_WhenRequestAndIdAreValid(
@@ -353,5 +364,21 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, User);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, User);
 	}
 }

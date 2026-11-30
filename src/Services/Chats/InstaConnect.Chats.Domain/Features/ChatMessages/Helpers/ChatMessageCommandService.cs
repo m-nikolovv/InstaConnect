@@ -2,8 +2,10 @@ using InstaConnect.Chats.Domain.Features.ChatMessageImages.Abstractions;
 using InstaConnect.Chats.Domain.Features.ChatMessageImages.Extensions;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Exceptions;
 using InstaConnect.Chats.Domain.Features.Chats.Exceptions;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 using InstaConnect.Common.Domain.Features.Images.Abstractions;
 using InstaConnect.Common.Domain.Features.Mappers.Abstractions;
+using InstaConnect.Common.Events.Features.Events.Abstractions;
 
 namespace InstaConnect.Chats.Domain.Features.ChatMessages.Helpers;
 
@@ -11,6 +13,7 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IImageHandler _imageHandler;
+	private readonly IEventPublisher _eventPublisher;
 	private readonly IChatCommandRepository _repository;
 	private readonly IDateTimeProvider _dateTimeProvider;
 	private readonly IChatMessageFactory _messageFactory;
@@ -25,6 +28,7 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 	public ChatMessageCommandService(
 		IApplicationMapper mapper,
 		IImageHandler imageHandler,
+		IEventPublisher eventPublisher,
 		IChatCommandRepository repository,
 		IDateTimeProvider dateTimeProvider,
 		IChatMessageFactory messageFactory,
@@ -38,6 +42,7 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 	{
 		_mapper = mapper;
 		_imageHandler = imageHandler;
+		_eventPublisher = eventPublisher;
 		_repository = repository;
 		_dateTimeProvider = dateTimeProvider;
 		_messageFactory = messageFactory;
@@ -76,6 +81,9 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 
 		await _messageRepository.AddAsync(newChatMessage, cancellationToken);
 
+		await _eventPublisher.PublishAsync(
+			_mapper.Map<ChatMessageAddedEventRequest>(newChatMessage), cancellationToken);
+
 		await _messageNotificationService.AddedAsync(
 			_mapper.Map<ChatMessageAddedNotificationRequest>(newChatMessage), cancellationToken);
 
@@ -113,6 +121,9 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 
 		await _messageRepository.UpdateAsync(chatMessage, cancellationToken);
 
+		await _eventPublisher.PublishAsync(
+			_mapper.Map<ChatMessageUpdatedEventRequest>(chatMessage), cancellationToken);
+
 		await _messageNotificationService.UpdatedAsync(
 			_mapper.Map<ChatMessageUpdatedNotificationRequest>(chatMessage), cancellationToken);
 
@@ -143,6 +154,9 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 		}
 
 		await _messageRepository.DeleteAsync(chatMessage, cancellationToken);
+
+		await _eventPublisher.PublishAsync(
+			_mapper.Map<ChatMessageDeletedEventRequest>(chatMessage), cancellationToken);
 
 		await _messageNotificationService.DeletedAsync(
 			_mapper.Map<ChatMessageDeletedNotificationRequest>(chatMessage), cancellationToken);

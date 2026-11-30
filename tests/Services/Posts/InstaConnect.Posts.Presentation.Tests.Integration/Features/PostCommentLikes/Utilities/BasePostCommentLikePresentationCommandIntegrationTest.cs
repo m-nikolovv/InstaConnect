@@ -10,20 +10,25 @@ public abstract class BasePostCommentLikePresentationCommandIntegrationTest : Ba
 
 	protected IPostCommentLikeEventClient CommentLikeEventClient { get; }
 
+	protected IPostCommentLikeNotificationClient CommentLikeNotificationClient { get; }
+
 	protected BasePostCommentLikePresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetPostCommentLikeController();
 		CommentLikeEventClient = webApplicationFactory.CreateCommentLikeEventClient();
+		CommentLikeNotificationClient = webApplicationFactory.CreateCommentLikeNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
 		await CommentLikeEventClient.StartAsync(CancellationToken);
+		await CommentLikeNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await CommentLikeEventClient.StopAsync(CancellationToken);
+		await CommentLikeNotificationClient.StopAsync(CancellationToken);
 	}
 }

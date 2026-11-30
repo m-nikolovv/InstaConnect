@@ -661,6 +661,18 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		eventRequest.ShouldSatisfy(_request, Post);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await ApiClient.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Post);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndIdAreValid(
@@ -679,6 +691,23 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	}
 
 	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Post);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -693,5 +722,22 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Post);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Post);
 	}
 }

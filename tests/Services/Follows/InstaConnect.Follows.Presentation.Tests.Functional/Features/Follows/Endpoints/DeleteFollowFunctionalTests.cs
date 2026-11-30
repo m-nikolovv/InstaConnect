@@ -269,6 +269,17 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 		eventRequest.ShouldSatisfy(_request, Follow);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await ApiClient.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Follow);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowerIdAreValid(
@@ -287,6 +298,22 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -299,5 +326,21 @@ public class DeleteFollowFunctionalTests : BaseFollowPresentationCommandFunction
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowingIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithFollowingId(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Follow);
 	}
 }

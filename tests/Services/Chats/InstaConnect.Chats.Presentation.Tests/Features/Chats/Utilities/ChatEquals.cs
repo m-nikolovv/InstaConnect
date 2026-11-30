@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Domain.Features.Users.Models.Requests;
 using InstaConnect.Chats.Application.Features.Chats.Commands.Add;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetAll;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetById;
@@ -446,6 +447,56 @@ public static class ChatEquals
 		public bool Matches(GetChatByIdApiRequest request, Chat chat)
 		{
 			return response.MatchesFull(chat);
+		}
+	}
+
+	extension(ChatAddedNotificationRequest r)
+	{
+		public bool Matches(AddChatApiRequest request, Chat entity)
+		{
+			return r.Chat.Matches(request, entity);
+		}
+	}
+
+	extension(ChatNotificationRequest r)
+	{
+		public bool Matches(AddChatApiRequest request, Chat? entity)
+		{
+			return entity != null &&
+				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
+				   r.ParticipantTwoId.EqualsOrdinalIgnoreCase(request.Body.ParticipantTwoId) &&
+				   r.ParticipantOne.MatchesParticipantOne(request, entity.ParticipantOne) &&
+				   r.ParticipantTwo.MatchesParticipantTwo(request, entity.ParticipantTwo) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool MatchesParticipantOne(AddChatApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(AddChatApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Body.ParticipantTwoId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

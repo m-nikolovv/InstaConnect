@@ -169,6 +169,17 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 		eventRequest.ShouldSatisfy(_request, Follow);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Follow);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowerIdAreValid(
@@ -187,6 +198,22 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -199,5 +226,21 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowingIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithFollowingId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Follow);
 	}
 }

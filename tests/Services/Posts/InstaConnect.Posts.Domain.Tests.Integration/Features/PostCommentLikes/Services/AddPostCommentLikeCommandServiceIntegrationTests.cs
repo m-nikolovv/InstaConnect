@@ -367,6 +367,19 @@ public class AddPostCommentLikeCommandServiceIntegrationTests : BasePostCommentL
 		eventRequest.ShouldSatisfy(_command, postCommentLike);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.AddAsync(_command, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, postCommentLike);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenCommandAndIdAreValid(
@@ -383,6 +396,24 @@ public class AddPostCommentLikeCommandServiceIntegrationTests : BasePostCommentL
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, postCommentLike);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, postCommentLike);
 	}
 
 	[Theory]
@@ -404,6 +435,24 @@ public class AddPostCommentLikeCommandServiceIntegrationTests : BasePostCommentL
 	}
 
 	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, postCommentLike);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostCommentLikeAddedEvent_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -419,5 +468,23 @@ public class AddPostCommentLikeCommandServiceIntegrationTests : BasePostCommentL
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, postCommentLike);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostCommentLikeAddedNotification_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, postCommentLike);
 	}
 }

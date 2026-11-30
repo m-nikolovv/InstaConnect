@@ -423,6 +423,18 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 		eventRequest.ShouldSatisfy(_request, PostCommentLike);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, PostCommentLike);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndIdAreValid(
@@ -438,6 +450,23 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, PostCommentLike);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostCommentLike);
 	}
 
 	[Theory]
@@ -458,6 +487,23 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostCommentLike);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -472,5 +518,22 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, PostCommentLike);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostCommentLike);
 	}
 }

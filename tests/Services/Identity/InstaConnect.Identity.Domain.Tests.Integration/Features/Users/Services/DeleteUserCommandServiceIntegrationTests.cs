@@ -249,6 +249,17 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		eventRequest.ShouldSatisfy(_command, User);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, User);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishUserDeletedEvent_WhenCommandAndIdAreValid(
@@ -263,5 +274,21 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, User);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, User);
 	}
 }

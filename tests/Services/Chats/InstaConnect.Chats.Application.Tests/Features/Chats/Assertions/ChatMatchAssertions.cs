@@ -89,4 +89,12 @@ public static class ChatMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, chat));
 		}
 	}
+
+	extension(ChatAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddChatCommandRequest request, Chat entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

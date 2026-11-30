@@ -13,6 +13,7 @@ internal class UserCommandService : IUserCommandService
 	private readonly IEventPublisher _eventPublisher;
 	private readonly IUserCommandRepository _repository;
 	private readonly IDateTimeProvider _dateTimeProvider;
+	private readonly IUserNotificationService _notificationService;
 	private readonly IUserIncludeBuilderFactory _includeBuilderFactory;
 	private readonly IEmailConfirmationTokenFactory _emailConfirmationTokenFactory;
 	private readonly IEmailConfirmationTokenEmailSender _emailConfirmationTokenEmailSender;
@@ -25,6 +26,7 @@ internal class UserCommandService : IUserCommandService
 		IEventPublisher eventPublisher,
 		IUserCommandRepository repository,
 		IDateTimeProvider dateTimeProvider,
+		IUserNotificationService notificationService,
 		IUserIncludeBuilderFactory includeBuilderFactory,
 		IEmailConfirmationTokenFactory emailConfirmationTokenFactory,
 		IEmailConfirmationTokenEmailSender emailConfirmationTokenEmailSender,
@@ -36,6 +38,7 @@ internal class UserCommandService : IUserCommandService
 		_eventPublisher = eventPublisher;
 		_repository = repository;
 		_dateTimeProvider = dateTimeProvider;
+		_notificationService = notificationService;
 		_includeBuilderFactory = includeBuilderFactory;
 		_emailConfirmationTokenFactory = emailConfirmationTokenFactory;
 		_emailConfirmationTokenEmailSender = emailConfirmationTokenEmailSender;
@@ -128,6 +131,9 @@ internal class UserCommandService : IUserCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<UserUpdatedEventRequest>(user), cancellationToken);
 
+		await _notificationService.UpdatedAsync(
+			_mapper.Map<UserUpdatedNotificationRequest>(user), cancellationToken);
+
 		return user.Id;
 	}
 
@@ -144,5 +150,8 @@ internal class UserCommandService : IUserCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<UserDeletedEventRequest>(user), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<UserDeletedNotificationRequest>(user), cancellationToken);
 	}
 }

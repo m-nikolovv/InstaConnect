@@ -271,6 +271,21 @@ public static class FollowMockAssertions
 		{
 			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
 		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteFollowCommand command,
+			Follow follow,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsFollowDeletedNotificationRequest(follow), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			FollowDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
 	}
 
 	extension(IEventPublisher eventPublisher)

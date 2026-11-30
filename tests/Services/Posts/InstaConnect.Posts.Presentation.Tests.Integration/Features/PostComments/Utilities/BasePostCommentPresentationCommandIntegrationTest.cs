@@ -10,20 +10,25 @@ public abstract class BasePostCommentPresentationCommandIntegrationTest : BasePo
 
 	protected IPostCommentEventClient CommentEventClient { get; }
 
+	protected IPostCommentNotificationClient CommentNotificationClient { get; }
+
 	protected BasePostCommentPresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetPostCommentController();
 		CommentEventClient = webApplicationFactory.CreateCommentEventClient();
+		CommentNotificationClient = webApplicationFactory.CreateCommentNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
 		await CommentEventClient.StartAsync(CancellationToken);
+		await CommentNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await CommentEventClient.StopAsync(CancellationToken);
+		await CommentNotificationClient.StopAsync(CancellationToken);
 	}
 }

@@ -19,6 +19,7 @@ internal class PostCommandService : IPostCommandService
 	private readonly IDateTimeProvider _dateTimeProvider;
 	private readonly IUserCommandRepository _userRepository;
 	private readonly IPostImageCommandRepository _imageRepository;
+	private readonly IPostNotificationService _notificationService;
 	private readonly IPostIncludeBuilderFactory _includeBuilderFactory;
 
 	public PostCommandService(
@@ -32,6 +33,7 @@ internal class PostCommandService : IPostCommandService
 		IDateTimeProvider dateTimeProvider,
 		IUserCommandRepository userRepository,
 		IPostImageCommandRepository imageRepository,
+		IPostNotificationService notificationService,
 		IPostIncludeBuilderFactory includeBuilderFactory)
 	{
 		_factory = factory;
@@ -44,6 +46,7 @@ internal class PostCommandService : IPostCommandService
 		_dateTimeProvider = dateTimeProvider;
 		_userRepository = userRepository;
 		_imageRepository = imageRepository;
+		_notificationService = notificationService;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -75,6 +78,9 @@ internal class PostCommandService : IPostCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostAddedEventRequest>(newPost), cancellationToken);
 
+		await _notificationService.AddedAsync(
+			_mapper.Map<PostAddedNotificationRequest>(newPost), cancellationToken);
+
 		return newPost.Id;
 	}
 
@@ -103,6 +109,9 @@ internal class PostCommandService : IPostCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostUpdatedEventRequest>(post), cancellationToken);
 
+		await _notificationService.UpdatedAsync(
+			_mapper.Map<PostUpdatedNotificationRequest>(post), cancellationToken);
+
 		return post.Id;
 	}
 
@@ -125,5 +134,8 @@ internal class PostCommandService : IPostCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostDeletedEventRequest>(post), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<PostDeletedNotificationRequest>(post), cancellationToken);
 	}
 }

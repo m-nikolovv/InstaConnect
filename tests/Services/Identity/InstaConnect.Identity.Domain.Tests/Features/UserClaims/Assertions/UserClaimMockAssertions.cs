@@ -199,4 +199,37 @@ public static class UserClaimMockAssertions
 			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsUserClaimDeletedEventRequest(userClaim), cancellationToken);
 		}
 	}
+
+	extension(IUserClaimNotificationService notificationService)
+	{
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			AddUserClaimCommand command,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsUserClaimAddedNotificationRequest(userClaim), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			UserClaimAddedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteUserClaimCommand command,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsUserClaimDeletedNotificationRequest(userClaim), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			UserClaimDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
+	}
 }

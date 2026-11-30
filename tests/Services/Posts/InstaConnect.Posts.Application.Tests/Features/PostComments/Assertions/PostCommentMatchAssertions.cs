@@ -110,4 +110,28 @@ public static class PostCommentMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, postComment));
 		}
 	}
+
+	extension(PostCommentAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddPostCommentCommandRequest request, PostComment entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostCommentUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdatePostCommentCommandRequest request, PostComment entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostCommentDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeletePostCommentCommandRequest request, PostComment entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

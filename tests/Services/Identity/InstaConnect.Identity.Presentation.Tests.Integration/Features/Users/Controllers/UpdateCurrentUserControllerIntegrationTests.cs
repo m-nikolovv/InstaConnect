@@ -917,6 +917,18 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 		eventRequest.ShouldSatisfy(_request, user);
 	}
 
+	[Fact]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.UpdateCurrentAsync(_request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, user);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndIdAreValid(
@@ -932,6 +944,23 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -951,6 +980,23 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 		eventRequest.ShouldSatisfy(request, user);
 	}
 
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
 	[Fact]
 	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenNameHasNotChanged()
 	{
@@ -964,6 +1010,21 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Fact]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -984,6 +1045,23 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	}
 
 	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
 	[UserEmailDifferentCaseData]
 	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
@@ -998,6 +1076,23 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Fact]
@@ -1015,6 +1110,21 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 		eventRequest.ShouldSatisfy(request, user);
 	}
 
+	[Fact]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
 	[Theory]
 	[UserEmailDifferentCaseData]
 	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedEvent_WhenEmailIsValidAndHasNotChanged(
@@ -1030,6 +1140,23 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -1053,6 +1180,29 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageJpegData]
+	[UserProfileImagePngData]
+	[UserProfileImageWebpData]
+	[UserProfileImageJpegDifferentCaseData]
+	[UserProfileImagePngDifferentCaseData]
+	[UserProfileImageWebpDifferentCaseData]
+	public async Task UpdateCurrentAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateCurrentAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Fact]

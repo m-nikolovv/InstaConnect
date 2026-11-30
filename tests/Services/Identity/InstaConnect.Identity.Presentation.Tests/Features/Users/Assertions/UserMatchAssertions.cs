@@ -1,3 +1,4 @@
+using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Domain.Features.Common.Helpers;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Events.Features.EmailConfirmationTokens;
@@ -261,6 +262,27 @@ public static class UserMatchAssertions
 		User user)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, user));
+		}
+	}
+
+	extension(UserUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdateCurrentUserApiRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(UserDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeleteUserApiRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+
+		public void ShouldSatisfy(DeleteCurrentUserApiRequest request, User entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
 	}
 }

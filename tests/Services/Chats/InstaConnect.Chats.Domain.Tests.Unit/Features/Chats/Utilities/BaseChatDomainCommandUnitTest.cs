@@ -21,6 +21,8 @@ public abstract class BaseChatDomainCommandUnitTest : BaseChatCommandTest
 
 	protected IUserCommandRepository UserRepository { get; }
 
+	protected IChatNotificationService NotificationService { get; }
+
 	protected BaseChatDomainCommandUnitTest()
 	{
 		Factory = ChatDomainMockFactory.CreateFactory();
@@ -29,5 +31,6 @@ public abstract class BaseChatDomainCommandUnitTest : BaseChatCommandTest
 		Repository = ChatDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
+		NotificationService = ChatDomainMockFactory.CreateNotificationService();
 	}
 }

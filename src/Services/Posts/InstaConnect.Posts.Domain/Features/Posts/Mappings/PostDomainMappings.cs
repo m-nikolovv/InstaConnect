@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.PostImages.Models.Requests;
 using InstaConnect.Posts.Events.Features.PostImages;
 using InstaConnect.Posts.Events.Features.Posts;
 
@@ -25,6 +26,27 @@ internal class PostDomainMappings : IRegister
 				src.Summary.Value,
 				src.User.Adapt<UserEventRequest>(config)!,
 				src.PostImages.Adapt<ICollection<PostImageEventRequest>>(config),
+				src.CreatedAtUtc,
+				src.UpdatedAtUtc));
+
+		config.NewConfig<Post, PostAddedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
+
+		config.NewConfig<Post, PostUpdatedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
+
+		config.NewConfig<Post, PostDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<PostNotificationRequest>(config)));
+
+		config.NewConfig<Post, PostNotificationRequest>()
+			.ConstructUsing(src => new(
+				src.Id.Id,
+				src.UserId.Id,
+				src.Title,
+				src.Content,
+				src.Summary.Value,
+				src.User.Adapt<UserNotificationRequest>(config)!,
+				src.PostImages.Adapt<ICollection<PostImageNotificationRequest>>(config),
 				src.CreatedAtUtc,
 				src.UpdatedAtUtc));
 	}

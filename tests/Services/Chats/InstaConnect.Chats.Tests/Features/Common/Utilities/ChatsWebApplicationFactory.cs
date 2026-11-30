@@ -45,6 +45,7 @@ public class ChatsWebApplicationFactory : WebApplicationFactory<Program>, IAsync
 		builder.UpdateOpenTelemetryConfiguration();
 		builder.UpdateCorsConfiguration();
 		builder.UpdateMainConfiguration();
+		builder.UpdateChatConfiguration();
 		builder.UpdateChatMessageConfiguration();
 	}
 

@@ -434,6 +434,17 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 		notificationRequest.ShouldSatisfy(_request, ChatMessage);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldPublishChatMessageDeletedEvent_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request, ChatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishChatMessageDeletedNotification_WhenRequestAndParticipantOneIdAreValid(
@@ -448,6 +459,22 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, ChatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageDeletedEvent_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, ChatMessage);
 	}
 
 	[Theory]
@@ -467,6 +494,22 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	}
 
 	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageDeletedEvent_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, ChatMessage);
+	}
+
+	[Theory]
 	[ChatMessageIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishChatMessageDeletedNotification_WhenRequestAndMessageIdAreValid(
 		IStringTransformer transformer)
@@ -480,6 +523,22 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, ChatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishChatMessageDeletedEvent_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, ChatMessage);
 	}
 
 	[Fact]

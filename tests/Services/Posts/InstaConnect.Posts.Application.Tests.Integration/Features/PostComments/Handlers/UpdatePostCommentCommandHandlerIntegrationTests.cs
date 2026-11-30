@@ -387,6 +387,19 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 		eventRequest.ShouldSatisfy(_request, postComment);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, postComment);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostCommentUpdatedEvent_WhenRequestAndIdAreValid(
@@ -403,6 +416,24 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, postComment);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, postComment);
 	}
 
 	[Theory]
@@ -424,6 +455,24 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	}
 
 	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, postComment);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostCommentUpdatedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -439,5 +488,23 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, postComment);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, postComment);
 	}
 }

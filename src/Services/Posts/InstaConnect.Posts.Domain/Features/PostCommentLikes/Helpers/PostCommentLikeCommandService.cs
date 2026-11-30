@@ -16,6 +16,7 @@ internal class PostCommentLikeCommandService : IPostCommentLikeCommandService
 	private readonly IPostCommentCommandRepository _commentRepository;
 	private readonly IPostIncludeBuilderFactory _includeBuilderFactory;
 	private readonly IPostCommentLikeCommandRepository _commentLikeRepository;
+	private readonly IPostCommentLikeNotificationService _notificationService;
 	private readonly IPostCommentIncludeBuilderFactory _commentIncludeBuilderFactory;
 	private readonly IPostCommentLikeIncludeBuilderFactory _commentLikeIncludeBuilderFactory;
 
@@ -28,6 +29,7 @@ internal class PostCommentLikeCommandService : IPostCommentLikeCommandService
 		IPostCommentCommandRepository commentRepository,
 		IPostIncludeBuilderFactory includeBuilderFactory,
 		IPostCommentLikeCommandRepository commentLikeRepository,
+		IPostCommentLikeNotificationService notificationService,
 		IPostCommentIncludeBuilderFactory commentIncludeBuilderFactory,
 		IPostCommentLikeIncludeBuilderFactory commentLikeIncludeBuilderFactory)
 	{
@@ -39,6 +41,7 @@ internal class PostCommentLikeCommandService : IPostCommentLikeCommandService
 		_commentRepository = commentRepository;
 		_includeBuilderFactory = includeBuilderFactory;
 		_commentLikeRepository = commentLikeRepository;
+		_notificationService = notificationService;
 		_commentIncludeBuilderFactory = commentIncludeBuilderFactory;
 		_commentLikeIncludeBuilderFactory = commentLikeIncludeBuilderFactory;
 	}
@@ -83,6 +86,9 @@ internal class PostCommentLikeCommandService : IPostCommentLikeCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostCommentLikeAddedEventRequest>(newPostCommentLike), cancellationToken);
 
+		await _notificationService.AddedAsync(
+			_mapper.Map<PostCommentLikeAddedNotificationRequest>(newPostCommentLike), cancellationToken);
+
 		return newPostCommentLike.Id;
 	}
 
@@ -119,5 +125,8 @@ internal class PostCommentLikeCommandService : IPostCommentLikeCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostCommentLikeDeletedEventRequest>(postCommentLike), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<PostCommentLikeDeletedNotificationRequest>(postCommentLike), cancellationToken);
 	}
 }

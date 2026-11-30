@@ -384,4 +384,37 @@ public static class UserMockAssertions
 			await emailSender.ShouldHaveReceivedOneSendAsync(command.IsEmailConfirmationToken(), cancellationToken);
 		}
 	}
+
+	extension(IUserNotificationService notificationService)
+	{
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
+			UpdateUserCommand command,
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneUpdatedAsync(command.IsUserUpdatedNotificationRequest(user), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
+			UserUpdatedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().UpdatedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteUserCommand command,
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsUserDeletedNotificationRequest(user), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			UserDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
+	}
 }

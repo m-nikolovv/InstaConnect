@@ -80,4 +80,20 @@ public static class PostCommentLikeMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, postCommentLike));
 		}
 	}
+
+	extension(PostCommentLikeAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddPostCommentLikeCommandRequest request, PostCommentLike entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostCommentLikeDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeletePostCommentLikeCommandRequest request, PostCommentLike entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

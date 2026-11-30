@@ -1,4 +1,5 @@
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Options;
+using InstaConnect.Chats.Presentation.Features.Chats.Models.Options;
 
 using Microsoft.AspNetCore.Hosting;
 
@@ -8,6 +9,13 @@ public static class WebHostBuilderExtensions
 {
 	extension(IWebHostBuilder webHostBuilder)
 	{
+		public void UpdateChatConfiguration()
+		{
+			webHostBuilder.UseSetting(
+				ChatOptions.SectionName.ToSectionKey(nameof(ChatOptions.HubRoute)),
+				ChatsMockValues.ChatHubRoute);
+		}
+
 		public void UpdateChatMessageConfiguration()
 		{
 			webHostBuilder.UseSetting(

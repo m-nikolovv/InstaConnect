@@ -202,4 +202,22 @@ public static class ChatMockAssertions
 			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsChatAddedEventRequest(chat), cancellationToken);
 		}
 	}
+
+	extension(IChatNotificationService notificationService)
+	{
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			AddChatCommand command,
+			Chat chat,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsChatAddedNotificationRequest(chat), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			ChatAddedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+	}
 }

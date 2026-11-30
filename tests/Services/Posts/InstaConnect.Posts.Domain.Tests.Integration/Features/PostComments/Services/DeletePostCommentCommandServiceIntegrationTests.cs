@@ -619,6 +619,18 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 		eventRequest.ShouldSatisfy(_command, PostComment);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, PostComment);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenCommandAndIdAreValid(
@@ -634,6 +646,23 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, PostComment);
+	}
+
+	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, PostComment);
 	}
 
 	[Theory]
@@ -654,6 +683,23 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 	}
 
 	[Theory]
+	[PostCommentIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenCommandAndCommentIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithCommentId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, PostComment);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenCommandAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -668,5 +714,22 @@ public class DeletePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, PostComment);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+
+		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, PostComment);
 	}
 }

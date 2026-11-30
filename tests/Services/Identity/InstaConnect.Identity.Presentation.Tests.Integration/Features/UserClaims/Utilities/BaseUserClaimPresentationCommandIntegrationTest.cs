@@ -10,20 +10,25 @@ public abstract class BaseUserClaimPresentationCommandIntegrationTest : BaseUser
 
 	protected IUserClaimEventClient ClaimEventClient { get; }
 
+	protected IUserClaimNotificationClient ClaimNotificationClient { get; }
+
 	protected BaseUserClaimPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetUserClaimController();
 		ClaimEventClient = webApplicationFactory.CreateClaimEventClient();
+		ClaimNotificationClient = webApplicationFactory.CreateClaimNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
 		await ClaimEventClient.StartAsync(CancellationToken);
+		await ClaimNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await ClaimEventClient.StopAsync(CancellationToken);
+		await ClaimNotificationClient.StopAsync(CancellationToken);
 	}
 }

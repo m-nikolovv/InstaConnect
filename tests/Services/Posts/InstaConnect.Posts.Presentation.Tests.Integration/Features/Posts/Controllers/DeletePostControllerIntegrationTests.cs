@@ -582,6 +582,18 @@ public class DeletePostControllerIntegrationTests : BasePostPresentationCommandI
 		eventRequest.ShouldSatisfy(_request, Post);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, Post);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndIdAreValid(
@@ -600,6 +612,23 @@ public class DeletePostControllerIntegrationTests : BasePostPresentationCommandI
 	}
 
 	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Post);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -614,5 +643,22 @@ public class DeletePostControllerIntegrationTests : BasePostPresentationCommandI
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, Post);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, Post);
 	}
 }

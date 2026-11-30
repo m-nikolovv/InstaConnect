@@ -16,6 +16,11 @@ internal class FollowNotificationService : IFollowNotificationService
 
 	public async Task AddedAsync(FollowAddedNotificationRequest request, CancellationToken cancellationToken)
 	{
-		await _hubContext.Clients.User(request.Follow.FollowingId).Added(request);
+		await _hubContext.Clients.Users([request.Follow.FollowerId, request.Follow.FollowingId]).Added(request);
+	}
+
+	public async Task DeletedAsync(FollowDeletedNotificationRequest request, CancellationToken cancellationToken)
+	{
+		await _hubContext.Clients.Users([request.Follow.FollowerId, request.Follow.FollowingId]).Deleted(request);
 	}
 }

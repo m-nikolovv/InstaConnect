@@ -367,6 +367,18 @@ public class DeletePostLikeCommandHandlerIntegrationTests : BasePostLikeApplicat
 		eventRequest.ShouldSatisfy(_request, PostLike);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, PostLike);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostLikeDeletedEvent_WhenRequestAndIdAreValid(
@@ -385,6 +397,23 @@ public class DeletePostLikeCommandHandlerIntegrationTests : BasePostLikeApplicat
 	}
 
 	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostLike);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldPublishPostLikeDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -399,5 +428,22 @@ public class DeletePostLikeCommandHandlerIntegrationTests : BasePostLikeApplicat
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, PostLike);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostLike);
 	}
 }

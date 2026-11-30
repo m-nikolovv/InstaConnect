@@ -14,6 +14,11 @@ public static class UserDomainMatcher
 			return Matcher.Is<UserUpdatedEventRequest>(p => p.Matches(command, user));
 		}
 
+		public UserUpdatedNotificationRequest IsUserUpdatedNotificationRequest(User user)
+		{
+			return Matcher.Is<UserUpdatedNotificationRequest>(p => p.Matches(command, user));
+		}
+
 		public ICollection<EmailConfirmationToken> IsEmailConfirmationTokenCollection()
 		{
 			return Matcher.Is<ICollection<EmailConfirmationToken>>(p => p.Matches(command));
@@ -58,6 +63,11 @@ public static class UserDomainMatcher
 		public UserDeletedEventRequest IsUserDeletedEventRequest(User user)
 		{
 			return Matcher.Is<UserDeletedEventRequest>(p => p.Matches(command, user));
+		}
+
+		public UserDeletedNotificationRequest IsUserDeletedNotificationRequest(User user)
+		{
+			return Matcher.Is<UserDeletedNotificationRequest>(p => p.Matches(command, user));
 		}
 	}
 }

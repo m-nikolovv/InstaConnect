@@ -196,4 +196,28 @@ public static class PostMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, post));
 		}
 	}
+
+	extension(PostAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddPostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdatePostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeletePostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

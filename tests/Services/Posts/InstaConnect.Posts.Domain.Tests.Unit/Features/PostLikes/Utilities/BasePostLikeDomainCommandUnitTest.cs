@@ -24,6 +24,8 @@ public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeCommandTes
 
 	protected IPostIncludeBuilderFactory IncludeBuilderFactory { get; }
 
+	protected IPostLikeNotificationService NotificationService { get; }
+
 	protected IPostLikeIncludeBuilderFactory LikeIncludeBuilderFactory { get; }
 
 	protected BasePostLikeDomainCommandUnitTest()
@@ -36,6 +38,7 @@ public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeCommandTes
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
 		LikeRepository = PostLikeDomainMockFactory.CreateCommandRepository();
 		IncludeBuilderFactory = PostMockFactory.CreateIncludeBuilderFactory();
+		NotificationService = PostLikeDomainMockFactory.CreateNotificationService();
 		LikeIncludeBuilderFactory = PostLikeDomainMockFactory.CreateIncludeBuilderFactory();
 	}
 }

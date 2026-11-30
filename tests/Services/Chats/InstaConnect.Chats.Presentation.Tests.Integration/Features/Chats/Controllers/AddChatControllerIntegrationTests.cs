@@ -297,6 +297,19 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 		eventRequest.ShouldSatisfy(_request, chat);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.AddAsync(_request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishChatAddedEvent_WhenRequestAndParticipantOneIdAreValid(
@@ -317,6 +330,24 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await Controller.AddAsync(request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishChatAddedEvent_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -331,5 +362,23 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.AddAsync(request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chat);
 	}
 }

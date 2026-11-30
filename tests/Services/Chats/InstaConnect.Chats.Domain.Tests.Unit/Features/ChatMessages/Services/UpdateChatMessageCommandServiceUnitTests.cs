@@ -26,7 +26,7 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().Build();
 		_messageInclude = MessageIncludeBuilderFactory.Create().WithSender().WithChat(_include).WithChatMessageImages().Build();
 
-		_service = new(Mapper, ImageHandler, Repository, DateTimeProvider, Factory, MessageSummarizer, MessageImageFactory, MessageRepository, IncludeBuilderFactory, MessageImageRepository, NotificationService, MessageIncludeBuilderFactory);
+		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, MessageSummarizer, MessageImageFactory, MessageRepository, IncludeBuilderFactory, MessageImageRepository, NotificationService, MessageIncludeBuilderFactory);
 
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
 		MessageRepository.SetupGetByIdAsync(_command, _messageInclude, ChatMessage, CancellationToken);
@@ -132,5 +132,15 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 
 		// Assert
 		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, ChatMessage, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.UpdateAsync(_command, CancellationToken);
+
+		// Assert
+		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, ChatMessage, CancellationToken);
 	}
 }

@@ -134,6 +134,19 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 		eventRequest.ShouldSatisfy(_command, post);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.AddAsync(_command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, post);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishPostAddedEvent_WhenCommandAndUserIdAreValid(
@@ -153,6 +166,24 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 	}
 
 	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, post);
+	}
+
+	[Theory]
 	[PostImagesEmptyData]
 	public async Task AddAsync_ShouldPublishPostAddedEvent_WhenCommandAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
@@ -168,6 +199,24 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, post);
+	}
+
+	[Theory]
+	[PostImagesEmptyData]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, post);
 	}
 
 	[Fact]

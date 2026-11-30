@@ -257,6 +257,17 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		eventRequest.ShouldSatisfy(_request, UserClaim);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, UserClaim);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishUserClaimDeletedEvent_WhenRequestAndIdAreValid(
@@ -271,5 +282,21 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, UserClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await ClaimApiClient.DeleteAsync(request, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, UserClaim);
 	}
 }

@@ -111,56 +111,6 @@ public static class FollowEquals
 		}
 	}
 
-	extension(FollowAddedNotificationRequest r)
-	{
-		public bool Matches(AddFollowCommand command, Follow entity)
-		{
-			return r.Follow.Matches(command, entity);
-		}
-	}
-
-	extension(FollowNotificationRequest request)
-	{
-		public bool Matches(AddFollowCommand command, Follow? entity)
-		{
-			return entity != null &&
-				   request.FollowerId.EqualsOrdinalIgnoreCase(command.FollowerId.Id) &&
-				   request.FollowingId.EqualsOrdinalIgnoreCase(command.FollowingId.Id) &&
-				   request.Follower.MatchesFollower(command, entity.Follower) &&
-				   request.Following.MatchesFollowing(command, entity.Following) &&
-				   request.CreatedAtUtc == entity.CreatedAtUtc;
-		}
-	}
-
-	extension(UserNotificationRequest request)
-	{
-		public bool MatchesFollower(AddFollowCommand command, User? entity)
-		{
-			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.FollowerId.Id) &&
-				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
-				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
-				   request.FirstName == entity.FirstName &&
-				   request.LastName == entity.LastName &&
-				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
-				   request.CreatedAtUtc == entity.CreatedAtUtc &&
-				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
-		}
-
-		public bool MatchesFollowing(AddFollowCommand command, User? entity)
-		{
-			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.FollowingId.Id) &&
-				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
-				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
-				   request.FirstName == entity.FirstName &&
-				   request.LastName == entity.LastName &&
-				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
-				   request.CreatedAtUtc == entity.CreatedAtUtc &&
-				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
-		}
-	}
-
 	extension(Follow follow)
 	{
 		public bool Matches(AddFollowCommand command)
@@ -343,6 +293,100 @@ public static class FollowEquals
 					   following,
 					   follows,
 					   termTransformer);
+		}
+	}
+
+	extension(FollowAddedNotificationRequest r)
+	{
+		public bool Matches(AddFollowCommand command, Follow entity)
+		{
+			return r.Follow.Matches(command, entity);
+		}
+	}
+
+	extension(FollowDeletedNotificationRequest r)
+	{
+		public bool Matches(DeleteFollowCommand command, Follow entity)
+		{
+			return r.Follow.Matches(command, entity);
+		}
+	}
+
+	extension(FollowNotificationRequest request)
+	{
+		public bool Matches(AddFollowCommand command, Follow? entity)
+		{
+			return entity != null &&
+				   request.FollowerId.EqualsOrdinalIgnoreCase(command.FollowerId.Id) &&
+				   request.FollowingId.EqualsOrdinalIgnoreCase(command.FollowingId.Id) &&
+				   request.Follower.MatchesFollower(command, entity.Follower) &&
+				   request.Following.MatchesFollowing(command, entity.Following) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteFollowCommand command, Follow? entity)
+		{
+			return entity != null &&
+				   request.FollowerId.EqualsOrdinalIgnoreCase(command.Id.FollowerId.Id) &&
+				   request.FollowingId.EqualsOrdinalIgnoreCase(command.Id.FollowingId.Id) &&
+				   request.Follower.MatchesFollower(command, entity.Follower) &&
+				   request.Following.MatchesFollowing(command, entity.Following) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool MatchesFollower(AddFollowCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.FollowerId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollower(DeleteFollowCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.FollowerId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollowing(AddFollowCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.FollowingId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollowing(DeleteFollowCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.FollowingId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

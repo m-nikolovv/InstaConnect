@@ -24,4 +24,9 @@ public static class ChatDomainMockFactory
 	{
 		return Mocker.Mock<IChatQueryRepository>();
 	}
+
+	public static IChatNotificationService CreateNotificationService()
+	{
+		return Mocker.Mock<IChatNotificationService>();
+	}
 }

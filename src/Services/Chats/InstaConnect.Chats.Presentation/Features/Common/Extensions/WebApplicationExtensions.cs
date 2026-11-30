@@ -1,4 +1,5 @@
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Extensions;
+using InstaConnect.Chats.Presentation.Features.Chats.Extensions;
 using InstaConnect.Common.Presentation.Features.AccessTokens.Extensions;
 using InstaConnect.Common.Presentation.Features.Controllers.Extensions;
 using InstaConnect.Common.Presentation.Features.Databases.Extensions;
@@ -20,6 +21,7 @@ public static class WebApplicationExtensions
 				.UseRateLimiterPolicies()
 				.MapApiControllers()
 				.MapHealthCheckEndpoints()
+				.MapChatHub()
 				.MapChatMessageHub();
 		}
 

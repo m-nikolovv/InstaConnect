@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Events.Features.Users;
 using InstaConnect.Posts.Domain.Features.Users.Models.Responses;
 
@@ -78,6 +79,21 @@ public static class UserEquals
 				   user.ProfileImageUrl.Matches(response.ProfileImageUrl) &&
 				   user.CreatedAtUtc == response.CreatedAtUtc &&
 				   user.UpdatedAtUtc == response.UpdatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool Matches(UserNotificationRequest request)
+		{
+			return r.Id == request.Id &&
+				   r.Name == request.Name &&
+				   r.Email == request.Email &&
+				   r.FirstName == request.FirstName &&
+				   r.LastName == request.LastName &&
+				   r.ProfileImageUrl == request.ProfileImageUrl &&
+				   r.CreatedAtUtc == request.CreatedAtUtc &&
+				   r.UpdatedAtUtc == request.UpdatedAtUtc;
 		}
 	}
 }

@@ -14,6 +14,7 @@ internal class PostLikeCommandService : IPostLikeCommandService
 	private readonly IUserCommandRepository _userRepository;
 	private readonly IPostLikeCommandRepository _likeRepository;
 	private readonly IPostIncludeBuilderFactory _includeBuilderFactory;
+	private readonly IPostLikeNotificationService _notificationService;
 	private readonly IPostLikeIncludeBuilderFactory _likeIncludeBuilderFactory;
 
 	public PostLikeCommandService(
@@ -24,6 +25,7 @@ internal class PostLikeCommandService : IPostLikeCommandService
 		IUserCommandRepository userRepository,
 		IPostLikeCommandRepository likeRepository,
 		IPostIncludeBuilderFactory includeBuilderFactory,
+		IPostLikeNotificationService notificationService,
 		IPostLikeIncludeBuilderFactory likeIncludeBuilderFactory)
 	{
 		_mapper = mapper;
@@ -33,6 +35,7 @@ internal class PostLikeCommandService : IPostLikeCommandService
 		_userRepository = userRepository;
 		_likeRepository = likeRepository;
 		_includeBuilderFactory = includeBuilderFactory;
+		_notificationService = notificationService;
 		_likeIncludeBuilderFactory = likeIncludeBuilderFactory;
 	}
 
@@ -66,6 +69,9 @@ internal class PostLikeCommandService : IPostLikeCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostLikeAddedEventRequest>(newPostLike), cancellationToken);
 
+		await _notificationService.AddedAsync(
+			_mapper.Map<PostLikeAddedNotificationRequest>(newPostLike), cancellationToken);
+
 		return newPostLike.Id;
 	}
 
@@ -91,5 +97,8 @@ internal class PostLikeCommandService : IPostLikeCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostLikeDeletedEventRequest>(postLike), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<PostLikeDeletedNotificationRequest>(postLike), cancellationToken);
 	}
 }

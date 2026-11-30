@@ -494,4 +494,80 @@ public static class UserEquals
 			return response.MatchesFull(user);
 		}
 	}
+
+	extension(UserUpdatedNotificationRequest r)
+	{
+		public bool Matches(UpdateCurrentUserCommandRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+	}
+
+	extension(UserDeletedNotificationRequest r)
+	{
+		public bool Matches(DeleteUserCommandRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+
+		public bool Matches(DeleteCurrentUserCommandRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool Matches(AddUserCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(request.Name) &&
+				   r.Email.EqualsOrdinalIgnoreCase(request.Email) &&
+				   r.FirstName == request.FirstName &&
+				   r.LastName == request.LastName &&
+				   r.ProfileImageUrl == request.ProfileImage?.GetUrlValue() &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdateCurrentUserCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(request.Name) &&
+				   r.Email.EqualsOrdinalIgnoreCase(request.Email) &&
+				   r.FirstName == request.FirstName &&
+				   r.LastName == request.LastName &&
+				   (request.ProfileImage == null || r.ProfileImageUrl == request.ProfileImage.GetUrlValue()) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteCurrentUserCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
 }

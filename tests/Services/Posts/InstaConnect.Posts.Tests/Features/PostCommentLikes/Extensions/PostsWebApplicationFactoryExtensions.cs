@@ -1,3 +1,5 @@
+using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Models.Options;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Helpers;
 
@@ -12,6 +14,17 @@ public static class PostsWebApplicationFactoryExtensions
 			var eventClient = webApplicationFactory.Services.GetEventClient();
 
 			return new PostCommentLikeEventClient(eventClient);
+		}
+
+		public IPostCommentLikeNotificationClient CreateCommentLikeNotificationClient(UserId userId)
+		{
+			var hubRoute = webApplicationFactory.Services
+				.GetRequiredService<PostCommentLikeOptions>()
+				.HubRoute;
+
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+
+			return new PostCommentLikeNotificationClient(connection);
 		}
 	}
 }

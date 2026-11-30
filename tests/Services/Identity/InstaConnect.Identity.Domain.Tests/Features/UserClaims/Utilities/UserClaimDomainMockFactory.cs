@@ -29,4 +29,9 @@ public static class UserClaimDomainMockFactory
 	{
 		return new UserClaimIncludeBuilderFactory(new UserClaimIncludeDescriptorFactory());
 	}
+
+	public static IUserClaimNotificationService CreateNotificationService()
+	{
+		return Mocker.Mock<IUserClaimNotificationService>();
+	}
 }

@@ -1,3 +1,5 @@
+using InstaConnect.Posts.Presentation.Features.Posts.Models.Options;
+
 namespace InstaConnect.Posts.Presentation.Features.Posts.Extensions;
 
 internal static class ServiceCollectionExtensions
@@ -6,6 +8,8 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostServices()
 		{
+			serviceCollection.AddValidatedOptions<PostOptions>(PostOptions.SectionName);
+
 			return serviceCollection;
 		}
 	}

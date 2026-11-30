@@ -31,5 +31,8 @@ internal class FollowDomainMappings : IRegister
 
 		config.NewConfig<Follow, FollowAddedNotificationRequest>()
 			.ConstructUsing(src => new(src.Adapt<FollowNotificationRequest>(config)));
+
+		config.NewConfig<Follow, FollowDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<FollowNotificationRequest>(config)));
 	}
 }

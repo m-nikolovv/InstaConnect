@@ -20,6 +20,8 @@ public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimCommandT
 
 	protected IUserClaimCommandRepository ClaimRepository { get; }
 
+	protected IUserClaimNotificationService NotificationService { get; }
+
 	protected IUserClaimIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BaseUserClaimDomainCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
@@ -30,6 +32,7 @@ public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimCommandT
 		Repository = UserDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		ClaimRepository = UserClaimDomainMockFactory.CreateCommandRepository();
+		NotificationService = UserClaimDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = UserClaimDomainMockFactory.CreateIncludeBuilderFactory();
 
 		PasswordHasher.ClearCalls();

@@ -32,6 +32,8 @@ public abstract class BasePostDomainCommandUnitTest : BasePostCommandTest
 
 	protected IPostImageCommandRepository ImageRepository { get; }
 
+	protected IPostNotificationService NotificationService { get; }
+
 	protected IPostIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BasePostDomainCommandUnitTest()
@@ -47,6 +49,7 @@ public abstract class BasePostDomainCommandUnitTest : BasePostCommandTest
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
 		ImageRepository = PostImageDomainMockFactory.CreateCommandRepository();
+		NotificationService = PostDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = PostMockFactory.CreateIncludeBuilderFactory();
 	}
 }

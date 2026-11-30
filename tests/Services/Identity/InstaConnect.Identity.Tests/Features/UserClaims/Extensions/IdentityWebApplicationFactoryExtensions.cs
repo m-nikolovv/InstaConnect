@@ -1,3 +1,5 @@
+using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Options;
 using InstaConnect.Identity.Tests.Features.UserClaims.Abstractions;
 using InstaConnect.Identity.Tests.Features.UserClaims.Helpers;
 
@@ -12,6 +14,17 @@ public static class IdentityWebApplicationFactoryExtensions
 			var eventClient = webApplicationFactory.Services.GetEventClient();
 
 			return new UserClaimEventClient(eventClient);
+		}
+
+		public IUserClaimNotificationClient CreateClaimNotificationClient(UserId userId)
+		{
+			var hubRoute = webApplicationFactory.Services
+				.GetRequiredService<UserClaimOptions>()
+				.HubRoute;
+
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+
+			return new UserClaimNotificationClient(connection);
 		}
 	}
 }

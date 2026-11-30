@@ -15,5 +15,10 @@ public static class ChatDomainMatcher
 		{
 			return Matcher.Is<ChatAddedEventRequest>(p => p.Matches(command, chat));
 		}
+
+		public ChatAddedNotificationRequest IsChatAddedNotificationRequest(Chat chat)
+		{
+			return Matcher.Is<ChatAddedNotificationRequest>(p => p.Matches(command, chat));
+		}
 	}
 }

@@ -343,4 +343,37 @@ public static class PostCommentLikeMockAssertions
 			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsPostCommentLikeDeletedEventRequest(postCommentLike), cancellationToken);
 		}
 	}
+
+	extension(IPostCommentLikeNotificationService notificationService)
+	{
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			AddPostCommentLikeCommand command,
+			PostCommentLike postCommentLike,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsPostCommentLikeAddedNotificationRequest(postCommentLike), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			PostCommentLikeAddedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeletePostCommentLikeCommand command,
+			PostCommentLike postCommentLike,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsPostCommentLikeDeletedNotificationRequest(postCommentLike), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			PostCommentLikeDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
+	}
 }

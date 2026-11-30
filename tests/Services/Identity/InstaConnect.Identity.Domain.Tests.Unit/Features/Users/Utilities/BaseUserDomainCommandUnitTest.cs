@@ -24,6 +24,8 @@ public abstract class BaseUserDomainCommandUnitTest : BaseUserCommandTest
 
 	protected IDateTimeProvider DateTimeProvider { get; }
 
+	protected IUserNotificationService NotificationService { get; }
+
 	protected IUserIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected IEmailConfirmationTokenFactory EmailConfirmationTokenFactory { get; }
@@ -41,6 +43,7 @@ public abstract class BaseUserDomainCommandUnitTest : BaseUserCommandTest
 		EventPublisher = DomainMockFactory.CreateEventPublisher();
 		Repository = UserDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
+		NotificationService = UserDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = UserDomainMockFactory.CreateIncludeBuilderFactory();
 		EmailConfirmationTokenFactory = EmailConfirmationTokenDomainMockFactory.CreateFactory();
 		EmailConfirmationTokenEmailSender = EmailConfirmationTokenDomainMockFactory.CreateEmailSender();

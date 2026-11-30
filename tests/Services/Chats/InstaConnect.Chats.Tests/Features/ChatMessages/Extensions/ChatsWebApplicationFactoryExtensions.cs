@@ -9,6 +9,13 @@ public static class ChatsWebApplicationFactoryExtensions
 {
 	extension(ChatsWebApplicationFactory webApplicationFactory)
 	{
+		public IChatMessageEventClient CreateMessageEventClient()
+		{
+			var eventClient = webApplicationFactory.Services.GetEventClient();
+
+			return new ChatMessageEventClient(eventClient);
+		}
+
 		public IChatMessageNotificationClient CreateMessageNotificationClient(UserId participantTwoId)
 		{
 			var hubRoute = webApplicationFactory.Services

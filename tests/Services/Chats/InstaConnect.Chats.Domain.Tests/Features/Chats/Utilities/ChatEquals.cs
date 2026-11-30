@@ -239,4 +239,54 @@ public static class ChatEquals
 					   termTransformer);
 		}
 	}
+
+	extension(ChatAddedNotificationRequest request)
+	{
+		public bool Matches(AddChatCommand command, Chat entity)
+		{
+			return request.Chat.Matches(command, entity);
+		}
+	}
+
+	extension(ChatNotificationRequest request)
+	{
+		public bool Matches(AddChatCommand command, Chat? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.ParticipantTwoId.Id) &&
+				   request.ParticipantOne.MatchesParticipantOne(command, entity.ParticipantOne) &&
+				   request.ParticipantTwo.MatchesParticipantTwo(command, entity.ParticipantTwo) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool MatchesParticipantOne(AddChatCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(AddChatCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.ParticipantTwoId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
 }

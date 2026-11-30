@@ -6,6 +6,7 @@ using InstaConnect.Common.Infrastructure.Features.Common.Extensions;
 using InstaConnect.Common.Infrastructure.Features.DateTimes.Extensions;
 using InstaConnect.Common.Infrastructure.Features.Events.Extensions;
 using InstaConnect.Common.Infrastructure.Features.Guids.Extensions;
+using InstaConnect.Common.Infrastructure.Features.Hubs.Extensions;
 using InstaConnect.Common.Infrastructure.Features.Images.Extensions;
 using InstaConnect.Common.Infrastructure.Features.Jsons.Extensions;
 using InstaConnect.Common.Infrastructure.Features.OutboxEvents.Extensions;
@@ -49,6 +50,7 @@ public static class ServiceCollectionExtensions
 				.AddOutboxEvents()
 				.AddAccessTokens(configuration)
 				.AddCaches(configuration)
+				.AddHubs(configuration)
 				.AddImages(configuration)
 				.AddSummarizers(configuration)
 				.AddJsons()

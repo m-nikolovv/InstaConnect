@@ -16,6 +16,11 @@ public static class PostCommentDomainMatcher
 			return Matcher.Is<PostCommentAddedEventRequest>(p => p.Matches(command, postComment));
 		}
 
+		public PostCommentAddedNotificationRequest IsPostCommentAddedNotificationRequest(PostComment postComment)
+		{
+			return Matcher.Is<PostCommentAddedNotificationRequest>(p => p.Matches(command, postComment));
+		}
+
 		public ICollection<Url> IsImages()
 		{
 			return Matcher.Is<ICollection<Url>>(p => p.Matches(command));
@@ -38,6 +43,11 @@ public static class PostCommentDomainMatcher
 		{
 			return Matcher.Is<PostCommentUpdatedEventRequest>(p => p.Matches(command, postComment));
 		}
+
+		public PostCommentUpdatedNotificationRequest IsPostCommentUpdatedNotificationRequest(PostComment postComment)
+		{
+			return Matcher.Is<PostCommentUpdatedNotificationRequest>(p => p.Matches(command, postComment));
+		}
 	}
 
 	extension(DeletePostCommentCommand command)
@@ -50,6 +60,11 @@ public static class PostCommentDomainMatcher
 		public PostCommentDeletedEventRequest IsPostCommentDeletedEventRequest(PostComment postComment)
 		{
 			return Matcher.Is<PostCommentDeletedEventRequest>(p => p.Matches(command, postComment));
+		}
+
+		public PostCommentDeletedNotificationRequest IsPostCommentDeletedNotificationRequest(PostComment postComment)
+		{
+			return Matcher.Is<PostCommentDeletedNotificationRequest>(p => p.Matches(command, postComment));
 		}
 	}
 }

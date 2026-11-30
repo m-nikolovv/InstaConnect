@@ -11,12 +11,15 @@ public abstract class BaseUserApplicationCommandIntegrationTest : BaseUserWebCom
 
 	protected IUserEventClient EventClient { get; }
 
+	protected IUserNotificationClient NotificationClient { get; }
+
 	protected IEmailConfirmationTokenEventClient EmailConfirmationTokenEventClient { get; }
 
 	protected BaseUserApplicationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Sender = ServiceScope.GetSender();
 		EventClient = webApplicationFactory.CreateEventClient();
+		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 		EmailConfirmationTokenEventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();
 	}
 
@@ -24,10 +27,12 @@ public abstract class BaseUserApplicationCommandIntegrationTest : BaseUserWebCom
 	{
 		await base.InitializeAsync();
 		await EventClient.StartAsync(CancellationToken);
+		await NotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await EventClient.StopAsync(CancellationToken);
+		await NotificationClient.StopAsync(CancellationToken);
 	}
 }

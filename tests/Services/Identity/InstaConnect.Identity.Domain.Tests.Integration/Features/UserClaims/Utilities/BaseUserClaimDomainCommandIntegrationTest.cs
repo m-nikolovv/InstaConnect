@@ -11,21 +11,26 @@ public abstract class BaseUserClaimDomainCommandIntegrationTest : BaseUserClaimW
 
 	protected IUserClaimEventClient ClaimEventClient { get; }
 
+	protected IUserClaimNotificationClient ClaimNotificationClient { get; }
+
 	protected BaseUserClaimDomainCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		Service = ServiceScope.GetClaimCommandService();
 		ClaimEventClient = webApplicationFactory.CreateClaimEventClient();
+		ClaimNotificationClient = webApplicationFactory.CreateClaimNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
 		await ClaimEventClient.StartAsync(CancellationToken);
+		await ClaimNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await ClaimEventClient.StopAsync(CancellationToken);
+		await ClaimNotificationClient.StopAsync(CancellationToken);
 	}
 }

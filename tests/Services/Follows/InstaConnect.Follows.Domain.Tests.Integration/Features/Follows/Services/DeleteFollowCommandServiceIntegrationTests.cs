@@ -138,6 +138,17 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 		eventRequest.ShouldSatisfy(_command, Follow);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, Follow);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenCommandAndFollowerIdAreValid(
@@ -156,6 +167,22 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowerId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenCommandAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -168,5 +195,21 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandAndFollowingIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowingId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, Follow);
 	}
 }

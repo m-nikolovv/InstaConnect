@@ -295,4 +295,101 @@ public static class PostLikeEquals
 					   termTransformer);
 		}
 	}
+
+	extension(PostLikeAddedNotificationRequest request)
+	{
+		public bool Matches(AddPostLikeCommand command, PostLike entity)
+		{
+			return request.PostLike.Matches(command, entity);
+		}
+	}
+
+	extension(PostLikeDeletedNotificationRequest request)
+	{
+		public bool Matches(DeletePostLikeCommand command, PostLike entity)
+		{
+			return request.PostLike.Matches(command, entity);
+		}
+	}
+
+	extension(PostLikeNotificationRequest request)
+	{
+		public bool Matches(AddPostLikeCommand command, PostLike? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.Post.Matches(command, entity.Post) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeletePostLikeCommand command, PostLike? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.Id.UserId.Id) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.Post.Matches(command, entity.Post) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(PostNotificationRequest request)
+	{
+		public bool Matches(AddPostLikeCommand command, Post? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.Title == entity.Title &&
+				   request.Content == entity.Content &&
+				   entity.Summary.Matches(request.Summary) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeletePostLikeCommand command, Post? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.Id.UserId.Id) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.Title == entity.Title &&
+				   request.Content == entity.Content &&
+				   entity.Summary.Matches(request.Summary) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool Matches(AddPostLikeCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeletePostLikeCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.UserId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
 }

@@ -264,4 +264,62 @@ public static class UserEquals
 											  (emailConfirmationToken, e) => emailConfirmationToken.Matches(command, e));
 		}
 	}
+
+	extension(UserUpdatedNotificationRequest request)
+	{
+		public bool Matches(UpdateUserCommand command, User entity)
+		{
+			return request.User.Matches(command, entity);
+		}
+	}
+
+	extension(UserDeletedNotificationRequest request)
+	{
+		public bool Matches(DeleteUserCommand command, User entity)
+		{
+			return request.User.Matches(command, entity);
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool Matches(AddUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(command.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(command.Email.Value) &&
+				   request.FirstName == command.FirstName &&
+				   request.LastName == command.LastName &&
+				   request.ProfileImageUrl == command.ProfileImage?.GetUrlValue() &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdateUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(command.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(command.Email.Value) &&
+				   request.FirstName == command.FirstName &&
+				   request.LastName == command.LastName &&
+				   (command.ProfileImage == null || request.ProfileImageUrl == command.ProfileImage.GetUrlValue()) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
 }

@@ -280,6 +280,18 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		eventRequest.ShouldSatisfy(_request, userClaim);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, userClaim);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishUserClaimAddedEvent_WhenRequestAndIdAreValid(IStringTransformer transformer)
@@ -294,5 +306,21 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, userClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestAndIdAreValid(IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, userClaim);
 	}
 }

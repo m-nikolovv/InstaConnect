@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
 using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 
@@ -139,6 +140,57 @@ public static class ChatMessageMatchAssertions
 	}
 
 	extension(ChatMessageDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(
+			DeleteChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
+		}
+
+		public void ShouldSatisfyInverted(
+			DeleteChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.MatchesInverted(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageAddedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			AddChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
+		}
+
+		public void ShouldSatisfyInverted(
+			AddChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.MatchesInverted(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageUpdatedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			UpdateChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
+		}
+
+		public void ShouldSatisfyInverted(
+			UpdateChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.MatchesInverted(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageDeletedEventRequest r)
 	{
 		public void ShouldSatisfy(
 			DeleteChatMessageCommand command,

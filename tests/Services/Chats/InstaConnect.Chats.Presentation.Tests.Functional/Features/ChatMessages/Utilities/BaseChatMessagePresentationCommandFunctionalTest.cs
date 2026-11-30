@@ -9,22 +9,27 @@ public abstract class BaseChatMessagePresentationCommandFunctionalTest : BaseCha
 {
 	protected IChatMessageApiClient ApiClient { get; }
 
+	protected IChatMessageEventClient MessageEventClient { get; }
+
 	protected IChatMessageNotificationClient MessageNotificationClient { get; }
 
 	protected BaseChatMessagePresentationCommandFunctionalTest(ChatsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateMessageApiClient();
+		MessageEventClient = webApplicationFactory.CreateMessageEventClient();
 		MessageNotificationClient = webApplicationFactory.CreateMessageNotificationClient(ParticipantTwoId);
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await base.InitializeAsync();
+		await MessageEventClient.StartAsync(CancellationToken);
 		await MessageNotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
+		await MessageEventClient.StopAsync(CancellationToken);
 		await MessageNotificationClient.StopAsync(CancellationToken);
 	}
 }

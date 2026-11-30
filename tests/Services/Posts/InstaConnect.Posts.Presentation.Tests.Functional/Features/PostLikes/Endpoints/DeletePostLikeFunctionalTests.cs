@@ -481,6 +481,18 @@ public class DeletePostLikeFunctionalTests : BasePostLikePresentationCommandFunc
 		eventRequest.ShouldSatisfy(_request, PostLike);
 	}
 
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await LikeApiClient.DeleteAsync(_request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, PostLike);
+	}
+
 	[Theory]
 	[PostIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostLikeDeletedEvent_WhenRequestAndIdAreValid(
@@ -499,6 +511,23 @@ public class DeletePostLikeFunctionalTests : BasePostLikePresentationCommandFunc
 	}
 
 	[Theory]
+	[PostIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await LikeApiClient.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostLike);
+	}
+
+	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task DeleteAsync_ShouldPublishPostLikeDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
@@ -513,5 +542,22 @@ public class DeletePostLikeFunctionalTests : BasePostLikePresentationCommandFunc
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, PostLike);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishPostLikeDeletedNotification_WhenRequestAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
+
+		// Act
+		await LikeApiClient.DeleteAsync(request, CancellationToken);
+
+		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, PostLike);
 	}
 }

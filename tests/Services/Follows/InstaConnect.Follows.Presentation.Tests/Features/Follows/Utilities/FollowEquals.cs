@@ -32,14 +32,6 @@ public static class FollowEquals
 		}
 	}
 
-	extension(FollowAddedNotificationRequest r)
-	{
-		public bool Matches(AddFollowApiRequest request, Follow entity)
-		{
-			return r.Follow.Matches(request, entity);
-		}
-	}
-
 	extension(FollowEventRequest r)
 	{
 		public bool Matches(AddFollowApiRequest request, Follow? entity)
@@ -57,19 +49,6 @@ public static class FollowEquals
 			return entity != null &&
 				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
 				   r.FollowingId.EqualsOrdinalIgnoreCase(request.FollowingId) &&
-				   r.Follower.MatchesFollower(request, entity.Follower) &&
-				   r.Following.MatchesFollowing(request, entity.Following) &&
-				   r.CreatedAtUtc == entity.CreatedAtUtc;
-		}
-	}
-
-	extension(FollowNotificationRequest r)
-	{
-		public bool Matches(AddFollowApiRequest request, Follow? entity)
-		{
-			return entity != null &&
-				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
-				   r.FollowingId.EqualsOrdinalIgnoreCase(request.Body.FollowingId) &&
 				   r.Follower.MatchesFollower(request, entity.Follower) &&
 				   r.Following.MatchesFollowing(request, entity.Following) &&
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
@@ -121,35 +100,6 @@ public static class FollowEquals
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.FollowingId) &&
-				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
-				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
-				   r.FirstName == entity.FirstName &&
-				   r.LastName == entity.LastName &&
-				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
-				   r.CreatedAtUtc == entity.CreatedAtUtc &&
-				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
-		}
-	}
-
-	extension(UserNotificationRequest r)
-	{
-		public bool MatchesFollower(AddFollowApiRequest request, User? entity)
-		{
-			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.FollowerId) &&
-				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
-				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
-				   r.FirstName == entity.FirstName &&
-				   r.LastName == entity.LastName &&
-				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
-				   r.CreatedAtUtc == entity.CreatedAtUtc &&
-				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
-		}
-
-		public bool MatchesFollowing(AddFollowApiRequest request, User? entity)
-		{
-			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.Body.FollowingId) &&
 				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   r.FirstName == entity.FirstName &&
@@ -469,6 +419,100 @@ public static class FollowEquals
 		public bool Matches(GetFollowByIdApiRequest request, Follow follow)
 		{
 			return response.MatchesFull(request.CurrentUserId, follow);
+		}
+	}
+
+	extension(FollowAddedNotificationRequest r)
+	{
+		public bool Matches(AddFollowApiRequest request, Follow entity)
+		{
+			return r.Follow.Matches(request, entity);
+		}
+	}
+
+	extension(FollowDeletedNotificationRequest r)
+	{
+		public bool Matches(DeleteFollowApiRequest request, Follow entity)
+		{
+			return r.Follow.Matches(request, entity);
+		}
+	}
+
+	extension(FollowNotificationRequest r)
+	{
+		public bool Matches(AddFollowApiRequest request, Follow? entity)
+		{
+			return entity != null &&
+				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
+				   r.FollowingId.EqualsOrdinalIgnoreCase(request.Body.FollowingId) &&
+				   r.Follower.MatchesFollower(request, entity.Follower) &&
+				   r.Following.MatchesFollowing(request, entity.Following) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteFollowApiRequest request, Follow? entity)
+		{
+			return entity != null &&
+				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
+				   r.FollowingId.EqualsOrdinalIgnoreCase(request.FollowingId) &&
+				   r.Follower.MatchesFollower(request, entity.Follower) &&
+				   r.Following.MatchesFollowing(request, entity.Following) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool MatchesFollower(AddFollowApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.FollowerId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollower(DeleteFollowApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.FollowerId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollowing(AddFollowApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Body.FollowingId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesFollowing(DeleteFollowApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.FollowingId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }
