@@ -40,6 +40,23 @@ public static class ServiceCollectionExtensions
 					ValidateLifetime = options.ValidateLifetime,
 					ClockSkew = TimeSpan.FromSeconds(options.ClockSkewSeconds)
 				};
+
+				opt.Events = new JwtBearerEvents
+				{
+					OnMessageReceived = context =>
+					{
+						const string AccessTokenKey = "access_token";
+
+						string? accessToken = context.Request.Query[AccessTokenKey];
+
+						if (accessToken.IsNotNullOrEmptyOrWhiteSpace() && context.Request.Path.StartsWithSegments("/hubs", StringComparison.OrdinalIgnoreCase))
+						{
+							context.Token = accessToken;
+						}
+
+						return Task.CompletedTask;
+					}
+				};
 			});
 
 			return serviceCollection;
