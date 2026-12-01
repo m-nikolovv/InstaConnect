@@ -45,6 +45,7 @@
   <PropertyGroup Condition="'$(IsTestRunnerProject)' == 'true'">
     <Nullable>disable</Nullable>
     <IsTestProject>true</IsTestProject>
+    <ThreadPoolMinThreads>64</ThreadPoolMinThreads>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsTestRunnerProject)' == 'true'">
