@@ -12,7 +12,7 @@ public static class PostLikeCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
 			id.UserId.Id,
-			currentUserId.Id).ToLowerCurrentCulture();
+			currentUserId.Id);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostLikeId> ids, UserId currentUserId)
@@ -26,6 +26,6 @@ public static class PostLikeCacheUtilities
 
 		return Format.FormatCurrentCulture(
 			id.Id.Id,
-			id.UserId.Id).ToLowerCurrentCulture();
+			id.UserId.Id);
 	}
 }

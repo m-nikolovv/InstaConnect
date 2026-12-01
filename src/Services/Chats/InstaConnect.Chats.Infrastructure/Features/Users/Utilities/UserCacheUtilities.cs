@@ -11,14 +11,14 @@ public static class UserCacheUtilities
 
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
-			id.Id).ToLowerCurrentCulture();
+			id.Id);
 	}
 
 	public static string GetTag(UserId id)
 	{
 		const string Format = "chats:tags:users:{0}";
 
-		return Format.FormatCurrentCulture(id.Id).ToLowerCurrentCulture();
+		return Format.FormatCurrentCulture(id.Id);
 	}
 
 	public static IEnumerable<string> GetTagRange(IEnumerable<UserId> ids)

@@ -12,7 +12,7 @@ public static class PostCommentCacheUtilities
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
 			id.CommentId,
-			currentUserId.Id).ToLowerCurrentCulture();
+			currentUserId.Id);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostCommentId> ids, UserId currentUserId)
@@ -26,7 +26,7 @@ public static class PostCommentCacheUtilities
 
 		return Format.FormatCurrentCulture(
 			id.Id.Id,
-			id.CommentId).ToLowerCurrentCulture();
+			id.CommentId);
 	}
 
 	public static IEnumerable<string> GetTagRange(IEnumerable<PostCommentId> ids)

@@ -13,7 +13,7 @@ public static class ChatMessageCacheUtilities
 			id.Id.ParticipantOneId.Id,
 			id.Id.ParticipantTwoId.Id,
 			id.MessageId,
-			currentUserId.Id).ToLowerCurrentCulture();
+			currentUserId.Id);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<ChatMessageId> ids, UserId currentUserId)
@@ -28,7 +28,7 @@ public static class ChatMessageCacheUtilities
 		return Format.FormatCurrentCulture(
 			id.Id.ParticipantOneId.Id,
 			id.Id.ParticipantTwoId.Id,
-			id.MessageId).ToLowerCurrentCulture();
+			id.MessageId);
 	}
 
 	public static IEnumerable<string> GetTagRange(IEnumerable<ChatMessageId> ids)

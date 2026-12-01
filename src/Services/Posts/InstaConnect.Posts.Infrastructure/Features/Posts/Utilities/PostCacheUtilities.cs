@@ -12,7 +12,7 @@ public static class PostCacheUtilities
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
 			id.Id,
-			currentUserId.Id).ToLowerCurrentCulture();
+			currentUserId.Id);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostId> ids, UserId currentUserId)
@@ -24,7 +24,7 @@ public static class PostCacheUtilities
 	{
 		const string Format = "posts:tags:posts:{0}";
 
-		return Format.FormatCurrentCulture(id.Id).ToLowerCurrentCulture();
+		return Format.FormatCurrentCulture(id.Id);
 	}
 
 	public static IEnumerable<string> GetTagRange(IEnumerable<PostId> ids)

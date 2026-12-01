@@ -13,7 +13,7 @@ public static class PostCommentLikeCacheUtilities
 			id.CommentId.Id.Id,
 			id.CommentId.CommentId,
 			id.UserId.Id,
-			currentUserId.Id).ToLowerCurrentCulture();
+			currentUserId.Id);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<PostCommentLikeId> ids, UserId currentUserId)
@@ -28,6 +28,6 @@ public static class PostCommentLikeCacheUtilities
 		return Format.FormatCurrentCulture(
 			id.CommentId.Id.Id,
 			id.CommentId.CommentId,
-			id.UserId.Id).ToLowerCurrentCulture();
+			id.UserId.Id);
 	}
 }

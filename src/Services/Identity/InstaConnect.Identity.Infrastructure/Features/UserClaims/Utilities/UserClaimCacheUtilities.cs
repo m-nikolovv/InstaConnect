@@ -11,7 +11,7 @@ public static class UserClaimCacheUtilities
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
-			id.Claim).ToLowerCurrentCulture();
+			id.Claim);
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<UserClaimId> ids, UserId currentUserId)
@@ -25,7 +25,7 @@ public static class UserClaimCacheUtilities
 
 		return Format.FormatCurrentCulture(
 			id.Id.Id,
-			id.Claim).ToLowerCurrentCulture();
+			id.Claim);
 	}
 
 	public static IEnumerable<string> GetTagRange(IEnumerable<UserClaimId> ids)
