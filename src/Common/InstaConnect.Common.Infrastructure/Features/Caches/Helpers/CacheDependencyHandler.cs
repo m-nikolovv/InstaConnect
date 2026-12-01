@@ -47,7 +47,7 @@ internal class CacheDependencyHandler : ICacheDependencyHandler
 		var descendantTags = tags.ToHashSet();
 		ICollection<string> pendingTags = [.. descendantTags];
 
-		while (pendingTags.Count != 0)
+		while (pendingTags.Any())
 		{
 			var childTags = await Task
 				.WhenAll(pendingTags.Select(p => _database.SortedSetRangeByScoreAsync(
