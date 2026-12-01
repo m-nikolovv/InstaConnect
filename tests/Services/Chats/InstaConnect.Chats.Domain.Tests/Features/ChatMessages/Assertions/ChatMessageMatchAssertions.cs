@@ -1,5 +1,6 @@
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
 using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 
 namespace InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Assertions;
 
@@ -152,6 +153,36 @@ public static class ChatMessageMatchAssertions
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.MatchesInverted(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageAddedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			AddChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageUpdatedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			UpdateChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
+		}
+	}
+
+	extension(ChatMessageDeletedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			DeleteChatMessageCommand command,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(command, chatMessage));
 		}
 	}
 }

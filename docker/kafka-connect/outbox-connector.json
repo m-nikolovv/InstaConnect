@@ -1,6 +1,6 @@
 {
   "connector.class": "io.debezium.connector.mongodb.MongoDbConnector",
-  "mongodb.connection.string": "mongodb://${env:MONGO_USERNAME}:${env:MONGO_PASSWORD}@mongo:27017/?replicaSet=rs0&authSource=admin",
+  "mongodb.connection.string": "mongodb://${env:MONGO_USERNAME}:${env:MONGO_PASSWORD}@mongo:27017,mongo-2:27017,mongo-3:27017/?replicaSet=rs0&authSource=admin",
   "topic.prefix": "outbox",
   "collection.include.list": "instaconnect_identity.outbox_events,instaconnect_posts.outbox_events,instaconnect_chats.outbox_events,instaconnect_follows.outbox_events",
   "snapshot.mode": "no_data",

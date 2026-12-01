@@ -29,4 +29,9 @@ public static class PostCommentLikeDomainMockFactory
 	{
 		return Mocker.Mock<IPostCommentLikeQueryRepository>();
 	}
+
+	public static IPostCommentLikeNotificationService CreateNotificationService()
+	{
+		return Mocker.Mock<IPostCommentLikeNotificationService>();
+	}
 }

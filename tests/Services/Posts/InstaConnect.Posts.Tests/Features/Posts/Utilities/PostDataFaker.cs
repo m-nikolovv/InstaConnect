@@ -64,4 +64,11 @@ public static class PostDataFaker
 
 		return SortTerm;
 	}
+
+	public static int GetPostsCount()
+	{
+		const int Count = 3;
+
+		return Count;
+	}
 }

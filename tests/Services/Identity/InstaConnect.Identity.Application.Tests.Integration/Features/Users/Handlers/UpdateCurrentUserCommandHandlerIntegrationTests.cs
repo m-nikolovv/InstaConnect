@@ -23,10 +23,19 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		_request = _requestBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(User, CancellationToken);
-		await ServiceScope.AddRangeAsync(User.EmailConfirmationTokens, CancellationToken);
+		await ServiceScope.SetupUpdateAsync(
+			_request,
+			User,
+			EmailConfirmationTokens,
+			CancellationToken);
+		await ServiceScope.SetupUpdateCacheAsync(
+			_request,
+			User,
+			UserClaims,
+			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -473,6 +482,304 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 	}
 
 	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageJpegData]
+	[UserProfileImagePngData]
+	[UserProfileImageWebpData]
+	[UserProfileImageJpegDifferentCaseData]
+	[UserProfileImagePngDifferentCaseData]
+	[UserProfileImageWebpDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageJpegData]
+	[UserProfileImagePngData]
+	[UserProfileImageWebpData]
+	[UserProfileImageJpegDifferentCaseData]
+	[UserProfileImagePngDifferentCaseData]
+	[UserProfileImageWebpDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Fact]
 	public async Task SendAsync_ShouldPublishUserUpdatedEvent_WhenRequestIsValid()
 	{
 		// Act
@@ -620,6 +927,156 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, user);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, user);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	[UserProfileImageJpegData]
+	[UserProfileImagePngData]
+	[UserProfileImageWebpData]
+	[UserProfileImageJpegDifferentCaseData]
+	[UserProfileImagePngDifferentCaseData]
+	[UserProfileImageWebpDifferentCaseData]
+	public async Task SendAsync_ShouldPublishUserUpdatedNotification_WhenRequestAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithProfileImage(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Fact]
@@ -772,7 +1229,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(_request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(_request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Theory]
@@ -789,7 +1246,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Theory]
@@ -806,7 +1263,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Fact]
@@ -821,7 +1278,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Theory]
@@ -838,7 +1295,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Fact]
@@ -885,7 +1342,7 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Theory]
@@ -908,6 +1365,6 @@ public class UpdateCurrentUserCommandHandlerIntegrationTests : BaseUserApplicati
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(request, User.EmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 }

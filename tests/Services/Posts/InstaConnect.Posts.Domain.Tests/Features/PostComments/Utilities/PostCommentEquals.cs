@@ -1,5 +1,6 @@
 using InstaConnect.Common.Domain.Features.Requests.Abstractions;
 using InstaConnect.Identity.Events.Features.Users;
+using InstaConnect.Posts.Domain.Features.PostCommentImages.Models.Requests;
 using InstaConnect.Posts.Domain.Tests.Features.PostComments.Extensions;
 using InstaConnect.Posts.Events.Features.PostCommentImages;
 using InstaConnect.Posts.Events.Features.PostComments;
@@ -292,60 +293,9 @@ public static class PostCommentEquals
 
 	extension(PostCommentResponse? response)
 	{
-		public bool MatchesFull<TQuery>(TQuery request, PostComment? postComment)
-		where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   postComment != null &&
-				   postComment.Id.Matches(response.Id) &&
-				   postComment.UserId.Matches(response.UserId) &&
-				   postComment.Content == response.Content &&
-				   postComment.Summary.Matches(response.Summary) &&
-				   response.PostCommentImages.MatchesFull(postComment.PostCommentImages) &&
-				   response.IsLikedByCurrentUser == postComment.PostCommentLikes.Any(pl => pl.Id.UserId.Matches(request.CurrentUser.Id)) &&
-				   postComment.CreatedAtUtc == response.CreatedAtUtc &&
-				   postComment.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.User.MatchesFull(postComment.User) &&
-				   response.Post.MatchesFull(request, postComment.Post);
-		}
-
-		public bool MatchesWithoutUser<TQuery>(TQuery request, PostComment? postComment)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   postComment != null &&
-				   postComment.Id.Matches(response.Id) &&
-				   postComment.UserId.Matches(response.UserId) &&
-				   postComment.Content == response.Content &&
-				   postComment.Summary.Matches(response.Summary) &&
-				   response.PostCommentImages.MatchesFull(postComment.PostCommentImages) &&
-				   response.IsLikedByCurrentUser == postComment.PostCommentLikes.Any(pl => pl.Id.UserId.Matches(request.CurrentUser.Id)) &&
-				   postComment.CreatedAtUtc == response.CreatedAtUtc &&
-				   postComment.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.User == null &&
-				   response.Post.MatchesFull(request, postComment.Post);
-		}
-
-		public bool MatchesWithoutPost<TQuery>(TQuery request, PostComment? postComment)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   postComment != null &&
-				   postComment.Id.Matches(response.Id) &&
-				   postComment.UserId.Matches(response.UserId) &&
-				   postComment.Content == response.Content &&
-				   postComment.Summary.Matches(response.Summary) &&
-				   response.PostCommentImages.MatchesFull(postComment.PostCommentImages) &&
-				   response.IsLikedByCurrentUser == postComment.PostCommentLikes.Any(pl => pl.Id.UserId.Matches(request.CurrentUser.Id)) &&
-				   postComment.CreatedAtUtc == response.CreatedAtUtc &&
-				   postComment.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.User.MatchesFull(postComment.User) &&
-				   response.Post == null;
-		}
-
 		public bool Matches(GetPostCommentByIdQuery query, PostComment postComment)
 		{
-			return response.MatchesFull(query, postComment);
+			return response.MatchesFull(query.CurrentUser.Id, postComment);
 		}
 	}
 
@@ -361,7 +311,7 @@ public static class PostCommentEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, postComments.Count(matchesFilter)) &&
 				   response.User == null &&
-				   response.Post.MatchesFull(request, post) &&
+				   response.Post.MatchesFull(request.CurrentUser.Id, post) &&
 				   response.PostComments.MatchesCollectionAndNotEmpty(request.Pagination,
 													postComments,
 													response => response.Id,
@@ -381,7 +331,7 @@ public static class PostCommentEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, postComments.Count(matchesFilter)) &&
 				   response.User == null &&
-				   response.Post.MatchesFull(request, post) &&
+				   response.Post.MatchesFull(request.CurrentUser.Id, post) &&
 				   response.PostComments.MatchesSortedCollection(request.Pagination,
 														  postComments,
 														  matches,
@@ -434,7 +384,7 @@ public static class PostCommentEquals
 		{
 			return response.MatchesWithoutUser(
 					   query,
-					   (response, postComment) => response.MatchesWithoutPost(query, postComment),
+					   (response, postComment) => response.MatchesWithoutPost(query.CurrentUser.Id, postComment),
 					   postComment => postComment.MatchesFilter(query.Filter),
 					   post,
 					   postComments);
@@ -448,7 +398,7 @@ public static class PostCommentEquals
 		{
 			return response.MatchesWithoutUser(
 					   query,
-					   (response, postComment) => response.MatchesWithoutPost(query, postComment),
+					   (response, postComment) => response.MatchesWithoutPost(query.CurrentUser.Id, postComment),
 					   postComment => postComment.MatchesFilter(query.Filter),
 					   post,
 					   postComments,
@@ -462,7 +412,7 @@ public static class PostCommentEquals
 		{
 			return response.MatchesWithoutPost(
 					   query,
-					   (response, postComment) => response.MatchesWithoutUser(query, postComment),
+					   (response, postComment) => response.MatchesWithoutUser(query.CurrentUser.Id, postComment),
 					   postComment => postComment.MatchesFilter(query.Filter),
 					   user,
 					   postComments);
@@ -476,11 +426,186 @@ public static class PostCommentEquals
 		{
 			return response.MatchesWithoutPost(
 					   query,
-					   (response, postComment) => response.MatchesWithoutUser(query, postComment),
+					   (response, postComment) => response.MatchesWithoutUser(query.CurrentUser.Id, postComment),
 					   postComment => postComment.MatchesFilter(query.Filter),
 					   user,
 					   postComments,
 					   termTransformer);
+		}
+	}
+
+	extension(PostCommentAddedNotificationRequest p)
+	{
+		public bool Matches(AddPostCommentCommand command, PostComment postComment)
+		{
+			return p.PostComment.Matches(command, postComment);
+		}
+	}
+
+	extension(PostCommentUpdatedNotificationRequest p)
+	{
+		public bool Matches(UpdatePostCommentCommand command, PostComment postComment)
+		{
+			return p.PostComment.Matches(command, postComment);
+		}
+	}
+
+	extension(PostCommentDeletedNotificationRequest r)
+	{
+		public bool Matches(DeletePostCommentCommand command, PostComment postComment)
+		{
+			return r.PostComment.Matches(command, postComment);
+		}
+	}
+
+	extension(PostCommentNotificationRequest request)
+	{
+		public bool Matches(AddPostCommentCommand command, PostComment? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.CommentId.EqualsOrdinalIgnoreCase(entity.Id.CommentId) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Content == command.Content &&
+				   request.Summary == entity.GetSummary(command) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.PostCommentImages.Matches(command, entity.PostCommentImages) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdatePostCommentCommand command, PostComment? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Content == command.Content &&
+				   request.Summary == entity.GetSummary(command) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.PostCommentImages.Matches(command, entity.PostCommentImages) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeletePostCommentCommand command, PostComment? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Content == entity.Content &&
+				   entity.Summary.Matches(request.Summary) &&
+				   request.User.Matches(command, entity.User) &&
+				   request.PostCommentImages.Matches(command, entity.PostCommentImages) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
+
+	extension(PostCommentImageNotificationRequest r)
+	{
+		public bool Matches(AddPostCommentCommand command, PostCommentImage? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(entity.Id.Id.Id.Id) &&
+				   r.CommentId.EqualsOrdinalIgnoreCase(entity.Id.Id.CommentId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   command.Images.ContainsUrl(r.Url) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(UpdatePostCommentCommand command, PostCommentImage? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   r.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   r.Url.EqualsOrdinalIgnoreCase(entity.Url.Value) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeletePostCommentCommand command, PostCommentImage? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   r.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   r.Url.EqualsOrdinalIgnoreCase(entity.Url.Value) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(ICollection<PostCommentImageNotificationRequest> r)
+	{
+		public bool Matches(AddPostCommentCommand command, ICollection<PostCommentImage> entities)
+		{
+			return command.Images.IsEmpty() ||
+				   r.MatchesCollectionAndNotEmpty(
+					   entities,
+					   response => new(new(new(response.Id), response.CommentId), response.ImageId),
+					   postCommentImage => postCommentImage.Id,
+					   (r, postCommentImage) => r.Matches(command, postCommentImage));
+		}
+
+		public bool Matches(UpdatePostCommentCommand command, ICollection<PostCommentImage> entities)
+		{
+			return r.MatchesCollectionAndNotEmpty(
+				entities,
+				response => new(new(new(response.Id), response.CommentId), response.ImageId),
+				postCommentImage => postCommentImage.Id,
+				(r, postCommentImage) => r.Matches(command, postCommentImage));
+		}
+
+		public bool Matches(DeletePostCommentCommand command, ICollection<PostCommentImage> entities)
+		{
+			return r.MatchesCollectionAndNotEmpty(
+				entities,
+				response => new(new(new(response.Id), response.CommentId), response.ImageId),
+				postCommentImage => postCommentImage.Id,
+				(r, postCommentImage) => r.Matches(command, postCommentImage));
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool Matches(AddPostCommentCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdatePostCommentCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeletePostCommentCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

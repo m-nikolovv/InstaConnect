@@ -20,7 +20,7 @@ public class AddUserClaimCommandServiceUnitTests : BaseUserClaimDomainCommandUni
 		_commandBuilder = _commandBuilderFactory.Create(User);
 		_command = _commandBuilder.Build();
 
-		_service = new(Mapper, EventPublisher, Factory, Repository, ClaimRepository, IncludeBuilderFactory);
+		_service = new(Mapper, EventPublisher, Factory, Repository, ClaimRepository, NotificationService, IncludeBuilderFactory);
 
 		Repository.SetupGetByIdAsync(_command, User, CancellationToken);
 		Factory.SetupCreate(_command, UserClaim);
@@ -105,5 +105,15 @@ public class AddUserClaimCommandServiceUnitTests : BaseUserClaimDomainCommandUni
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, UserClaim, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, UserClaim, CancellationToken);
 	}
 }

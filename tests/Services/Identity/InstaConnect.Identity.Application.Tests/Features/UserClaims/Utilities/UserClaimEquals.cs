@@ -265,4 +265,70 @@ public static class UserClaimEquals
 														  matchesFilter);
 		}
 	}
+
+	extension(UserClaimAddedNotificationRequest r)
+	{
+		public bool Matches(AddUserClaimCommandRequest request, UserClaim entity)
+		{
+			return r.UserClaim.Matches(request, entity);
+		}
+	}
+
+	extension(UserClaimDeletedNotificationRequest r)
+	{
+		public bool Matches(DeleteUserClaimCommandRequest request, UserClaim entity)
+		{
+			return r.UserClaim.Matches(request, entity);
+		}
+	}
+
+	extension(UserClaimNotificationRequest r)
+	{
+		public bool Matches(AddUserClaimCommandRequest request, UserClaim? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Claim == request.Claim.GetName() &&
+				   r.User.Matches(request, entity.User) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserClaimCommandRequest request, UserClaim? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Claim == request.Claim.GetName() &&
+				   r.User.Matches(request, entity.User) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool Matches(AddUserClaimCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserClaimCommandRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+	}
 }

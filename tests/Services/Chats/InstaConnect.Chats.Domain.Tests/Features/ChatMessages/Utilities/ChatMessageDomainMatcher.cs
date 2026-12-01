@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 namespace InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 
 public static class ChatMessageDomainMatcher
@@ -12,6 +13,11 @@ public static class ChatMessageDomainMatcher
 		public ChatMessageAddedNotificationRequest IsChatMessageAddedNotificationRequest(ChatMessage chatMessage)
 		{
 			return Matcher.Is<ChatMessageAddedNotificationRequest>(p => p.Matches(command, chatMessage));
+		}
+
+		public ChatMessageAddedEventRequest IsChatMessageAddedEventRequest(ChatMessage chatMessage)
+		{
+			return Matcher.Is<ChatMessageAddedEventRequest>(p => p.Matches(command, chatMessage));
 		}
 
 		public ICollection<Url> IsImages()
@@ -36,6 +42,11 @@ public static class ChatMessageDomainMatcher
 		{
 			return Matcher.Is<ChatMessageUpdatedNotificationRequest>(p => p.Matches(command, chatMessage));
 		}
+
+		public ChatMessageUpdatedEventRequest IsChatMessageUpdatedEventRequest(ChatMessage chatMessage)
+		{
+			return Matcher.Is<ChatMessageUpdatedEventRequest>(p => p.Matches(command, chatMessage));
+		}
 	}
 
 	extension(DeleteChatMessageCommand command)
@@ -48,6 +59,11 @@ public static class ChatMessageDomainMatcher
 		public ChatMessageDeletedNotificationRequest IsChatMessageDeletedNotificationRequest(ChatMessage chatMessage)
 		{
 			return Matcher.Is<ChatMessageDeletedNotificationRequest>(p => p.Matches(command, chatMessage));
+		}
+
+		public ChatMessageDeletedEventRequest IsChatMessageDeletedEventRequest(ChatMessage chatMessage)
+		{
+			return Matcher.Is<ChatMessageDeletedEventRequest>(p => p.Matches(command, chatMessage));
 		}
 	}
 }

@@ -26,6 +26,16 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		_invertedRequest = _invertedRequestBuilder.Build();
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddAsync(
+			_request,
+			ParticipantOne,
+			ParticipantTwo,
+			CancellationToken);
+		await base.InitializeAsync();
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
@@ -508,5 +518,51 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, chat);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishChatAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chat);
 	}
 }

@@ -20,9 +20,15 @@ public class DeleteUserClaimControllerIntegrationTests : BaseUserClaimPresentati
 		_request = _requestBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteAsync(
+			_request,
+			User,
+			UserClaim,
+			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(_request, UserClaim, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -127,6 +133,34 @@ public class DeleteUserClaimControllerIntegrationTests : BaseUserClaimPresentati
 	}
 
 	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserClaim_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+
+		// Assert
+		cachedUserClaim.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserClaim_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheAsync(request, UserClaim, CancellationToken);
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUserClaim.ShouldBeNull();
+	}
+
+	[Fact]
 	public async Task DeleteAsync_ShouldPublishUserClaimDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
@@ -151,5 +185,32 @@ public class DeleteUserClaimControllerIntegrationTests : BaseUserClaimPresentati
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, UserClaim);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.DeleteAsync(_request, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, UserClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		await Controller.DeleteAsync(request, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, UserClaim);
 	}
 }

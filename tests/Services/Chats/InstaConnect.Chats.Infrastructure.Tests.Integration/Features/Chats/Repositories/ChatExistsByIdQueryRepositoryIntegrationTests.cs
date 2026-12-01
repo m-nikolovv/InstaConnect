@@ -9,9 +9,14 @@ public class ChatExistsByIdQueryRepositoryIntegrationTests : BaseChatInfrastruct
 	{
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(Chat, CancellationToken);
+		await ServiceScope.SetupGetChatByIdAsync(
+			ParticipantOne,
+			ParticipantTwo,
+			Chat,
+			ChatMessages,
+			CancellationToken);
 	}
 
 	[Fact]

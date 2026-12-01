@@ -1,4 +1,6 @@
 using InstaConnect.Identity.Domain.Features.UserClaims.Abstractions;
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
+using InstaConnect.Identity.Infrastructure.Features.UserClaims.Abstractions;
 
 namespace InstaConnect.Identity.Tests.Features.UserClaims.Utilities;
 
@@ -20,6 +22,16 @@ public static class UserClaimSetups
 		{
 			return serviceProvider.GetRequiredService<IUserClaimIncludeBuilderFactory>();
 		}
+
+		public IUserClaimCollection GetClaimCollection()
+		{
+			return serviceProvider.GetRequiredService<IUserClaimCollection>();
+		}
+
+		public IUserClaimCacheHandler GetClaimCacheHandler()
+		{
+			return serviceProvider.GetRequiredService<IUserClaimCacheHandler>();
+		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -39,6 +51,11 @@ public static class UserClaimSetups
 			return serviceScope.ServiceProvider.GetClaimIncludeBuilderFactory();
 		}
 
+		public IUserClaimCacheHandler GetClaimCacheHandler()
+		{
+			return serviceScope.ServiceProvider.GetClaimCacheHandler();
+		}
+
 		public async Task<UserClaim?> GetByIdAsync(
 			UserClaimId id,
 			CancellationToken cancellationToken)
@@ -46,6 +63,13 @@ public static class UserClaimSetups
 			var claimInclude = serviceScope.GetClaimIncludeBuilderFactory().Create().WithUser().Build();
 
 			return (await serviceScope.GetClaimCommandRepository().GetByIdAsync(id, claimInclude, cancellationToken)).SetUser();
+		}
+
+		public async Task<ICollection<UserClaim>> GetByIdRangeAsync(
+			IEnumerable<UserClaimId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetClaimCommandRepository().GetByIdRangeAsync(ids, cancellationToken);
 		}
 
 		public async Task AddAsync(
@@ -56,7 +80,7 @@ public static class UserClaimSetups
 		}
 
 		public async Task AddRangeAsync(
-			IEnumerable<UserClaim> userClaims,
+			ICollection<UserClaim> userClaims,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetClaimCommandRepository().AddRangeAsync(userClaims, cancellationToken);
@@ -67,6 +91,107 @@ public static class UserClaimSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetClaimCommandRepository().DeleteAsync(userClaim, cancellationToken);
+			await serviceScope.GetClaimCacheHandler().DeleteAsync(userClaim.Id, cancellationToken);
+		}
+
+		public async Task<UserClaimResponse?> GetCacheByIdAsync(
+			UserClaimId id,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetClaimCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupAddUserClaimAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserClaimAsync(
+			User user,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(userClaim, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserClaimCacheAsync(
+			UserClaim userClaim,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheAsync(userClaim, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserClaimCacheAsync(
+			UserClaim userClaim,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserClaimCacheAsync(userClaim, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task SetupGetAllUserClaimsAsync(
+			ICollection<User> users,
+			ICollection<UserClaim> userClaims,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddRangeAsync(users, cancellationToken);
+			await serviceScope.AddRangeAsync(userClaims, cancellationToken);
+		}
+
+		public async Task SetupGetUserClaimByIdAsync(
+			User user,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(userClaim, cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheAsync(
+			UserClaim userClaim,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.GetClaimCacheHandler().AddAsync(userClaim.ToFullResponse(), new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheAsync(
+			UserClaim userClaim,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheAsync(userClaim, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			ICollection<UserClaim> userClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var responses = userClaims.ToFullResponse();
+
+			await serviceScope.GetClaimCacheHandler().AddRangeAsync(responses, new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddUserClaimCacheRangeAsync(
+			ICollection<UserClaim> userClaims,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
+			IEnumerable<UserClaimId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetClaimCacheHandler().GetByIdRangeAsync(ids, currentUserId, cancellationToken);
 		}
 	}
 }

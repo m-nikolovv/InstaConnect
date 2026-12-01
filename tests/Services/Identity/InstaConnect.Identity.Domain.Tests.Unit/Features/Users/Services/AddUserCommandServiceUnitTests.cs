@@ -24,6 +24,7 @@ public class AddUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 			EventPublisher,
 			Repository,
 			DateTimeProvider,
+			NotificationService,
 			IncludeBuilderFactory,
 			EmailConfirmationTokenFactory,
 			EmailConfirmationTokenEmailSender,

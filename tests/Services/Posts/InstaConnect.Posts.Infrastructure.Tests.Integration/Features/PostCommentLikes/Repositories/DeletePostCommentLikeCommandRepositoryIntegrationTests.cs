@@ -1,3 +1,5 @@
+using InstaConnect.Posts.Infrastructure.Tests.Features.PostCommentLikes.Utilities;
+
 namespace InstaConnect.Posts.Infrastructure.Tests.Integration.Features.PostCommentLikes.Repositories;
 
 public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCommentLikeInfrastructureCommandIntegrationTest
@@ -7,9 +9,19 @@ public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCo
 	{
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(PostCommentLike, CancellationToken);
+		await ServiceScope.SetupDeletePostCommentLikeAsync(
+			User,
+			Post,
+			PostComment,
+			PostCommentLike,
+			CancellationToken);
+		await ServiceScope.SetupDeletePostCommentLikeCacheAsync(
+			PostComment,
+			PostCommentLike,
+			PostCommentLikes,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -21,5 +33,38 @@ public class DeletePostCommentLikeCommandRepositoryIntegrationTests : BasePostCo
 
 		// Assert
 		postCommentLike.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentLike_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLike, CancellationToken);
+
+		// Assert
+		cachedPostCommentLike.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentLike, PostComment.Id, CancellationToken);
+
+		// Assert
+		cachedPostComment.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(PostCommentLike, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentLike, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 }

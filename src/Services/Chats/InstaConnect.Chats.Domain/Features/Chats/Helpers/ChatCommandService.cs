@@ -13,19 +13,22 @@ internal class ChatCommandService : IChatCommandService
 	private readonly IEventPublisher _eventPublisher;
 	private readonly IChatCommandRepository _repository;
 	private readonly IUserCommandRepository _userRepository;
+	private readonly IChatNotificationService _notificationService;
 
 	public ChatCommandService(
 		IChatFactory factory,
 		IApplicationMapper mapper,
 		IEventPublisher eventPublisher,
 		IChatCommandRepository repository,
-		IUserCommandRepository userRepository)
+		IUserCommandRepository userRepository,
+		IChatNotificationService notificationService)
 	{
 		_factory = factory;
 		_mapper = mapper;
 		_eventPublisher = eventPublisher;
 		_repository = repository;
 		_userRepository = userRepository;
+		_notificationService = notificationService;
 	}
 
 	public async Task<ChatId> AddAsync(AddChatCommand command, CancellationToken cancellationToken)
@@ -56,6 +59,9 @@ internal class ChatCommandService : IChatCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<ChatAddedEventRequest>(newChat), cancellationToken);
+
+		await _notificationService.AddedAsync(
+			_mapper.Map<ChatAddedNotificationRequest>(newChat), cancellationToken);
 
 		return newChat.Id;
 	}

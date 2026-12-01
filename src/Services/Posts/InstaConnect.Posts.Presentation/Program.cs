@@ -1,4 +1,5 @@
 using InstaConnect.Common.Infrastructure.Features.Telemetries.Extensions;
+using InstaConnect.Common.Presentation.Features.Common.Extensions;
 using InstaConnect.Common.Presentation.Features.Telemetries.Extensions;
 using InstaConnect.Posts.Application.Features.Common.Extensions;
 using InstaConnect.Posts.Domain.Features.Common.Extensions;
@@ -13,15 +14,17 @@ builder.Services
 	.AddInfrastructure(builder.Configuration, builder.Environment)
 	.AddPresentation(builder.Configuration);
 
-builder.Host.UseTelemetries();
+builder.Host
+	.UseTelemetries()
+	.UseServiceProviders();
 
 builder.Logging.AddTelemetries(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 
-app.UsePresentation();
-
-await app.RunAsync();
+await app
+	.UsePresentation()
+	.RunPresentationAsync(CancellationToken.None);
 
 
 // Utils for testing

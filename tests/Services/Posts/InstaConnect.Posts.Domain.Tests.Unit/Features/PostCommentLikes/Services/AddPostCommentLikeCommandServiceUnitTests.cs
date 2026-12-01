@@ -20,7 +20,7 @@ public class AddPostCommentLikeCommandServiceUnitTests : BasePostCommentLikeDoma
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 		_commentInclude = CommentIncludeBuilderFactory.Create().WithUser().WithPost(_include).Build();
 
-		_service = new(Mapper, EventPublisher, Repository, UserRepository, Factory, CommentRepository, IncludeBuilderFactory, CommentLikeRepository, CommentIncludeBuilderFactory, CommentLikeIncludeBuilderFactory);
+		_service = new(Mapper, EventPublisher, Repository, UserRepository, Factory, CommentRepository, IncludeBuilderFactory, CommentLikeRepository, NotificationService, CommentIncludeBuilderFactory, CommentLikeIncludeBuilderFactory);
 
 		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
@@ -147,5 +147,15 @@ public class AddPostCommentLikeCommandServiceUnitTests : BasePostCommentLikeDoma
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostCommentLike, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, PostCommentLike, CancellationToken);
 	}
 }

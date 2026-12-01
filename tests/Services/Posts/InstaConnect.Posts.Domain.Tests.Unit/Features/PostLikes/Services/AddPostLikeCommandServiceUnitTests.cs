@@ -18,7 +18,7 @@ public class AddPostLikeCommandServiceUnitTests : BasePostLikeDomainCommandUnitT
 
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 
-		_service = new(Mapper, Factory, EventPublisher, Repository, UserRepository, LikeRepository, IncludeBuilderFactory, LikeIncludeBuilderFactory);
+		_service = new(Mapper, Factory, EventPublisher, Repository, UserRepository, LikeRepository, IncludeBuilderFactory, NotificationService, LikeIncludeBuilderFactory);
 
 		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
 		Repository.SetupGetByIdAsync(_command, _include, Post, CancellationToken);
@@ -124,5 +124,15 @@ public class AddPostLikeCommandServiceUnitTests : BasePostLikeDomainCommandUnitT
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostLike, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, PostLike, CancellationToken);
 	}
 }

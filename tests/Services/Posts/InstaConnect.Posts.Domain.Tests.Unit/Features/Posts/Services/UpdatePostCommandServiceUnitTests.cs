@@ -18,7 +18,7 @@ public class UpdatePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		_include = IncludeBuilderFactory.Create().WithUser().WithPostImages().Build();
 
-		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, IncludeBuilderFactory);
+		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, NotificationService, IncludeBuilderFactory);
 
 		Repository.SetupGetByIdAsync(_command, _include, Post, CancellationToken);
 		DateTimeProvider.SetupGetOffsetUtcNow(_command, Post);
@@ -103,5 +103,15 @@ public class UpdatePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, Post, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.UpdateAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, Post, CancellationToken);
 	}
 }

@@ -1,3 +1,4 @@
+using InstaConnect.Follows.Domain.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.Assertions;
 
 namespace InstaConnect.Follows.Domain.Tests.Integration.Features.Follows.Services;
@@ -16,9 +17,16 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 		_command = _commandBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(Follow, CancellationToken);
+		await ServiceScope.SetupDeleteAsync(
+			_command,
+			Follower,
+			Following,
+			Follow,
+			CancellationToken);
+		await ServiceScope.SetupDeleteCacheAsync(_command, Follow, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]
@@ -75,6 +83,51 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 	}
 
 	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+
+		// Assert
+		cachedFollow.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenCommandAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowerId(transformer).Build();
+		await ServiceScope.AddFollowCacheAsync(command, Follow, CancellationToken);
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+
+		// Assert
+		cachedFollow.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenCommandAndFollowingIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowingId(transformer).Build();
+		await ServiceScope.AddFollowCacheAsync(command, Follow, CancellationToken);
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+
+		// Assert
+		cachedFollow.ShouldBeNull();
+	}
+
+	[Fact]
 	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenCommandIsValid()
 	{
 		// Act
@@ -115,5 +168,48 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, Follow);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandIsValid()
+	{
+		// Act
+		await Service.DeleteAsync(_command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandAndFollowerIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowerId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, Follow);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenCommandAndFollowingIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithFollowingId(transformer).Build();
+
+		// Act
+		await Service.DeleteAsync(command, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, Follow);
 	}
 }

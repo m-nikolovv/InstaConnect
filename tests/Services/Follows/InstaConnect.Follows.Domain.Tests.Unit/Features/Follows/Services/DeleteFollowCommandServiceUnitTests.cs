@@ -62,4 +62,14 @@ public class DeleteFollowCommandServiceUnitTests : BaseFollowDomainCommandUnitTe
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, Follow, CancellationToken);
 	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, Follow, CancellationToken);
+	}
 }

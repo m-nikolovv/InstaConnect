@@ -6,7 +6,7 @@ using InstaConnect.Posts.Tests.Features.PostLikes.Utilities;
 
 namespace InstaConnect.Posts.Domain.Tests.Unit.Features.PostLikes.Utilities;
 
-public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeTest
+public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeCommandTest
 {
 	protected IPostLikeFactory Factory { get; }
 
@@ -24,6 +24,8 @@ public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeTest
 
 	protected IPostIncludeBuilderFactory IncludeBuilderFactory { get; }
 
+	protected IPostLikeNotificationService NotificationService { get; }
+
 	protected IPostLikeIncludeBuilderFactory LikeIncludeBuilderFactory { get; }
 
 	protected BasePostLikeDomainCommandUnitTest()
@@ -36,6 +38,7 @@ public abstract class BasePostLikeDomainCommandUnitTest : BasePostLikeTest
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
 		LikeRepository = PostLikeDomainMockFactory.CreateCommandRepository();
 		IncludeBuilderFactory = PostMockFactory.CreateIncludeBuilderFactory();
+		NotificationService = PostLikeDomainMockFactory.CreateNotificationService();
 		LikeIncludeBuilderFactory = PostLikeDomainMockFactory.CreateIncludeBuilderFactory();
 	}
 }

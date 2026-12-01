@@ -12,6 +12,7 @@ internal class UserClaimCommandService : IUserClaimCommandService
 	private readonly IUserClaimFactory _claimFactory;
 	private readonly IUserCommandRepository _repository;
 	private readonly IUserClaimCommandRepository _claimRepository;
+	private readonly IUserClaimNotificationService _notificationService;
 	private readonly IUserClaimIncludeBuilderFactory _claimIncludeBuilderFactory;
 
 	public UserClaimCommandService(
@@ -20,6 +21,7 @@ internal class UserClaimCommandService : IUserClaimCommandService
 		IUserClaimFactory claimFactory,
 		IUserCommandRepository repository,
 		IUserClaimCommandRepository claimRepository,
+		IUserClaimNotificationService notificationService,
 		IUserClaimIncludeBuilderFactory claimIncludeBuilderFactory)
 	{
 		_mapper = mapper;
@@ -27,6 +29,7 @@ internal class UserClaimCommandService : IUserClaimCommandService
 		_claimFactory = claimFactory;
 		_repository = repository;
 		_claimRepository = claimRepository;
+		_notificationService = notificationService;
 		_claimIncludeBuilderFactory = claimIncludeBuilderFactory;
 	}
 
@@ -52,6 +55,9 @@ internal class UserClaimCommandService : IUserClaimCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<UserClaimAddedEventRequest>(newUserClaim), cancellationToken);
 
+		await _notificationService.AddedAsync(
+			_mapper.Map<UserClaimAddedNotificationRequest>(newUserClaim), cancellationToken);
+
 		return newUserClaim.Id;
 	}
 
@@ -76,5 +82,8 @@ internal class UserClaimCommandService : IUserClaimCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<UserClaimDeletedEventRequest>(userClaim), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<UserClaimDeletedNotificationRequest>(userClaim), cancellationToken);
 	}
 }

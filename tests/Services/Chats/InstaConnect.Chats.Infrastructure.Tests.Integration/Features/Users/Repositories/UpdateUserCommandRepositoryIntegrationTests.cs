@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Infrastructure.Tests.Features.Users.Utilities;
 using InstaConnect.Chats.Tests.Features.Users.Assertions;
 
 namespace InstaConnect.Chats.Infrastructure.Tests.Integration.Features.Users.Repositories;
@@ -9,9 +10,14 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	{
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserCacheAsync(
+			User,
+			Chats,
+			ChatMessages,
+			CancellationToken);
 	}
 
 	[Fact]
@@ -26,5 +32,47 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 		// Assert
 		user.ShouldSatisfy(updatedUser);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedUser, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(updatedUser, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedUserChats_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedUser, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatIds, CancellationToken);
+
+		// Assert
+		cachedUserChats.ShouldBeEmpty();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedUserChatsChatMessages_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedUser, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatsChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedUserChatsChatMessages.ShouldBeEmpty();
 	}
 }

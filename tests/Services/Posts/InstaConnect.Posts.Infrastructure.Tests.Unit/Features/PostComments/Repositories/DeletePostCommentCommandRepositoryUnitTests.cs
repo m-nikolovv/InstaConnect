@@ -6,7 +6,7 @@ public class DeletePostCommentCommandRepositoryUnitTests : BasePostCommentInfras
 
 	public DeletePostCommentCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, IncludeBuilderFactory);
+		_repository = new(CacheHandler, Collection, CommentCacheHandler, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,5 +17,15 @@ public class DeletePostCommentCommandRepositoryUnitTests : BasePostCommentInfras
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.DeleteAsync(PostComment, CancellationToken);
+
+		// Assert
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
 	}
 }

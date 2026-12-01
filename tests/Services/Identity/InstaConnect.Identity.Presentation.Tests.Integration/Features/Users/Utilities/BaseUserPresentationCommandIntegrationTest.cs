@@ -6,11 +6,13 @@ using InstaConnect.Identity.Tests.Features.Users.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.Users.Utilities;
 
-public abstract class BaseUserPresentationCommandIntegrationTest : BaseUserWebTest
+public abstract class BaseUserPresentationCommandIntegrationTest : BaseUserWebCommandTest
 {
 	protected UserController Controller { get; }
 
 	protected IUserEventClient EventClient { get; }
+
+	protected IUserNotificationClient NotificationClient { get; }
 
 	protected IEmailConfirmationTokenEventClient EmailConfirmationTokenEventClient { get; }
 
@@ -18,17 +20,20 @@ public abstract class BaseUserPresentationCommandIntegrationTest : BaseUserWebTe
 	{
 		Controller = ServiceScope.GetUserController();
 		EventClient = webApplicationFactory.CreateEventClient();
+		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 		EmailConfirmationTokenEventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await OnInitializeAsync();
+		await base.InitializeAsync();
 		await EventClient.StartAsync(CancellationToken);
+		await NotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await EventClient.StopAsync(CancellationToken);
+		await NotificationClient.StopAsync(CancellationToken);
 	}
 }

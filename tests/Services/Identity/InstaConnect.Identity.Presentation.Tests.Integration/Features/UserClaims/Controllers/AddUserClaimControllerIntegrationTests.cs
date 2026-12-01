@@ -20,6 +20,12 @@ public class AddUserClaimControllerIntegrationTests : BaseUserClaimPresentationC
 		_request = _requestBuilder.Build();
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await base.InitializeAsync();
+	}
+
 	[Theory]
 	[UserIdNullWithMessageData]
 	[UserIdEmptyWithMessageData]
@@ -188,5 +194,34 @@ public class AddUserClaimControllerIntegrationTests : BaseUserClaimPresentationC
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, userClaim);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.AddAsync(_request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, userClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Controller.AddAsync(request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, userClaim);
 	}
 }

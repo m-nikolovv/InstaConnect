@@ -271,6 +271,21 @@ public static class FollowMockAssertions
 		{
 			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
 		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteFollowCommand command,
+			Follow follow,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsFollowDeletedNotificationRequest(follow), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			FollowDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
+		}
 	}
 
 	extension(IEventPublisher eventPublisher)
@@ -289,47 +304,6 @@ public static class FollowMockAssertions
 			CancellationToken cancellationToken)
 		{
 			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsFollowDeletedEventRequest(follow), cancellationToken);
-		}
-	}
-
-	extension(IFollowQueryService service)
-	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllFollowsQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetAllForFollowingAsync(
-			GetAllFollowsForFollowingQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllForFollowingAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetFollowByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IFollowCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
-			AddFollowCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteFollowCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
 		}
 	}
 }

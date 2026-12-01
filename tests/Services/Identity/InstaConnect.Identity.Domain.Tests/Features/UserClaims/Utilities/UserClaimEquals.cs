@@ -101,27 +101,6 @@ public static class UserClaimEquals
 		}
 	}
 
-	extension(UserClaimResponse? response)
-	{
-		public bool MatchesFull(UserClaim? userClaim)
-		{
-			return response != null &&
-				   userClaim != null &&
-				   userClaim.Id.Matches(response.Id) &&
-				   response.User.MatchesFull(userClaim.User) &&
-				   userClaim.CreatedAtUtc == response.CreatedAtUtc;
-		}
-
-		public bool MatchesWithoutUser(UserClaim? userClaim)
-		{
-			return response != null &&
-				   userClaim != null &&
-				   userClaim.Id.Matches(response.Id) &&
-				   response.User == null &&
-				   userClaim.CreatedAtUtc == response.CreatedAtUtc;
-		}
-	}
-
 	extension(UserClaimCollectionResponse response)
 	{
 		public bool Matches(
@@ -152,6 +131,72 @@ public static class UserClaimEquals
 															   (response, userClaim) => response.MatchesWithoutUser(userClaim),
 															   termTransformer,
 															   userClaim => userClaim.MatchesFilter(query.Filter));
+		}
+	}
+
+	extension(UserClaimAddedNotificationRequest request)
+	{
+		public bool Matches(AddUserClaimCommand command, UserClaim entity)
+		{
+			return request.UserClaim.Matches(command, entity);
+		}
+	}
+
+	extension(UserClaimDeletedNotificationRequest request)
+	{
+		public bool Matches(DeleteUserClaimCommand command, UserClaim entity)
+		{
+			return request.UserClaim.Matches(command, entity);
+		}
+	}
+
+	extension(UserClaimNotificationRequest request)
+	{
+		public bool Matches(AddUserClaimCommand command, UserClaim? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Claim == command.Claim.GetName() &&
+				   request.User.Matches(command, entity.User) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserClaimCommand command, UserClaim? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.Claim == command.Id.Claim.GetName() &&
+				   request.User.Matches(command, entity.User) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool Matches(AddUserClaimCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserClaimCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

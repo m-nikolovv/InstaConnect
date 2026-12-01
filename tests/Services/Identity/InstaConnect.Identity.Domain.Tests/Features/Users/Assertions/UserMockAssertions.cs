@@ -385,44 +385,36 @@ public static class UserMockAssertions
 		}
 	}
 
-	extension(IUserQueryService service)
+	extension(IUserNotificationService notificationService)
 	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllUsersQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetUserByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IUserCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
-			AddUserCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneUpdateAsync(
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
 			UpdateUserCommand command,
+			User user,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().UpdateAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOneUpdatedAsync(command.IsUserUpdatedNotificationRequest(user), cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteUserCommand command,
+		public async Task ShouldHaveReceivedOneUpdatedAsync(
+			UserUpdatedNotificationRequest request,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOne().UpdatedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteUserCommand command,
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsUserDeletedNotificationRequest(user), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			UserDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
 		}
 	}
 }

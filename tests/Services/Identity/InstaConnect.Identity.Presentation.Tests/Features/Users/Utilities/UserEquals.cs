@@ -11,6 +11,7 @@ using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetails
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Domain.Features.Common.Helpers;
 using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
+using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Events.Features.EmailConfirmationTokens;
 using InstaConnect.Identity.Presentation.Features.Users.Abstractions;
 
@@ -484,6 +485,105 @@ public static class UserEquals
 		where TApiRequest : ICurrentUserableApiRequest
 		{
 			return query.CurrentId == request.CurrentId;
+		}
+	}
+
+	extension(UserResponse? response)
+	{
+		public bool Matches(GetUserByIdApiRequest request, User user)
+		{
+			return response.MatchesFull(user);
+		}
+
+		public bool Matches(GetCurrentUserByIdApiRequest request, User user)
+		{
+			return response.MatchesFull(user);
+		}
+
+		public bool Matches(GetUserDetailsByIdApiRequest request, User user)
+		{
+			return response.MatchesFull(user);
+		}
+
+		public bool Matches(GetCurrentUserDetailsByIdApiRequest request, User user)
+		{
+			return response.MatchesFull(user);
+		}
+	}
+
+	extension(UserUpdatedNotificationRequest r)
+	{
+		public bool Matches(UpdateCurrentUserApiRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+	}
+
+	extension(UserDeletedNotificationRequest r)
+	{
+		public bool Matches(DeleteUserApiRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+
+		public bool Matches(DeleteCurrentUserApiRequest request, User entity)
+		{
+			return r.User.Matches(request, entity);
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool Matches(AddUserApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(request.Form.Name) &&
+				   r.Email.EqualsOrdinalIgnoreCase(request.Form.Email) &&
+				   r.FirstName == request.Form.FirstName &&
+				   r.LastName == request.Form.LastName &&
+				   r.ProfileImageUrl == request.Form.ProfileImage?.GetUrlValue() &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdateCurrentUserApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(request.Form.Name) &&
+				   r.Email.EqualsOrdinalIgnoreCase(request.Form.Email) &&
+				   r.FirstName == request.Form.FirstName &&
+				   r.LastName == request.Form.LastName &&
+				   (request.Form.ProfileImage == null || r.ProfileImageUrl == request.Form.ProfileImage.GetUrlValue()) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteCurrentUserApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

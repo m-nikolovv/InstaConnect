@@ -1,4 +1,7 @@
 using InstaConnect.Chats.Domain.Features.Chats.Abstractions;
+using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
+using InstaConnect.Chats.Infrastructure.Features.Chats.Abstractions;
+using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 
 namespace InstaConnect.Chats.Tests.Features.Chats.Utilities;
 
@@ -20,6 +23,16 @@ public static class ChatSetups
 		{
 			return serviceProvider.GetRequiredService<IChatIncludeBuilderFactory>();
 		}
+
+		public IChatCollection GetCollection()
+		{
+			return serviceProvider.GetRequiredService<IChatCollection>();
+		}
+
+		public IChatCacheHandler GetCacheHandler()
+		{
+			return serviceProvider.GetRequiredService<IChatCacheHandler>();
+		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -39,6 +52,11 @@ public static class ChatSetups
 			return serviceScope.ServiceProvider.GetIncludeBuilderFactory();
 		}
 
+		public IChatCacheHandler GetCacheHandler()
+		{
+			return serviceScope.ServiceProvider.GetCacheHandler();
+		}
+
 		public async Task<Chat?> GetByIdAsync(
 			ChatId id,
 			CancellationToken cancellationToken)
@@ -46,6 +64,15 @@ public static class ChatSetups
 			var include = serviceScope.GetIncludeBuilderFactory().Create().WithParticipantOne().WithParticipantTwo().Build();
 
 			return (await serviceScope.GetCommandRepository().GetByIdAsync(id, include, cancellationToken)).SetParticipantOne().SetParticipantTwo();
+		}
+
+		public async Task<ICollection<Chat>> GetByIdRangeAsync(
+			IEnumerable<ChatId> ids,
+			CancellationToken cancellationToken)
+		{
+			var include = serviceScope.GetIncludeBuilderFactory().Create().WithParticipantOne().WithParticipantTwo().Build();
+
+			return (await serviceScope.GetCommandRepository().GetByIdRangeAsync(ids, include, cancellationToken)).SetParticipantOne().SetParticipantTwo();
 		}
 
 		public async Task AddAsync(
@@ -56,7 +83,7 @@ public static class ChatSetups
 		}
 
 		public async Task AddRangeAsync(
-			IEnumerable<Chat> chats,
+			ICollection<Chat> chats,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetCommandRepository().AddRangeAsync(chats, cancellationToken);
@@ -67,6 +94,137 @@ public static class ChatSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetCommandRepository().DeleteAsync(chat, cancellationToken);
+			await serviceScope.GetCacheHandler().DeleteAsync(chat.Id, cancellationToken);
+		}
+
+		public async Task DeleteRangeAsync(
+			IEnumerable<Chat> chats,
+			CancellationToken cancellationToken)
+		{
+			foreach (var chat in chats)
+			{
+				await serviceScope.GetCommandRepository().DeleteAsync(chat, cancellationToken);
+				await serviceScope.GetCacheHandler().DeleteAsync(chat.Id, cancellationToken);
+			}
+		}
+
+		public async Task<ChatResponse?> GetCacheByIdAsync(
+			ChatId id,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupAddChatAsync(
+			User participantOne,
+			User participantTwo,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(participantOne, cancellationToken);
+			await serviceScope.AddAsync(participantTwo, cancellationToken);
+		}
+
+		public async Task SetupDeleteChatAsync(
+			User participantOne,
+			User participantTwo,
+			Chat chat,
+			ICollection<ChatMessage> chatMessages,
+			ICollection<ChatMessageImage> chatMessageImages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(participantOne, cancellationToken);
+			await serviceScope.AddAsync(participantTwo, cancellationToken);
+			await serviceScope.AddAsync(chat, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessages, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessageImages, cancellationToken);
+		}
+
+		public async Task SetupDeleteChatCacheAsync(
+			Chat chat,
+			ICollection<ChatMessage> chatMessages,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddChatCacheAsync(chat, currentUserId, cancellationToken);
+			await serviceScope.AddChatMessageCacheRangeAsync(chatMessages, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteChatCacheAsync(
+			Chat chat,
+			ICollection<ChatMessage> chatMessages,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteChatCacheAsync(chat, chatMessages, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task SetupGetAllChatsAsync(
+			ICollection<User> participantOnes,
+			ICollection<User> participantTwos,
+			ICollection<Chat> chats,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddRangeAsync(participantOnes, cancellationToken);
+			await serviceScope.AddRangeAsync(participantTwos, cancellationToken);
+			await serviceScope.AddRangeAsync(chats, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessages, cancellationToken);
+		}
+
+		public async Task SetupGetChatByIdAsync(
+			User participantOne,
+			User participantTwo,
+			Chat chat,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(participantOne, cancellationToken);
+			await serviceScope.AddAsync(participantTwo, cancellationToken);
+			await serviceScope.AddAsync(chat, cancellationToken);
+			await serviceScope.AddRangeAsync(chatMessages, cancellationToken);
+		}
+
+		public async Task AddChatCacheAsync(
+			Chat chat,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.GetCacheHandler().AddAsync(chat.ToFullResponse(), new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddChatCacheAsync(
+			Chat chat,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddChatCacheAsync(chat, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddChatCacheRangeAsync(
+			ICollection<Chat> chats,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			var responses = chats.ToFullResponse();
+
+			await serviceScope.GetCacheHandler().AddRangeAsync(responses, new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddChatCacheRangeAsync(
+			ICollection<Chat> chats,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddChatCacheRangeAsync(chats, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatResponse>> GetCacheByIdRangeAsync(
+			IEnumerable<ChatId> ids,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheHandler().GetByIdRangeAsync(ids, currentUserId, cancellationToken);
 		}
 	}
 }

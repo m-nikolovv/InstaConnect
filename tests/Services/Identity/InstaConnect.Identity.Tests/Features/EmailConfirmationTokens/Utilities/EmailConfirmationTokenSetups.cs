@@ -1,4 +1,5 @@
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Abstractions;
+using InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Abstractions;
 
 namespace InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Utilities;
 
@@ -14,6 +15,11 @@ public static class EmailConfirmationTokenSetups
 		public IEmailConfirmationTokenIncludeBuilderFactory GetEmailConfirmationTokenIncludeBuilderFactory()
 		{
 			return serviceProvider.GetRequiredService<IEmailConfirmationTokenIncludeBuilderFactory>();
+		}
+
+		public IEmailConfirmationTokenCollection GetEmailConfirmationTokenCollection()
+		{
+			return serviceProvider.GetRequiredService<IEmailConfirmationTokenCollection>();
 		}
 	}
 
@@ -78,6 +84,77 @@ public static class EmailConfirmationTokenSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetEmailConfirmationTokenCommandRepository().DeleteRangeAsync(emailConfirmationTokens, cancellationToken);
+		}
+
+		public async Task SetupAddEmailConfirmationTokenAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
+		public async Task SetupDeleteEmailConfirmationTokenAsync(
+			User user,
+			EmailConfirmationToken emailConfirmationToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(emailConfirmationToken, cancellationToken);
+		}
+
+		public async Task SetupGetAllEmailConfirmationTokensAsync(
+			ICollection<User> users,
+			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddRangeAsync(users, cancellationToken);
+			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
+		}
+
+		public async Task SetupGetEmailConfirmationTokenByIdAsync(
+			User user,
+			EmailConfirmationToken emailConfirmationToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(emailConfirmationToken, cancellationToken);
+		}
+
+		public async Task SetupUpdateEmailConfirmationTokenAsync(
+			User user,
+			EmailConfirmationToken emailConfirmationToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(emailConfirmationToken, cancellationToken);
+		}
+
+		public async Task SetupVerifyEmailConfirmationTokenAsync(
+			User user,
+			ICollection<EmailConfirmationToken> emailConfirmationTokens,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
+		}
+
+		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupVerifyEmailConfirmationTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userClaims,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupVerifyEmailConfirmationTokenCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
 		}
 	}
 }

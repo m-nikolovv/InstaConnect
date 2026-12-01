@@ -7,7 +7,7 @@ using InstaConnect.Common.Events.Features.Events.Abstractions;
 
 namespace InstaConnect.Chats.Domain.Tests.Unit.Features.Chats.Utilities;
 
-public abstract class BaseChatDomainCommandUnitTest : BaseChatTest
+public abstract class BaseChatDomainCommandUnitTest : BaseChatCommandTest
 {
 	protected IChatFactory Factory { get; }
 
@@ -21,6 +21,8 @@ public abstract class BaseChatDomainCommandUnitTest : BaseChatTest
 
 	protected IUserCommandRepository UserRepository { get; }
 
+	protected IChatNotificationService NotificationService { get; }
+
 	protected BaseChatDomainCommandUnitTest()
 	{
 		Factory = ChatDomainMockFactory.CreateFactory();
@@ -29,5 +31,6 @@ public abstract class BaseChatDomainCommandUnitTest : BaseChatTest
 		Repository = ChatDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
+		NotificationService = ChatDomainMockFactory.CreateNotificationService();
 	}
 }

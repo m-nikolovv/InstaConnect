@@ -31,6 +31,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 			EventPublisher,
 			Repository,
 			DateTimeProvider,
+			NotificationService,
 			IncludeBuilderFactory,
 			EmailConfirmationTokenFactory,
 			EmailConfirmationTokenEmailSender,
@@ -654,7 +655,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(_command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(_command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(_command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Theory]
@@ -670,7 +671,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Fact]
@@ -683,7 +684,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Theory]
@@ -699,7 +700,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Theory]
@@ -715,7 +716,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Fact]
@@ -728,7 +729,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedZeroPublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedZeroPublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Theory]
@@ -744,7 +745,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedZeroPublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedZeroPublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Theory]
@@ -759,7 +760,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, User.EmailConfirmationTokens, CancellationToken);
+		await EventPublisher.ShouldHaveReceivedOnePublishRangeEmailConfirmationTokenDeletedAsync(command, UserEmailConfirmationTokens, CancellationToken);
 	}
 
 	[Fact]
@@ -1220,5 +1221,120 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.UpdateAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, User, CancellationToken);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandAndNameAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(transformer).Build();
+		Repository.SetupIsNameUniqueAsync(command, CancellationToken);
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenNameHasNotChanged()
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(User.Name).Build();
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Theory]
+	[UserNameDifferentCaseData]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenNameIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		Repository.SetupIsNameUniqueAsync(command, CancellationToken);
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(transformer).Build();
+		Repository.SetupIsEmailUniqueAsync(command, CancellationToken);
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenEmailHasNotChanged()
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(User.Email).Build();
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenEmailIsValidAndHasNotChanged(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		Repository.SetupIsEmailUniqueAsync(command, CancellationToken);
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
+	}
+
+	[Theory]
+	[UserProfileImageNullData]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandAndProfileImageAreValid(
+		IFormFileTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithProfileImage(transformer).Build();
+
+		// Act
+		await _service.UpdateAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(command, User, CancellationToken);
 	}
 }

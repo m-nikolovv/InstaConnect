@@ -18,5 +18,18 @@ internal class UserClaimDomainMappings : IRegister
 				src.Id.Claim.GetName(),
 				src.User.Adapt<UserEventRequest>(config)!,
 				src.CreatedAtUtc));
+
+		config.NewConfig<UserClaim, UserClaimNotificationRequest>()
+			.ConstructUsing(src => new(
+				src.Id.Id.Id,
+				src.Id.Claim.GetName(),
+				src.User.Adapt<UserNotificationRequest>(config)!,
+				src.CreatedAtUtc));
+
+		config.NewConfig<UserClaim, UserClaimAddedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<UserClaimNotificationRequest>(config)));
+
+		config.NewConfig<UserClaim, UserClaimDeletedNotificationRequest>()
+			.ConstructUsing(src => new(src.Adapt<UserClaimNotificationRequest>(config)));
 	}
 }

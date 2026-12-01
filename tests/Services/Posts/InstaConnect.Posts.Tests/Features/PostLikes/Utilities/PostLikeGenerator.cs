@@ -4,6 +4,19 @@ public static class PostLikeGenerator
 {
 	extension(PostLike basePostLike)
 	{
+		public ICollection<PostLike> GenerateAttached(IEnumerable<Post> posts, IEnumerable<User> users)
+		{
+			var postLikes = basePostLike.Generate(posts, users);
+
+			foreach (var postLike in postLikes.Where(p => p != basePostLike))
+			{
+				postLike.User!.AddPostLike(postLike);
+				postLike.Post!.AddPostLike(postLike);
+			}
+
+			return postLikes;
+		}
+
 		public ICollection<PostLike> Generate(IEnumerable<Post> posts, IEnumerable<User> users)
 		{
 			return [.. posts
@@ -14,13 +27,11 @@ public static class PostLikeGenerator
 						  new(post.Id, user.Id),
 						  PostLikeDataFaker.GetCreatedAtUtc());
 
-					  if(basePostLike.Id == postLike.Id)
+					  if (basePostLike.Id == postLike.Id)
 					  {
 						  return basePostLike;
 					  }
 
-					  user.AddPostLike(postLike);
-					  post.AddPostLike(postLike);
 					  postLike.AddUser(user);
 					  postLike.AddPost(post);
 

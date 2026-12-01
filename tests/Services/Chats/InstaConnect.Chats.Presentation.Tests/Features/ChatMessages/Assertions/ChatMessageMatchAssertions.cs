@@ -1,4 +1,6 @@
 using InstaConnect.Chats.Domain.Features.ChatMessageImages.Models.Entities;
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Assertions;
 using InstaConnect.Chats.Tests.Features.Chats.Assertions;
 using InstaConnect.Chats.Tests.Features.Users.Assertions;
@@ -230,6 +232,46 @@ public static class ChatMessageMatchAssertions
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.MatchesInverted(request, chatMessage));
+		}
+	}
+
+	extension(ChatMessageResponse? response)
+	{
+		public void ShouldSatisfy(
+		GetChatMessageByIdApiRequest request,
+		ChatMessage chatMessage)
+		{
+			response.ShouldSatisfy(p => p.Matches(request, chatMessage));
+		}
+	}
+
+	extension(ChatMessageAddedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			AddChatMessageApiRequest request,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
+		}
+	}
+
+	extension(ChatMessageUpdatedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			UpdateChatMessageApiRequest request,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
+		}
+	}
+
+	extension(ChatMessageDeletedEventRequest r)
+	{
+		public void ShouldSatisfy(
+			DeleteChatMessageApiRequest request,
+			ChatMessage chatMessage)
+		{
+			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
 		}
 	}
 }

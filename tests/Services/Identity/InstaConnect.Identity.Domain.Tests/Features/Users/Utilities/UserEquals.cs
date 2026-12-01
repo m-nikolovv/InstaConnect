@@ -71,20 +71,6 @@ public static class UserEquals
 
 	extension(UserResponse? response)
 	{
-		public bool MatchesFull(User? user)
-		{
-			return response != null &&
-				   user != null &&
-				   user.Id.Matches(response.Id) &&
-				   user.FirstName == response.FirstName &&
-				   user.LastName == response.LastName &&
-				   user.Name.Matches(response.Name) &&
-				   user.Email.Matches(response.Email) &&
-				   user.ProfileImageUrl.Matches(response.ProfileImageUrl) &&
-				   user.CreatedAtUtc == response.CreatedAtUtc &&
-				   user.UpdatedAtUtc == response.UpdatedAtUtc;
-		}
-
 		public bool Matches(GetUserByIdQuery query, User user)
 		{
 			return response.MatchesFull(user);
@@ -276,6 +262,64 @@ public static class UserEquals
 											  e => new(new(e.EmailConfirmationToken.Id), e.EmailConfirmationToken.Value),
 											  e => e.Id,
 											  (emailConfirmationToken, e) => emailConfirmationToken.Matches(command, e));
+		}
+	}
+
+	extension(UserUpdatedNotificationRequest request)
+	{
+		public bool Matches(UpdateUserCommand command, User entity)
+		{
+			return request.User.Matches(command, entity);
+		}
+	}
+
+	extension(UserDeletedNotificationRequest request)
+	{
+		public bool Matches(DeleteUserCommand command, User entity)
+		{
+			return request.User.Matches(command, entity);
+		}
+	}
+
+	extension(UserNotificationRequest request)
+	{
+		public bool Matches(AddUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(command.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(command.Email.Value) &&
+				   request.FirstName == command.FirstName &&
+				   request.LastName == command.LastName &&
+				   request.ProfileImageUrl == command.ProfileImage?.GetUrlValue() &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdateUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(command.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(command.Email.Value) &&
+				   request.FirstName == command.FirstName &&
+				   request.LastName == command.LastName &&
+				   (command.ProfileImage == null || request.ProfileImageUrl == command.ProfileImage.GetUrlValue()) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteUserCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

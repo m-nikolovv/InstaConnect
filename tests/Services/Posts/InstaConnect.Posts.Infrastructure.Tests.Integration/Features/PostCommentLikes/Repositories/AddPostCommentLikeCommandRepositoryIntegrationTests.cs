@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Infrastructure.Tests.Features.PostCommentLikes.Utilities;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Assertions;
 
 namespace InstaConnect.Posts.Infrastructure.Tests.Integration.Features.PostCommentLikes.Repositories;
@@ -9,6 +10,16 @@ public class AddPostCommentLikeCommandRepositoryIntegrationTests : BasePostComme
 	{
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddPostCommentLikeAsync(
+			User,
+			Post,
+			PostComment,
+			CancellationToken);
+		await ServiceScope.SetupAddPostCommentLikeCacheAsync(PostComment, PostCommentLikes, CancellationToken);
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldAddPostCommentLike_WhenCommandIsValid()
 	{
@@ -18,5 +29,27 @@ public class AddPostCommentLikeCommandRepositoryIntegrationTests : BasePostComme
 
 		// Assert
 		postCommentLike.ShouldSatisfy(PostCommentLike);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedPostComment_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(PostCommentLike, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentLike, PostComment.Id, CancellationToken);
+
+		// Assert
+		cachedPostComment.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(PostCommentLike, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentLike, PostCommentPostCommentLikeIds, CancellationToken);
+
+		// Assert
+		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 }

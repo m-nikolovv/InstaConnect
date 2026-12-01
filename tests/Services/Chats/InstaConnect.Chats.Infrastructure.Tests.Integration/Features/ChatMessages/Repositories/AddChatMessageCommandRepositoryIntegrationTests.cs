@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Assertions;
 
 namespace InstaConnect.Chats.Infrastructure.Tests.Integration.Features.ChatMessages.Repositories;
@@ -9,6 +10,16 @@ public class AddChatMessageCommandRepositoryIntegrationTests : BaseChatMessageIn
 	{
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddChatMessageAsync(
+			ParticipantOne,
+			ParticipantTwo,
+			Chat,
+			CancellationToken);
+		await ServiceScope.SetupAddChatMessageCacheAsync(Chat, ChatMessages, CancellationToken);
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldAddChatMessage_WhenCommandIsValid()
 	{
@@ -18,5 +29,27 @@ public class AddChatMessageCommandRepositoryIntegrationTests : BaseChatMessageIn
 
 		// Assert
 		chatMessage.ShouldSatisfy(ChatMessage);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedChat_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(ChatMessage, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatMessage, Chat.Id, CancellationToken);
+
+		// Assert
+		cachedChat.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldDeleteCachedChatChatMessages_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(ChatMessage, CancellationToken);
+		var cachedChatChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ChatMessage, ChatChatMessageIds, CancellationToken);
+
+		// Assert
+		cachedChatChatMessages.ShouldBeEmpty();
 	}
 }

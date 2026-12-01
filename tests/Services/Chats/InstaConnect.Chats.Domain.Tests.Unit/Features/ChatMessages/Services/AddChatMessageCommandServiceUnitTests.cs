@@ -21,11 +21,11 @@ public class AddChatMessageCommandServiceUnitTests : BaseChatMessageDomainComman
 
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().Build();
 
-		_service = new(Mapper, ImageHandler, Repository, DateTimeProvider, Factory, MessageSummarizer, MessageImageFactory, MessageRepository, IncludeBuilderFactory, MessageImageRepository, NotificationService, MessageIncludeBuilderFactory);
+		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, MessageSummarizer, MessageImageFactory, MessageRepository, IncludeBuilderFactory, MessageImageRepository, NotificationService, MessageIncludeBuilderFactory);
 
 		Repository.SetupGetByIdAsync(_command, _include, Chat, CancellationToken);
 		Factory.SetupCreate(_command, ChatMessage);
-		MessageImageFactory.SetupCreateRange(_command, ChatMessage);
+		MessageImageFactory.SetupCreateRange(_command, ChatMessage, ChatMessageChatMessageImages);
 	}
 
 	[Fact]
@@ -161,6 +161,31 @@ public class AddChatMessageCommandServiceUnitTests : BaseChatMessageDomainComman
 
 		// Assert
 		await MessageSummarizer.ShouldHaveReceivedOneSummarizeAsync(command, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, ChatMessage, CancellationToken);
+	}
+
+	[Theory]
+	[ChatMessageImagesEmptyData]
+	public async Task AddAsync_ShouldCallTheEventPublisherPublishAsync_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+
+		// Act
+		await _service.AddAsync(command, CancellationToken);
+
+		// Assert
+		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, ChatMessage, CancellationToken);
 	}
 
 	[Fact]

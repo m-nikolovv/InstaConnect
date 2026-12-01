@@ -1,10 +1,14 @@
 using InstaConnect.Chats.Domain.Features.ChatMessageImages.Models.Requests;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
-using InstaConnect.Chats.Domain.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Extensions;
+using InstaConnect.Chats.Events.Features.ChatMessageImages.Models;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
+using InstaConnect.Chats.Events.Features.Chats.Models;
+using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
 using InstaConnect.Common.Domain.Features.Requests.Abstractions;
 using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Identity.Events.Features.Users;
 
 namespace InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 
@@ -623,78 +627,14 @@ public static class ChatMessageEquals
 
 	extension(ChatMessageResponse? response)
 	{
-		public bool MatchesFull<TQuery>(TQuery request, ChatMessage? chatMessage)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   chatMessage != null &&
-				   chatMessage.Id.Matches(response.Id) &&
-				   chatMessage.SenderId.Matches(response.SenderId) &&
-				   chatMessage.Content == response.Content &&
-				   chatMessage.Summary.Matches(response.Summary) &&
-				   response.ChatMessageImages.MatchesFull(chatMessage.ChatMessageImages) &&
-				   chatMessage.CreatedAtUtc == response.CreatedAtUtc &&
-				   chatMessage.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.Sender.MatchesFull(chatMessage.Sender) &&
-				   response.Chat.MatchesFull(request, chatMessage.Chat);
-		}
-
-		public bool MatchesFullInverted<TQuery>(TQuery request, ChatMessage? chatMessage)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   chatMessage != null &&
-				   chatMessage.Id.Matches(new(response.Id.Id.ParticipantTwoId, response.Id.Id.ParticipantOneId), response.Id.MessageId) &&
-				   chatMessage.SenderId.Matches(response.SenderId) &&
-				   chatMessage.Content == response.Content &&
-				   chatMessage.Summary.Matches(response.Summary) &&
-				   response.ChatMessageImages.MatchesFullInverted(chatMessage.ChatMessageImages) &&
-				   chatMessage.CreatedAtUtc == response.CreatedAtUtc &&
-				   chatMessage.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.Sender.MatchesFull(chatMessage.Sender) &&
-				   response.Chat.MatchesFullInverted(request, chatMessage.Chat);
-		}
-
-		public bool MatchesWithoutChat<TQuery>(TQuery request, ChatMessage? chatMessage)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   chatMessage != null &&
-				   chatMessage.Id.Matches(response.Id) &&
-				   chatMessage.SenderId.Matches(response.SenderId) &&
-				   chatMessage.Content == response.Content &&
-				   chatMessage.Summary.Matches(response.Summary) &&
-				   response.ChatMessageImages.MatchesFull(chatMessage.ChatMessageImages) &&
-				   chatMessage.CreatedAtUtc == response.CreatedAtUtc &&
-				   chatMessage.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.Sender.MatchesFull(chatMessage.Sender) &&
-				   response.Chat == null;
-		}
-
-		public bool MatchesWithoutChatInverted<TQuery>(TQuery request, ChatMessage? chatMessage)
-			where TQuery : ICurrentUserableQuery
-		{
-			return response != null &&
-				   chatMessage != null &&
-				   chatMessage.Id.Matches(new(response.Id.Id.ParticipantTwoId, response.Id.Id.ParticipantOneId), response.Id.MessageId) &&
-				   chatMessage.SenderId.Matches(response.SenderId) &&
-				   chatMessage.Content == response.Content &&
-				   chatMessage.Summary.Matches(response.Summary) &&
-				   response.ChatMessageImages.MatchesFullInverted(chatMessage.ChatMessageImages) &&
-				   chatMessage.CreatedAtUtc == response.CreatedAtUtc &&
-				   chatMessage.UpdatedAtUtc == response.UpdatedAtUtc &&
-				   response.Sender.MatchesFull(chatMessage.Sender) &&
-				   response.Chat == null;
-		}
-
 		public bool Matches(GetChatMessageByIdQuery query, ChatMessage chatMessage)
 		{
-			return response.MatchesFull(query, chatMessage);
+			return response.MatchesFull(chatMessage);
 		}
 
 		public bool MatchesInverted(GetChatMessageByIdQuery query, ChatMessage chatMessage)
 		{
-			return response.MatchesFullInverted(query, chatMessage);
+			return response.MatchesFullInverted(chatMessage);
 		}
 	}
 
@@ -710,7 +650,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, chatMessages.Count(matchesFilter)) &&
 				   response.Sender == null &&
-				   response.Chat.MatchesFull(request, chat) &&
+				   response.Chat.MatchesFull(chat) &&
 				   response.ChatMessages.MatchesCollectionAndNotEmpty(request.Pagination,
 														   chatMessages,
 														   response => response.Id,
@@ -730,7 +670,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, chatMessages.Count(matchesFilter)) &&
 				   response.Sender == null &&
-				   response.Chat.MatchesFull(request, chat) &&
+				   response.Chat.MatchesFull(chat) &&
 				   response.ChatMessages.MatchesSortedCollection(request.Pagination,
 																 chatMessages,
 																 matches,
@@ -748,7 +688,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, chatMessages.Count(matchesFilter)) &&
 				   response.Sender == null &&
-				   response.Chat.MatchesFullInverted(request, chat) &&
+				   response.Chat.MatchesFullInverted(chat) &&
 				   response.ChatMessages.MatchesCollectionAndNotEmpty(request.Pagination,
 														   chatMessages,
 														   response => new(new(response.Id.Id.ParticipantTwoId, response.Id.Id.ParticipantOneId), response.Id.MessageId),
@@ -768,7 +708,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesCollectionResponse(request.Pagination, chatMessages.Count(matchesFilter)) &&
 				   response.Sender == null &&
-				   response.Chat.MatchesFullInverted(request, chat) &&
+				   response.Chat.MatchesFullInverted(chat) &&
 				   response.ChatMessages.MatchesSortedCollection(request.Pagination,
 																 chatMessages,
 																 matches,
@@ -783,7 +723,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesWithoutSender(
 					   query,
-					   (response, chatMessage) => response.MatchesWithoutChat(query, chatMessage),
+					   (response, chatMessage) => response.MatchesWithoutChat(chatMessage),
 					   chatMessage => chatMessage.MatchesFilter(query),
 					   chat,
 					   chatMessages);
@@ -797,7 +737,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesWithoutSender(
 					   query,
-					   (response, chatMessage) => response.MatchesWithoutChat(query, chatMessage),
+					   (response, chatMessage) => response.MatchesWithoutChat(chatMessage),
 					   chatMessage => chatMessage.MatchesFilter(query),
 					   chat,
 					   chatMessages,
@@ -811,7 +751,7 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesWithoutSenderInverted(
 					   query,
-					   (response, chatMessage) => response.MatchesWithoutChatInverted(query, chatMessage),
+					   (response, chatMessage) => response.MatchesWithoutChatInverted(chatMessage),
 					   chatMessage => chatMessage.MatchesFilter(query),
 					   chat,
 					   chatMessages);
@@ -825,11 +765,318 @@ public static class ChatMessageEquals
 		{
 			return response.MatchesWithoutSenderInverted(
 					   query,
-					   (response, chatMessage) => response.MatchesWithoutChatInverted(query, chatMessage),
+					   (response, chatMessage) => response.MatchesWithoutChatInverted(chatMessage),
 					   chatMessage => chatMessage.MatchesFilter(query),
 					   chat,
 					   chatMessages,
 					   termTransformer);
+		}
+	}
+
+	extension(ChatMessageAddedEventRequest request)
+	{
+		public bool Matches(AddChatMessageCommand command, ChatMessage entity)
+		{
+			return request.ChatMessage.Matches(command, entity);
+		}
+	}
+
+	extension(ChatMessageUpdatedEventRequest request)
+	{
+		public bool Matches(UpdateChatMessageCommand command, ChatMessage entity)
+		{
+			return request.ChatMessage.Matches(command, entity);
+		}
+	}
+
+	extension(ChatMessageDeletedEventRequest request)
+	{
+		public bool Matches(DeleteChatMessageCommand command, ChatMessage entity)
+		{
+			return request.ChatMessage.Matches(command, entity);
+		}
+	}
+
+	extension(ChatMessageEventRequest request)
+	{
+		public bool Matches(AddChatMessageCommand command, ChatMessage? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.ParticipantTwoId.Id) &&
+				   request.MessageId.EqualsOrdinalIgnoreCase(entity.Id.MessageId) &&
+				   request.Sender.MatchesSender(command, entity.Sender) &&
+				   request.Chat.Matches(command, entity.Chat) &&
+				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages) &&
+				   request.Content == command.Content &&
+				   request.Summary == entity.GetSummary(command) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(UpdateChatMessageCommand command, ChatMessage? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.MessageId.EqualsOrdinalIgnoreCase(command.Id.MessageId) &&
+				   request.Sender.MatchesSender(command, entity.Sender) &&
+				   request.Chat.Matches(command, entity.Chat) &&
+				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages) &&
+				   request.Content == command.Content &&
+				   request.Summary == entity.GetSummary(command) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool Matches(DeleteChatMessageCommand command, ChatMessage? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.MessageId.EqualsOrdinalIgnoreCase(command.Id.MessageId) &&
+				   request.Sender.MatchesSender(command, entity.Sender) &&
+				   request.Chat.Matches(command, entity.Chat) &&
+				   request.ChatMessageImages.Matches(command, entity.ChatMessageImages) &&
+				   request.Content == entity.Content &&
+				   entity.Summary.Matches(request.Summary) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+
+
+	}
+
+	extension(ChatMessageImageEventRequest r)
+	{
+		public bool Matches(AddChatMessageCommand command, ChatMessageImage? entity)
+		{
+			return entity != null &&
+				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.ParticipantOneId.Id) &&
+				   r.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.ParticipantTwoId.Id) &&
+				   r.MessageId.EqualsOrdinalIgnoreCase(entity.Id.Id.MessageId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   command.Images.ContainsUrl(r.Url) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(UpdateChatMessageCommand command, ChatMessageImage? entity)
+		{
+			return entity != null &&
+				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   r.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   r.MessageId.EqualsOrdinalIgnoreCase(command.Id.MessageId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   r.Url.EqualsOrdinalIgnoreCase(entity.Url.Value) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteChatMessageCommand command, ChatMessageImage? entity)
+		{
+			return entity != null &&
+				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   r.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   r.MessageId.EqualsOrdinalIgnoreCase(command.Id.MessageId) &&
+				   r.ImageId.EqualsOrdinalIgnoreCase(entity.Id.ImageId) &&
+				   r.Url.EqualsOrdinalIgnoreCase(entity.Url.Value) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+
+
+	}
+
+	extension(ICollection<ChatMessageImageEventRequest> r)
+	{
+		public bool Matches(AddChatMessageCommand command, ICollection<ChatMessageImage> entities)
+		{
+			return command.Images.IsEmpty() ||
+				   r.MatchesCollectionAndNotEmpty(
+					   entities,
+					   response => new(new(new(new(response.ParticipantOneId), new(response.ParticipantTwoId)), response.MessageId), response.ImageId),
+					   chatMessageImage => chatMessageImage.Id,
+					   (r, chatMessageImage) => r.Matches(command, chatMessageImage));
+		}
+
+		public bool Matches(UpdateChatMessageCommand command, ICollection<ChatMessageImage> entities)
+		{
+			return r.MatchesCollectionAndNotEmpty(
+				entities,
+				response => new(new(new(new(response.ParticipantOneId), new(response.ParticipantTwoId)), response.MessageId), response.ImageId),
+				chatMessageImage => chatMessageImage.Id,
+				(r, chatMessageImage) => r.Matches(command, chatMessageImage));
+		}
+
+		public bool Matches(DeleteChatMessageCommand command, ICollection<ChatMessageImage> entities)
+		{
+			return r.MatchesCollectionAndNotEmpty(
+				entities,
+				response => new(new(new(new(response.ParticipantOneId), new(response.ParticipantTwoId)), response.MessageId), response.ImageId),
+				chatMessageImage => chatMessageImage.Id,
+				(r, chatMessageImage) => r.Matches(command, chatMessageImage));
+		}
+
+
+
+	}
+
+	extension(ChatEventRequest request)
+	{
+		public bool Matches(AddChatMessageCommand command, Chat? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.ParticipantTwoId.Id) &&
+				   request.ParticipantOne.MatchesParticipantOne(command, entity.ParticipantOne) &&
+				   request.ParticipantTwo.MatchesParticipantTwo(command, entity.ParticipantTwo) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(UpdateChatMessageCommand command, Chat? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.ParticipantOne.MatchesParticipantOne(command, entity.ParticipantOne) &&
+				   request.ParticipantTwo.MatchesParticipantTwo(command, entity.ParticipantTwo) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+		public bool Matches(DeleteChatMessageCommand command, Chat? entity)
+		{
+			return entity != null &&
+				   request.ParticipantOneId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.ParticipantTwoId.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.ParticipantOne.MatchesParticipantOne(command, entity.ParticipantOne) &&
+				   request.ParticipantTwo.MatchesParticipantTwo(command, entity.ParticipantTwo) &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+
+
+
+	}
+
+	extension(UserEventRequest request)
+	{
+		public bool MatchesSender(AddChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesSender(UpdateChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesSender(DeleteChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+
+
+
+		public bool MatchesParticipantOne(AddChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantOne(UpdateChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantOne(DeleteChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantOneId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(AddChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.ParticipantTwoId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(UpdateChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(DeleteChatMessageCommand command, User? entity)
+		{
+			return entity != null &&
+				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.ParticipantTwoId.Id) &&
+				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   request.FirstName == entity.FirstName &&
+				   request.LastName == entity.LastName &&
+				   request.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   request.CreatedAtUtc == entity.CreatedAtUtc &&
+				   request.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

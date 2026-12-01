@@ -1,3 +1,5 @@
+using InstaConnect.Identity.Infrastructure.Tests.Features.UserClaims.Utilities;
+
 namespace InstaConnect.Identity.Infrastructure.Tests.Integration.Features.UserClaims.Repositories;
 
 public class DeleteUserClaimCommandRepositoryIntegrationTests : BaseUserClaimInfrastructureCommandIntegrationTest
@@ -7,9 +9,10 @@ public class DeleteUserClaimCommandRepositoryIntegrationTests : BaseUserClaimInf
 	{
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimAsync(User, UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimCacheAsync(UserClaim, CancellationToken);
 	}
 
 	[Fact]
@@ -21,5 +24,16 @@ public class DeleteUserClaimCommandRepositoryIntegrationTests : BaseUserClaimInf
 
 		// Assert
 		userClaim.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldDeleteCachedUserClaim_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.DeleteAsync(UserClaim, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaim, CancellationToken);
+
+		// Assert
+		cachedUserClaim.ShouldBeNull();
 	}
 }

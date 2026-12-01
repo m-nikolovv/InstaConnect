@@ -4,10 +4,23 @@ public static class ChatMessageGenerator
 {
 	extension(ChatMessage baseChatMessage)
 	{
-		public ICollection<ChatMessage> Generate(IEnumerable<Chat> chats, int numberOfIterations = 3)
+		public ICollection<ChatMessage> GenerateAttached(IEnumerable<Chat> chats)
 		{
-			return [baseChatMessage, ..chats.SelectMany(chat =>
-				 Enumerable.Range(default, numberOfIterations).Select(_ =>
+			var chatMessages = baseChatMessage.Generate(chats);
+
+			foreach (var chatMessage in chatMessages.Where(c => c != baseChatMessage))
+			{
+				chatMessage.Sender!.AddChatMessage(chatMessage);
+				chatMessage.Chat!.AddChatMessage(chatMessage);
+			}
+
+			return chatMessages;
+		}
+
+		public ICollection<ChatMessage> Generate(IEnumerable<Chat> chats)
+		{
+			return [.. chats.SelectMany(chat =>
+				 Enumerable.Range(default, ChatMessageDataFaker.GetChatMessagesCount()).Select(_ =>
 				 {
 					 var chatMessage = new ChatMessage(
 						 new(chat.Id, ChatMessageDataFaker.GetId()),
@@ -20,13 +33,11 @@ public static class ChatMessageGenerator
 
 					 chatMessage.AddSender(chat.ParticipantOne);
 					 chatMessage.AddChat(chat);
-					 chat.ParticipantOne!.AddChatMessage(chatMessage);
-					 chat.AddChatMessage(chatMessage);
 
 					 return chatMessage;
-				 })),
-				 ..chats.SelectMany(chat =>
-				 Enumerable.Range(default, numberOfIterations).Select(_ =>
+				 }))
+				 .Concat(chats.SelectMany(chat =>
+				 Enumerable.Range(default, ChatMessageDataFaker.GetChatMessagesCount()).Select(_ =>
 				 {
 					 var chatMessage = new ChatMessage(
 						 new(chat.Id, ChatMessageDataFaker.GetId()),
@@ -39,11 +50,12 @@ public static class ChatMessageGenerator
 
 					 chatMessage.AddSender(chat.ParticipantTwo);
 					 chatMessage.AddChat(chat);
-					 chat.ParticipantTwo!.AddChatMessage(chatMessage);
-					 chat.AddChatMessage(chatMessage);
 
 					 return chatMessage;
-				 }))];
+				 })))
+				 .Prepend(baseChatMessage)
+				 .GroupBy(chatMessage => (chatMessage.Id.Id, chatMessage.SenderId))
+				 .SelectMany(chatMessages => chatMessages.Take(ChatMessageDataFaker.GetChatMessagesCount()))];
 		}
 	}
 }

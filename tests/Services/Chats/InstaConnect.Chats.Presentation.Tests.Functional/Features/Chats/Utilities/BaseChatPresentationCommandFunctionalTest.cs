@@ -5,29 +5,32 @@ using InstaConnect.Chats.Tests.Features.Chats.Extensions;
 
 namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Utilities;
 
-public abstract class BaseChatPresentationCommandFunctionalTest : BaseChatWebTest
+public abstract class BaseChatPresentationCommandFunctionalTest : BaseChatWebCommandTest
 {
 	protected IChatApiClient ApiClient { get; }
 
 	protected IChatEventClient EventClient { get; }
 
+	protected IChatNotificationClient NotificationClient { get; }
+
 	protected BaseChatPresentationCommandFunctionalTest(ChatsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
 		EventClient = webApplicationFactory.CreateEventClient();
+		NotificationClient = webApplicationFactory.CreateNotificationClient(ParticipantTwoId);
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(ParticipantOne, CancellationToken);
-		await ServiceScope.AddAsync(ParticipantTwo, CancellationToken);
-		await OnInitializeAsync();
+		await base.InitializeAsync();
 		await EventClient.StartAsync(CancellationToken);
+		await NotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await EventClient.StopAsync(CancellationToken);
+		await NotificationClient.StopAsync(CancellationToken);
 	}
 }
 

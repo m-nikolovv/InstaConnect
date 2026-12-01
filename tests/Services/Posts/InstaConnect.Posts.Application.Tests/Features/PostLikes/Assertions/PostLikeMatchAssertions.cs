@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.PostLikes.Models.Responses;
 using InstaConnect.Posts.Events.Features.PostLikes;
 
 namespace InstaConnect.Posts.Application.Tests.Features.PostLikes.Assertions;
@@ -81,6 +82,32 @@ public static class PostLikeMatchAssertions
 	}
 
 	extension(PostLikeDeletedEventRequest r)
+	{
+		public void ShouldSatisfy(DeletePostLikeCommandRequest request, PostLike entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostLikeResponse? response)
+	{
+		public void ShouldSatisfy(
+		GetPostLikeByIdQueryRequest request,
+		PostLike postLike)
+		{
+			response.ShouldSatisfy(p => p.Matches(request, postLike));
+		}
+	}
+
+	extension(PostLikeAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddPostLikeCommandRequest request, PostLike entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostLikeDeletedNotificationRequest r)
 	{
 		public void ShouldSatisfy(DeletePostLikeCommandRequest request, PostLike entity)
 		{

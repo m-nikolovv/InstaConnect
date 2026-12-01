@@ -47,4 +47,11 @@ public static class ChatMessageDataFaker
 
 		return SortTerm;
 	}
+
+	public static int GetChatMessagesCount()
+	{
+		const int Count = 3;
+
+		return Count;
+	}
 }

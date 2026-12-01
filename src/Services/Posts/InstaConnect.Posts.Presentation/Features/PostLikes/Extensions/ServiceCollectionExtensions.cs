@@ -1,3 +1,5 @@
+using InstaConnect.Posts.Presentation.Features.PostLikes.Models.Options;
+
 namespace InstaConnect.Posts.Presentation.Features.PostLikes.Extensions;
 
 internal static class ServiceCollectionExtensions
@@ -6,6 +8,8 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostLikeServices()
 		{
+			serviceCollection.AddValidatedOptions<PostLikeOptions>(PostLikeOptions.SectionName);
+
 			return serviceCollection;
 		}
 	}

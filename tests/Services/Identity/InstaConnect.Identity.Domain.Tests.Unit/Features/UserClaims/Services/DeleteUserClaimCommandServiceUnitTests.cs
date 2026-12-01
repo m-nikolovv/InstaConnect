@@ -24,7 +24,7 @@ public class DeleteUserClaimCommandServiceUnitTests : BaseUserClaimDomainCommand
 
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 
-		_service = new(Mapper, EventPublisher, Factory, Repository, ClaimRepository, IncludeBuilderFactory);
+		_service = new(Mapper, EventPublisher, Factory, Repository, ClaimRepository, NotificationService, IncludeBuilderFactory);
 
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
 		ClaimRepository.SetupGetByIdAsync(_command, _include, UserClaim, CancellationToken);
@@ -88,5 +88,15 @@ public class DeleteUserClaimCommandServiceUnitTests : BaseUserClaimDomainCommand
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, UserClaim, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, UserClaim, CancellationToken);
 	}
 }

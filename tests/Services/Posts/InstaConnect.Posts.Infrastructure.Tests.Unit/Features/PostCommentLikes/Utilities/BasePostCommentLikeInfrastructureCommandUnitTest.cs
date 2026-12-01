@@ -1,14 +1,17 @@
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Abstractions;
 using InstaConnect.Posts.Infrastructure.Features.PostCommentLikes.Abstractions;
+using InstaConnect.Posts.Infrastructure.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Utilities;
 
 namespace InstaConnect.Posts.Infrastructure.Tests.Unit.Features.PostCommentLikes.Utilities;
 
-public abstract class BasePostCommentLikeInfrastructureCommandUnitTest : BasePostCommentLikeTest
+public abstract class BasePostCommentLikeInfrastructureCommandUnitTest : BasePostCommentLikeCommandTest
 {
 	protected IPostCommentLikeFluent Fluent { get; }
 
 	protected IPostCommentLikeCollection Collection { get; }
+
+	protected IPostCommentCacheHandler CommentCacheHandler { get; }
 
 	protected IPostCommentLikeIncludeBuilderFactory IncludeBuilderFactory { get; }
 
@@ -16,6 +19,7 @@ public abstract class BasePostCommentLikeInfrastructureCommandUnitTest : BasePos
 	{
 		Fluent = PostCommentLikeInfrastructureMockFactory.CreateFluent();
 		Collection = PostCommentLikeInfrastructureMockFactory.CreateCollection();
+		CommentCacheHandler = PostCommentInfrastructureMockFactory.CreateCacheHandler();
 		IncludeBuilderFactory = PostCommentLikeMockFactory.CreateIncludeBuilderFactory();
 	}
 }

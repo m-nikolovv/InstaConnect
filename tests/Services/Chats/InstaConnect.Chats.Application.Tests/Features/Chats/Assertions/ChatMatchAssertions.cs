@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
 using InstaConnect.Chats.Events.Features.Chats.Models;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Assertions;
 
@@ -72,6 +73,24 @@ public static class ChatMatchAssertions
 	}
 
 	extension(ChatAddedEventRequest r)
+	{
+		public void ShouldSatisfy(AddChatCommandRequest request, Chat entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(ChatResponse? response)
+	{
+		public void ShouldSatisfy(
+		GetChatByIdQueryRequest request,
+		Chat chat)
+		{
+			response.ShouldSatisfy(p => p.Matches(request, chat));
+		}
+	}
+
+	extension(ChatAddedNotificationRequest r)
 	{
 		public void ShouldSatisfy(AddChatCommandRequest request, Chat entity)
 		{

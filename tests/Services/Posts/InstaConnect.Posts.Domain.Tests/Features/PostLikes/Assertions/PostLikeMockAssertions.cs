@@ -301,44 +301,36 @@ public static class PostLikeMockAssertions
 		}
 	}
 
-	extension(IPostLikeQueryService service)
+	extension(IPostLikeNotificationService notificationService)
 	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllPostLikesQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetAllForUserAsync(
-			GetAllPostLikesForUserQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllForUserAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetPostLikeByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IPostLikeCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
+		public async Task ShouldHaveReceivedOneAddedAsync(
 			AddPostLikeCommand command,
+			PostLike postLike,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsPostLikeAddedNotificationRequest(postLike), cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeletePostLikeCommand command,
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			PostLikeAddedNotificationRequest request,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeletePostLikeCommand command,
+			PostLike postLike,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsPostLikeDeletedNotificationRequest(postLike), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			PostLikeDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
 		}
 	}
 }

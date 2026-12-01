@@ -2,6 +2,7 @@ using InstaConnect.Chats.Domain.Features.ChatMessageImages.Abstractions;
 using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Domain.Tests.Features.Chats.Assertions;
 using InstaConnect.Common.Domain.Features.Images.Abstractions;
+using InstaConnect.Common.Events.Features.Events.Abstractions;
 
 namespace InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Assertions;
 
@@ -287,47 +288,6 @@ public static class ChatMessageMockAssertions
 		}
 	}
 
-	extension(IChatMessageQueryService service)
-	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllChatMessagesQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetChatMessageByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IChatMessageCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
-			AddChatMessageCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneUpdateAsync(
-			UpdateChatMessageCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().UpdateAsync(command, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteChatMessageCommand command,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
-		}
-	}
-
 	extension(IChatMessageSummarizer summarizer)
 	{
 		public async Task ShouldHaveReceivedOneSummarizeAsync(
@@ -400,6 +360,33 @@ public static class ChatMessageMockAssertions
 			CancellationToken cancellationToken)
 		{
 			await repository.ShouldHaveReceivedZero().AddRangeAsync(command.IsChatMessageImages(), cancellationToken);
+		}
+	}
+
+	extension(IEventPublisher eventPublisher)
+	{
+		public async Task ShouldHaveReceivedOnePublishAsync(
+			AddChatMessageCommand command,
+			ChatMessage chatMessage,
+			CancellationToken cancellationToken)
+		{
+			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsChatMessageAddedEventRequest(chatMessage), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOnePublishAsync(
+			UpdateChatMessageCommand command,
+			ChatMessage chatMessage,
+			CancellationToken cancellationToken)
+		{
+			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsChatMessageUpdatedEventRequest(chatMessage), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOnePublishAsync(
+			DeleteChatMessageCommand command,
+			ChatMessage chatMessage,
+			CancellationToken cancellationToken)
+		{
+			await eventPublisher.ShouldHaveReceivedOnePublishAsync(command.IsChatMessageDeletedEventRequest(chatMessage), cancellationToken);
 		}
 	}
 }

@@ -21,12 +21,12 @@ public class AddPostCommentCommandServiceUnitTests : BasePostCommentDomainComman
 
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 
-		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, CommentImageRepository, CommentIncludeBuilderFactory);
+		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, NotificationService, CommentImageRepository, CommentIncludeBuilderFactory);
 
 		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
 		Repository.SetupGetByIdAsync(_command, _include, Post, CancellationToken);
 		Factory.SetupCreate(_command, PostComment);
-		CommentImageFactory.SetupCreateRange(_command, PostComment);
+		CommentImageFactory.SetupCreateRange(_command, PostComment, PostCommentPostCommentImages);
 	}
 
 	[Fact]
@@ -222,6 +222,31 @@ public class AddPostCommentCommandServiceUnitTests : BasePostCommentDomainComman
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, PostComment, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, PostComment, CancellationToken);
+	}
+
+	[Theory]
+	[PostCommentImagesEmptyData]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+
+		// Act
+		await _service.AddAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(command, PostComment, CancellationToken);
 	}
 
 	[Fact]

@@ -1,3 +1,5 @@
+using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Options;
+
 namespace InstaConnect.Identity.Presentation.Features.UserClaims.Extensions;
 
 internal static class ServiceCollectionExtensions
@@ -6,6 +8,8 @@ internal static class ServiceCollectionExtensions
 	{
 		public IServiceCollection AddUserClaimServices()
 		{
+			serviceCollection.AddValidatedOptions<UserClaimOptions>(UserClaimOptions.SectionName);
+
 			return serviceCollection;
 		}
 	}

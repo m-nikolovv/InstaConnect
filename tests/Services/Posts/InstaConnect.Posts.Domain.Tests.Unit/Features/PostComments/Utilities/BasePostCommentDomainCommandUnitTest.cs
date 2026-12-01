@@ -10,7 +10,7 @@ using InstaConnect.Posts.Tests.Features.PostComments.Utilities;
 
 namespace InstaConnect.Posts.Domain.Tests.Unit.Features.PostComments.Utilities;
 
-public abstract class BasePostCommentDomainCommandUnitTest : BasePostCommentTest
+public abstract class BasePostCommentDomainCommandUnitTest : BasePostCommentCommandTest
 {
 	protected IApplicationMapper Mapper { get; }
 
@@ -36,6 +36,8 @@ public abstract class BasePostCommentDomainCommandUnitTest : BasePostCommentTest
 
 	protected IPostIncludeBuilderFactory IncludeBuilderFactory { get; }
 
+	protected IPostCommentNotificationService NotificationService { get; }
+
 	protected IPostCommentImageCommandRepository CommentImageRepository { get; }
 
 	protected IPostCommentIncludeBuilderFactory CommentIncludeBuilderFactory { get; }
@@ -54,6 +56,7 @@ public abstract class BasePostCommentDomainCommandUnitTest : BasePostCommentTest
 		CommentImageFactory = PostCommentImageDomainMockFactory.CreateFactory();
 		CommentRepository = PostCommentDomainMockFactory.CreateCommandRepository();
 		IncludeBuilderFactory = PostMockFactory.CreateIncludeBuilderFactory();
+		NotificationService = PostCommentDomainMockFactory.CreateNotificationService();
 		CommentImageRepository = PostCommentImageDomainMockFactory.CreateCommandRepository();
 		CommentIncludeBuilderFactory = PostCommentDomainMockFactory.CreateIncludeBuilderFactory();
 	}
