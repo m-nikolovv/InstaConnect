@@ -76,7 +76,7 @@ public static class PostMapper
 	{
 		public ICollection<PostImage> To(AddPostCommand command)
 		{
-			return [.. postImages.Zip(command.Images, (postImage, formFile) => new PostImage(
+			return [.. command.Images.Zip(postImages, (formFile, postImage) => new PostImage(
 				postImage.Id,
 				formFile.GetUrl(),
 				postImage.CreatedAtUtc))];

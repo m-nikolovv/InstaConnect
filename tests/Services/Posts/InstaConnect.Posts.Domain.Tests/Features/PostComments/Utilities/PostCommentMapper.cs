@@ -82,7 +82,7 @@ public static class PostCommentMapper
 	{
 		public ICollection<PostCommentImage> To(AddPostCommentCommand command)
 		{
-			return [.. postCommentImages.Zip(command.Images, (postCommentImage, formFile) => new PostCommentImage(
+			return [.. command.Images.Zip(postCommentImages, (formFile, postCommentImage) => new PostCommentImage(
 				postCommentImage.Id,
 				formFile.GetUrl(),
 				postCommentImage.CreatedAtUtc))];

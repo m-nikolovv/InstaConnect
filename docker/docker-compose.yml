@@ -266,6 +266,7 @@ services:
           for node in $$nodes; do redis-cli -h $$node flushall > /dev/null; done;
           redis-cli --cluster create $$(for node in $$nodes; do echo "$$(getent hosts $$node | awk '{print $$1}'):6379"; done) --cluster-replicas 1 --cluster-yes > /dev/null 2>&1;
           fi;
+          for node in $$nodes; do for peer in $$nodes; do redis-cli -h $$node cluster meet $$(getent hosts $$peer | awk '{print $$1}') 6379 > /dev/null; done; done;
           redis-cli cluster info | grep -q cluster_state:ok
       interval: 10s
       timeout: 15s

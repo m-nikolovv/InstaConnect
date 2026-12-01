@@ -65,7 +65,7 @@ public static class ChatMessageMapper
 	{
 		public ICollection<ChatMessageImage> To(AddChatMessageCommand command)
 		{
-			return [.. chatMessageImages.Zip(command.Images, (chatMessageImage, formFile) => new ChatMessageImage(
+			return [.. command.Images.Zip(chatMessageImages, (formFile, chatMessageImage) => new ChatMessageImage(
 				chatMessageImage.Id,
 				formFile.GetUrl(),
 				chatMessageImage.CreatedAtUtc))];
