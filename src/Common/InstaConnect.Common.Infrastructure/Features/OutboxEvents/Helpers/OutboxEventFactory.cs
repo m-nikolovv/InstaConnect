@@ -5,8 +5,8 @@ using InstaConnect.Common.Infrastructure.Features.Events.Abstractions;
 using InstaConnect.Common.Infrastructure.Features.Events.Utilities;
 using InstaConnect.Common.Infrastructure.Features.Jsons.Abstractions;
 using InstaConnect.Common.Infrastructure.Features.OutboxEvents.Abstractions;
-using InstaConnect.Common.Infrastructure.Features.OutboxEvents.Models.Entities;
 using InstaConnect.Common.Infrastructure.Features.OutboxEvents.Models;
+using InstaConnect.Common.Infrastructure.Features.OutboxEvents.Models.Entities;
 
 namespace InstaConnect.Common.Infrastructure.Features.OutboxEvents.Helpers;
 

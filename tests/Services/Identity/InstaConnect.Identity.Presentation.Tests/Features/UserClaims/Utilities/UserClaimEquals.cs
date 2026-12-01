@@ -1,9 +1,9 @@
-using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Application.Features.UserClaims.Commands.Add;
 using InstaConnect.Identity.Application.Features.UserClaims.Commands.Delete;
 using InstaConnect.Identity.Application.Features.UserClaims.Queries.GetAll;
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.ValueObjects;
+using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Events.Features.UserClaims;
 using InstaConnect.Identity.Presentation.Features.Users.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Utilities;

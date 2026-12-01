@@ -1,5 +1,5 @@
-using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Domain.Features.Common.Helpers;
+using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Events.Features.EmailConfirmationTokens;
 

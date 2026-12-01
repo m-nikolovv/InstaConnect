@@ -1,5 +1,5 @@
-using InstaConnect.Posts.Domain.Features.Users.Models.Requests;
 using InstaConnect.Identity.Events.Features.Users;
+using InstaConnect.Posts.Domain.Features.Users.Models.Requests;
 using InstaConnect.Posts.Domain.Features.Users.Models.Responses;
 
 namespace InstaConnect.Posts.Tests.Features.Users.Utilities;

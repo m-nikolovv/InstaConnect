@@ -1,6 +1,6 @@
-using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
 using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 
 namespace InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Assertions;
 

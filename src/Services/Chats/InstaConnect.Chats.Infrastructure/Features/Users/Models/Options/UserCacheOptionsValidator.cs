@@ -1,6 +1,6 @@
-using InstaConnect.Common.Domain.Features.Validations.Extensions;
-
 using FluentValidation;
+
+using InstaConnect.Common.Domain.Features.Validations.Extensions;
 
 namespace InstaConnect.Chats.Infrastructure.Features.Users.Models.Options;
 

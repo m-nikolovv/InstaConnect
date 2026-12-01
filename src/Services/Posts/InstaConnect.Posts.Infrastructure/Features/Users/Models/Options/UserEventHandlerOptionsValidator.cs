@@ -1,7 +1,7 @@
+using FluentValidation;
+
 using InstaConnect.Common.Domain.Features.Validations.Extensions;
 using InstaConnect.Common.Infrastructure.Features.Events.Models;
-
-using FluentValidation;
 
 namespace InstaConnect.Posts.Infrastructure.Features.Users.Models.Options;
 

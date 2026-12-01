@@ -1,7 +1,3 @@
-using InstaConnect.Identity.Events.Features.Users;
-using InstaConnect.Chats.Events.Features.Chats.Models;
-using InstaConnect.Chats.Events.Features.ChatMessageImages.Models;
-using InstaConnect.Chats.Events.Features.ChatMessages.Models;
 using InstaConnect.Chats.Application.Features.ChatMessages.Commands.Add;
 using InstaConnect.Chats.Application.Features.ChatMessages.Commands.Delete;
 using InstaConnect.Chats.Application.Features.ChatMessages.Commands.Update;
@@ -11,11 +7,15 @@ using InstaConnect.Chats.Domain.Features.ChatMessageImages.Models.Entities;
 using InstaConnect.Chats.Domain.Features.ChatMessageImages.Models.Requests;
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
 using InstaConnect.Chats.Domain.Features.Users.Models.Requests;
+using InstaConnect.Chats.Events.Features.ChatMessageImages.Models;
+using InstaConnect.Chats.Events.Features.ChatMessages.Models;
+using InstaConnect.Chats.Events.Features.Chats.Models;
 using InstaConnect.Chats.Presentation.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Extensions;
 using InstaConnect.Chats.Presentation.Tests.Features.Users.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
 using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Identity.Events.Features.Users;
 
 namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
 
