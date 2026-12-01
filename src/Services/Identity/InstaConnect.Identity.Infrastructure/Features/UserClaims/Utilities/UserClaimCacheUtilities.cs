@@ -6,13 +6,12 @@ public static class UserClaimCacheUtilities
 
 	public static string GetResponseByIdKey(UserClaimId id, UserId currentUserId)
 	{
-		const string Format = "{0}:{1}:{2}:{3}";
+		const string Format = "{0}:{1}:{2}";
 
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
 			id.Id.Id,
-			id.Claim,
-			currentUserId.Id).ToLowerCurrentCulture();
+			id.Claim).ToLowerCurrentCulture();
 	}
 
 	public static IEnumerable<string> GetResponseByIdKeyRange(IEnumerable<UserClaimId> ids, UserId currentUserId)

@@ -7,12 +7,11 @@ public static class UserCacheUtilities
 
 	public static string GetResponseByIdKey(UserId id, UserId currentUserId)
 	{
-		const string Format = "{0}:{1}:{2}";
+		const string Format = "{0}:{1}";
 
 		return Format.FormatCurrentCulture(
 			GetResponseByIdKeyPrefix,
-			id.Id,
-			currentUserId.Id).ToLowerCurrentCulture();
+			id.Id).ToLowerCurrentCulture();
 	}
 
 	public static string GetTag(UserId id)
