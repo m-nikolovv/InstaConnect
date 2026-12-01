@@ -10,7 +10,7 @@ namespace InstaConnect.Follows.Presentation.Features.Follows.Controllers.v1;
 
 [ApiController]
 [ApiVersion(FollowRoutes.Version1)]
-[Route(FollowRoutes.Resource)]
+[Route(FollowRoutes.CurrentResource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
 public class FollowCommandController : ControllerBase
 {
@@ -26,7 +26,7 @@ public class FollowCommandController : ControllerBase
 	}
 
 	// POST: api/followers/current/follows
-	[HttpPost(FollowRoutes.Current)]
+	[HttpPost]
 	[Authorize]
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -43,7 +43,7 @@ public class FollowCommandController : ControllerBase
 	}
 
 	// DELETE: api/followers/current/follows/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpDelete(FollowRoutes.CurrentId)]
+	[HttpDelete(FollowRoutes.Id)]
 	[Authorize]
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
