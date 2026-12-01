@@ -27,7 +27,7 @@ public static class ChatGenerator
 						  new(participantOne.Id, participantTwo.Id),
 						  ChatDataFaker.GetCreatedAtUtc());
 
-					  if(baseChat.Id == chat.Id)
+					  if (baseChat.Id == chat.Id)
 					  {
 						  return baseChat;
 					  }

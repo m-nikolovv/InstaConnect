@@ -18,11 +18,9 @@ public static class PostGenerator
 
 		public ICollection<Post> Generate(IEnumerable<User> users)
 		{
-			const int NumberOfIterations = 3;
-
-			return [basePost, .. users
+			return [.. users
 			.SelectMany(user =>
-				Enumerable.Range(default, NumberOfIterations).Select(_ =>
+				Enumerable.Range(default, PostDataFaker.GetPostsCount()).Select(_ =>
 				{
 					var post = new Post(
 						new(PostDataFaker.GetId()),
@@ -36,7 +34,10 @@ public static class PostGenerator
 					post.AddUser(user);
 
 					return post;
-				}))];
+				}))
+				.Prepend(basePost)
+				.GroupBy(post => post.UserId)
+				.SelectMany(posts => posts.Take(PostDataFaker.GetPostsCount()))];
 		}
 	}
 }

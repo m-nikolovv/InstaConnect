@@ -27,7 +27,7 @@ public static class PostLikeGenerator
 						  new(post.Id, user.Id),
 						  PostLikeDataFaker.GetCreatedAtUtc());
 
-					  if(basePostLike.Id == postLike.Id)
+					  if (basePostLike.Id == postLike.Id)
 					  {
 						  return basePostLike;
 					  }

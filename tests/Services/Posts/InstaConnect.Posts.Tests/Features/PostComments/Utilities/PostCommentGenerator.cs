@@ -19,10 +19,15 @@ public static class PostCommentGenerator
 
 		public ICollection<PostComment> Generate(IEnumerable<Post> posts, IEnumerable<User> users)
 		{
-			return [basePostComment, .. posts
+			return [.. posts
 			  .SelectMany(post =>
 				  users.Select(user =>
 				  {
+						if (basePostComment.Id.Id == post.Id && basePostComment.UserId == user.Id)
+						{
+							return basePostComment;
+						}
+
 						var postComment = new PostComment(new(
 														 post.Id,
 														 PostCommentDataFaker.GetId()),

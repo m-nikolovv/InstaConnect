@@ -106,4 +106,11 @@ public static class UserDataFaker
 
 		return SortTerm;
 	}
+
+	public static int GetUsersCount()
+	{
+		const int Count = 5;
+
+		return Count;
+	}
 }

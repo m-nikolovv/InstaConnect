@@ -31,4 +31,11 @@ public static class EmailConfirmationTokenDataFaker
 	{
 		return DataFaker.GetPastDate(expiresAtUtc);
 	}
+
+	public static int GetEmailConfirmationTokensCount()
+	{
+		const int Count = 3;
+
+		return Count;
+	}
 }

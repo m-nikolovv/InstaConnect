@@ -27,7 +27,7 @@ public static class FollowGenerator
 						  new(follower.Id, followings.Id),
 						  FollowDataFaker.GetCreatedAtUtc());
 
-					  if(baseFollow.Id == follow.Id)
+					  if (baseFollow.Id == follow.Id)
 					  {
 						  return baseFollow;
 					  }

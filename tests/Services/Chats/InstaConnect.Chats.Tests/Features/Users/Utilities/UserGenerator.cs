@@ -6,9 +6,7 @@ public static class UserGenerator
 	{
 		public ICollection<User> Generate()
 		{
-			const int NumberOfIterations = 5;
-
-			return [baseUser, .. Enumerable.Range(default, NumberOfIterations)
+			return [.. Enumerable.Range(default, UserDataFaker.GetUsersCount())
 			.Select(_ => new User(new(UserDataFaker.GetId()),
 								  UserDataFaker.GetFirstNameWithPrefix(baseUser.FirstName),
 								  UserDataFaker.GetLastNameWithPrefix(baseUser.LastName),
@@ -16,7 +14,9 @@ public static class UserGenerator
 								  new(UserDataFaker.GetNameWithPrefix(baseUser.Name.Value)),
 								  new(UserDataFaker.GetProfileImage()),
 								  UserDataFaker.GetCreatedAtUtc(),
-								  UserDataFaker.GetUpdatedAtUtc()))];
+								  UserDataFaker.GetUpdatedAtUtc()))
+			.Prepend(baseUser)
+			.Take(UserDataFaker.GetUsersCount())];
 		}
 	}
 }

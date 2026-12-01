@@ -31,7 +31,7 @@ public static class PostCommentLikeGenerator
 						  new(postComment.Id, user.Id),
 						  PostLikeDataFaker.GetCreatedAtUtc());
 
-					  if(basePostCommentLike.Id == postCommentLike.Id)
+					  if (basePostCommentLike.Id == postCommentLike.Id)
 					  {
 						  return basePostCommentLike;
 					  }

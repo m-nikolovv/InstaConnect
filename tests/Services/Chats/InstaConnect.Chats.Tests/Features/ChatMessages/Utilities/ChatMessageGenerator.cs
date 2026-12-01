@@ -19,10 +19,8 @@ public static class ChatMessageGenerator
 
 		public ICollection<ChatMessage> Generate(IEnumerable<Chat> chats)
 		{
-			const int NumberOfIterations = 3;
-
-			return [baseChatMessage, ..chats.SelectMany(chat =>
-				 Enumerable.Range(default, NumberOfIterations).Select(_ =>
+			return [.. chats.SelectMany(chat =>
+				 Enumerable.Range(default, ChatMessageDataFaker.GetChatMessagesCount()).Select(_ =>
 				 {
 					 var chatMessage = new ChatMessage(
 						 new(chat.Id, ChatMessageDataFaker.GetId()),
@@ -37,9 +35,9 @@ public static class ChatMessageGenerator
 					 chatMessage.AddChat(chat);
 
 					 return chatMessage;
-				 })),
-				 ..chats.SelectMany(chat =>
-				 Enumerable.Range(default, NumberOfIterations).Select(_ =>
+				 }))
+				 .Concat(chats.SelectMany(chat =>
+				 Enumerable.Range(default, ChatMessageDataFaker.GetChatMessagesCount()).Select(_ =>
 				 {
 					 var chatMessage = new ChatMessage(
 						 new(chat.Id, ChatMessageDataFaker.GetId()),
@@ -54,7 +52,10 @@ public static class ChatMessageGenerator
 					 chatMessage.AddChat(chat);
 
 					 return chatMessage;
-				 }))];
+				 })))
+				 .Prepend(baseChatMessage)
+				 .GroupBy(chatMessage => (chatMessage.Id.Id, chatMessage.SenderId))
+				 .SelectMany(chatMessages => chatMessages.Take(ChatMessageDataFaker.GetChatMessagesCount()))];
 		}
 	}
 }

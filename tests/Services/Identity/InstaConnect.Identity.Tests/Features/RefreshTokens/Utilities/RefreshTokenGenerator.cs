@@ -18,11 +18,9 @@ public static class RefreshTokenGenerator
 
 		public ICollection<RefreshToken> Generate(IEnumerable<User> users)
 		{
-			const int NumberOfIterations = 3;
-
-			return [baseRefreshToken, .. users
+			return [.. users
 			   .SelectMany(user =>
-				   Enumerable.Range(default, NumberOfIterations).Select(_ =>
+				   Enumerable.Range(default, RefreshTokenDataFaker.GetRefreshTokensCount()).Select(_ =>
 				   {
 					  var refreshToken = new RefreshToken(
 						  new(user.Id, RefreshTokenDataFaker.GetValue()),
@@ -32,7 +30,10 @@ public static class RefreshTokenGenerator
 					  refreshToken.AddUser(user);
 
 					  return refreshToken;
-				   }))];
+				   }))
+				.Prepend(baseRefreshToken)
+				.GroupBy(refreshToken => refreshToken.Id.Id)
+				.SelectMany(refreshTokens => refreshTokens.Take(RefreshTokenDataFaker.GetRefreshTokensCount()))];
 		}
 	}
 }

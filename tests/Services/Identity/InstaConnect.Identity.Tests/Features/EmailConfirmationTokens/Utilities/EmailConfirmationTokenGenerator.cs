@@ -18,11 +18,9 @@ public static class EmailConfirmationTokenGenerator
 
 		public ICollection<EmailConfirmationToken> Generate(IEnumerable<User> users)
 		{
-			const int NumberOfIterations = 3;
-
-			return [baseEmailConfirmationToken, .. users
+			return [.. users
 			   .SelectMany(user =>
-				   Enumerable.Range(default, NumberOfIterations).Select(_ =>
+				   Enumerable.Range(default, EmailConfirmationTokenDataFaker.GetEmailConfirmationTokensCount()).Select(_ =>
 				   {
 					  var emailConfirmationToken = new EmailConfirmationToken(
 						  new(user.Id, EmailConfirmationTokenDataFaker.GetValue()),
@@ -32,7 +30,10 @@ public static class EmailConfirmationTokenGenerator
 					  emailConfirmationToken.AddUser(user);
 
 					  return emailConfirmationToken;
-				   }))];
+				   }))
+				.Prepend(baseEmailConfirmationToken)
+				.GroupBy(emailConfirmationToken => emailConfirmationToken.Id.Id)
+				.SelectMany(emailConfirmationTokens => emailConfirmationTokens.Take(EmailConfirmationTokenDataFaker.GetEmailConfirmationTokensCount()))];
 		}
 	}
 }

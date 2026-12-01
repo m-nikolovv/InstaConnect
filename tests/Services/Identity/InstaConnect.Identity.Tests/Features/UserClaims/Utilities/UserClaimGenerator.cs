@@ -25,7 +25,7 @@ public static class UserClaimGenerator
 							   new(user.Id, UserClaimDataFaker.GetClaim()),
 							   UserClaimDataFaker.GetCreatedAtUtc());
 
-						   if(baseUserClaim.Id == userClaim.Id)
+						   if (baseUserClaim.Id == userClaim.Id)
 						   {
 							   return baseUserClaim;
 						   }

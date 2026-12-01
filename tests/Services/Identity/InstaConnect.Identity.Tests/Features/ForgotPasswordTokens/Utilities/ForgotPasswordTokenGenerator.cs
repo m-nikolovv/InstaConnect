@@ -18,11 +18,9 @@ public static class ForgotPasswordTokenGenerator
 
 		public ICollection<ForgotPasswordToken> Generate(IEnumerable<User> users)
 		{
-			const int NumberOfIterations = 3;
-
-			return [baseForgotPasswordToken, .. users
+			return [.. users
 			   .SelectMany(user =>
-				   Enumerable.Range(default, NumberOfIterations).Select(_ =>
+				   Enumerable.Range(default, ForgotPasswordTokenDataFaker.GetForgotPasswordTokensCount()).Select(_ =>
 				   {
 					  var forgotPasswordToken = new ForgotPasswordToken(
 						  new(user.Id, ForgotPasswordTokenDataFaker.GetValue()),
@@ -32,7 +30,10 @@ public static class ForgotPasswordTokenGenerator
 					  forgotPasswordToken.AddUser(user);
 
 					  return forgotPasswordToken;
-				   }))];
+				   }))
+				.Prepend(baseForgotPasswordToken)
+				.GroupBy(forgotPasswordToken => forgotPasswordToken.Id.Id)
+				.SelectMany(forgotPasswordTokens => forgotPasswordTokens.Take(ForgotPasswordTokenDataFaker.GetForgotPasswordTokensCount()))];
 		}
 	}
 }
