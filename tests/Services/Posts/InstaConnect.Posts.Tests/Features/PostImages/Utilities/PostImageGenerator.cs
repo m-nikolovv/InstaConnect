@@ -18,7 +18,7 @@ public static class PostImageGenerator
 
 		public ICollection<PostImage> Generate(IEnumerable<Post> posts)
 		{
-			return [basePostImage, .. posts
+			return [.. posts
 				.SelectMany(post =>
 					Enumerable.Range(default, PostImageDataFaker.GetImagesCount()).Select(_ =>
 					{
@@ -30,7 +30,10 @@ public static class PostImageGenerator
 						postImage.AddPost(post);
 
 						return postImage;
-					}))];
+					}))
+				.Prepend(basePostImage)
+				.GroupBy(postImage => postImage.Id.Id)
+				.SelectMany(postImages => postImages.Take(PostImageDataFaker.GetImagesCount()))];
 		}
 	}
 }

@@ -18,7 +18,7 @@ public static class PostCommentImageGenerator
 
 		public ICollection<PostCommentImage> Generate(IEnumerable<PostComment> postComments)
 		{
-			return [basePostCommentImage, .. postComments
+			return [.. postComments
 				.SelectMany(postComment =>
 					Enumerable.Range(default, PostCommentImageDataFaker.GetImagesCount()).Select(_ =>
 					{
@@ -30,7 +30,10 @@ public static class PostCommentImageGenerator
 						postCommentImage.AddPostComment(postComment);
 
 						return postCommentImage;
-					}))];
+					}))
+				.Prepend(basePostCommentImage)
+				.GroupBy(postCommentImage => postCommentImage.Id.Id)
+				.SelectMany(postCommentImages => postCommentImages.Take(PostCommentImageDataFaker.GetImagesCount()))];
 		}
 	}
 }

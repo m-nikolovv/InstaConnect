@@ -18,7 +18,7 @@ public static class ChatMessageImageGenerator
 
 		public ICollection<ChatMessageImage> Generate(IEnumerable<ChatMessage> chatMessages)
 		{
-			return [baseChatMessageImage, .. chatMessages
+			return [.. chatMessages
 				.SelectMany(chatMessage =>
 					Enumerable.Range(default, ChatMessageImageDataFaker.GetImagesCount()).Select(_ =>
 					{
@@ -30,7 +30,10 @@ public static class ChatMessageImageGenerator
 						chatMessageImage.AddChatMessage(chatMessage);
 
 						return chatMessageImage;
-					}))];
+					}))
+				.Prepend(baseChatMessageImage)
+				.GroupBy(chatMessageImage => chatMessageImage.Id.Id)
+				.SelectMany(chatMessageImages => chatMessageImages.Take(ChatMessageImageDataFaker.GetImagesCount()))];
 		}
 	}
 }
