@@ -41,13 +41,8 @@ public static class ContainerFactory
 	public static RedisContainer GetRedisContainer()
 	{
 		const string Image = "redis:latest";
-		const string SaveName = "--save";
-		const string SaveValue = "";
-		const string AppendOnlyName = "--appendonly";
-		const string AppendOnlyValue = "no";
 
 		return new RedisBuilder(Image)
-			.WithCommand(SaveName, SaveValue, AppendOnlyName, AppendOnlyValue)
 			.WithCleanUp(true)
 			.Build();
 	}
