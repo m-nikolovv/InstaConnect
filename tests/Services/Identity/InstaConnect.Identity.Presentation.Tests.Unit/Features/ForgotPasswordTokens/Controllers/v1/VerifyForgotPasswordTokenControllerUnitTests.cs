@@ -12,7 +12,7 @@ public class VerifyForgotPasswordTokenControllerUnitTests : BaseForgotPasswordTo
 	private readonly VerifyForgotPasswordTokenApiRequestBuilder _requestBuilder;
 	private readonly VerifyForgotPasswordTokenApiRequest _request;
 
-	private readonly ForgotPasswordTokenController _controller;
+	private readonly ForgotPasswordTokenCommandController _controller;
 
 	public VerifyForgotPasswordTokenControllerUnitTests()
 	{

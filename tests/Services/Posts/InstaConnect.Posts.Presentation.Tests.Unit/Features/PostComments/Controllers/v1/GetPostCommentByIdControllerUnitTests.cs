@@ -6,7 +6,7 @@ public class GetPostCommentByIdControllerUnitTests : BasePostCommentPresentation
 	private readonly GetPostCommentByIdApiRequestBuilder _requestBuilder;
 	private readonly GetPostCommentByIdApiRequest _request;
 
-	private readonly PostCommentController _controller;
+	private readonly PostCommentQueryController _controller;
 
 	public GetPostCommentByIdControllerUnitTests()
 	{

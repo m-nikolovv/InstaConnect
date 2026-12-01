@@ -4,7 +4,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.Chats.Assertions;
 
 public static class ChatValidationExceptionAssertions
 {
-	extension(ChatController controller)
+	extension(ChatCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForParticipantOneIdAsync(
 			AddChatApiRequest request,
@@ -33,7 +33,10 @@ public static class ChatValidationExceptionAssertions
 				messageTransformer,
 				cancellationToken);
 		}
+	}
 
+	extension(ChatQueryController controller)
+	{
 		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
 			GetChatByIdApiRequest request,
 			IStringMessageTransformer messageTransformer,

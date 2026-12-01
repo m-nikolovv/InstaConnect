@@ -8,7 +8,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.Users.Ut
 
 public abstract class BaseUserPresentationCommandIntegrationTest : BaseUserWebCommandTest
 {
-	protected UserController Controller { get; }
+	protected UserCommandController Controller { get; }
 
 	protected IUserEventClient EventClient { get; }
 
@@ -18,7 +18,7 @@ public abstract class BaseUserPresentationCommandIntegrationTest : BaseUserWebCo
 
 	protected BaseUserPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetUserController();
+		Controller = ServiceScope.GetUserCommandController();
 		EventClient = webApplicationFactory.CreateEventClient();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 		EmailConfirmationTokenEventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();

@@ -6,7 +6,7 @@ public class AddPostLikeControllerUnitTests : BasePostLikePresentationCommandUni
 	private readonly AddPostLikeApiRequestBuilder _requestBuilder;
 	private readonly AddPostLikeApiRequest _request;
 
-	private readonly PostLikeController _controller;
+	private readonly PostLikeCommandController _controller;
 
 	public AddPostLikeControllerUnitTests()
 	{

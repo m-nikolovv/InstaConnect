@@ -13,27 +13,37 @@ public static class PostLikeSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public PostLikeController GetPostLikeController()
+		public PostLikeCommandController GetPostLikeCommandController()
 		{
-			return serviceProvider.GetRequiredService<PostLikeController>();
+			return serviceProvider.GetRequiredService<PostLikeCommandController>();
 		}
 
-		public UserPostLikeController GetUserPostLikeController()
+		public PostLikeQueryController GetPostLikeQueryController()
 		{
-			return serviceProvider.GetRequiredService<UserPostLikeController>();
+			return serviceProvider.GetRequiredService<PostLikeQueryController>();
+		}
+
+		public UserPostLikeQueryController GetUserPostLikeQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserPostLikeQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public PostLikeController GetPostLikeController()
+		public PostLikeCommandController GetPostLikeCommandController()
 		{
-			return serviceScope.ServiceProvider.GetPostLikeController();
+			return serviceScope.ServiceProvider.GetPostLikeCommandController();
 		}
 
-		public UserPostLikeController GetUserPostLikeController()
+		public PostLikeQueryController GetPostLikeQueryController()
 		{
-			return serviceScope.ServiceProvider.GetUserPostLikeController();
+			return serviceScope.ServiceProvider.GetPostLikeQueryController();
+		}
+
+		public UserPostLikeQueryController GetUserPostLikeQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserPostLikeQueryController();
 		}
 
 		internal async Task<PostLike?> GetByIdAsync(

@@ -6,7 +6,7 @@ public class GetCurrentUserByIdControllerUnitTests : BaseUserPresentationQueryUn
 	private readonly GetCurrentUserByIdApiRequestBuilder _requestBuilder;
 	private readonly GetCurrentUserByIdApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserQueryController _controller;
 
 	public GetCurrentUserByIdControllerUnitTests()
 	{

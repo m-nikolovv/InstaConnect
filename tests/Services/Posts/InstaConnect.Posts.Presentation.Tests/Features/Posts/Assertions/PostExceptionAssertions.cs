@@ -4,7 +4,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.Posts.Assertions;
 
 public static class PostExceptionAssertions
 {
-	extension(PostController controller)
+	extension(PostCommandController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			AddPostApiRequest request,
@@ -42,18 +42,6 @@ public static class PostExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			GetPostByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowPostForbiddenExceptionAsync(
 			UpdatePostApiRequest request,
 			CancellationToken cancellationToken)
@@ -81,7 +69,22 @@ public static class PostExceptionAssertions
 		}
 	}
 
-	extension(UserPostController controller)
+	extension(PostQueryController controller)
+	{
+		public async Task ShouldThrowPostNotFoundExceptionAsync(
+			GetPostByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+	}
+
+	extension(UserPostQueryController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			GetAllPostsForUserApiRequest request,

@@ -10,17 +10,17 @@ public static class ForgotPasswordTokenSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public ForgotPasswordTokenController GetForgotPasswordTokenController()
+		public ForgotPasswordTokenCommandController GetForgotPasswordTokenCommandController()
 		{
-			return serviceProvider.GetRequiredService<ForgotPasswordTokenController>();
+			return serviceProvider.GetRequiredService<ForgotPasswordTokenCommandController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public ForgotPasswordTokenController GetForgotPasswordTokenController()
+		public ForgotPasswordTokenCommandController GetForgotPasswordTokenCommandController()
 		{
-			return serviceScope.ServiceProvider.GetForgotPasswordTokenController();
+			return serviceScope.ServiceProvider.GetForgotPasswordTokenCommandController();
 		}
 
 		public async Task<UserResponse?> GetCacheByIdAsync(

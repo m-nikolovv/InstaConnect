@@ -11,7 +11,7 @@ public class AddChatControllerUnitTests : BaseChatPresentationCommandUnitTest
 	private readonly AddChatApiRequestBuilder _requestBuilder;
 	private readonly AddChatApiRequest _request;
 
-	private readonly ChatController _controller;
+	private readonly ChatCommandController _controller;
 
 	public AddChatControllerUnitTests()
 	{

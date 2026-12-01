@@ -11,7 +11,7 @@ public class GetChatByIdControllerUnitTests : BaseChatPresentationQueryUnitTest
 	private readonly GetChatByIdApiRequestBuilder _requestBuilder;
 	private readonly GetChatByIdApiRequest _request;
 
-	private readonly ChatController _controller;
+	private readonly ChatQueryController _controller;
 
 	public GetChatByIdControllerUnitTests()
 	{

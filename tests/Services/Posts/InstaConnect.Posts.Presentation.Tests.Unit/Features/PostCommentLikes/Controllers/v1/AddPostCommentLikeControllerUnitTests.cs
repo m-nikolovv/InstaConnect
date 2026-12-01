@@ -6,7 +6,7 @@ public class AddPostCommentLikeControllerUnitTests : BasePostCommentLikePresenta
 	private readonly AddPostCommentLikeApiRequestBuilder _requestBuilder;
 	private readonly AddPostCommentLikeApiRequest _request;
 
-	private readonly PostCommentLikeController _controller;
+	private readonly PostCommentLikeCommandController _controller;
 
 	public AddPostCommentLikeControllerUnitTests()
 	{

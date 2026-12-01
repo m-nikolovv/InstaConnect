@@ -6,7 +6,7 @@ public class DeletePostCommentLikeControllerUnitTests : BasePostCommentLikePrese
 	private readonly DeletePostCommentLikeApiRequestBuilder _requestBuilder;
 	private readonly DeletePostCommentLikeApiRequest _request;
 
-	private readonly PostCommentLikeController _controller;
+	private readonly PostCommentLikeCommandController _controller;
 
 	public DeletePostCommentLikeControllerUnitTests()
 	{

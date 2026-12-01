@@ -6,7 +6,7 @@ public class GetChatMessageByIdControllerUnitTests : BaseChatMessagePresentation
 	private readonly GetChatMessageByIdApiRequestBuilder _requestBuilder;
 	private readonly GetChatMessageByIdApiRequest _request;
 
-	private readonly ChatMessageController _controller;
+	private readonly ChatMessageQueryController _controller;
 
 	public GetChatMessageByIdControllerUnitTests()
 	{

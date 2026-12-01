@@ -5,7 +5,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Assertions
 
 public static class PostCommentValidationExceptionAssertions
 {
-	extension(PostCommentController controller)
+	extension(PostCommentCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
 			AddPostCommentApiRequest request,
@@ -49,34 +49,6 @@ public static class PostCommentValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetPostCommentByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetAllPostCommentsApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
 			UpdatePostCommentApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -97,20 +69,6 @@ public static class PostCommentValidationExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.CommentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
-			GetPostCommentByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -185,6 +143,65 @@ public static class PostCommentValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.Body.Content,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
+			AddPostCommentApiRequest request,
+			IFormFileCollectionMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Form.Images,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(PostCommentQueryController controller)
+	{
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetPostCommentByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetAllPostCommentsApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
+			GetPostCommentByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.CommentId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -286,23 +303,9 @@ public static class PostCommentValidationExceptionAssertions
 				messageTransformer,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
-			AddPostCommentApiRequest request,
-			IFormFileCollectionMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Form.Images,
-				messageTransformer,
-				cancellationToken);
-		}
 	}
 
-	extension(UserPostCommentController controller)
+	extension(UserPostCommentQueryController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
 			GetAllPostCommentsForUserApiRequest request,

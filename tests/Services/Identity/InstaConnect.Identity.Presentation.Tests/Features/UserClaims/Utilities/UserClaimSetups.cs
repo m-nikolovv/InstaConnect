@@ -8,17 +8,27 @@ public static class UserClaimSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public UserClaimController GetUserClaimController()
+		public UserClaimCommandController GetUserClaimCommandController()
 		{
-			return serviceProvider.GetRequiredService<UserClaimController>();
+			return serviceProvider.GetRequiredService<UserClaimCommandController>();
+		}
+
+		public UserClaimQueryController GetUserClaimQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserClaimQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public UserClaimController GetUserClaimController()
+		public UserClaimCommandController GetUserClaimCommandController()
 		{
-			return serviceScope.ServiceProvider.GetUserClaimController();
+			return serviceScope.ServiceProvider.GetUserClaimCommandController();
+		}
+
+		public UserClaimQueryController GetUserClaimQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserClaimQueryController();
 		}
 
 		internal async Task<UserClaim?> GetByIdAsync(

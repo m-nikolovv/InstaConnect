@@ -4,7 +4,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTok
 
 public static class EmailConfirmationTokenValidationExceptionAssertions
 {
-	extension(EmailConfirmationTokenController controller)
+	extension(EmailConfirmationTokenCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForNameAsync(
 			AddEmailConfirmationTokenApiRequest request,

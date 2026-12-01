@@ -6,7 +6,7 @@ public class AddUserControllerUnitTests : BaseUserPresentationCommandUnitTest
 	private readonly AddUserApiRequestBuilder _requestBuilder;
 	private readonly AddUserApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserCommandController _controller;
 
 	public AddUserControllerUnitTests()
 	{

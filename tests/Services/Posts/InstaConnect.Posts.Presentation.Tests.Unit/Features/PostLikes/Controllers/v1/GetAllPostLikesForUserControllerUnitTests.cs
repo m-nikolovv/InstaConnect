@@ -6,7 +6,7 @@ public class GetAllPostLikesForUserControllerUnitTests : BasePostLikePresentatio
 	private readonly GetAllPostLikesForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostLikesForUserApiRequest _request;
 
-	private readonly UserPostLikeController _controller;
+	private readonly UserPostLikeQueryController _controller;
 
 	public GetAllPostLikesForUserControllerUnitTests()
 	{

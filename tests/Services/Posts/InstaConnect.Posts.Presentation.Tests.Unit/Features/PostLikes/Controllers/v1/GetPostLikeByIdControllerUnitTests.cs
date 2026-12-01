@@ -6,7 +6,7 @@ public class GetPostLikeByIdControllerUnitTests : BasePostLikePresentationQueryU
 	private readonly GetPostLikeByIdApiRequestBuilder _requestBuilder;
 	private readonly GetPostLikeByIdApiRequest _request;
 
-	private readonly PostLikeController _controller;
+	private readonly PostLikeQueryController _controller;
 
 	public GetPostLikeByIdControllerUnitTests()
 	{

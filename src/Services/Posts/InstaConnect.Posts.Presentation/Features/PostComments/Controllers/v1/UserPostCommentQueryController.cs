@@ -8,12 +8,12 @@ namespace InstaConnect.Posts.Presentation.Features.PostComments.Controllers.v1;
 [ApiVersion(PostCommentRoutes.Version1)]
 [Route(PostCommentRoutes.UserResource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserPostCommentController : ControllerBase
+public class UserPostCommentQueryController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 
-	public UserPostCommentController(
+	public UserPostCommentQueryController(
 		IApplicationMapper mapper,
 		IApplicationSender sender)
 	{

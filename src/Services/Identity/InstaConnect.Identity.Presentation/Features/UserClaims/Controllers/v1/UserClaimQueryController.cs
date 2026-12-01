@@ -1,5 +1,3 @@
-using InstaConnect.Identity.Application.Features.UserClaims.Commands.Add;
-using InstaConnect.Identity.Application.Features.UserClaims.Commands.Delete;
 using InstaConnect.Identity.Application.Features.UserClaims.Queries.GetAll;
 using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Responses;
@@ -14,12 +12,12 @@ namespace InstaConnect.Identity.Presentation.Features.UserClaims.Controllers.v1;
 [Route(UserClaimRoutes.Resource)]
 [Authorize(AuthorizationPolicies.Admin)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserClaimController : ControllerBase
+public class UserClaimQueryController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 
-	public UserClaimController(
+	public UserClaimQueryController(
 		IApplicationMapper mapper,
 		IApplicationSender sender)
 	{
@@ -40,34 +38,5 @@ public class UserClaimController : ControllerBase
 		var response = _mapper.Map<GetAllUserClaimsApiResponse>(queryResponse);
 
 		return Ok(response);
-	}
-
-	// POST: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/claims
-	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	public async Task<ActionResult<AddUserClaimApiResponse>> AddAsync(
-		AddUserClaimApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var commandRequest = _mapper.Map<AddUserClaimCommandRequest>(request);
-		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
-		var response = _mapper.Map<AddUserClaimApiResponse>(commandResponse);
-
-		return Ok(response);
-	}
-
-	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/claims/admin
-	[HttpDelete(UserClaimRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult> DeleteAsync(
-		DeleteUserClaimApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var commandRequest = _mapper.Map<DeleteUserClaimCommandRequest>(request);
-		await _sender.SendAsync(commandRequest, cancellationToken);
-
-		return NoContent();
 	}
 }

@@ -6,7 +6,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.UserClai
 
 public abstract class BaseUserClaimPresentationCommandIntegrationTest : BaseUserClaimWebCommandTest
 {
-	protected UserClaimController Controller { get; }
+	protected UserClaimCommandController Controller { get; }
 
 	protected IUserClaimEventClient ClaimEventClient { get; }
 
@@ -14,7 +14,7 @@ public abstract class BaseUserClaimPresentationCommandIntegrationTest : BaseUser
 
 	protected BaseUserClaimPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetUserClaimController();
+		Controller = ServiceScope.GetUserClaimCommandController();
 		ClaimEventClient = webApplicationFactory.CreateClaimEventClient();
 		ClaimNotificationClient = webApplicationFactory.CreateClaimNotificationClient(UserId);
 	}

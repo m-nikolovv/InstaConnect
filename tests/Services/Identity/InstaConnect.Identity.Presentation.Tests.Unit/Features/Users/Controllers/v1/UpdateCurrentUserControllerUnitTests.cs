@@ -6,7 +6,7 @@ public class UpdateCurrentUserControllerUnitTests : BaseUserPresentationCommandU
 	private readonly UpdateCurrentUserApiRequestBuilder _requestBuilder;
 	private readonly UpdateCurrentUserApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserCommandController _controller;
 
 	public UpdateCurrentUserControllerUnitTests()
 	{

@@ -4,13 +4,13 @@ namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.PostLikes.U
 
 public abstract class BasePostLikePresentationQueryIntegrationTest : BasePostLikeWebQueryTest
 {
-	protected PostLikeController Controller { get; }
+	protected PostLikeQueryController Controller { get; }
 
-	protected UserPostLikeController UserController { get; }
+	protected UserPostLikeQueryController UserController { get; }
 
 	protected BasePostLikePresentationQueryIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetPostLikeController();
-		UserController = ServiceScope.GetUserPostLikeController();
+		Controller = ServiceScope.GetPostLikeQueryController();
+		UserController = ServiceScope.GetUserPostLikeQueryController();
 	}
 }

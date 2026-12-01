@@ -8,12 +8,12 @@ namespace InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Co
 [ApiVersion(EmailConfirmationTokenRoutes.Version1)]
 [Route(EmailConfirmationTokenRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class EmailConfirmationTokenController : ControllerBase
+public class EmailConfirmationTokenCommandController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 
-	public EmailConfirmationTokenController(
+	public EmailConfirmationTokenCommandController(
 		IApplicationMapper mapper,
 		IApplicationSender sender)
 	{

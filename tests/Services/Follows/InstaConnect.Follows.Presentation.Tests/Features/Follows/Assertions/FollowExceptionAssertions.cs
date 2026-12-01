@@ -7,25 +7,13 @@ namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Assertions;
 
 public static class FollowExceptionAssertions
 {
-	extension(FollowController controller)
+	extension(FollowCommandController controller)
 	{
 		public async Task ShouldThrowFollowerNotFoundExceptionAsync(
 			AddFollowApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.FollowerId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowFollowerNotFoundExceptionAsync(
-			GetAllFollowsApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
@@ -58,19 +46,6 @@ public static class FollowExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowFollowNotFoundExceptionAsync(
-			GetFollowByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowFollowNotFoundExceptionAsync(
-				request,
-				r => r.FollowerId,
-				r => r.FollowingId,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowFollowAlreadyExistsExceptionAsync(
 			AddFollowApiRequest request,
 			CancellationToken cancellationToken)
@@ -85,7 +60,35 @@ public static class FollowExceptionAssertions
 		}
 	}
 
-	extension(FollowingFollowController controller)
+	extension(FollowQueryController controller)
+	{
+		public async Task ShouldThrowFollowerNotFoundExceptionAsync(
+			GetAllFollowsApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.FollowerId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowFollowNotFoundExceptionAsync(
+			GetFollowByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowFollowNotFoundExceptionAsync(
+				request,
+				r => r.FollowerId,
+				r => r.FollowingId,
+				cancellationToken);
+		}
+	}
+
+	extension(FollowingFollowQueryController controller)
 	{
 		public async Task ShouldThrowFollowingNotFoundExceptionAsync(
 			GetAllFollowsForFollowingApiRequest request,

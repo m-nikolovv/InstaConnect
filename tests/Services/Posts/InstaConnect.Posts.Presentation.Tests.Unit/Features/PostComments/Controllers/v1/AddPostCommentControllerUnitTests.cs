@@ -6,7 +6,7 @@ public class AddPostCommentControllerUnitTests : BasePostCommentPresentationComm
 	private readonly AddPostCommentApiRequestBuilder _requestBuilder;
 	private readonly AddPostCommentApiRequest _request;
 
-	private readonly PostCommentController _controller;
+	private readonly PostCommentCommandController _controller;
 
 	public AddPostCommentControllerUnitTests()
 	{

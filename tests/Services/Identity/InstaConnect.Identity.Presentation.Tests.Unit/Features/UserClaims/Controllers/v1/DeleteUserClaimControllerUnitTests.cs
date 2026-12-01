@@ -12,7 +12,7 @@ public class DeleteUserClaimControllerUnitTests : BaseUserClaimPresentationComma
 	private readonly DeleteUserClaimApiRequestBuilder _requestBuilder;
 	private readonly DeleteUserClaimApiRequest _request;
 
-	private readonly UserClaimController _controller;
+	private readonly UserClaimCommandController _controller;
 
 	public DeleteUserClaimControllerUnitTests()
 	{

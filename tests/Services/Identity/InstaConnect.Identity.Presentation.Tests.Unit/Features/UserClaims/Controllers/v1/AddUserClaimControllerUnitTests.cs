@@ -11,7 +11,7 @@ public class AddUserClaimControllerUnitTests : BaseUserClaimPresentationCommandU
 	private readonly AddUserClaimApiRequestBuilder _requestBuilder;
 	private readonly AddUserClaimApiRequest _request;
 
-	private readonly UserClaimController _controller;
+	private readonly UserClaimCommandController _controller;
 
 	public AddUserClaimControllerUnitTests()
 	{

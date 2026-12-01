@@ -6,7 +6,7 @@ public class GetAllUsersControllerUnitTests : BaseUserPresentationQueryUnitTest
 	private readonly GetAllUsersApiRequestBuilder _requestBuilder;
 	private readonly GetAllUsersApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserQueryController _controller;
 
 	public GetAllUsersControllerUnitTests()
 	{

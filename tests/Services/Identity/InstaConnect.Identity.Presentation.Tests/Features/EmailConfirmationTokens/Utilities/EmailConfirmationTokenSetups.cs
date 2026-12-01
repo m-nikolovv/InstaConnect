@@ -9,17 +9,17 @@ public static class EmailConfirmationTokenSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public EmailConfirmationTokenController GetEmailConfirmationTokenController()
+		public EmailConfirmationTokenCommandController GetEmailConfirmationTokenCommandController()
 		{
-			return serviceProvider.GetRequiredService<EmailConfirmationTokenController>();
+			return serviceProvider.GetRequiredService<EmailConfirmationTokenCommandController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public EmailConfirmationTokenController GetEmailConfirmationTokenController()
+		public EmailConfirmationTokenCommandController GetEmailConfirmationTokenCommandController()
 		{
-			return serviceScope.ServiceProvider.GetEmailConfirmationTokenController();
+			return serviceScope.ServiceProvider.GetEmailConfirmationTokenCommandController();
 		}
 
 		public async Task<UserResponse?> GetCacheByIdAsync(

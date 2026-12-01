@@ -1,4 +1,3 @@
-using InstaConnect.Chats.Application.Features.Chats.Commands.Add;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetAll;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetById;
 using InstaConnect.Chats.Presentation.Features.Chats.Models.Requests;
@@ -13,12 +12,12 @@ namespace InstaConnect.Chats.Presentation.Features.Chats.Controllers.v1;
 [ApiVersion(ChatRoutes.Version1)]
 [Route(ChatRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class ChatController : ControllerBase
+public class ChatQueryController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 
-	public ChatController(
+	public ChatQueryController(
 		IApplicationMapper mapper,
 		IApplicationSender sender)
 	{
@@ -52,22 +51,6 @@ public class ChatController : ControllerBase
 		var queryRequest = _mapper.Map<GetChatByIdQueryRequest>(request);
 		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
 		var response = _mapper.Map<GetChatByIdApiResponse>(queryResponse);
-
-		return Ok(response);
-	}
-
-	// POST: api/participants/current/chats
-	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult<AddChatApiResponse>> AddAsync(
-		AddChatApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var commandRequest = _mapper.Map<AddChatCommandRequest>(request);
-		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
-		var response = _mapper.Map<AddChatApiResponse>(commandResponse);
 
 		return Ok(response);
 	}

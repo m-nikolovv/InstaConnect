@@ -7,7 +7,7 @@ public class DeleteFollowControllerUnitTests : BaseFollowPresentationCommandUnit
 	private readonly DeleteFollowApiRequestBuilder _requestBuilder;
 	private readonly DeleteFollowApiRequest _request;
 
-	private readonly FollowController _controller;
+	private readonly FollowCommandController _controller;
 
 	public DeleteFollowControllerUnitTests()
 	{

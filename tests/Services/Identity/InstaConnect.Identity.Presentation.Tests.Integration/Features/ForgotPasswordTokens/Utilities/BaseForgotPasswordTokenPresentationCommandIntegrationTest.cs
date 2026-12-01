@@ -7,13 +7,13 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.ForgotPa
 
 public abstract class BaseForgotPasswordTokenPresentationCommandIntegrationTest : BaseForgotPasswordTokenWebCommandTest
 {
-	protected ForgotPasswordTokenController Controller { get; }
+	protected ForgotPasswordTokenCommandController Controller { get; }
 
 	protected IForgotPasswordTokenEventClient EventClient { get; }
 
 	protected BaseForgotPasswordTokenPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetForgotPasswordTokenController();
+		Controller = ServiceScope.GetForgotPasswordTokenCommandController();
 		EventClient = webApplicationFactory.CreateForgotPasswordTokenEventClient();
 	}
 

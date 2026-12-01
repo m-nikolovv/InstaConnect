@@ -4,7 +4,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Assertions;
 
 public static class PostLikeExceptionAssertions
 {
-	extension(PostLikeController controller)
+	extension(PostLikeCommandController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			AddPostLikeApiRequest request,
@@ -42,6 +42,35 @@ public static class PostLikeExceptionAssertions
 				cancellationToken);
 		}
 
+		public async Task ShouldThrowPostLikeNotFoundExceptionAsync(
+			DeletePostLikeApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostLikeNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.UserId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostLikeAlreadyExistsExceptionAsync(
+			AddPostLikeApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostLikeAlreadyExistsExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.UserId,
+				cancellationToken);
+		}
+	}
+
+	extension(PostLikeQueryController controller)
+	{
 		public async Task ShouldThrowPostNotFoundExceptionAsync(
 			GetPostLikeByIdApiRequest request,
 			CancellationToken cancellationToken)
@@ -67,19 +96,6 @@ public static class PostLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostLikeNotFoundExceptionAsync(
-			DeletePostLikeApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostLikeNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostLikeNotFoundExceptionAsync(
 			GetPostLikeByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
@@ -91,22 +107,9 @@ public static class PostLikeExceptionAssertions
 				r => r.UserId,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowPostLikeAlreadyExistsExceptionAsync(
-			AddPostLikeApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostLikeAlreadyExistsExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
 	}
 
-	extension(UserPostLikeController controller)
+	extension(UserPostLikeQueryController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			GetAllPostLikesForUserApiRequest request,

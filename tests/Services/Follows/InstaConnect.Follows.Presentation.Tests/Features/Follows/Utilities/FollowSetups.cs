@@ -8,27 +8,37 @@ public static class FollowSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public FollowController GetFollowController()
+		public FollowCommandController GetFollowCommandController()
 		{
-			return serviceProvider.GetRequiredService<FollowController>();
+			return serviceProvider.GetRequiredService<FollowCommandController>();
 		}
 
-		public FollowingFollowController GetFollowingFollowController()
+		public FollowQueryController GetFollowQueryController()
 		{
-			return serviceProvider.GetRequiredService<FollowingFollowController>();
+			return serviceProvider.GetRequiredService<FollowQueryController>();
+		}
+
+		public FollowingFollowQueryController GetFollowingFollowQueryController()
+		{
+			return serviceProvider.GetRequiredService<FollowingFollowQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public FollowController GetFollowController()
+		public FollowCommandController GetFollowCommandController()
 		{
-			return serviceScope.ServiceProvider.GetFollowController();
+			return serviceScope.ServiceProvider.GetFollowCommandController();
 		}
 
-		public FollowingFollowController GetFollowingFollowController()
+		public FollowQueryController GetFollowQueryController()
 		{
-			return serviceScope.ServiceProvider.GetFollowingFollowController();
+			return serviceScope.ServiceProvider.GetFollowQueryController();
+		}
+
+		public FollowingFollowQueryController GetFollowingFollowQueryController()
+		{
+			return serviceScope.ServiceProvider.GetFollowingFollowQueryController();
 		}
 
 		internal async Task<Follow?> GetByIdAsync(

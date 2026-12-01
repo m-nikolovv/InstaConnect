@@ -4,7 +4,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Assert
 
 public static class PostCommentLikeExceptionAssertions
 {
-	extension(PostCommentLikeController controller)
+	extension(PostCommentLikeCommandController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			AddPostCommentLikeApiRequest request,
@@ -42,30 +42,6 @@ public static class PostCommentLikeExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			GetPostCommentLikeByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			GetAllPostCommentLikesApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
 			AddPostCommentLikeApiRequest request,
 			CancellationToken cancellationToken)
@@ -92,51 +68,11 @@ public static class PostCommentLikeExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
-			GetPostCommentLikeByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
-			GetAllPostCommentLikesApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowPostCommentLikeNotFoundExceptionAsync(
 			DeletePostCommentLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentLikeNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				r => r.UserId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostCommentLikeNotFoundExceptionAsync(
-			GetPostCommentLikeByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostCommentLikeNotFoundExceptionAsync(
 				request,
@@ -161,7 +97,74 @@ public static class PostCommentLikeExceptionAssertions
 		}
 	}
 
-	extension(UserPostCommentLikeController controller)
+	extension(PostCommentLikeQueryController controller)
+	{
+		public async Task ShouldThrowPostNotFoundExceptionAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostNotFoundExceptionAsync(
+			GetAllPostCommentLikesApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.CommentId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
+			GetAllPostCommentLikesApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.CommentId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostCommentLikeNotFoundExceptionAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostCommentLikeNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.CommentId,
+				r => r.UserId,
+				cancellationToken);
+		}
+	}
+
+	extension(UserPostCommentLikeQueryController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			GetAllPostCommentLikesForUserApiRequest request,

@@ -12,7 +12,7 @@ public class VerifyEmailConfirmationTokenControllerUnitTests : BaseEmailConfirma
 	private readonly VerifyEmailConfirmationTokenApiRequestBuilder _requestBuilder;
 	private readonly VerifyEmailConfirmationTokenApiRequest _request;
 
-	private readonly EmailConfirmationTokenController _controller;
+	private readonly EmailConfirmationTokenCommandController _controller;
 
 	public VerifyEmailConfirmationTokenControllerUnitTests()
 	{

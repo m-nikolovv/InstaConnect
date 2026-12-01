@@ -7,17 +7,17 @@ public static class RefreshTokenSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public RefreshTokenController GetRefreshTokenController()
+		public RefreshTokenCommandController GetRefreshTokenCommandController()
 		{
-			return serviceProvider.GetRequiredService<RefreshTokenController>();
+			return serviceProvider.GetRequiredService<RefreshTokenCommandController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public RefreshTokenController GetRefreshTokenController()
+		public RefreshTokenCommandController GetRefreshTokenCommandController()
 		{
-			return serviceScope.ServiceProvider.GetRefreshTokenController();
+			return serviceScope.ServiceProvider.GetRefreshTokenCommandController();
 		}
 
 		public async Task<RefreshToken?> GetByIdAsync(

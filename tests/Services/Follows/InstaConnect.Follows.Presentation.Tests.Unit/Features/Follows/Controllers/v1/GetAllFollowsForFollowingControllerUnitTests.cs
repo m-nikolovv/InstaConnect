@@ -8,7 +8,7 @@ public class GetAllFollowsForFollowingControllerUnitTests : BaseFollowPresentati
 	private readonly GetAllFollowsForFollowingApiRequestBuilder _requestBuilder;
 	private readonly GetAllFollowsForFollowingApiRequest _request;
 
-	private readonly FollowingFollowController _controller;
+	private readonly FollowingFollowQueryController _controller;
 
 	public GetAllFollowsForFollowingControllerUnitTests()
 	{

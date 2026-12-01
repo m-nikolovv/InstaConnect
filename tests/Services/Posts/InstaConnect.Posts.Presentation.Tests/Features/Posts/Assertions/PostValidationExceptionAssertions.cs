@@ -5,7 +5,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.Posts.Assertions;
 
 public static class PostValidationExceptionAssertions
 {
-	extension(PostController controller)
+	extension(PostCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
 			UpdatePostApiRequest request,
@@ -27,20 +27,6 @@ public static class PostValidationExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetPostByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -87,34 +73,6 @@ public static class PostValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
-			GetPostByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.CurrentUserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
-			GetAllPostsApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.CurrentUserId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -147,20 +105,6 @@ public static class PostValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForTitleAsync(
-			GetAllPostsApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Title,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForContentAsync(
 			AddPostApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -185,6 +129,79 @@ public static class PostValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.Body.Content,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
+			AddPostApiRequest request,
+			IFormFileCollectionMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Form.Images,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(PostQueryController controller)
+	{
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetPostByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
+			GetPostByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.CurrentUserId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
+			GetAllPostsApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.CurrentUserId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForTitleAsync(
+			GetAllPostsApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Title,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -258,23 +275,9 @@ public static class PostValidationExceptionAssertions
 				messageTransformer,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
-			AddPostApiRequest request,
-			IFormFileCollectionMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Form.Images,
-				messageTransformer,
-				cancellationToken);
-		}
 	}
 
-	extension(UserPostController controller)
+	extension(UserPostQueryController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
 			GetAllPostsForUserApiRequest request,

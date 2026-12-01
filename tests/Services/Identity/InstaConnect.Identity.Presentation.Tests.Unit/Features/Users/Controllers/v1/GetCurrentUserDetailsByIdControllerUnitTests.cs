@@ -6,7 +6,7 @@ public class GetCurrentUserDetailsByIdControllerUnitTests : BaseUserPresentation
 	private readonly GetCurrentUserDetailsByIdApiRequestBuilder _requestBuilder;
 	private readonly GetCurrentUserDetailsByIdApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserQueryController _controller;
 
 	public GetCurrentUserDetailsByIdControllerUnitTests()
 	{

@@ -7,13 +7,13 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.EmailCon
 
 public abstract class BaseEmailConfirmationTokenPresentationCommandIntegrationTest : BaseEmailConfirmationTokenWebCommandTest
 {
-	protected EmailConfirmationTokenController Controller { get; }
+	protected EmailConfirmationTokenCommandController Controller { get; }
 
 	protected IEmailConfirmationTokenEventClient EventClient { get; }
 
 	protected BaseEmailConfirmationTokenPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory, isEmailConfirmed: false)
 	{
-		Controller = ServiceScope.GetEmailConfirmationTokenController();
+		Controller = ServiceScope.GetEmailConfirmationTokenCommandController();
 		EventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();
 	}
 

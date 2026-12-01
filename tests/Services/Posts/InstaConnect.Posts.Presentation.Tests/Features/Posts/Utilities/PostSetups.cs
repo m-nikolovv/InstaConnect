@@ -14,27 +14,37 @@ public static class PostSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public PostController GetPostController()
+		public PostCommandController GetPostCommandController()
 		{
-			return serviceProvider.GetRequiredService<PostController>();
+			return serviceProvider.GetRequiredService<PostCommandController>();
 		}
 
-		public UserPostController GetUserPostController()
+		public PostQueryController GetPostQueryController()
 		{
-			return serviceProvider.GetRequiredService<UserPostController>();
+			return serviceProvider.GetRequiredService<PostQueryController>();
+		}
+
+		public UserPostQueryController GetUserPostQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserPostQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public PostController GetPostController()
+		public PostCommandController GetPostCommandController()
 		{
-			return serviceScope.ServiceProvider.GetPostController();
+			return serviceScope.ServiceProvider.GetPostCommandController();
 		}
 
-		public UserPostController GetUserPostController()
+		public PostQueryController GetPostQueryController()
 		{
-			return serviceScope.ServiceProvider.GetUserPostController();
+			return serviceScope.ServiceProvider.GetPostQueryController();
+		}
+
+		public UserPostQueryController GetUserPostQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserPostQueryController();
 		}
 
 		internal async Task<Post?> GetByIdAsync(

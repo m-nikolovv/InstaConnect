@@ -6,7 +6,7 @@ public class UpdatePostControllerUnitTests : BasePostPresentationCommandUnitTest
 	private readonly UpdatePostApiRequestBuilder _requestBuilder;
 	private readonly UpdatePostApiRequest _request;
 
-	private readonly PostController _controller;
+	private readonly PostCommandController _controller;
 
 	public UpdatePostControllerUnitTests()
 	{

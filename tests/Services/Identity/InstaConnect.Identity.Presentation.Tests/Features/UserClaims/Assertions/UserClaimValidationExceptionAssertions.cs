@@ -5,7 +5,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Assertion
 
 public static class UserClaimValidationExceptionAssertions
 {
-	extension(UserClaimController controller)
+	extension(UserClaimCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
 			AddUserClaimApiRequest request,
@@ -27,20 +27,6 @@ public static class UserClaimValidationExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetAllUserClaimsApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -73,6 +59,23 @@ public static class UserClaimValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				p => p.Claim,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(UserClaimQueryController controller)
+	{
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetAllUserClaimsApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				p => p.Id,
 				messageTransformer,
 				cancellationToken);
 		}

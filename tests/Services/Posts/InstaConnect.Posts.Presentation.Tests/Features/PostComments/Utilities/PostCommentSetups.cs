@@ -14,27 +14,37 @@ public static class PostCommentSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public PostCommentController GetPostCommentController()
+		public PostCommentCommandController GetPostCommentCommandController()
 		{
-			return serviceProvider.GetRequiredService<PostCommentController>();
+			return serviceProvider.GetRequiredService<PostCommentCommandController>();
 		}
 
-		public UserPostCommentController GetUserPostCommentController()
+		public PostCommentQueryController GetPostCommentQueryController()
 		{
-			return serviceProvider.GetRequiredService<UserPostCommentController>();
+			return serviceProvider.GetRequiredService<PostCommentQueryController>();
+		}
+
+		public UserPostCommentQueryController GetUserPostCommentQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserPostCommentQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public PostCommentController GetPostCommentController()
+		public PostCommentCommandController GetPostCommentCommandController()
 		{
-			return serviceScope.ServiceProvider.GetPostCommentController();
+			return serviceScope.ServiceProvider.GetPostCommentCommandController();
 		}
 
-		public UserPostCommentController GetUserPostCommentController()
+		public PostCommentQueryController GetPostCommentQueryController()
 		{
-			return serviceScope.ServiceProvider.GetUserPostCommentController();
+			return serviceScope.ServiceProvider.GetPostCommentQueryController();
+		}
+
+		public UserPostCommentQueryController GetUserPostCommentQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserPostCommentQueryController();
 		}
 
 		internal async Task<PostComment?> GetByIdAsync(

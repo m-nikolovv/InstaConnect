@@ -8,7 +8,7 @@ public class GetFollowByIdControllerUnitTests : BaseFollowPresentationQueryUnitT
 	private readonly GetFollowByIdApiRequestBuilder _requestBuilder;
 	private readonly GetFollowByIdApiRequest _request;
 
-	private readonly FollowController _controller;
+	private readonly FollowQueryController _controller;
 
 	public GetFollowByIdControllerUnitTests()
 	{

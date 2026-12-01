@@ -4,7 +4,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Assert
 
 public static class PostCommentLikeValidationExceptionAssertions
 {
-	extension(PostCommentLikeController controller)
+	extension(PostCommentLikeCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
 			AddPostCommentLikeApiRequest request,
@@ -34,34 +34,6 @@ public static class PostCommentLikeValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetPostCommentLikeByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			GetAllPostCommentLikesApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
 			AddPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -82,34 +54,6 @@ public static class PostCommentLikeValidationExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.CommentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
-			GetPostCommentLikeByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.CommentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
-			GetAllPostCommentLikesApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -142,6 +86,65 @@ public static class PostCommentLikeValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.UserId,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(PostCommentLikeQueryController controller)
+	{
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetAllPostCommentLikesApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.CommentId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
+			GetAllPostCommentLikesApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.CommentId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -259,7 +262,7 @@ public static class PostCommentLikeValidationExceptionAssertions
 		}
 	}
 
-	extension(UserPostCommentLikeController controller)
+	extension(UserPostCommentLikeQueryController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
 			GetAllPostCommentLikesForUserApiRequest request,

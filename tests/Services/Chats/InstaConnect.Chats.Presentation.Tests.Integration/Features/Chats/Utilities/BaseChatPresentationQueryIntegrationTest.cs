@@ -4,10 +4,10 @@ namespace InstaConnect.Chats.Presentation.Tests.Integration.Features.Chats.Utili
 
 public abstract class BaseChatPresentationQueryIntegrationTest : BaseChatWebQueryTest
 {
-	protected ChatController Controller { get; }
+	protected ChatQueryController Controller { get; }
 
 	protected BaseChatPresentationQueryIntegrationTest(ChatsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetChatController();
+		Controller = ServiceScope.GetChatQueryController();
 	}
 }

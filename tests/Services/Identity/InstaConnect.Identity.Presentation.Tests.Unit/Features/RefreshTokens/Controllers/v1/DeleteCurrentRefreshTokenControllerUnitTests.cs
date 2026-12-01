@@ -12,7 +12,7 @@ public class DeleteCurrentRefreshTokenControllerUnitTests : BaseRefreshTokenPres
 	private readonly DeleteCurrentRefreshTokenApiRequestBuilder _requestBuilder;
 	private readonly DeleteCurrentRefreshTokenApiRequest _request;
 
-	private readonly RefreshTokenController _controller;
+	private readonly RefreshTokenCommandController _controller;
 
 	public DeleteCurrentRefreshTokenControllerUnitTests()
 	{

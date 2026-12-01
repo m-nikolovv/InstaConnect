@@ -11,27 +11,37 @@ public static class PostCommentLikeSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public PostCommentLikeController GetPostCommentLikeController()
+		public PostCommentLikeCommandController GetPostCommentLikeCommandController()
 		{
-			return serviceProvider.GetRequiredService<PostCommentLikeController>();
+			return serviceProvider.GetRequiredService<PostCommentLikeCommandController>();
 		}
 
-		public UserPostCommentLikeController GetUserPostCommentLikeController()
+		public PostCommentLikeQueryController GetPostCommentLikeQueryController()
 		{
-			return serviceProvider.GetRequiredService<UserPostCommentLikeController>();
+			return serviceProvider.GetRequiredService<PostCommentLikeQueryController>();
+		}
+
+		public UserPostCommentLikeQueryController GetUserPostCommentLikeQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserPostCommentLikeQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public PostCommentLikeController GetPostCommentLikeController()
+		public PostCommentLikeCommandController GetPostCommentLikeCommandController()
 		{
-			return serviceScope.ServiceProvider.GetPostCommentLikeController();
+			return serviceScope.ServiceProvider.GetPostCommentLikeCommandController();
 		}
 
-		public UserPostCommentLikeController GetUserPostCommentLikeController()
+		public PostCommentLikeQueryController GetPostCommentLikeQueryController()
 		{
-			return serviceScope.ServiceProvider.GetUserPostCommentLikeController();
+			return serviceScope.ServiceProvider.GetPostCommentLikeQueryController();
+		}
+
+		public UserPostCommentLikeQueryController GetUserPostCommentLikeQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserPostCommentLikeQueryController();
 		}
 
 		internal async Task<PostCommentLike?> GetByIdAsync(

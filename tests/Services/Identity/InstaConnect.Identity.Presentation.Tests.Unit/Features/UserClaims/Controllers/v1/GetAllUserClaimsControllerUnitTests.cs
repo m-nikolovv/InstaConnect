@@ -11,7 +11,7 @@ public class GetAllUserClaimsControllerUnitTests : BaseUserClaimPresentationQuer
 	private readonly GetAllUserClaimsApiRequestBuilder _requestBuilder;
 	private readonly GetAllUserClaimsApiRequest _request;
 
-	private readonly UserClaimController _controller;
+	private readonly UserClaimQueryController _controller;
 
 	public GetAllUserClaimsControllerUnitTests()
 	{

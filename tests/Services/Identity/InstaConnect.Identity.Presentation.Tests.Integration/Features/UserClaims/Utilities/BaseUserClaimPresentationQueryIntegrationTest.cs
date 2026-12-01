@@ -4,10 +4,10 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.UserClai
 
 public abstract class BaseUserClaimPresentationQueryIntegrationTest : BaseUserClaimWebQueryTest
 {
-	protected UserClaimController Controller { get; }
+	protected UserClaimQueryController Controller { get; }
 
 	protected BaseUserClaimPresentationQueryIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetUserClaimController();
+		Controller = ServiceScope.GetUserClaimQueryController();
 	}
 }

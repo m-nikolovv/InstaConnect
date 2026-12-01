@@ -9,12 +9,12 @@ namespace InstaConnect.Posts.Presentation.Features.PostLikes.Controllers.v1;
 [ApiVersion(PostLikeRoutes.Version1)]
 [Route(PostLikeRoutes.UserResource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserPostLikeController : ControllerBase
+public class UserPostLikeQueryController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 
-	public UserPostLikeController(
+	public UserPostLikeQueryController(
 		IApplicationMapper mapper,
 		IApplicationSender sender)
 	{

@@ -4,7 +4,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Assertion
 
 public static class UserClaimExceptionAssertions
 {
-	extension(UserClaimController controller)
+	extension(UserClaimCommandController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			AddUserClaimApiRequest request,
@@ -23,18 +23,6 @@ public static class UserClaimExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			GetAllUserClaimsApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
@@ -65,6 +53,21 @@ public static class UserClaimExceptionAssertions
 				request,
 				r => r.Id,
 				r => r.Claim,
+				cancellationToken);
+		}
+	}
+
+	extension(UserClaimQueryController controller)
+	{
+		public async Task ShouldThrowUserNotFoundExceptionAsync(
+			GetAllUserClaimsApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.Id,
 				cancellationToken);
 		}
 	}

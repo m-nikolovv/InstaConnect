@@ -10,17 +10,27 @@ public static class UserSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public UserController GetUserController()
+		public UserCommandController GetUserCommandController()
 		{
-			return serviceProvider.GetRequiredService<UserController>();
+			return serviceProvider.GetRequiredService<UserCommandController>();
+		}
+
+		public UserQueryController GetUserQueryController()
+		{
+			return serviceProvider.GetRequiredService<UserQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public UserController GetUserController()
+		public UserCommandController GetUserCommandController()
 		{
-			return serviceScope.ServiceProvider.GetUserController();
+			return serviceScope.ServiceProvider.GetUserCommandController();
+		}
+
+		public UserQueryController GetUserQueryController()
+		{
+			return serviceScope.ServiceProvider.GetUserQueryController();
 		}
 
 		internal async Task<User?> GetByIdAsync(

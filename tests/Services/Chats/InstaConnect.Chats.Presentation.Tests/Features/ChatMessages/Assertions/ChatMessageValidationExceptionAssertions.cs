@@ -5,7 +5,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Assertions
 
 public static class ChatMessageValidationExceptionAssertions
 {
-	extension(ChatMessageController controller)
+	extension(ChatMessageCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForParticipantOneIdAsync(
 			AddChatMessageApiRequest request,
@@ -91,34 +91,6 @@ public static class ChatMessageValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
-			GetChatMessageByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.ParticipantTwoId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
-			GetAllChatMessagesApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.ParticipantTwoId,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForContentAsync(
 			AddChatMessageApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -171,6 +143,51 @@ public static class ChatMessageValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.MessageId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
+			AddChatMessageApiRequest request,
+			IFormFileCollectionMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Form.Images,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(ChatMessageQueryController controller)
+	{
+		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
+			GetChatMessageByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.ParticipantTwoId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
+			GetAllChatMessagesApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.ParticipantTwoId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -269,20 +286,6 @@ public static class ChatMessageValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.PageSize,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForImagesAsync(
-			AddChatMessageApiRequest request,
-			IFormFileCollectionMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Form.Images,
 				messageTransformer,
 				cancellationToken);
 		}

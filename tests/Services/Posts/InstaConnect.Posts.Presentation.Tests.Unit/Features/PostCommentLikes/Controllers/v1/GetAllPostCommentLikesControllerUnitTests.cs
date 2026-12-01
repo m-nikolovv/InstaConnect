@@ -6,7 +6,7 @@ public class GetAllPostCommentLikesControllerUnitTests : BasePostCommentLikePres
 	private readonly GetAllPostCommentLikesApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentLikesApiRequest _request;
 
-	private readonly PostCommentLikeController _controller;
+	private readonly PostCommentLikeQueryController _controller;
 
 	public GetAllPostCommentLikesControllerUnitTests()
 	{

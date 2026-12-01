@@ -6,7 +6,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Assertions
 
 public static class ChatMessageExceptionAssertions
 {
-	extension(ChatMessageController controller)
+	extension(ChatMessageCommandController controller)
 	{
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
 			AddChatMessageApiRequest request,
@@ -47,6 +47,67 @@ public static class ChatMessageExceptionAssertions
 				cancellationToken);
 		}
 
+		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
+			UpdateChatMessageApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.UpdateAsync(request, cancellationToken);
+
+			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
+				request,
+				r => r.ParticipantOneId,
+				r => r.ParticipantTwoId,
+				r => r.MessageId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
+			DeleteChatMessageApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteAsync(request, cancellationToken);
+
+			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
+				request,
+				r => r.ParticipantOneId,
+				r => r.ParticipantTwoId,
+				r => r.MessageId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
+			UpdateChatMessageApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.UpdateAsync(request, cancellationToken);
+
+			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
+				request,
+				r => r.ParticipantOneId,
+				r => r.ParticipantTwoId,
+				r => r.MessageId,
+				r => r.ParticipantOneId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
+			DeleteChatMessageApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteAsync(request, cancellationToken);
+
+			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
+				request,
+				r => r.ParticipantOneId,
+				r => r.ParticipantTwoId,
+				r => r.MessageId,
+				r => r.ParticipantOneId,
+				cancellationToken);
+		}
+	}
+
+	extension(ChatMessageQueryController controller)
+	{
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
 			GetChatMessageByIdApiRequest request,
 			CancellationToken cancellationToken)
@@ -74,34 +135,6 @@ public static class ChatMessageExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
-			UpdateChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
-			DeleteChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
 			GetChatMessageByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
@@ -112,36 +145,6 @@ public static class ChatMessageExceptionAssertions
 				r => r.CurrentUserId,
 				r => r.ParticipantTwoId,
 				r => r.MessageId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			UpdateChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			DeleteChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId,
 				cancellationToken);
 		}
 	}

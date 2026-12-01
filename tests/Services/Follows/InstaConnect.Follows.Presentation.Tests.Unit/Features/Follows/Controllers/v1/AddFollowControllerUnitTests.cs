@@ -8,7 +8,7 @@ public class AddFollowControllerUnitTests : BaseFollowPresentationCommandUnitTes
 	private readonly AddFollowApiRequestBuilder _requestBuilder;
 	private readonly AddFollowApiRequest _request;
 
-	private readonly FollowController _controller;
+	private readonly FollowCommandController _controller;
 
 	public AddFollowControllerUnitTests()
 	{

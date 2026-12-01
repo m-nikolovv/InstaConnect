@@ -4,10 +4,10 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.Users.Ut
 
 public abstract class BaseUserPresentationQueryIntegrationTest : BaseUserWebQueryTest
 {
-	protected UserController Controller { get; }
+	protected UserQueryController Controller { get; }
 
 	protected BaseUserPresentationQueryIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetUserController();
+		Controller = ServiceScope.GetUserQueryController();
 	}
 }

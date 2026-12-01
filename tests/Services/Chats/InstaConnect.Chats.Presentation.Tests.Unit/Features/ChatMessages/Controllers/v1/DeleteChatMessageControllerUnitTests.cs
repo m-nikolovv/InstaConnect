@@ -7,7 +7,7 @@ public class DeleteChatMessageControllerUnitTests : BaseChatMessagePresentationC
 	private readonly DeleteChatMessageApiRequestBuilder _requestBuilder;
 	private readonly DeleteChatMessageApiRequest _request;
 
-	private readonly ChatMessageController _controller;
+	private readonly ChatMessageCommandController _controller;
 
 	public DeleteChatMessageControllerUnitTests()
 	{

@@ -6,7 +6,7 @@ public class GetAllPostCommentsControllerUnitTests : BasePostCommentPresentation
 	private readonly GetAllPostCommentsApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentsApiRequest _request;
 
-	private readonly PostCommentController _controller;
+	private readonly PostCommentQueryController _controller;
 
 	public GetAllPostCommentsControllerUnitTests()
 	{

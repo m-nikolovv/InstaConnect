@@ -7,7 +7,7 @@ public class DeletePostLikeControllerUnitTests : BasePostLikePresentationCommand
 	private readonly DeletePostLikeApiRequestBuilder _requestBuilder;
 	private readonly DeletePostLikeApiRequest _request;
 
-	private readonly PostLikeController _controller;
+	private readonly PostLikeCommandController _controller;
 
 	public DeletePostLikeControllerUnitTests()
 	{

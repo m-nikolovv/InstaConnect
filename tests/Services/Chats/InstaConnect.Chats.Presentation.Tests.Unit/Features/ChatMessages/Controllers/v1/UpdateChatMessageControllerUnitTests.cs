@@ -6,7 +6,7 @@ public class UpdateChatMessageControllerUnitTests : BaseChatMessagePresentationC
 	private readonly UpdateChatMessageApiRequestBuilder _requestBuilder;
 	private readonly UpdateChatMessageApiRequest _request;
 
-	private readonly ChatMessageController _controller;
+	private readonly ChatMessageCommandController _controller;
 
 	public UpdateChatMessageControllerUnitTests()
 	{

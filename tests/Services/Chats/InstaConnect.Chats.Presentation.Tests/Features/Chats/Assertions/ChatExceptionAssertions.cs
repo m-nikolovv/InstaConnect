@@ -6,7 +6,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.Chats.Assertions;
 
 public static class ChatExceptionAssertions
 {
-	extension(ChatController controller)
+	extension(ChatCommandController controller)
 	{
 		public async Task ShouldThrowParticipantOneNotFoundExceptionAsync(
 			AddChatApiRequest request,
@@ -17,18 +17,6 @@ public static class ChatExceptionAssertions
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
 				r => r.ParticipantOneId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowParticipantOneNotFoundExceptionAsync(
-			GetAllChatsApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.CurrentUserId,
 				cancellationToken);
 		}
 
@@ -44,19 +32,6 @@ public static class ChatExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowChatNotFoundExceptionAsync(
-			GetChatByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatNotFoundExceptionAsync(
-				request,
-				r => r.CurrentUserId,
-				r => r.ParticipantTwoId,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowChatAlreadyExistsExceptionAsync(
 			AddChatApiRequest request,
 			CancellationToken cancellationToken)
@@ -67,6 +42,34 @@ public static class ChatExceptionAssertions
 				request,
 				r => r.ParticipantOneId,
 				r => r.Body.ParticipantTwoId,
+				cancellationToken);
+		}
+	}
+
+	extension(ChatQueryController controller)
+	{
+		public async Task ShouldThrowParticipantOneNotFoundExceptionAsync(
+			GetAllChatsApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.CurrentUserId,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowChatNotFoundExceptionAsync(
+			GetChatByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowChatNotFoundExceptionAsync(
+				request,
+				r => r.CurrentUserId,
+				r => r.ParticipantTwoId,
 				cancellationToken);
 		}
 	}

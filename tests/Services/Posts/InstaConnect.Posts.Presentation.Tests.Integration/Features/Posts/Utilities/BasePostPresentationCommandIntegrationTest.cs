@@ -6,7 +6,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.Posts.Utili
 
 public abstract class BasePostPresentationCommandIntegrationTest : BasePostWebCommandTest
 {
-	protected PostController Controller { get; }
+	protected PostCommandController Controller { get; }
 
 	protected IPostEventClient EventClient { get; }
 
@@ -14,7 +14,7 @@ public abstract class BasePostPresentationCommandIntegrationTest : BasePostWebCo
 
 	protected BasePostPresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetPostController();
+		Controller = ServiceScope.GetPostCommandController();
 		EventClient = webApplicationFactory.CreateEventClient();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 	}

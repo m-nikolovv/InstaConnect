@@ -11,13 +11,13 @@ namespace InstaConnect.Identity.Presentation.Features.RefreshTokens.Controllers.
 [ApiVersion(RefreshTokenRoutes.Version1)]
 [Route(RefreshTokenRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class RefreshTokenController : ControllerBase
+public class RefreshTokenCommandController : ControllerBase
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
 	private readonly IRefreshTokenCookieStore _refreshTokenCookieStore;
 
-	public RefreshTokenController(
+	public RefreshTokenCommandController(
 		IApplicationMapper mapper,
 		IApplicationSender sender,
 		IRefreshTokenCookieStore refreshTokenCookieStore)
@@ -64,7 +64,6 @@ public class RefreshTokenController : ControllerBase
 
 		return Ok(response);
 	}
-
 
 	// DELETE: api/users/current/refresh-tokens/current
 	[HttpDelete(RefreshTokenRoutes.Current)]

@@ -10,17 +10,27 @@ public static class ChatMessageSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public ChatMessageController GetChatMessageController()
+		public ChatMessageCommandController GetChatMessageCommandController()
 		{
-			return serviceProvider.GetRequiredService<ChatMessageController>();
+			return serviceProvider.GetRequiredService<ChatMessageCommandController>();
+		}
+
+		public ChatMessageQueryController GetChatMessageQueryController()
+		{
+			return serviceProvider.GetRequiredService<ChatMessageQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public ChatMessageController GetChatMessageController()
+		public ChatMessageCommandController GetChatMessageCommandController()
 		{
-			return serviceScope.ServiceProvider.GetChatMessageController();
+			return serviceScope.ServiceProvider.GetChatMessageCommandController();
+		}
+
+		public ChatMessageQueryController GetChatMessageQueryController()
+		{
+			return serviceScope.ServiceProvider.GetChatMessageQueryController();
 		}
 
 		internal async Task<ChatMessage?> GetByIdAsync(

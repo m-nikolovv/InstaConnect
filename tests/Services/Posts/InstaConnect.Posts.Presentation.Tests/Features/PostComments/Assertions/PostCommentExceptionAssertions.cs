@@ -4,7 +4,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Assertions
 
 public static class PostCommentExceptionAssertions
 {
-	extension(PostCommentController controller)
+	extension(PostCommentCommandController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			AddPostCommentApiRequest request,
@@ -54,30 +54,6 @@ public static class PostCommentExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			GetPostCommentByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			GetAllPostCommentsApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
 			UpdatePostCommentApiRequest request,
 			CancellationToken cancellationToken)
@@ -96,19 +72,6 @@ public static class PostCommentExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
-			GetPostCommentByIdApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
 				request,
@@ -146,7 +109,47 @@ public static class PostCommentExceptionAssertions
 		}
 	}
 
-	extension(UserPostCommentController controller)
+	extension(PostCommentQueryController controller)
+	{
+		public async Task ShouldThrowPostNotFoundExceptionAsync(
+			GetPostCommentByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostNotFoundExceptionAsync(
+			GetAllPostCommentsApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetAllAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
+			GetPostCommentByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				r => r.CommentId,
+				cancellationToken);
+		}
+	}
+
+	extension(UserPostCommentQueryController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			GetAllPostCommentsForUserApiRequest request,
