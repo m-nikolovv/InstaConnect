@@ -1,5 +1,6 @@
 using InstaConnect.Identity.Application.Features.ForgotPasswordTokens.Commands.Verify;
 using InstaConnect.Identity.Application.Tests.Features.ForgotPasswordTokens.Builders;
+using InstaConnect.Identity.Application.Tests.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Application.Tests.Integration.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.Builders;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.DataAttributes.Value;
@@ -24,9 +25,19 @@ public class VerifyForgotPasswordTokenCommandHandlerIntegrationTests : BaseForgo
 		_request = _requestBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddRangeAsync(User.ForgotPasswordTokens, CancellationToken);
+		await ServiceScope.SetupVerifyAsync(
+			_request,
+			User,
+			ForgotPasswordTokens,
+			CancellationToken);
+		await ServiceScope.SetupVerifyCacheAsync(
+			_request,
+			User,
+			UserClaims,
+			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -158,6 +169,96 @@ public class VerifyForgotPasswordTokenCommandHandlerIntegrationTests : BaseForgo
 
 		// Assert
 		user.ShouldSatisfy(_request, PasswordHasher);
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[ForgotPasswordTokenValueDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUser_WhenRequestAndValueAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithValue(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	{
+		// Act
+		await Sender.SendAsync(_request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[ForgotPasswordTokenValueDifferentCaseData]
+	public async Task SendAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndValueAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithValue(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Sender.SendAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
 	}
 
 	[Fact]

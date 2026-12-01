@@ -1,4 +1,5 @@
 using InstaConnect.Posts.Domain.Features.PostImages.Models.Entities;
+using InstaConnect.Posts.Domain.Features.Posts.Models.Responses;
 using InstaConnect.Posts.Events.Features.Posts;
 
 namespace InstaConnect.Posts.Presentation.Tests.Features.Posts.Assertions;
@@ -179,6 +180,40 @@ public static class PostMatchAssertions
 	}
 
 	extension(PostDeletedEventRequest r)
+	{
+		public void ShouldSatisfy(DeletePostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostResponse? response)
+	{
+		public void ShouldSatisfy(
+		GetPostByIdApiRequest request,
+		Post post)
+		{
+			response.ShouldSatisfy(p => p.Matches(request, post));
+		}
+	}
+
+	extension(PostAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddPostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostUpdatedNotificationRequest r)
+	{
+		public void ShouldSatisfy(UpdatePostApiRequest request, Post entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(PostDeletedNotificationRequest r)
 	{
 		public void ShouldSatisfy(DeletePostApiRequest request, Post entity)
 		{

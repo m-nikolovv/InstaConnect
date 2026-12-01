@@ -29,6 +29,7 @@ jobs:
       pull-requests: read
     outputs:
       services: ${{ steps.services.outputs.services }}
+      tests: ${{ steps.tests.outputs.tests }}
 
     steps:
       - name: Check out repository
@@ -81,6 +82,28 @@ jobs:
           echo "Services: $SERVICES"
           echo "services=$SERVICES" >> "$GITHUB_OUTPUT"
 
+      - name: Select test projects
+        id: tests
+        env:
+          SERVICES: ${{ steps.services.outputs.services }}
+        run: |
+          TESTS=$(
+            for SERVICE in $(echo "$SERVICES" | jq -r '.[]'); do
+              UNIT=$(git ls-files "tests/Services/$SERVICE/*.Tests.Unit.csproj" | tr '\n' ' ' | sed 's/ $//')
+              if [[ -n "$UNIT" ]]; then
+                jq -nc --arg service "$SERVICE" --arg projects "$UNIT" '{service: $service, layer: "All", suite: "Unit", projects: $projects}'
+              fi
+              git ls-files "tests/Services/$SERVICE/*.Tests.Integration.csproj" "tests/Services/$SERVICE/*.Tests.Functional.csproj" | while read -r PROJECT; do
+                NAME=$(basename "$PROJECT" .csproj)
+                LAYER=$(echo "$NAME" | sed -E "s/^InstaConnect\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
+                SUITE=${NAME##*.}
+                jq -nc --arg service "$SERVICE" --arg layer "$LAYER" --arg suite "$SUITE" --arg projects "$PROJECT" '{service: $service, layer: $layer, suite: $suite, projects: $projects}'
+              done
+            done | jq -sc '.'
+          )
+          echo "Tests: $TESTS"
+          echo "tests=$TESTS" >> "$GITHUB_OUTPUT"
+
   checks:
     name: Code Style & Security Audit
     needs: changes
@@ -112,18 +135,17 @@ jobs:
           fi
 
   build-test:
-    name: Build & Test (${{ matrix.service }} - ${{ matrix.suite }})
+    name: Build & Test (${{ matrix.service }} - ${{ matrix.layer == 'All' && matrix.suite || format('{0} {1}', matrix.layer, matrix.suite) }})
     needs: changes
-    if: needs.changes.outputs.services != '[]'
+    if: needs.changes.outputs.tests != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        service: ${{ fromJSON(needs.changes.outputs.services) }}
-        suite: [Unit, Integration, Functional]
+        include: ${{ fromJSON(needs.changes.outputs.tests) }}
     env:
-      SOLUTION_FILTER: ${{ matrix.service }}.${{ matrix.suite }}.slnf
+      SOLUTION_FILTER: ${{ matrix.service }}.${{ matrix.layer }}.${{ matrix.suite }}.slnf
 
     steps:
       - name: Check out repository
@@ -134,12 +156,11 @@ jobs:
 
       - name: Create solution filter
         env:
-          SERVICE: ${{ matrix.service }}
-          SUITE: ${{ matrix.suite }}
+          PROJECTS: ${{ matrix.projects }}
         run: |
           {
             echo '{ "solution": { "path": "InstaConnect.sln", "projects": ['
-            git ls-files "tests/Services/$SERVICE/*.Tests.$SUITE.csproj" | sed 's#.*#    "&"#; $!s#$#,#'
+            echo "$PROJECTS" | tr ' ' '\n' | sed 's#.*#    "&"#; $!s#$#,#'
             echo '] } }'
           } > "$SOLUTION_FILTER"
           cat "$SOLUTION_FILTER"
@@ -180,7 +201,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: test-results-${{ matrix.service }}-${{ matrix.suite }}
+          name: test-results-${{ matrix.service }}-${{ matrix.layer }}-${{ matrix.suite }}
           path: ./test-results
           if-no-files-found: ignore
 
@@ -274,7 +295,7 @@ jobs:
 
       - name: Log in to GitHub Container Registry
         if: env.PUSH == 'true'
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

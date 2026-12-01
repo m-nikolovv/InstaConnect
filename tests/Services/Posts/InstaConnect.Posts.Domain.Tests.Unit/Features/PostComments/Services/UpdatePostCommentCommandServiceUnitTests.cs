@@ -20,7 +20,7 @@ public class UpdatePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 		_commentInclude = CommentIncludeBuilderFactory.Create().WithUser().WithPost(_include).WithPostCommentImages().Build();
 
-		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, CommentImageRepository, CommentIncludeBuilderFactory);
+		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, NotificationService, CommentImageRepository, CommentIncludeBuilderFactory);
 
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
 		CommentRepository.SetupGetByIdAsync(_command, _commentInclude, PostComment, CancellationToken);
@@ -126,5 +126,15 @@ public class UpdatePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostComment, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldCallTheNotificationServiceUpdatedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.UpdateAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneUpdatedAsync(_command, PostComment, CancellationToken);
 	}
 }

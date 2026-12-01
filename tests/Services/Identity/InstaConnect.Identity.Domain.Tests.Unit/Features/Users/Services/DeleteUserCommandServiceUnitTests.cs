@@ -21,6 +21,7 @@ public class DeleteUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 			EventPublisher,
 			Repository,
 			DateTimeProvider,
+			NotificationService,
 			IncludeBuilderFactory,
 			EmailConfirmationTokenFactory,
 			EmailConfirmationTokenEmailSender,
@@ -67,5 +68,15 @@ public class DeleteUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, User, CancellationToken);
 	}
 }

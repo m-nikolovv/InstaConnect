@@ -31,4 +31,11 @@ public static class ForgotPasswordTokenDataFaker
 	{
 		return DataFaker.GetPastDate(expiresAtUtc);
 	}
+
+	public static int GetForgotPasswordTokensCount()
+	{
+		const int Count = 3;
+
+		return Count;
+	}
 }

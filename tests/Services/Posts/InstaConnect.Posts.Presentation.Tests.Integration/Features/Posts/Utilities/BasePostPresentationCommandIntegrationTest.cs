@@ -4,27 +4,31 @@ using InstaConnect.Posts.Tests.Features.Posts.Extensions;
 
 namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.Posts.Utilities;
 
-public abstract class BasePostPresentationCommandIntegrationTest : BasePostWebTest
+public abstract class BasePostPresentationCommandIntegrationTest : BasePostWebCommandTest
 {
 	protected PostController Controller { get; }
 
 	protected IPostEventClient EventClient { get; }
 
+	protected IPostNotificationClient NotificationClient { get; }
+
 	protected BasePostPresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetPostController();
 		EventClient = webApplicationFactory.CreateEventClient();
+		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(User, CancellationToken);
-		await OnInitializeAsync();
+		await base.InitializeAsync();
 		await EventClient.StartAsync(CancellationToken);
+		await NotificationClient.StartAsync(CancellationToken);
 	}
 
 	public override async Task DisposeAsync()
 	{
 		await EventClient.StopAsync(CancellationToken);
+		await NotificationClient.StopAsync(CancellationToken);
 	}
 }

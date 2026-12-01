@@ -6,7 +6,7 @@
   <Import Project="$(MSBuildThisFileDirectory)Directory.Build.Presentation.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>true</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AnalysisLevel>latest</AnalysisLevel>
@@ -35,6 +35,8 @@
     <InternalsVisibleTo Include="$(MSBuildProjectName).Tests.Unit" />
     <InternalsVisibleTo Include="$(MSBuildProjectName).Tests.Integration" />
     <InternalsVisibleTo Include="$(MSBuildProjectName).Tests.Functional" />
+    <InternalsVisibleTo Include="$(ProjectService).Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(IsTestCodeProject)' == 'true'">
@@ -43,6 +45,7 @@
   <PropertyGroup Condition="'$(IsTestRunnerProject)' == 'true'">
     <Nullable>disable</Nullable>
     <IsTestProject>true</IsTestProject>
+    <ThreadPoolMinThreads>64</ThreadPoolMinThreads>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsTestRunnerProject)' == 'true'">
@@ -58,6 +61,10 @@
     </PackageReference>
     <Using Include="Xunit" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <ProjectService>$([System.Text.RegularExpressions.Regex]::Match($(MSBuildProjectName), '^InstaConnect\.[A-Za-z]+'))</ProjectService>
+  </PropertyGroup>
 
   <PropertyGroup Condition="!$(MSBuildProjectName.StartsWith('InstaConnect.Common.'))">
     <ProjectLayer>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '^InstaConnect\.[A-Za-z]+\.', ''))</ProjectLayer>

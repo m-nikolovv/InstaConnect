@@ -1,5 +1,6 @@
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Builders;
+using InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Integration.Features.EmailConfirmationTokens.Utilities;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Builders;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.DataAttributes.Value;
@@ -20,9 +21,19 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 		_request = _requestBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddRangeAsync(User.EmailConfirmationTokens, CancellationToken);
+		await ServiceScope.SetupVerifyAsync(
+			_request,
+			User,
+			EmailConfirmationTokens,
+			CancellationToken);
+		await ServiceScope.SetupVerifyCacheAsync(
+			_request,
+			User,
+			UserClaims,
+			CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -180,6 +191,96 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 
 		// Assert
 		user.ShouldSatisfy(request);
+	}
+
+	[Fact]
+	public async Task VerifyAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.VerifyAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUser_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Controller.VerifyAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[EmailConfirmationTokenValueDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUser_WhenRequestAndValueAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithValue(transformer).Build();
+		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
+
+		// Act
+		await Controller.VerifyAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	{
+		// Act
+		await Controller.VerifyAsync(_request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Controller.VerifyAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[EmailConfirmationTokenValueDifferentCaseData]
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndValueAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithValue(transformer).Build();
+		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
+
+		// Act
+		await Controller.VerifyAsync(request, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+
+		// Assert
+		cachedUserUserClaims.ShouldBeEmpty();
 	}
 
 	[Fact]

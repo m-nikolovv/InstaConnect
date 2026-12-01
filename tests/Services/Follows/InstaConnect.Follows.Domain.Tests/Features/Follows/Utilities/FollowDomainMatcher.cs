@@ -15,6 +15,11 @@ public static class FollowDomainMatcher
 		{
 			return Matcher.Is<FollowDeletedEventRequest>(p => p.Matches(command, follow));
 		}
+
+		public FollowDeletedNotificationRequest IsFollowDeletedNotificationRequest(Follow follow)
+		{
+			return Matcher.Is<FollowDeletedNotificationRequest>(p => p.Matches(command, follow));
+		}
 	}
 
 	extension(AddFollowCommand command)

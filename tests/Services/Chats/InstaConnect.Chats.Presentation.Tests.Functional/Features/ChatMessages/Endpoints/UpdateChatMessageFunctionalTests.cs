@@ -25,10 +25,18 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 		_invertedRequest = _invertedRequestBuilder.Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(ChatMessage, CancellationToken);
-		await ServiceScope.AddRangeAsync(ChatMessageImages, CancellationToken);
+		await ServiceScope.SetupUpdateAsync(
+			_request,
+			ParticipantOne,
+			ParticipantTwo,
+			Chat,
+			ChatMessage,
+			ChatMessageImages,
+			CancellationToken);
+		await ServiceScope.SetupUpdateCacheAsync(_request, ChatMessage, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]
@@ -416,6 +424,131 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 
 		// Assert
 		chatMessage.ShouldSatisfy(request);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedChatMessage_WhenRequestIsValid()
+	{
+		// Act
+		await ApiClient.UpdateAsync(_request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+
+		// Assert
+		cachedChatMessage.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldDeleteCachedChatMessage_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
+
+		// Act
+		await ApiClient.UpdateAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedChatMessage.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldDeleteCachedChatMessage_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
+
+		// Act
+		await ApiClient.UpdateAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedChatMessage.ShouldBeNull();
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldDeleteCachedChatMessage_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
+
+		// Act
+		await ApiClient.UpdateAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+
+		// Assert
+		cachedChatMessage.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestIsValid()
+	{
+		// Act
+		var response = await ApiClient.UpdateAsync(_request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedEvent_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await MessageEventClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Fact]

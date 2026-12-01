@@ -1,4 +1,5 @@
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFileCollections.Base;
+using InstaConnect.Posts.Domain.Tests.Features.Posts.Utilities;
 using InstaConnect.Posts.Tests.Features.Posts.Assertions;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Images;
 
@@ -16,6 +17,12 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(User);
 		_command = _commandBuilder.Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddAsync(_command, User, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]
@@ -161,6 +168,55 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, post);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.AddAsync(_command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, post);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, post);
+	}
+
+	[Theory]
+	[PostImagesEmptyData]
+	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, post);
 	}
 
 	[Fact]

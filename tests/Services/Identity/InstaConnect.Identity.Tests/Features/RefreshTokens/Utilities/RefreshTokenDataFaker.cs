@@ -31,4 +31,11 @@ public static class RefreshTokenDataFaker
 	{
 		return DataFaker.GetPastDate(expiresAtUtc);
 	}
+
+	public static int GetRefreshTokensCount()
+	{
+		const int Count = 3;
+
+		return Count;
+	}
 }

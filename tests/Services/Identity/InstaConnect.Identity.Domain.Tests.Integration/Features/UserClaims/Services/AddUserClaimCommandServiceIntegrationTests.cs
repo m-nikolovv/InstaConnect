@@ -1,6 +1,7 @@
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Assertions;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Builders;
+using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Domain.Tests.Integration.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Tests.Features.UserClaims.Assertions;
 
@@ -18,6 +19,12 @@ public class AddUserClaimCommandServiceIntegrationTests : BaseUserClaimDomainCom
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(User);
 		_command = _commandBuilder.Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddAsync(_command, User, CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Fact]
@@ -134,5 +141,34 @@ public class AddUserClaimCommandServiceIntegrationTests : BaseUserClaimDomainCom
 
 		// Assert
 		eventRequest.ShouldSatisfy(command, userClaim);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Service.AddAsync(_command, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_command, userClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Service.AddAsync(command, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(command, userClaim);
 	}
 }

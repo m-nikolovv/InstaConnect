@@ -92,4 +92,12 @@ public static class FollowMatchAssertions
 			r.ShouldSatisfy(f => f.Matches(command, follow));
 		}
 	}
+
+	extension(FollowDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeleteFollowCommand command, Follow entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(command, entity));
+		}
+	}
 }

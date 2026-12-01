@@ -19,7 +19,7 @@ public class AddChatCommandServiceUnitTests : BaseChatDomainCommandUnitTest
 		_commandBuilder = _commandBuilderFactory.Create(ParticipantOne, ParticipantTwo);
 		_command = _commandBuilder.Build();
 
-		_service = new(Factory, Mapper, EventPublisher, Repository, UserRepository);
+		_service = new(Factory, Mapper, EventPublisher, Repository, UserRepository, NotificationService);
 
 		UserRepository.SetupGetParticipantOneByIdAsync(_command, ParticipantOne, CancellationToken);
 		UserRepository.SetupGetParticipantTwoByIdAsync(_command, ParticipantTwo, CancellationToken);
@@ -125,5 +125,15 @@ public class AddChatCommandServiceUnitTests : BaseChatDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, Chat, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, Chat, CancellationToken);
 	}
 }

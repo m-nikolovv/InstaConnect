@@ -6,10 +6,14 @@ namespace InstaConnect.Posts.Infrastructure.Features.PostImages.Helpers.Reposito
 
 internal class PostImageCommandRepository : IPostImageCommandRepository
 {
+	private readonly IPostCacheHandler _cacheHandler;
 	private readonly IPostImageCollection _collection;
 
-	public PostImageCommandRepository(IPostImageCollection collection)
+	public PostImageCommandRepository(
+		IPostCacheHandler cacheHandler,
+		IPostImageCollection collection)
 	{
+		_cacheHandler = cacheHandler;
 		_collection = collection;
 	}
 
@@ -36,20 +40,24 @@ internal class PostImageCommandRepository : IPostImageCommandRepository
 	public async Task AddAsync(PostImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<PostImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
+		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task DeleteAsync(PostImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
+		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task DeleteRangeAsync(IEnumerable<PostImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteRangeAsync(entities, cancellationToken);
+		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 }

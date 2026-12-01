@@ -1,85 +1,50 @@
+using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Responses;
+using InstaConnect.Posts.Domain.Features.PostComments.Models.Responses;
+using InstaConnect.Posts.Domain.Features.PostLikes.Models.Responses;
+using InstaConnect.Posts.Tests.Features.PostCommentLikes.Builders;
+using InstaConnect.Posts.Tests.Features.PostComments.Builders;
+using InstaConnect.Posts.Tests.Features.PostLikes.Builders;
+
 namespace InstaConnect.Posts.Tests.Features.PostImages.Utilities;
 
-public abstract class BasePostImageTest : BaseTest
+public abstract class BasePostImageTest : BasePostsTest
 {
-	protected UserBuilderFactory UserBuilderFactory { get; }
-	protected UserBuilder UserBuilder { get; }
-	protected User User { get; }
-	protected ICollection<User> Users { get; }
+	protected ICollection<PostLike> PostPostLikes { get; }
+	protected PostLikeIdRangeBuilderFactory PostPostLikeIdRangeBuilderFactory { get; }
+	protected PostLikeIdRangeBuilder PostPostLikeIdRangeBuilder { get; }
+	protected ICollection<PostLikeId> PostPostLikeIds { get; }
+	protected ICollection<PostLikeResponse> PostPostLikeResponses { get; }
 
-	protected UserIdBuilderFactory UserIdBuilderFactory { get; }
-	protected UserIdBuilder UserIdBuilder { get; }
-	protected UserId UserId { get; }
+	protected ICollection<PostComment> PostPostComments { get; }
+	protected PostCommentIdRangeBuilderFactory PostPostCommentIdRangeBuilderFactory { get; }
+	protected PostCommentIdRangeBuilder PostPostCommentIdRangeBuilder { get; }
+	protected ICollection<PostCommentId> PostPostCommentIds { get; }
+	protected ICollection<PostCommentResponse> PostPostCommentResponses { get; }
 
-	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
-	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
-	protected ICollection<UserId> UserIds { get; }
-
-	protected PostBuilderFactory PostBuilderFactory { get; }
-	protected PostBuilder PostBuilder { get; }
-	protected Post Post { get; }
-	protected ICollection<Post> Posts { get; }
-
-	protected PostIdBuilderFactory PostIdBuilderFactory { get; }
-	protected PostIdBuilder PostIdBuilder { get; }
-	protected PostId PostId { get; }
-
-	protected PostIdRangeBuilderFactory PostIdRangeBuilderFactory { get; }
-	protected PostIdRangeBuilder PostIdRangeBuilder { get; }
-	protected ICollection<PostId> PostIds { get; }
-
-	protected PostImageBuilderFactory PostImageBuilderFactory { get; }
-	protected PostImageBuilder PostImageBuilder { get; }
-	protected PostImage PostImage { get; }
-	protected ICollection<PostImage> PostImages { get; }
-
-	protected PostImageIdBuilderFactory PostImageIdBuilderFactory { get; }
-	protected PostImageIdBuilder PostImageIdBuilder { get; }
-	protected PostImageId PostImageId { get; }
-
-	protected PostImageIdRangeBuilderFactory PostImageIdRangeBuilderFactory { get; }
-	protected PostImageIdRangeBuilder PostImageIdRangeBuilder { get; }
-	protected ICollection<PostImageId> PostImageIds { get; }
+	protected ICollection<PostCommentLike> PostPostCommentsPostCommentLikes { get; }
+	protected PostCommentLikeIdRangeBuilderFactory PostPostCommentsPostCommentLikeIdRangeBuilderFactory { get; }
+	protected PostCommentLikeIdRangeBuilder PostPostCommentsPostCommentLikeIdRangeBuilder { get; }
+	protected ICollection<PostCommentLikeId> PostPostCommentsPostCommentLikeIds { get; }
+	protected ICollection<PostCommentLikeResponse> PostPostCommentsPostCommentLikeResponses { get; }
 
 	protected BasePostImageTest()
 	{
-		UserBuilderFactory = new();
-		UserBuilder = UserBuilderFactory.Create();
-		User = UserBuilder.Build();
-		Users = User.Generate();
+		PostPostLikes = [.. Post.PostLikes];
+		PostPostLikeIdRangeBuilderFactory = new();
+		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create([.. PostPostLikes.Select(p => p.Id)]);
+		PostPostLikeIds = PostPostLikeIdRangeBuilder.Build();
+		PostPostLikeResponses = PostPostLikes.ToFullResponse(UserId);
 
-		UserIdBuilderFactory = new();
-		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
-		UserId = UserIdBuilder.Build();
+		PostPostComments = [.. Post.PostComments];
+		PostPostCommentIdRangeBuilderFactory = new();
+		PostPostCommentIdRangeBuilder = PostPostCommentIdRangeBuilderFactory.Create([.. PostPostComments.Select(p => p.Id)]);
+		PostPostCommentIds = PostPostCommentIdRangeBuilder.Build();
+		PostPostCommentResponses = PostPostComments.ToFullResponse(UserId);
 
-		UserIdRangeBuilderFactory = new();
-		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(p => p.Id)]);
-		UserIds = UserIdRangeBuilder.Build();
-
-		PostBuilderFactory = new();
-		PostBuilder = PostBuilderFactory.Create(User);
-		Post = PostBuilder.Build();
-		Posts = Post.Generate(Users);
-
-		PostIdBuilderFactory = new();
-		PostIdBuilder = PostIdBuilderFactory.Create(Post.Id);
-		PostId = PostIdBuilder.Build();
-
-		PostIdRangeBuilderFactory = new();
-		PostIdRangeBuilder = PostIdRangeBuilderFactory.Create([.. Posts.Select(p => p.Id)]);
-		PostIds = PostIdRangeBuilder.Build();
-
-		PostImageBuilderFactory = new();
-		PostImageBuilder = PostImageBuilderFactory.Create(Post);
-		PostImage = PostImageBuilder.Build();
-		PostImages = PostImage.Generate(Posts);
-
-		PostImageIdBuilderFactory = new();
-		PostImageIdBuilder = PostImageIdBuilderFactory.Create(PostImage.Id);
-		PostImageId = PostImageIdBuilder.Build();
-
-		PostImageIdRangeBuilderFactory = new();
-		PostImageIdRangeBuilder = PostImageIdRangeBuilderFactory.Create([.. PostImages.Select(p => p.Id)]);
-		PostImageIds = PostImageIdRangeBuilder.Build();
+		PostPostCommentsPostCommentLikes = [.. Post.PostComments.SelectMany(p => p.PostCommentLikes)];
+		PostPostCommentsPostCommentLikeIdRangeBuilderFactory = new();
+		PostPostCommentsPostCommentLikeIdRangeBuilder = PostPostCommentsPostCommentLikeIdRangeBuilderFactory.Create([.. PostPostCommentsPostCommentLikes.Select(p => p.Id)]);
+		PostPostCommentsPostCommentLikeIds = PostPostCommentsPostCommentLikeIdRangeBuilder.Build();
+		PostPostCommentsPostCommentLikeResponses = PostPostCommentsPostCommentLikes.ToFullResponse(UserId);
 	}
 }

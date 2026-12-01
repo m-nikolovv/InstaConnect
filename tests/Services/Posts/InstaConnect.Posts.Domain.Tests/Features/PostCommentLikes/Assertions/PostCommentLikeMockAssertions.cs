@@ -344,44 +344,36 @@ public static class PostCommentLikeMockAssertions
 		}
 	}
 
-	extension(IPostCommentLikeQueryService service)
+	extension(IPostCommentLikeNotificationService notificationService)
 	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllPostCommentLikesQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetAllForUserAsync(
-			GetAllPostCommentLikesForUserQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllForUserAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetPostCommentLikeByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IPostCommentLikeCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
+		public async Task ShouldHaveReceivedOneAddedAsync(
 			AddPostCommentLikeCommand command,
+			PostCommentLike postCommentLike,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsPostCommentLikeAddedNotificationRequest(postCommentLike), cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeletePostCommentLikeCommand command,
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			PostCommentLikeAddedNotificationRequest request,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeletePostCommentLikeCommand command,
+			PostCommentLike postCommentLike,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsPostCommentLikeDeletedNotificationRequest(postCommentLike), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			PostCommentLikeDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
 		}
 	}
 }

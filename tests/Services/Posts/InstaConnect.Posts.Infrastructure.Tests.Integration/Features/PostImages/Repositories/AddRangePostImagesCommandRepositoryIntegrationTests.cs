@@ -9,6 +9,11 @@ public class AddRangePostImagesCommandRepositoryIntegrationTests : BasePostImage
 	{
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddPostImageAsync(User, Post, CancellationToken);
+	}
+
 	[Fact]
 	public async Task AddRangeAsync_ShouldAddPostImages_WhenCommandIsValid()
 	{

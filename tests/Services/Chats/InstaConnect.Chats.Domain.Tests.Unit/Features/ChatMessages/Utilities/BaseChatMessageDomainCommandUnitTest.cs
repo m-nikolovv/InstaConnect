@@ -8,10 +8,11 @@ using InstaConnect.Chats.Tests.Features.Chats.Utilities;
 using InstaConnect.Common.Domain.Features.Guids.Abstractions;
 using InstaConnect.Common.Domain.Features.Images.Abstractions;
 using InstaConnect.Common.Domain.Features.Mappers.Abstractions;
+using InstaConnect.Common.Events.Features.Events.Abstractions;
 
 namespace InstaConnect.Chats.Domain.Tests.Unit.Features.ChatMessages.Utilities;
 
-public abstract class BaseChatMessageDomainCommandUnitTest : BaseChatMessageTest
+public abstract class BaseChatMessageDomainCommandUnitTest : BaseChatMessageCommandTest
 {
 	protected IApplicationMapper Mapper { get; }
 
@@ -20,6 +21,8 @@ public abstract class BaseChatMessageDomainCommandUnitTest : BaseChatMessageTest
 	protected IImageHandler ImageHandler { get; }
 
 	protected IChatMessageFactory Factory { get; }
+
+	protected IEventPublisher EventPublisher { get; }
 
 	protected IChatCommandRepository Repository { get; }
 
@@ -45,6 +48,7 @@ public abstract class BaseChatMessageDomainCommandUnitTest : BaseChatMessageTest
 		GuidProvider = DomainMockFactory.CreateGuidProvider();
 		ImageHandler = MockFactory.CreateImageHandler();
 		Factory = ChatMessageDomainMockFactory.CreateFactory();
+		EventPublisher = DomainMockFactory.CreateEventPublisher();
 		Repository = ChatDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		MessageSummarizer = ChatMessageMockFactory.CreateSummarizer();

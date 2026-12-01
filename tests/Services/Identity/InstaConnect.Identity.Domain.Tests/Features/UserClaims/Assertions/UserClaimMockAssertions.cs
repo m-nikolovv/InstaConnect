@@ -200,30 +200,36 @@ public static class UserClaimMockAssertions
 		}
 	}
 
-	extension(IUserClaimQueryService service)
+	extension(IUserClaimNotificationService notificationService)
 	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllUserClaimsQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IUserClaimCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
+		public async Task ShouldHaveReceivedOneAddedAsync(
 			AddUserClaimCommand command,
+			UserClaim userClaim,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsUserClaimAddedNotificationRequest(userClaim), cancellationToken);
 		}
 
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteUserClaimCommand command,
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			UserClaimAddedNotificationRequest request,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().DeleteAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			DeleteUserClaimCommand command,
+			UserClaim userClaim,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOneDeletedAsync(command.IsUserClaimDeletedNotificationRequest(userClaim), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneDeletedAsync(
+			UserClaimDeletedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().DeletedAsync(request, cancellationToken);
 		}
 	}
 }

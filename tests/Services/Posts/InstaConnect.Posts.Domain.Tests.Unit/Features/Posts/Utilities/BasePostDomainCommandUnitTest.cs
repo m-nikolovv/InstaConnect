@@ -8,7 +8,7 @@ using InstaConnect.Posts.Domain.Tests.Features.PostImages.Utilities;
 
 namespace InstaConnect.Posts.Domain.Tests.Unit.Features.Posts.Utilities;
 
-public abstract class BasePostDomainCommandUnitTest : BasePostTest
+public abstract class BasePostDomainCommandUnitTest : BasePostCommandTest
 {
 	protected IPostFactory Factory { get; }
 
@@ -32,6 +32,8 @@ public abstract class BasePostDomainCommandUnitTest : BasePostTest
 
 	protected IPostImageCommandRepository ImageRepository { get; }
 
+	protected IPostNotificationService NotificationService { get; }
+
 	protected IPostIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BasePostDomainCommandUnitTest()
@@ -47,6 +49,7 @@ public abstract class BasePostDomainCommandUnitTest : BasePostTest
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		UserRepository = UserDomainMockFactory.CreateCommandRepository();
 		ImageRepository = PostImageDomainMockFactory.CreateCommandRepository();
+		NotificationService = PostDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = PostMockFactory.CreateIncludeBuilderFactory();
 	}
 }

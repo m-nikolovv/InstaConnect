@@ -1,0 +1,3 @@
+namespace InstaConnect.Posts.Domain.Features.PostComments.Models.Requests;
+
+public record PostCommentAddedNotificationRequest(PostCommentNotificationRequest PostComment);

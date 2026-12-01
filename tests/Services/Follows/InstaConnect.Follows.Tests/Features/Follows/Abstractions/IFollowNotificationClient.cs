@@ -7,4 +7,6 @@ public interface IFollowNotificationClient
 	public Task StopAsync(CancellationToken cancellationToken);
 
 	public Task<FollowAddedNotificationRequest> PublishedAddedAsync(CancellationToken cancellationToken);
+
+	public Task<FollowDeletedNotificationRequest> PublishedDeletedAsync(CancellationToken cancellationToken);
 }

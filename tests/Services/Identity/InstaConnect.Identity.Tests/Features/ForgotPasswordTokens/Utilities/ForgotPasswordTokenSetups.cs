@@ -1,4 +1,5 @@
 using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Abstractions;
+using InstaConnect.Identity.Infrastructure.Features.ForgotPasswordTokens.Abstractions;
 
 namespace InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.Utilities;
 
@@ -14,6 +15,11 @@ public static class ForgotPasswordTokenSetups
 		public IForgotPasswordTokenIncludeBuilderFactory GetForgotPasswordTokenIncludeBuilderFactory()
 		{
 			return serviceProvider.GetRequiredService<IForgotPasswordTokenIncludeBuilderFactory>();
+		}
+
+		public IForgotPasswordTokenCollection GetForgotPasswordTokenCollection()
+		{
+			return serviceProvider.GetRequiredService<IForgotPasswordTokenCollection>();
 		}
 	}
 
@@ -78,6 +84,77 @@ public static class ForgotPasswordTokenSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetForgotPasswordTokenCommandRepository().DeleteRangeAsync(forgotPasswordTokens, cancellationToken);
+		}
+
+		public async Task SetupAddForgotPasswordTokenAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
+		public async Task SetupDeleteForgotPasswordTokenAsync(
+			User user,
+			ForgotPasswordToken forgotPasswordToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(forgotPasswordToken, cancellationToken);
+		}
+
+		public async Task SetupGetAllForgotPasswordTokensAsync(
+			ICollection<User> users,
+			ICollection<ForgotPasswordToken> forgotPasswordTokens,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddRangeAsync(users, cancellationToken);
+			await serviceScope.AddRangeAsync(forgotPasswordTokens, cancellationToken);
+		}
+
+		public async Task SetupGetForgotPasswordTokenByIdAsync(
+			User user,
+			ForgotPasswordToken forgotPasswordToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(forgotPasswordToken, cancellationToken);
+		}
+
+		public async Task SetupUpdateForgotPasswordTokenAsync(
+			User user,
+			ForgotPasswordToken forgotPasswordToken,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(forgotPasswordToken, cancellationToken);
+		}
+
+		public async Task SetupVerifyForgotPasswordTokenAsync(
+			User user,
+			ICollection<ForgotPasswordToken> forgotPasswordTokens,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(forgotPasswordTokens, cancellationToken);
+		}
+
+		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userClaims,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
+			User user,
+			ICollection<UserClaim> userClaims,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
 		}
 	}
 }

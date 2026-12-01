@@ -13,9 +13,14 @@ public class GetChatByIdCommandRepositoryIntegrationTests : BaseChatInfrastructu
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().Build();
 	}
 
-	protected override async Task OnInitializeAsync()
+	public override async Task InitializeAsync()
 	{
-		await ServiceScope.AddAsync(Chat, CancellationToken);
+		await ServiceScope.SetupGetChatByIdAsync(
+			ParticipantOne,
+			ParticipantTwo,
+			Chat,
+			ChatMessages,
+			CancellationToken);
 	}
 
 	[Fact]

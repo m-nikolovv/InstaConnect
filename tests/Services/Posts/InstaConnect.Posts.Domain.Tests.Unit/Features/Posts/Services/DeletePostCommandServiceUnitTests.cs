@@ -18,7 +18,7 @@ public class DeletePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		_include = IncludeBuilderFactory.Create().WithUser().WithPostImages().Build();
 
-		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, IncludeBuilderFactory);
+		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, NotificationService, IncludeBuilderFactory);
 
 		Repository.SetupGetByIdAsync(_command, _include, Post, CancellationToken);
 	}
@@ -72,5 +72,15 @@ public class DeletePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, Post, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, Post, CancellationToken);
 	}
 }

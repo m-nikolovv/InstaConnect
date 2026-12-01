@@ -24,4 +24,9 @@ public static class PostDomainMockFactory
 	{
 		return Mocker.Mock<IPostQueryRepository>();
 	}
+
+	public static IPostNotificationService CreateNotificationService()
+	{
+		return Mocker.Mock<IPostNotificationService>();
+	}
 }

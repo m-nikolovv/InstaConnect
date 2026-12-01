@@ -15,6 +15,11 @@ public static class PostCommentLikeDomainMatcher
 		{
 			return Matcher.Is<PostCommentLikeAddedEventRequest>(p => p.Matches(command, postCommentLike));
 		}
+
+		public PostCommentLikeAddedNotificationRequest IsPostCommentLikeAddedNotificationRequest(PostCommentLike postCommentLike)
+		{
+			return Matcher.Is<PostCommentLikeAddedNotificationRequest>(p => p.Matches(command, postCommentLike));
+		}
 	}
 
 	extension(DeletePostCommentLikeCommand command)
@@ -27,6 +32,11 @@ public static class PostCommentLikeDomainMatcher
 		public PostCommentLikeDeletedEventRequest IsPostCommentLikeDeletedEventRequest(PostCommentLike postCommentLike)
 		{
 			return Matcher.Is<PostCommentLikeDeletedEventRequest>(p => p.Matches(command, postCommentLike));
+		}
+
+		public PostCommentLikeDeletedNotificationRequest IsPostCommentLikeDeletedNotificationRequest(PostCommentLike postCommentLike)
+		{
+			return Matcher.Is<PostCommentLikeDeletedNotificationRequest>(p => p.Matches(command, postCommentLike));
 		}
 	}
 }

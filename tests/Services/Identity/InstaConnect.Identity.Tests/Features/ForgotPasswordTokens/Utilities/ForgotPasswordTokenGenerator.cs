@@ -4,22 +4,36 @@ public static class ForgotPasswordTokenGenerator
 {
 	extension(ForgotPasswordToken baseForgotPasswordToken)
 	{
-		public ICollection<ForgotPasswordToken> Generate(IEnumerable<User> users, int numberOfIterations = 3)
+		public ICollection<ForgotPasswordToken> GenerateAttached(IEnumerable<User> users)
 		{
-			return [baseForgotPasswordToken, .. users
+			var forgotPasswordTokens = baseForgotPasswordToken.Generate(users);
+
+			foreach (var forgotPasswordToken in forgotPasswordTokens.Where(f => f != baseForgotPasswordToken))
+			{
+				forgotPasswordToken.User!.AddForgotPasswordToken(forgotPasswordToken);
+			}
+
+			return forgotPasswordTokens;
+		}
+
+		public ICollection<ForgotPasswordToken> Generate(IEnumerable<User> users)
+		{
+			return [.. users
 			   .SelectMany(user =>
-				   Enumerable.Range(default, numberOfIterations).Select(_ =>
+				   Enumerable.Range(default, ForgotPasswordTokenDataFaker.GetForgotPasswordTokensCount()).Select(_ =>
 				   {
 					  var forgotPasswordToken = new ForgotPasswordToken(
 						  new(user.Id, ForgotPasswordTokenDataFaker.GetValue()),
 						  ForgotPasswordTokenDataFaker.GetExpiresAtUtc(),
 						  ForgotPasswordTokenDataFaker.GetCreatedAtUtc());
 
-					  user.AddForgotPasswordToken(forgotPasswordToken);
 					  forgotPasswordToken.AddUser(user);
 
 					  return forgotPasswordToken;
-				   }))];
+				   }))
+				.Prepend(baseForgotPasswordToken)
+				.GroupBy(forgotPasswordToken => forgotPasswordToken.Id.Id)
+				.SelectMany(forgotPasswordTokens => forgotPasswordTokens.Take(ForgotPasswordTokenDataFaker.GetForgotPasswordTokensCount()))];
 		}
 	}
 }

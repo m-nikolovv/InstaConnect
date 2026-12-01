@@ -8,7 +8,7 @@ using InstaConnect.Identity.Tests.Features.Users.Utilities;
 
 namespace InstaConnect.Identity.Domain.Tests.Unit.Features.Users.Utilities;
 
-public abstract class BaseUserDomainCommandUnitTest : BaseUserTest
+public abstract class BaseUserDomainCommandUnitTest : BaseUserCommandTest
 {
 	protected IUserFactory Factory { get; }
 
@@ -23,6 +23,8 @@ public abstract class BaseUserDomainCommandUnitTest : BaseUserTest
 	protected IUserCommandRepository Repository { get; }
 
 	protected IDateTimeProvider DateTimeProvider { get; }
+
+	protected IUserNotificationService NotificationService { get; }
 
 	protected IUserIncludeBuilderFactory IncludeBuilderFactory { get; }
 
@@ -41,6 +43,7 @@ public abstract class BaseUserDomainCommandUnitTest : BaseUserTest
 		EventPublisher = DomainMockFactory.CreateEventPublisher();
 		Repository = UserDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
+		NotificationService = UserDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = UserDomainMockFactory.CreateIncludeBuilderFactory();
 		EmailConfirmationTokenFactory = EmailConfirmationTokenDomainMockFactory.CreateFactory();
 		EmailConfirmationTokenEmailSender = EmailConfirmationTokenDomainMockFactory.CreateEmailSender();

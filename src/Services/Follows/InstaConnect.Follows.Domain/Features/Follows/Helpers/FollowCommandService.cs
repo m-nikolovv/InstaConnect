@@ -83,5 +83,8 @@ internal class FollowCommandService : IFollowCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<FollowDeletedEventRequest>(follow), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<FollowDeletedNotificationRequest>(follow), cancellationToken);
 	}
 }

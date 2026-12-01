@@ -1,7 +1,9 @@
 using InstaConnect.Chats.Application.Features.Chats.Commands.Add;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetAll;
 using InstaConnect.Chats.Application.Features.Chats.Queries.GetById;
+using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
 using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
+using InstaConnect.Chats.Domain.Features.Users.Models.Requests;
 using InstaConnect.Chats.Events.Features.Chats.Models;
 using InstaConnect.Chats.Presentation.Tests.Features.Users.Utilities;
 using InstaConnect.Identity.Events.Features.Users;
@@ -218,6 +220,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantOneId, response.ParticipantTwoId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne.MatchesFull(chat.ParticipantOne) &&
 				   response.ParticipantTwo.MatchesFull(chat.ParticipantTwo);
@@ -229,6 +232,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantOneId, response.ParticipantTwoId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne == null &&
 				   response.ParticipantTwo.MatchesFull(chat.ParticipantTwo);
@@ -240,6 +244,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantOneId, response.ParticipantTwoId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne.MatchesFull(chat.ParticipantOne) &&
 				   response.ParticipantTwo == null;
@@ -251,6 +256,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantTwoId, response.ParticipantOneId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne.MatchesFull(chat.ParticipantTwo) &&
 				   response.ParticipantTwo.MatchesFull(chat.ParticipantOne);
@@ -262,6 +268,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantTwoId, response.ParticipantOneId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne == null &&
 				   response.ParticipantTwo.MatchesFull(chat.ParticipantOne);
@@ -273,6 +280,7 @@ public static class ChatEquals
 			return response != null &&
 				   chat != null &&
 				   chat.Id.Matches(response.ParticipantTwoId, response.ParticipantOneId) &&
+				   chat.ChatMessages.Count == response.MessageCount &&
 				   chat.CreatedAtUtc == response.CreatedAtUtc &&
 				   response.ParticipantOne.MatchesFull(chat.ParticipantTwo) &&
 				   response.ParticipantTwo == null;
@@ -431,6 +439,64 @@ public static class ChatEquals
 														  matches,
 														  termTransformer,
 														  matchesFilter);
+		}
+	}
+
+	extension(ChatResponse? response)
+	{
+		public bool Matches(GetChatByIdApiRequest request, Chat chat)
+		{
+			return response.MatchesFull(chat);
+		}
+	}
+
+	extension(ChatAddedNotificationRequest r)
+	{
+		public bool Matches(AddChatApiRequest request, Chat entity)
+		{
+			return r.Chat.Matches(request, entity);
+		}
+	}
+
+	extension(ChatNotificationRequest r)
+	{
+		public bool Matches(AddChatApiRequest request, Chat? entity)
+		{
+			return entity != null &&
+				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
+				   r.ParticipantTwoId.EqualsOrdinalIgnoreCase(request.Body.ParticipantTwoId) &&
+				   r.ParticipantOne.MatchesParticipantOne(request, entity.ParticipantOne) &&
+				   r.ParticipantTwo.MatchesParticipantTwo(request, entity.ParticipantTwo) &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc;
+		}
+	}
+
+	extension(UserNotificationRequest r)
+	{
+		public bool MatchesParticipantOne(AddChatApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
+		}
+
+		public bool MatchesParticipantTwo(AddChatApiRequest request, User? entity)
+		{
+			return entity != null &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Body.ParticipantTwoId) &&
+				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
+				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
+				   r.FirstName == entity.FirstName &&
+				   r.LastName == entity.LastName &&
+				   r.ProfileImageUrl == entity.ProfileImageUrl?.Value &&
+				   r.CreatedAtUtc == entity.CreatedAtUtc &&
+				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 	}
 }

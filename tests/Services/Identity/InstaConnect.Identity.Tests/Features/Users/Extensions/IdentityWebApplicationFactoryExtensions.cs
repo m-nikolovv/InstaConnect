@@ -1,3 +1,5 @@
+using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Identity.Presentation.Features.Users.Models.Options;
 using InstaConnect.Identity.Tests.Features.Users.Abstractions;
 using InstaConnect.Identity.Tests.Features.Users.Helpers;
 
@@ -12,6 +14,17 @@ public static class IdentityWebApplicationFactoryExtensions
 			var eventClient = webApplicationFactory.Services.GetEventClient();
 
 			return new UserEventClient(eventClient);
+		}
+
+		public IUserNotificationClient CreateNotificationClient(UserId userId)
+		{
+			var hubRoute = webApplicationFactory.Services
+				.GetRequiredService<UserOptions>()
+				.HubRoute;
+
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+
+			return new UserNotificationClient(connection);
 		}
 	}
 }

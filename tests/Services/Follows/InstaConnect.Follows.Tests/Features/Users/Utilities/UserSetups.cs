@@ -1,6 +1,8 @@
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Follows.Domain.Features.Follows.Abstractions;
 using InstaConnect.Follows.Domain.Features.Users.Abstractions;
+using InstaConnect.Follows.Domain.Features.Users.Models.Responses;
+using InstaConnect.Follows.Infrastructure.Features.Users.Abstractions;
 
 namespace InstaConnect.Follows.Tests.Features.Users.Utilities;
 
@@ -32,6 +34,16 @@ public static class UserSetups
 		{
 			return serviceProvider.GetRequiredService<IFollowFollowingIncludeBuilderFactory>();
 		}
+
+		public IUserCollection GetUserCollection()
+		{
+			return serviceProvider.GetRequiredService<IUserCollection>();
+		}
+
+		public IUserCacheHandler GetUserCacheHandler()
+		{
+			return serviceProvider.GetRequiredService<IUserCacheHandler>();
+		}
 	}
 
 	extension(IServiceScope serviceScope)
@@ -61,14 +73,16 @@ public static class UserSetups
 			return serviceScope.ServiceProvider.GetFollowFollowingIncludeBuilderFactory();
 		}
 
+		public IUserCacheHandler GetUserCacheHandler()
+		{
+			return serviceScope.ServiceProvider.GetUserCacheHandler();
+		}
+
 		public async Task<User?> GetByIdAsync(
 			UserId id,
 			CancellationToken cancellationToken)
 		{
-			var followFollowerInclude = serviceScope.GetFollowFollowerIncludeBuilderFactory().Create().WithFollower().Build();
-			var followFollowingInclude = serviceScope.GetFollowFollowingIncludeBuilderFactory().Create().WithFollowing().Build();
-
-			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowFollowers(followFollowerInclude).WithFollowFollowings(followFollowingInclude).Build();
+			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowers().WithFollowings().Build();
 
 			return (await serviceScope.GetUserCommandRepository().GetByIdAsync(id, include, cancellationToken)).SetFollowFollowers().SetFollowFollowings();
 		}
@@ -77,10 +91,7 @@ public static class UserSetups
 			Name name,
 			CancellationToken cancellationToken)
 		{
-			var followFollowerInclude = serviceScope.GetFollowFollowerIncludeBuilderFactory().Create().WithFollower().Build();
-			var followFollowingInclude = serviceScope.GetFollowFollowingIncludeBuilderFactory().Create().WithFollowing().Build();
-
-			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowFollowers(followFollowerInclude).WithFollowFollowings(followFollowingInclude).Build();
+			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowers().WithFollowings().Build();
 
 			return (await serviceScope.GetUserCommandRepository().GetByNameAsync(name, include, cancellationToken)).SetFollowFollowers().SetFollowFollowings();
 		}
@@ -89,10 +100,7 @@ public static class UserSetups
 			Email email,
 			CancellationToken cancellationToken)
 		{
-			var followFollowerInclude = serviceScope.GetFollowFollowerIncludeBuilderFactory().Create().WithFollower().Build();
-			var followFollowingInclude = serviceScope.GetFollowFollowingIncludeBuilderFactory().Create().WithFollowing().Build();
-
-			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowFollowers(followFollowerInclude).WithFollowFollowings(followFollowingInclude).Build();
+			var include = serviceScope.GetUserIncludeBuilderFactory().Create().WithFollowers().WithFollowings().Build();
 
 			return (await serviceScope.GetUserCommandRepository().GetByEmailAsync(email, include, cancellationToken)).SetFollowFollowers().SetFollowFollowings();
 		}
@@ -105,7 +113,7 @@ public static class UserSetups
 		}
 
 		public async Task AddRangeAsync(
-			IEnumerable<User> users,
+			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetUserCommandRepository().AddRangeAsync(users, cancellationToken);
@@ -116,6 +124,96 @@ public static class UserSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.GetUserCommandRepository().DeleteAsync(user, cancellationToken);
+			await serviceScope.GetUserCacheHandler().DeleteAsync(user.Id, cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			UserId id,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetUserCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserAsync(
+			User user,
+			User follower,
+			User following,
+			ICollection<Follow> follows,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddAsync(follower, cancellationToken);
+			await serviceScope.AddAsync(following, cancellationToken);
+			await serviceScope.AddRangeAsync(follows, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Follow> follows,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(follows, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Follow> follows,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, follows, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task SetupGetUserByIdAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<Follow> follows,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
+			await serviceScope.AddFollowCacheRangeAsync(follows, currentUserId, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<Follow> follows,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupUpdateUserCacheAsync(user, follows, currentUserId.Id, cancellationToken);
+		}
+
+		public async Task AddUserCacheAsync(
+			User user,
+			string currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.GetUserCacheHandler().AddAsync(user.ToFullResponse(), new(currentUserId), cancellationToken);
+		}
+
+		public async Task AddUserCacheAsync(
+			User user,
+			UserId currentUserId,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddUserCacheAsync(user, currentUserId.Id, cancellationToken);
 		}
 	}
 }

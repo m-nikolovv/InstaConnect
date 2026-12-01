@@ -20,7 +20,7 @@ public class DeletePostLikeCommandServiceUnitTests : BasePostLikeDomainCommandUn
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 		_likeInclude = LikeIncludeBuilderFactory.Create().WithUser().WithPost(_include).Build();
 
-		_service = new(Mapper, Factory, EventPublisher, Repository, UserRepository, LikeRepository, IncludeBuilderFactory, LikeIncludeBuilderFactory);
+		_service = new(Mapper, Factory, EventPublisher, Repository, UserRepository, LikeRepository, IncludeBuilderFactory, NotificationService, LikeIncludeBuilderFactory);
 
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
 		LikeRepository.SetupGetByIdAsync(_command, _likeInclude, PostLike, CancellationToken);
@@ -84,5 +84,15 @@ public class DeletePostLikeCommandServiceUnitTests : BasePostLikeDomainCommandUn
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostLike, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, PostLike, CancellationToken);
 	}
 }

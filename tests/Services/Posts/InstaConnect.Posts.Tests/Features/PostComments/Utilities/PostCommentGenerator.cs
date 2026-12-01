@@ -4,12 +4,30 @@ public static class PostCommentGenerator
 {
 	extension(PostComment basePostComment)
 	{
+		public ICollection<PostComment> GenerateAttached(IEnumerable<Post> posts, IEnumerable<User> users)
+		{
+			var postComments = basePostComment.Generate(posts, users);
+
+			foreach (var postComment in postComments.Where(p => p != basePostComment))
+			{
+				postComment.User!.AddPostComment(postComment);
+				postComment.Post!.AddPostComment(postComment);
+			}
+
+			return postComments;
+		}
+
 		public ICollection<PostComment> Generate(IEnumerable<Post> posts, IEnumerable<User> users)
 		{
-			return [basePostComment, .. posts
+			return [.. posts
 			  .SelectMany(post =>
 				  users.Select(user =>
 				  {
+						if (basePostComment.Id.Id == post.Id && basePostComment.UserId == user.Id)
+						{
+							return basePostComment;
+						}
+
 						var postComment = new PostComment(new(
 														 post.Id,
 														 PostCommentDataFaker.GetId()),
@@ -21,8 +39,6 @@ public static class PostCommentGenerator
 
 						postComment.AddUser(user);
 						postComment.AddPost(post);
-						user.AddPostComment(postComment);
-						post.AddPostComment(postComment);
 
 						return postComment;
 				  }))];

@@ -4,6 +4,18 @@ public static class UserClaimGenerator
 {
 	extension(UserClaim baseUserClaim)
 	{
+		public ICollection<UserClaim> GenerateAttached(IEnumerable<User> users)
+		{
+			var userClaims = baseUserClaim.Generate(users);
+
+			foreach (var userClaim in userClaims.Where(u => u != baseUserClaim))
+			{
+				userClaim.User!.AddUserClaim(userClaim);
+			}
+
+			return userClaims;
+		}
+
 		public ICollection<UserClaim> Generate(IEnumerable<User> users)
 		{
 			return [.. users
@@ -13,12 +25,11 @@ public static class UserClaimGenerator
 							   new(user.Id, UserClaimDataFaker.GetClaim()),
 							   UserClaimDataFaker.GetCreatedAtUtc());
 
-						   if(baseUserClaim.Id == userClaim.Id)
+						   if (baseUserClaim.Id == userClaim.Id)
 						   {
 							   return baseUserClaim;
 						   }
 
-						   user.AddUserClaim(userClaim);
 						   userClaim.AddUser(user);
 
 						   return userClaim;

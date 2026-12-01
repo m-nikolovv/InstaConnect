@@ -20,6 +20,12 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		_request = _requestBuilder.Build();
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await base.InitializeAsync();
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
@@ -288,5 +294,33 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 
 		// Assert
 		eventRequest.ShouldSatisfy(request, userClaim);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
+	{
+		// Act
+		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, userClaim);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestAndIdAreValid(IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, userClaim);
 	}
 }

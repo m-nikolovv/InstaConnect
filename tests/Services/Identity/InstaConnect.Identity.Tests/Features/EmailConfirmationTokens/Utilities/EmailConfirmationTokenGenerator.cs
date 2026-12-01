@@ -4,22 +4,36 @@ public static class EmailConfirmationTokenGenerator
 {
 	extension(EmailConfirmationToken baseEmailConfirmationToken)
 	{
-		public ICollection<EmailConfirmationToken> Generate(IEnumerable<User> users, int numberOfIterations = 3)
+		public ICollection<EmailConfirmationToken> GenerateAttached(IEnumerable<User> users)
 		{
-			return [baseEmailConfirmationToken, .. users
+			var emailConfirmationTokens = baseEmailConfirmationToken.Generate(users);
+
+			foreach (var emailConfirmationToken in emailConfirmationTokens.Where(e => e != baseEmailConfirmationToken))
+			{
+				emailConfirmationToken.User!.AddEmailConfirmationToken(emailConfirmationToken);
+			}
+
+			return emailConfirmationTokens;
+		}
+
+		public ICollection<EmailConfirmationToken> Generate(IEnumerable<User> users)
+		{
+			return [.. users
 			   .SelectMany(user =>
-				   Enumerable.Range(default, numberOfIterations).Select(_ =>
+				   Enumerable.Range(default, EmailConfirmationTokenDataFaker.GetEmailConfirmationTokensCount()).Select(_ =>
 				   {
 					  var emailConfirmationToken = new EmailConfirmationToken(
 						  new(user.Id, EmailConfirmationTokenDataFaker.GetValue()),
 						  EmailConfirmationTokenDataFaker.GetExpiresAtUtc(),
 						  EmailConfirmationTokenDataFaker.GetCreatedAtUtc());
 
-					  user.AddEmailConfirmationToken(emailConfirmationToken);
 					  emailConfirmationToken.AddUser(user);
 
 					  return emailConfirmationToken;
-				   }))];
+				   }))
+				.Prepend(baseEmailConfirmationToken)
+				.GroupBy(emailConfirmationToken => emailConfirmationToken.Id.Id)
+				.SelectMany(emailConfirmationTokens => emailConfirmationTokens.Take(EmailConfirmationTokenDataFaker.GetEmailConfirmationTokensCount()))];
 		}
 	}
 }

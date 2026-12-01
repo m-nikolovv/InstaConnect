@@ -17,11 +17,11 @@ public class AddPostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 		_commandBuilder = _commandBuilderFactory.Create(User);
 		_command = _commandBuilder.Build();
 
-		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, IncludeBuilderFactory);
+		_service = new(Factory, Mapper, Summarizer, ImageHandler, EventPublisher, ImageFactory, Repository, DateTimeProvider, UserRepository, ImageRepository, NotificationService, IncludeBuilderFactory);
 
 		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
 		Factory.SetupCreate(_command, Post);
-		ImageFactory.SetupCreateRange(_command, Post);
+		ImageFactory.SetupCreateRange(_command, Post, PostPostImages);
 	}
 
 	[Fact]
@@ -182,6 +182,31 @@ public class AddPostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(command, Post, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.AddAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(_command, Post, CancellationToken);
+	}
+
+	[Theory]
+	[PostImagesEmptyData]
+	public async Task AddAsync_ShouldCallTheNotificationServiceAddedAsync_WhenCommandAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var command = _commandBuilder.WithImages(transformer).Build();
+
+		// Act
+		await _service.AddAsync(command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneAddedAsync(command, Post, CancellationToken);
 	}
 
 	[Fact]

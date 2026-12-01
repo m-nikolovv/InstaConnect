@@ -203,30 +203,21 @@ public static class ChatMockAssertions
 		}
 	}
 
-	extension(IChatQueryService service)
+	extension(IChatNotificationService notificationService)
 	{
-		public async Task ShouldHaveReceivedOneGetAllAsync(
-			GetAllChatsQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetAllAsync(query, cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetChatByIdQuery query,
-			CancellationToken cancellationToken)
-		{
-			await service.ShouldHaveReceivedOne().GetByIdAsync(query, cancellationToken);
-		}
-	}
-
-	extension(IChatCommandService service)
-	{
-		public async Task ShouldHaveReceivedOneAddAsync(
+		public async Task ShouldHaveReceivedOneAddedAsync(
 			AddChatCommand command,
+			Chat chat,
 			CancellationToken cancellationToken)
 		{
-			await service.ShouldHaveReceivedOne().AddAsync(command, cancellationToken);
+			await notificationService.ShouldHaveReceivedOneAddedAsync(command.IsChatAddedNotificationRequest(chat), cancellationToken);
+		}
+
+		public async Task ShouldHaveReceivedOneAddedAsync(
+			ChatAddedNotificationRequest request,
+			CancellationToken cancellationToken)
+		{
+			await notificationService.ShouldHaveReceivedOne().AddedAsync(request, cancellationToken);
 		}
 	}
 }

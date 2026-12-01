@@ -29,4 +29,9 @@ public static class UserDomainMockFactory
 	{
 		return new UserIncludeBuilderFactory(new UserIncludeDescriptorFactory());
 	}
+
+	public static IUserNotificationService CreateNotificationService()
+	{
+		return Mocker.Mock<IUserNotificationService>();
+	}
 }

@@ -4,9 +4,9 @@ public static class UserGenerator
 {
 	extension(User baseUser)
 	{
-		public ICollection<User> Generate(int numberOfIterations = 5)
+		public ICollection<User> Generate()
 		{
-			return [baseUser, .. Enumerable.Range(default, numberOfIterations)
+			return [.. Enumerable.Range(default, UserDataFaker.GetUsersCount())
 			.Select(_ => new User(new(UserDataFaker.GetId()),
 								  UserDataFaker.GetFirstNameWithPrefix(baseUser.FirstName),
 								  UserDataFaker.GetLastNameWithPrefix(baseUser.LastName),
@@ -16,7 +16,9 @@ public static class UserGenerator
 								  baseUser.IsEmailConfirmed,
 								  baseUser.ProfileImageUrl,
 								  UserDataFaker.GetCreatedAtUtc(),
-								  UserDataFaker.GetUpdatedAtUtc()))];
+								  UserDataFaker.GetUpdatedAtUtc()))
+			.Prepend(baseUser)
+			.Take(UserDataFaker.GetUsersCount())];
 		}
 	}
 }

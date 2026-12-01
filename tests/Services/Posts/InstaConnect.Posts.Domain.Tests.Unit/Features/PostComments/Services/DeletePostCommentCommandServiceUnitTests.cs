@@ -20,7 +20,7 @@ public class DeletePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 		_commentInclude = CommentIncludeBuilderFactory.Create().WithUser().WithPost(_include).WithPostCommentImages().Build();
 
-		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, CommentImageRepository, CommentIncludeBuilderFactory);
+		_service = new(Mapper, ImageHandler, EventPublisher, Repository, DateTimeProvider, Factory, UserRepository, CommentSummarizer, CommentImageFactory, CommentRepository, IncludeBuilderFactory, NotificationService, CommentImageRepository, CommentIncludeBuilderFactory);
 
 		Repository.SetupExistsByIdAsync(_command, CancellationToken);
 		CommentRepository.SetupGetByIdAsync(_command, _commentInclude, PostComment, CancellationToken);
@@ -95,5 +95,15 @@ public class DeletePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 
 		// Assert
 		await EventPublisher.ShouldHaveReceivedOnePublishAsync(_command, PostComment, CancellationToken);
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldCallTheNotificationServiceDeletedAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _service.DeleteAsync(_command, CancellationToken);
+
+		// Assert
+		await NotificationService.ShouldHaveReceivedOneDeletedAsync(_command, PostComment, CancellationToken);
 	}
 }

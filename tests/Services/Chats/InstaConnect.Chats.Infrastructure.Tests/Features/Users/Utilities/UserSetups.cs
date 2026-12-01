@@ -1,3 +1,8 @@
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.ValueObjects;
+using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
+using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
+using InstaConnect.Chats.Domain.Features.Users.Models.Responses;
 using InstaConnect.Chats.Infrastructure.Features.Users.EventHandlers;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -39,6 +44,55 @@ public static class UserSetups
 		public UserDeletedEventHandler GetUserDeletedEventHandler()
 		{
 			return serviceScope.ServiceProvider.GetUserDeletedEventHandler();
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(user.Id, user.Id, cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			UserId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<Chat> chats,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupUpdateUserCacheAsync(user, chats, chatMessages, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<ChatId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<ChatMessageResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<ChatMessageId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Chat> chats,
+			ICollection<ChatMessage> chatMessages,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, chats, chatMessages, user.Id, cancellationToken);
 		}
 	}
 }

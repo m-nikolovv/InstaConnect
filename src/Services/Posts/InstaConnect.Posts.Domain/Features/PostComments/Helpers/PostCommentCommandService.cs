@@ -21,6 +21,7 @@ internal class PostCommentCommandService : IPostCommentCommandService
 	private readonly IPostCommentImageFactory _commentImageFactory;
 	private readonly IPostCommentCommandRepository _commentRepository;
 	private readonly IPostIncludeBuilderFactory _includeBuilderFactory;
+	private readonly IPostCommentNotificationService _notificationService;
 	private readonly IPostCommentImageCommandRepository _commentImageRepository;
 	private readonly IPostCommentIncludeBuilderFactory _commentIncludeBuilderFactory;
 
@@ -36,6 +37,7 @@ internal class PostCommentCommandService : IPostCommentCommandService
 		IPostCommentImageFactory commentImageFactory,
 		IPostCommentCommandRepository commentRepository,
 		IPostIncludeBuilderFactory includeBuilderFactory,
+		IPostCommentNotificationService notificationService,
 		IPostCommentImageCommandRepository commentImageRepository,
 		IPostCommentIncludeBuilderFactory commentIncludeBuilderFactory)
 	{
@@ -50,6 +52,7 @@ internal class PostCommentCommandService : IPostCommentCommandService
 		_commentImageFactory = commentImageFactory;
 		_commentRepository = commentRepository;
 		_includeBuilderFactory = includeBuilderFactory;
+		_notificationService = notificationService;
 		_commentImageRepository = commentImageRepository;
 		_commentIncludeBuilderFactory = commentIncludeBuilderFactory;
 	}
@@ -90,6 +93,9 @@ internal class PostCommentCommandService : IPostCommentCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostCommentAddedEventRequest>(newPostComment), cancellationToken);
 
+		await _notificationService.AddedAsync(
+			_mapper.Map<PostCommentAddedNotificationRequest>(newPostComment), cancellationToken);
+
 		return newPostComment.Id;
 	}
 
@@ -126,6 +132,9 @@ internal class PostCommentCommandService : IPostCommentCommandService
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostCommentUpdatedEventRequest>(postComment), cancellationToken);
 
+		await _notificationService.UpdatedAsync(
+			_mapper.Map<PostCommentUpdatedNotificationRequest>(postComment), cancellationToken);
+
 		return postComment.Id;
 	}
 
@@ -156,5 +165,8 @@ internal class PostCommentCommandService : IPostCommentCommandService
 
 		await _eventPublisher.PublishAsync(
 			_mapper.Map<PostCommentDeletedEventRequest>(postComment), cancellationToken);
+
+		await _notificationService.DeletedAsync(
+			_mapper.Map<PostCommentDeletedNotificationRequest>(postComment), cancellationToken);
 	}
 }

@@ -56,4 +56,20 @@ public static class UserClaimMatchAssertions
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
 	}
+
+	extension(UserClaimAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddUserClaimCommandRequest request, UserClaim entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(UserClaimDeletedNotificationRequest r)
+	{
+		public void ShouldSatisfy(DeleteUserClaimCommandRequest request, UserClaim entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
 }

@@ -1,3 +1,5 @@
+using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Posts.Presentation.Features.Posts.Models.Options;
 using InstaConnect.Posts.Tests.Features.Posts.Abstractions;
 using InstaConnect.Posts.Tests.Features.Posts.Helpers;
 
@@ -12,6 +14,17 @@ public static class PostsWebApplicationFactoryExtensions
 			var eventClient = webApplicationFactory.Services.GetEventClient();
 
 			return new PostEventClient(eventClient);
+		}
+
+		public IPostNotificationClient CreateNotificationClient(UserId userId)
+		{
+			var hubRoute = webApplicationFactory.Services
+				.GetRequiredService<PostOptions>()
+				.HubRoute;
+
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+
+			return new PostNotificationClient(connection);
 		}
 	}
 }

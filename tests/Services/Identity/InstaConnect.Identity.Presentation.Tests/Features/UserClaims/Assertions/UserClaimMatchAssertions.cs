@@ -1,3 +1,4 @@
+using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Events.Features.UserClaims;
 using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Utilities;
 
@@ -82,6 +83,22 @@ public static class UserClaimMatchAssertions
 	}
 
 	extension(UserClaimDeletedEventRequest r)
+	{
+		public void ShouldSatisfy(DeleteUserClaimApiRequest request, UserClaim entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(UserClaimAddedNotificationRequest r)
+	{
+		public void ShouldSatisfy(AddUserClaimApiRequest request, UserClaim entity)
+		{
+			r.ShouldSatisfy(r => r.Matches(request, entity));
+		}
+	}
+
+	extension(UserClaimDeletedNotificationRequest r)
 	{
 		public void ShouldSatisfy(DeleteUserClaimApiRequest request, UserClaim entity)
 		{

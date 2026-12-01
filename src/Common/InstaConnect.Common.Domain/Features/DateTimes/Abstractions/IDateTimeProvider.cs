@@ -9,4 +9,8 @@ public interface IDateTimeProvider
 	public DateTimeOffset GetOffsetUtcNow();
 
 	public DateTimeOffset GetOffsetUtcNow(int seconds);
+
+	public long GetUnixUtcNow();
+
+	public long GetUnixUtcNow(int seconds);
 }

@@ -6,7 +6,7 @@ using InstaConnect.Identity.Tests.Features.UserClaims.Utilities;
 
 namespace InstaConnect.Identity.Domain.Tests.Unit.Features.UserClaims.Utilities;
 
-public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimTest
+public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimCommandTest
 {
 	protected IUserClaimFactory Factory { get; }
 
@@ -20,6 +20,8 @@ public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimTest
 
 	protected IUserClaimCommandRepository ClaimRepository { get; }
 
+	protected IUserClaimNotificationService NotificationService { get; }
+
 	protected IUserClaimIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BaseUserClaimDomainCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
@@ -30,6 +32,7 @@ public abstract class BaseUserClaimDomainCommandUnitTest : BaseUserClaimTest
 		Repository = UserDomainMockFactory.CreateCommandRepository();
 		DateTimeProvider = DomainMockFactory.CreateDateTimeProvider();
 		ClaimRepository = UserClaimDomainMockFactory.CreateCommandRepository();
+		NotificationService = UserClaimDomainMockFactory.CreateNotificationService();
 		IncludeBuilderFactory = UserClaimDomainMockFactory.CreateIncludeBuilderFactory();
 
 		PasswordHasher.ClearCalls();
