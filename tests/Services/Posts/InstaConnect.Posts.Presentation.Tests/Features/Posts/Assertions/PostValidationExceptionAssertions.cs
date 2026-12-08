@@ -49,34 +49,6 @@ public static class PostValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			UpdatePostApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			DeletePostApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForTitleAsync(
 			AddPostApiRequest request,
 			IStringMessageTransformer messageTransformer,

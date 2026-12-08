@@ -21,6 +21,7 @@ public class UpdatePostCommandRepositoryIntegrationTests : BasePostInfrastructur
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 	}
 

@@ -26,13 +26,6 @@ public static class PostValidationAssertions
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Title, messageTransformer);
 		}
-
-		public void ShouldHaveValidationErrorForUserId(
-			UpdatePostCommandRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.UserId, messageTransformer);
-		}
 	}
 
 	extension(TestValidationResult<DeletePostCommandRequest> response)
@@ -42,13 +35,6 @@ public static class PostValidationAssertions
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Id, messageTransformer);
-		}
-
-		public void ShouldHaveValidationErrorForUserId(
-			DeletePostCommandRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.UserId, messageTransformer);
 		}
 	}
 

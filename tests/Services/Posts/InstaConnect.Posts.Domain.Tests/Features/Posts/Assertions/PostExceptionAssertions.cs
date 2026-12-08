@@ -69,31 +69,5 @@ public static class PostExceptionAssertions
 				r => r.Id,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowPostForbiddenExceptionAsync(
-			UpdatePostCommand request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => service.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostForbiddenExceptionAsync(
-			DeletePostCommand request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => service.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
 	}
 }

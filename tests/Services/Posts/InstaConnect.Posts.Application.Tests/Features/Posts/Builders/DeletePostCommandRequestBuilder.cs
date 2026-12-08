@@ -3,12 +3,10 @@ namespace InstaConnect.Posts.Application.Tests.Features.Posts.Builders;
 public class DeletePostCommandRequestBuilder
 {
 	private string _id;
-	private string _userId;
 
 	public DeletePostCommandRequestBuilder(Post post)
 	{
 		_id = post.Id.Id;
-		_userId = post.UserId.Id;
 	}
 
 	public DeletePostCommandRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
@@ -25,22 +23,8 @@ public class DeletePostCommandRequestBuilder
 		return this;
 	}
 
-	public DeletePostCommandRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
-	public DeletePostCommandRequestBuilder WithUserId(IStringTransformer transformer)
-	{
-		_userId = transformer.Transform(_userId);
-
-		return this;
-	}
-
 	public DeletePostCommandRequest Build()
 	{
-		return new(_id, _userId);
+		return new(_id);
 	}
 }

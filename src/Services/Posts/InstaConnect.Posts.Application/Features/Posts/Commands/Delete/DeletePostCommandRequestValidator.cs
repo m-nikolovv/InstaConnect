@@ -8,10 +8,5 @@ public class DeletePostCommandRequestValidator : AbstractValidator<DeletePostCom
 			.NotEmptyWithMessage()
 			.PostIdMinLengthWithMessage()
 			.PostIdMaxLengthWithMessage();
-
-		RuleFor(r => r.UserId)
-			.NotEmptyWithMessage()
-			.UserIdMinLengthWithMessage()
-			.UserIdMaxLengthWithMessage();
 	}
 }

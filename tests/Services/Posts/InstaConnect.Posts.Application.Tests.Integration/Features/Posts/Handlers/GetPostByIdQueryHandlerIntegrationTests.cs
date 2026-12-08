@@ -18,8 +18,7 @@ public class GetPostByIdQueryHandlerIntegrationTests : BasePostApplicationQueryI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetPostByIdAsync(
 			Users,
 			Post,
 			PostLikes,
@@ -116,7 +115,7 @@ public class GetPostByIdQueryHandlerIntegrationTests : BasePostApplicationQueryI
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(_request, Post);
@@ -132,7 +131,7 @@ public class GetPostByIdQueryHandlerIntegrationTests : BasePostApplicationQueryI
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(request, Post);
@@ -150,7 +149,7 @@ public class GetPostByIdQueryHandlerIntegrationTests : BasePostApplicationQueryI
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(request, Post);

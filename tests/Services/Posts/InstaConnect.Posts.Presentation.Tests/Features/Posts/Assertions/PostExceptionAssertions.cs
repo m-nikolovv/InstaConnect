@@ -41,32 +41,6 @@ public static class PostExceptionAssertions
 				r => r.Id,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowPostForbiddenExceptionAsync(
-			UpdatePostApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostForbiddenExceptionAsync(
-			DeletePostApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.UserId,
-				cancellationToken);
-		}
 	}
 
 	extension(PostQueryController controller)

@@ -44,7 +44,7 @@ public class PostCommandController : ControllerBase
 
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpPut(PostRoutes.Id)]
-	[Authorize]
+	[Authorize(PostAuthorizationPolicies.Update)]
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -61,7 +61,7 @@ public class PostCommandController : ControllerBase
 
 	//DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpDelete(PostRoutes.Id)]
-	[Authorize]
+	[Authorize(PostAuthorizationPolicies.Delete)]
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]

@@ -3,14 +3,12 @@ namespace InstaConnect.Posts.Domain.Tests.Features.Posts.Builders;
 public class UpdatePostCommandBuilder
 {
 	private string _id;
-	private string _userId;
 	private string _title;
 	private string _content;
 
 	public UpdatePostCommandBuilder(Post post)
 	{
 		_id = post.Id.Id;
-		_userId = post.UserId.Id;
 		_title = PostDataFaker.GetTitle();
 		_content = PostDataFaker.GetContent();
 	}
@@ -25,20 +23,6 @@ public class UpdatePostCommandBuilder
 	public UpdatePostCommandBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
-
-		return this;
-	}
-
-	public UpdatePostCommandBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
-	public UpdatePostCommandBuilder WithUserId(IStringTransformer transformer)
-	{
-		_userId = transformer.Transform(_userId);
 
 		return this;
 	}
@@ -61,7 +45,6 @@ public class UpdatePostCommandBuilder
 	{
 		return new(
 			new(_id),
-			new(_userId),
 			_title,
 			_content);
 	}

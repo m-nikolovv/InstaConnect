@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -23,6 +24,15 @@ public static class HttpClientExtensions
 			httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
 				JwtBearerDefaults.AuthenticationScheme,
 				baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, userId)]).Value);
+
+			return httpClient;
+		}
+
+		public HttpClient WithAuthorization(ICollection<Claim> claims, IBaseAccessTokenGenerator baseAccessTokenGenerator)
+		{
+			httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+				JwtBearerDefaults.AuthenticationScheme,
+				baseAccessTokenGenerator.Generate(claims).Value);
 
 			return httpClient;
 		}

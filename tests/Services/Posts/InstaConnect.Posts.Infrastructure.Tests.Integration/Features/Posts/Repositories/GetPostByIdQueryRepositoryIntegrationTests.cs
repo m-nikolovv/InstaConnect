@@ -90,7 +90,7 @@ public class GetPostByIdQueryRepositoryIntegrationTests : BasePostInfrastructure
 	{
 		// Act
 		await Repository.GetByIdAsync(PostId, _currentUserQuery, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, _currentUserQuery, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(PostId, _currentUserQuery, Post);
@@ -106,7 +106,7 @@ public class GetPostByIdQueryRepositoryIntegrationTests : BasePostInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(id, _currentUserQuery, Post);
@@ -124,7 +124,7 @@ public class GetPostByIdQueryRepositoryIntegrationTests : BasePostInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(PostId, currentUserQuery, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, currentUserQuery, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(PostId, currentUserQuery, Post);

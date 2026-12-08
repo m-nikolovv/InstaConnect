@@ -14,38 +14,10 @@ public static class PostSetups
 	extension(IServiceScope serviceScope)
 	{
 		public async Task<PostResponse?> GetCacheByIdAsync(
-			PostId id,
-			CurrentUserQuery currentUserQuery,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
-		}
-
-		public async Task<PostResponse?> GetCacheByIdAsync(
 			Post post,
 			CancellationToken cancellationToken)
 		{
 			return await serviceScope.GetCacheByIdAsync(post.Id, post.UserId, cancellationToken);
-		}
-
-		public async Task SetupUpdatePostCacheAsync(
-			Post post,
-			ICollection<PostLike> postLikes,
-			ICollection<PostComment> postComments,
-			ICollection<PostCommentLike> postCommentLikes,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupUpdatePostCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
-		}
-
-		public async Task SetupDeletePostCacheAsync(
-			Post post,
-			ICollection<PostLike> postLikes,
-			ICollection<PostComment> postComments,
-			ICollection<PostCommentLike> postCommentLikes,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupDeletePostCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
 		}
 
 		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(

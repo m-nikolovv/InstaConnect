@@ -47,41 +47,12 @@ public static class PostProblemDetailsAssertions
 				r => r.Id);
 		}
 
-		public void ShouldSatisfyPostForbidden(
-			UpdatePostApiRequest request)
-		{
-			problemDetails.ShouldSatisfyPostForbidden(
-				request,
-				r => r.Id,
-				r => r.UserId);
-		}
-
-		public void ShouldSatisfyPostForbidden(
-			DeletePostApiRequest request)
-		{
-			problemDetails.ShouldSatisfyPostForbidden(
-				request,
-				r => r.Id,
-				r => r.UserId);
-		}
-
 		internal void ShouldSatisfyPostNotFound<TRequest>(
 			TRequest request,
 			Func<TRequest, string> idPropertyExpression)
 		{
 			problemDetails.ShouldSatisfyNotFound(
 				PostExceptionErrorMessages.GetNotFoundMessage(new(idPropertyExpression(request))));
-		}
-
-		internal void ShouldSatisfyPostForbidden<TRequest>(
-			TRequest request,
-			Func<TRequest, string> idPropertyExpression,
-			Func<TRequest, string> userIdPropertyExpression)
-		{
-			problemDetails.ShouldSatisfyForbidden(
-				PostExceptionErrorMessages.GetForbiddenMessage(
-					new(idPropertyExpression(request)),
-					new(userIdPropertyExpression(request))));
 		}
 	}
 }

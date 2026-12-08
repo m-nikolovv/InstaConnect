@@ -1,4 +1,3 @@
-using InstaConnect.Posts.Infrastructure.Features.Posts.Helpers.Repositories;
 using InstaConnect.Posts.Infrastructure.Features.Posts.Models.Options;
 
 namespace InstaConnect.Posts.Infrastructure.Features.Posts.Extensions;
@@ -18,10 +17,6 @@ internal static class ServiceCollectionExtensions
 			serviceCollection.AddValidatedOptions<PostCacheOptions>(PostCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<Post, PostId>(CollectionName);
-
-			serviceCollection.AddScoped<IPostCommandRepository, PostCommandRepository>();
-
-			serviceCollection.AddScoped<IPostQueryRepository, PostQueryRepository>();
 
 			BsonClassMap.TryRegisterClassMap<Post>(cm =>
 			{

@@ -1,5 +1,4 @@
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFileCollections.Base;
-using InstaConnect.Posts.Domain.Tests.Features.Posts.Utilities;
 using InstaConnect.Posts.Tests.Features.Posts.Assertions;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Images;
 
@@ -21,7 +20,7 @@ public class AddPostCommandServiceIntegrationTests : BasePostDomainCommandIntegr
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_command, User, CancellationToken);
+		await ServiceScope.SetupAddPostAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

@@ -1,3 +1,3 @@
 namespace InstaConnect.Posts.Application.Features.Posts.Commands.Delete;
 
-public record DeletePostCommandRequest(string Id, string UserId) : ICommandRequest;
+public record DeletePostCommandRequest(string Id) : ICommandRequest;

@@ -24,8 +24,7 @@ public class GetAllPostsForUserControllerIntegrationTests : BasePostPresentation
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostsForUserAsync(
 			Users,
 			Posts,
 			PostLikes,

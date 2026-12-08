@@ -1,4 +1,3 @@
-using InstaConnect.Posts.Domain.Tests.Features.Posts.Utilities;
 using InstaConnect.Posts.Tests.Features.Posts.Assertions;
 
 namespace InstaConnect.Posts.Domain.Tests.Integration.Features.Posts.Services;
@@ -19,18 +18,17 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_command,
+		await ServiceScope.SetupUpdatePostAsync(
 			User,
 			Post,
 			PostImages,
 			CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_command,
+		await ServiceScope.SetupUpdatePostCacheAsync(
 			Post,
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -43,18 +41,6 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 
 		// Assert
 		await Service.ShouldThrowPostNotFoundExceptionAsync(_command, CancellationToken);
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldThrowPostForbiddenException_WhenPostForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var command = _commandBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await Service.ShouldThrowPostForbiddenExceptionAsync(command, CancellationToken);
 	}
 
 	[Fact]
@@ -75,22 +61,6 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(command, post);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldReturnResponse_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
 
 		// Act
 		var response = await Service.UpdateAsync(command, CancellationToken);
@@ -127,28 +97,12 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 		post.ShouldSatisfy(command);
 	}
 
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldUpdatePost_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		post.ShouldSatisfy(command);
-	}
-
 	[Fact]
 	public async Task UpdateAsync_ShouldDeleteCachedPost_WhenCommandIsValid()
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -161,28 +115,10 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCacheAsync(command, Post, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
-
-		// Assert
-		cachedPost.ShouldBeNull();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedPost_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCacheAsync(command, Post, CancellationToken);
-
-		// Act
-		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -193,7 +129,7 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -206,28 +142,10 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, PostPostLikes, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
-
-		// Assert
-		cachedPostPostLikes.ShouldBeEmpty();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedPostPostLikes_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, PostPostLikes, CancellationToken);
-
-		// Act
-		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostLikeIds, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -238,7 +156,7 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -251,28 +169,10 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, PostPostComments, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
-
-		// Assert
-		cachedPostPostComments.ShouldBeEmpty();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedPostPostComments_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, PostPostComments, CancellationToken);
-
-		// Act
-		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentIds, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -283,7 +183,7 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -296,28 +196,10 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, PostPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
-
-		// Assert
-		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, PostPostCommentsPostCommentLikes, CancellationToken);
-
-		// Act
-		await Service.UpdateAsync(command, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -354,24 +236,6 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 		eventRequest.ShouldSatisfy(command, post);
 	}
 
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishPostUpdatedEvent_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(command, post);
-	}
-
 	[Fact]
 	public async Task UpdateAsync_ShouldPublishPostUpdatedNotification_WhenCommandIsValid()
 	{
@@ -392,24 +256,6 @@ public class UpdatePostCommandServiceIntegrationTests : BasePostDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-
-		// Act
-		var response = await Service.UpdateAsync(command, CancellationToken);
-		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(command, post);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishPostUpdatedNotification_WhenCommandAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var command = _commandBuilder.WithUserId(transformer).Build();
 
 		// Act
 		var response = await Service.UpdateAsync(command, CancellationToken);

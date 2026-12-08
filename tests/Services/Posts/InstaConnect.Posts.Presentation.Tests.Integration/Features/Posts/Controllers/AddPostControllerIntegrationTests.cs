@@ -21,7 +21,7 @@ public class AddPostControllerIntegrationTests : BasePostPresentationCommandInte
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddPostAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
