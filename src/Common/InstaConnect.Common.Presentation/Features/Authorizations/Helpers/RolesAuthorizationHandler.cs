@@ -1,15 +1,15 @@
+using InstaConnect.Common.Presentation.Features.Authorizations.Abstractions;
 using InstaConnect.Common.Presentation.Features.Authorizations.Extensions;
-using InstaConnect.Posts.Presentation.Features.Posts.Models.Requirements;
 
 using Microsoft.AspNetCore.Authorization;
 
-namespace InstaConnect.Posts.Presentation.Features.Posts.Helpers.Authorizations;
+namespace InstaConnect.Common.Presentation.Features.Authorizations.Helpers;
 
-internal class PostRolesAuthorizationHandler : AuthorizationHandler<PostRolesRequirement>
+internal class RolesAuthorizationHandler : AuthorizationHandler<IRolesRequirement>
 {
 	protected override async Task HandleRequirementAsync(
 		AuthorizationHandlerContext context,
-		PostRolesRequirement requirement)
+		IRolesRequirement requirement)
 	{
 		if (context.User.HasAnyClaim(requirement.AllowedRoles))
 		{

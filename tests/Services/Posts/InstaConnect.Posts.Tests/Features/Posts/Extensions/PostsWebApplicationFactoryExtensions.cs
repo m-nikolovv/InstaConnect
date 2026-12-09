@@ -19,7 +19,7 @@ public static class PostsWebApplicationFactoryExtensions
 		public IPostNotificationClient CreateNotificationClient(UserId userId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<PostOptions>()
+				.GetRequiredService<PostHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());

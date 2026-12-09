@@ -1,6 +1,5 @@
 using System.Security.Claims;
 
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
@@ -27,7 +26,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 
 		_claimsBuilderFactory = new();
 		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.WithApplicationClaim(ApplicationClaims.Admin).Build();
+		_claims = _claimsBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -67,7 +66,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(ApplicationClaims.Admin).Build();
+		var claims = _claimsBuilderFactory.Create(user).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
@@ -82,7 +81,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
@@ -180,7 +181,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
@@ -222,7 +225,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -265,7 +270,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -308,7 +315,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -351,7 +360,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -394,7 +405,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -437,7 +450,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -480,7 +495,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -523,7 +540,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -566,7 +585,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -609,7 +630,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -654,7 +677,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
@@ -700,7 +725,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		IApplicationClaimTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithApplicationClaim(transformer).Build();
+		var user = UserBuilderFactory.Create().Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, claims, CancellationToken);

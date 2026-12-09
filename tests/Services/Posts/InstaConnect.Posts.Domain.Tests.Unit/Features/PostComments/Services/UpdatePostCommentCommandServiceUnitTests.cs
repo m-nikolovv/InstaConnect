@@ -48,17 +48,6 @@ public class UpdatePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldThrowPostCommentForbiddenException_WhenPostCommentForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await _service.ShouldThrowPostCommentForbiddenExceptionAsync(command, CancellationToken);
-	}
-
-	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act

@@ -47,17 +47,6 @@ public class DeletePostCommentCommandServiceUnitTests : BasePostCommentDomainCom
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowPostCommentForbiddenException_WhenPostCommentForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await _service.ShouldThrowPostCommentForbiddenExceptionAsync(command, CancellationToken);
-	}
-
-	[Fact]
 	public async Task DeleteAsync_ShouldCallTheRepositoryExistsByIdAsync_WhenCommandIsValid()
 	{
 		// Act

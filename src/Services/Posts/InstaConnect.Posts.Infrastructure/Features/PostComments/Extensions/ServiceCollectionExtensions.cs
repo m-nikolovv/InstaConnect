@@ -1,5 +1,3 @@
-using InstaConnect.Posts.Domain.Features.PostComments.Abstractions;
-using InstaConnect.Posts.Infrastructure.Features.PostComments.Helpers.Repositories;
 using InstaConnect.Posts.Infrastructure.Features.PostComments.Models.Options;
 
 namespace InstaConnect.Posts.Infrastructure.Features.PostComments.Extensions;
@@ -19,10 +17,6 @@ internal static class ServiceCollectionExtensions
 			serviceCollection.AddValidatedOptions<PostCommentCacheOptions>(PostCommentCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<PostComment, PostCommentId>(CollectionName);
-
-			serviceCollection.AddScoped<IPostCommentCommandRepository, PostCommentCommandRepository>();
-
-			serviceCollection.AddScoped<IPostCommentQueryRepository, PostCommentQueryRepository>();
 
 			BsonClassMap.TryRegisterClassMap<PostComment>(cm =>
 			{

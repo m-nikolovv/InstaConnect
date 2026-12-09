@@ -4,9 +4,9 @@ using InstaConnect.Common.Domain.Features.Validations.Extensions;
 
 namespace InstaConnect.Posts.Presentation.Features.Posts.Models.Options;
 
-public class PostOptionsValidator : AbstractValidator<PostOptions>
+public class PostHubOptionsValidator : AbstractValidator<PostHubOptions>
 {
-	public PostOptionsValidator()
+	public PostHubOptionsValidator()
 	{
 		RuleFor(o => o.HubRoute)
 			.NotEmptyWithMessage();

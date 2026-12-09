@@ -13,12 +13,11 @@ namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builde
 public class ClaimsBuilder
 {
 	private string _id;
-	private ApplicationClaims _applicationClaim;
+	private ApplicationClaims? _applicationClaim;
 
 	public ClaimsBuilder(User user)
 	{
 		_id = user.Id.Id;
-		_applicationClaim = ApplicationClaims.None;
 	}
 
 	public ClaimsBuilder WithId(UserId id, IStringTransformer transformer = null)
@@ -44,13 +43,18 @@ public class ClaimsBuilder
 
 	public ClaimsBuilder WithApplicationClaim(IApplicationClaimTransformer transformer)
 	{
-		_applicationClaim = transformer.Transform(_applicationClaim);
+		_applicationClaim = transformer.Transform(_applicationClaim ?? ApplicationClaims.None);
 
 		return this;
 	}
 
 	public ICollection<Claim> Build()
 	{
-		return [new(DefaultClaims.Id, _id), new(_applicationClaim.GetName(), _applicationClaim.GetName())];
+		if (_applicationClaim == null)
+		{
+			return [new(DefaultClaims.Id, _id)];
+		}
+
+		return [new(DefaultClaims.Id, _id), new(_applicationClaim.Value.GetName(), _applicationClaim.Value.GetName())];
 	}
 }

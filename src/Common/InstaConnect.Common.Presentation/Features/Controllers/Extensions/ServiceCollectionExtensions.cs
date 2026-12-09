@@ -5,6 +5,8 @@ using System.Threading.RateLimiting;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
 using InstaConnect.Common.Domain.Features.Common.Extensions;
+using InstaConnect.Common.Presentation.Features.Authorizations.Extensions;
+using InstaConnect.Common.Presentation.Features.Authorizations.Helpers;
 using InstaConnect.Common.Presentation.Features.Controllers.Abstractions;
 using InstaConnect.Common.Presentation.Features.Controllers.Helpers;
 using InstaConnect.Common.Presentation.Features.Controllers.Helpers.FromClaim;
@@ -25,6 +27,8 @@ public static class ServiceCollectionExtensions
 	{
 		public IServiceCollection AddAuthorizationPolicies()
 		{
+			serviceCollection.AddAuthorizationHandler<RolesAuthorizationHandler>();
+
 			serviceCollection.AddAuthorizationBuilder()
 				.SetDefaultPolicy(new AuthorizationPolicyBuilder()
 					.RequireAuthenticatedUser()

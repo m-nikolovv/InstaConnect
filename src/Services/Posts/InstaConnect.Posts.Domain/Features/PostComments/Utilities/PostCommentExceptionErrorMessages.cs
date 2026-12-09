@@ -9,13 +9,6 @@ public static class PostCommentExceptionErrorMessages
 		return Format.FormatCurrentCulture(id.Id.Id, id.CommentId);
 	}
 
-	public static string GetForbiddenMessage(PostCommentId id, UserId userId)
-	{
-		const string Format = "PostComment(id: {0}, commentId: {1}) is not owned by User(id: {2})";
-
-		return Format.FormatCurrentCulture(id.Id.Id, id.CommentId, userId.Id);
-	}
-
 	public static string GetSortTermNotSupportedMessage(PostCommentsSortTerm sortTerm)
 	{
 		const string Format = "PostCommentsSortTerm(type: {0}) is not supported";

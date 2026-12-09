@@ -55,24 +55,6 @@ public class DeletePostCommentCommandRequestValidatorUnitTests : BasePostComment
 		response.ShouldHaveValidationErrorForCommentId(request, messageTransformer);
 	}
 
-	[Theory]
-	[UserIdNullWithMessageData]
-	[UserIdEmptyWithMessageData]
-	[UserIdTooShortWithMessageData]
-	[UserIdTooLongWithMessageData]
-	public void TestValidate_ShouldHaveAnError_WhenUserIdIsInvalid(
-		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = _requestValidator.TestValidate(request);
-
-		// Assert
-		response.ShouldHaveValidationErrorForUserId(request, messageTransformer);
-	}
-
 	[Fact]
 	public void TestValidate_ShouldNotHaveAnyValidationErrors_WhenRequestIsValid()
 	{

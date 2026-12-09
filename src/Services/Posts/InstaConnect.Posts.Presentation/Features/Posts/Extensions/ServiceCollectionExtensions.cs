@@ -14,15 +14,13 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostServices()
 		{
-			serviceCollection.AddValidatedOptions<PostOptions>(PostOptions.SectionName);
+			serviceCollection.AddValidatedOptions<PostHubOptions>(PostHubOptions.SectionName);
 
-			serviceCollection
-				.AddAuthorizationHandler<PostRolesAuthorizationHandler>()
-				.AddAuthorizationHandler<PostOwnerAuthorizationHandler>();
+			serviceCollection.AddAuthorizationHandler<PostOwnerAuthorizationHandler>();
 
 			serviceCollection.AddAuthorizationBuilder()
-				.AddRequirementPolicy(PostAuthorizationPolicies.Update, new PostOwnerRequirement(nameof(UpdatePostApiRequest.Id)))
-				.AddRequirementPolicy(PostAuthorizationPolicies.Delete, new PostRolesRequirement([ApplicationClaims.Admin]), new PostOwnerRequirement(nameof(DeletePostApiRequest.Id)));
+				.AddRequirementPolicy(PostAuthorizationPolicies.Update, new PostUpdateRequirement(nameof(UpdatePostApiRequest.Id)))
+				.AddRequirementPolicy(PostAuthorizationPolicies.Delete, new PostDeleteRequirement(nameof(DeletePostApiRequest.Id), [ApplicationClaims.Admin]));
 
 			return serviceCollection;
 		}

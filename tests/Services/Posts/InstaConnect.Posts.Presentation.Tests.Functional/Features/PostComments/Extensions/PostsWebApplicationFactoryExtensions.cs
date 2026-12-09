@@ -1,8 +1,8 @@
-using InstaConnect.Posts.Presentation.Tests.Features.PostComments.Abstractions;
-using InstaConnect.Posts.Presentation.Tests.Features.PostComments.Helpers;
-using InstaConnect.Posts.Tests.Features.Common.Utilities;
+using InstaConnect.Common.Tests.Features.Utilities;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Helpers;
 
-namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Extensions;
+namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Extensions;
 
 public static class PostsWebApplicationFactoryExtensions
 {

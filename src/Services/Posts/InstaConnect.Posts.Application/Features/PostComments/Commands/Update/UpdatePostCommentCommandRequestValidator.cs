@@ -14,11 +14,6 @@ public class UpdatePostCommentCommandRequestValidator : AbstractValidator<Update
 			.PostCommentIdMinLengthWithMessage()
 			.PostCommentIdMaxLengthWithMessage();
 
-		RuleFor(r => r.UserId)
-			.NotEmptyWithMessage()
-			.UserIdMinLengthWithMessage()
-			.UserIdMaxLengthWithMessage();
-
 		RuleFor(c => c.Content)
 			.NotEmptyWithMessage()
 			.PostTitleMinLengthWithMessage()

@@ -14,7 +14,7 @@ public static class WebHostBuilderExtensions
 		public void UpdatePostConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				PostOptions.SectionName.ToSectionKey(nameof(PostOptions.HubRoute)),
+				PostHubOptions.SectionName.ToSectionKey(nameof(PostHubOptions.HubRoute)),
 				PostsMockValues.PostHubRoute);
 		}
 
@@ -28,7 +28,7 @@ public static class WebHostBuilderExtensions
 		public void UpdatePostCommentConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				PostCommentOptions.SectionName.ToSectionKey(nameof(PostCommentOptions.HubRoute)),
+				PostCommentHubOptions.SectionName.ToSectionKey(nameof(PostCommentHubOptions.HubRoute)),
 				PostsMockValues.PostCommentHubRoute);
 		}
 

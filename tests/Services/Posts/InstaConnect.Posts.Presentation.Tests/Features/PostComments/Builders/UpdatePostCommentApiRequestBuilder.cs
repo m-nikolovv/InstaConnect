@@ -4,14 +4,12 @@ public class UpdatePostCommentApiRequestBuilder
 {
 	private string _id;
 	private string _commentId;
-	private string _userId;
 	private string _content;
 
 	public UpdatePostCommentApiRequestBuilder(PostComment postComment)
 	{
 		_id = postComment.Id.Id.Id;
 		_commentId = postComment.Id.CommentId;
-		_userId = postComment.UserId.Id;
 		_content = PostCommentDataFaker.GetContent();
 	}
 
@@ -43,20 +41,6 @@ public class UpdatePostCommentApiRequestBuilder
 		return this;
 	}
 
-	public UpdatePostCommentApiRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
-	public UpdatePostCommentApiRequestBuilder WithUserId(IStringTransformer transformer)
-	{
-		_userId = transformer.Transform(_userId);
-
-		return this;
-	}
-
 	public UpdatePostCommentApiRequestBuilder WithContent(IStringTransformer transformer)
 	{
 		_content = transformer.Transform(_content);
@@ -69,7 +53,6 @@ public class UpdatePostCommentApiRequestBuilder
 		return new(
 			_id,
 			_commentId,
-			_userId,
 			new(_content)
 		);
 	}

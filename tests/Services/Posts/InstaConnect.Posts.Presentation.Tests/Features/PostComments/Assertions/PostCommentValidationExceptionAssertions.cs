@@ -91,34 +91,6 @@ public static class PostCommentValidationExceptionAssertions
 				cancellationToken);
 		}
 
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			UpdatePostCommentApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			DeletePostCommentApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
 		public async Task ShouldThrowInvalidValidationExceptionForContentAsync(
 			AddPostCommentApiRequest request,
 			IStringMessageTransformer messageTransformer,

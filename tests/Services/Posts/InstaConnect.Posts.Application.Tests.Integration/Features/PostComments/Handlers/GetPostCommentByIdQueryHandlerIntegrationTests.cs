@@ -19,8 +19,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetPostCommentByIdAsync(
 			Users,
 			Post,
 			PostLikes,
@@ -158,7 +157,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(_request, PostComment);
@@ -174,7 +173,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -190,7 +189,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -208,7 +207,7 @@ public class GetPostCommentByIdQueryHandlerIntegrationTests : BasePostCommentApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);

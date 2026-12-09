@@ -20,17 +20,16 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_request,
+		await ServiceScope.SetupUpdatePostCommentAsync(
 			User,
 			Post,
 			PostComment,
 			PostCommentImages,
 			CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_request,
+		await ServiceScope.SetupUpdatePostCommentCacheAsync(
 			PostComment,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -64,22 +63,6 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 
 		// Assert
 		await Sender.ShouldThrowInvalidValidationExceptionForCommentIdAsync(
-			request, messageTransformer, CancellationToken);
-	}
-
-	[Theory]
-	[UserIdNullWithMessageData]
-	[UserIdEmptyWithMessageData]
-	[UserIdTooShortWithMessageData]
-	[UserIdTooLongWithMessageData]
-	public async Task SendAsync_ShouldThrowValidationException_WhenUserIdIsInvalid(
-		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Assert
-		await Sender.ShouldThrowInvalidValidationExceptionForUserIdAsync(
 			request, messageTransformer, CancellationToken);
 	}
 
@@ -120,19 +103,6 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	}
 
 	[Fact]
-	public async Task SendAsync_ShouldThrowPostCommentForbiddenException_WhenPostCommentForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var request = _requestBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await Sender.ShouldThrowPostCommentForbiddenExceptionAsync(request, CancellationToken);
-	}
-
-	[Fact]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
@@ -166,22 +136,6 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, postComment);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
 		var response = await Sender.SendAsync(request, CancellationToken);
@@ -234,28 +188,12 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 		postComment.ShouldSatisfy(request);
 	}
 
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldUpdatePostComment_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		postComment.ShouldSatisfy(request);
-	}
-
 	[Fact]
 	public async Task SendAsync_ShouldDeleteCachedPostComment_WhenRequestIsValid()
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -268,11 +206,10 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -285,28 +222,10 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
-
-		// Assert
-		cachedPostComment.ShouldBeNull();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldDeleteCachedPostComment_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
-
-		// Act
-		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -317,7 +236,7 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -330,11 +249,10 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -347,28 +265,10 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
-
-		// Assert
-		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
-
-		// Act
-		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -423,24 +323,6 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 		eventRequest.ShouldSatisfy(request, postComment);
 	}
 
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishPostCommentUpdatedEvent_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var eventRequest = await CommentEventClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		eventRequest.ShouldSatisfy(request, postComment);
-	}
-
 	[Fact]
 	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestIsValid()
 	{
@@ -479,24 +361,6 @@ public class UpdatePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		var notificationRequest = await CommentNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, postComment);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldPublishPostCommentUpdatedNotification_WhenRequestAndUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
 		var response = await Sender.SendAsync(request, CancellationToken);

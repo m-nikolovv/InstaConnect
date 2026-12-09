@@ -43,7 +43,6 @@ public static class PostCommentEquals
 		public bool Matches(UpdatePostCommentCommand command)
 		{
 			return postComment.Id.Matches(command.Id) &&
-				   postComment.UserId.Matches(command.UserId) &&
 				   postComment.Content == command.Content &&
 				   postComment.Summary.Matches(postComment.GetSummary(command)) &&
 				   postComment.CreatedAtUtc != default &&
@@ -53,7 +52,6 @@ public static class PostCommentEquals
 		public bool Matches(DeletePostCommentCommand command)
 		{
 			return postComment.Id.Matches(command.Id) &&
-				   postComment.UserId.Matches(command.UserId) &&
 				   postComment.Content.IsNotNullOrEmptyOrWhiteSpace() &&
 				   postComment.CreatedAtUtc != default &&
 				   postComment.UpdatedAtUtc != default;
@@ -161,7 +159,7 @@ public static class PostCommentEquals
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
 				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.User.Matches(command, entity.User) &&
@@ -175,7 +173,7 @@ public static class PostCommentEquals
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
 				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.Content == entity.Content &&
 				   entity.Summary.Matches(request.Summary) &&
 				   request.User.Matches(command, entity.User) &&
@@ -267,7 +265,7 @@ public static class PostCommentEquals
 		public bool Matches(UpdatePostCommentCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -280,7 +278,7 @@ public static class PostCommentEquals
 		public bool Matches(DeletePostCommentCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -479,7 +477,7 @@ public static class PostCommentEquals
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
 				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.Content == command.Content &&
 				   request.Summary == entity.GetSummary(command) &&
 				   request.User.Matches(command, entity.User) &&
@@ -493,7 +491,7 @@ public static class PostCommentEquals
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id.Id) &&
 				   request.CommentId.EqualsOrdinalIgnoreCase(command.Id.CommentId) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.Content == entity.Content &&
 				   entity.Summary.Matches(request.Summary) &&
 				   request.User.Matches(command, entity.User) &&
@@ -585,7 +583,7 @@ public static class PostCommentEquals
 		public bool Matches(UpdatePostCommentCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -598,7 +596,7 @@ public static class PostCommentEquals
 		public bool Matches(DeletePostCommentCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&

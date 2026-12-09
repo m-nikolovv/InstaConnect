@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostHub()
 		{
-			var options = application.Services.GetRequiredService<PostOptions>();
+			var options = application.Services.GetRequiredService<PostHubOptions>();
 
 			application.MapHub<PostHub>(options.HubRoute);
 

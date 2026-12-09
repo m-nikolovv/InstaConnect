@@ -1,6 +1,9 @@
+using System.Security.Claims;
+
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFileCollections.Base;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.Content;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.Images;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Endpoints;
 
@@ -10,27 +13,34 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	private readonly AddPostCommentApiRequestBuilder _requestBuilder;
 	private readonly AddPostCommentApiRequest _request;
 
+	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
+	private readonly ClaimsBuilder _claimsBuilder;
+	private readonly ICollection<Claim> _claims;
+
 	public AddPostCommentFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(Post, User);
 		_request = _requestBuilder.Build();
+
+		_claimsBuilderFactory = new();
+		_claimsBuilder = _claimsBuilderFactory.Create(User);
+		_claims = _claimsBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddPostCommentAsync(
 			User,
 			Post,
 			CancellationToken);
-		await ServiceScope.SetupAddCacheAsync(
-			_request,
+		await ServiceScope.SetupAddPostCommentCacheAsync(
 			Post,
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -39,7 +49,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await CommentApiClient.AddUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
@@ -55,7 +65,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -71,7 +81,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -85,10 +95,10 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -102,13 +112,13 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(_request, claims, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
 	}
 
 	[Theory]
@@ -123,7 +133,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithContent(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -141,7 +151,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithContent(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForContent(request, messageTransformer);
@@ -158,7 +168,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -175,7 +185,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForImages(request, messageTransformer);
@@ -188,7 +198,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -201,7 +211,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(_request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -214,7 +224,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -227,7 +237,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddProblemDetailsAsync(_request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -237,7 +247,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -252,7 +262,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -264,10 +274,10 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(_request, claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -288,7 +298,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddStatusCodeAsync(request, _claims, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -298,7 +308,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -314,7 +324,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -327,14 +337,14 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(request, postComment);
+		response.ShouldSatisfy(_request, postComment);
 	}
 
 	[Theory]
@@ -352,7 +362,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -363,7 +373,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldAddPostComment_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -379,7 +389,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -392,14 +402,14 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		postComment.ShouldSatisfy(request);
+		postComment.ShouldSatisfy(_request);
 	}
 
 	[Theory]
@@ -417,7 +427,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -428,8 +438,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldDeleteCachedPost_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.AddAsync(_request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(_request, Post.Id, CancellationToken);
+		await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -444,8 +454,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, Post.Id, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -457,11 +467,11 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, Post.Id, CancellationToken);
+		await CommentApiClient.AddAsync(_request, claims, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -482,8 +492,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, Post.Id, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -493,8 +503,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldDeleteCachedPostPostLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -509,8 +519,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -522,11 +532,11 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, claims, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -547,8 +557,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -558,8 +568,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldDeleteCachedPostPostComments_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostCommentIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -574,8 +584,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -587,11 +597,11 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, claims, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -612,8 +622,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -623,8 +633,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -639,8 +649,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -652,11 +662,11 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(_request, claims, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -677,8 +687,8 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		await CommentApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await CommentApiClient.AddAsync(request, _claims, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -688,7 +698,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldPublishPostCommentAddedEvent_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedAddedAsync(CancellationToken);
@@ -706,7 +716,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedAddedAsync(CancellationToken);
@@ -721,16 +731,16 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(request, postComment);
+		eventRequest.ShouldSatisfy(_request, postComment);
 	}
 
 	[Theory]
@@ -748,7 +758,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedAddedAsync(CancellationToken);
@@ -761,7 +771,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldPublishPostCommentAddedNotification_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedAddedAsync(CancellationToken);
@@ -779,7 +789,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedAddedAsync(CancellationToken);
@@ -794,16 +804,16 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(request, postComment);
+		notificationRequest.ShouldSatisfy(_request, postComment);
 	}
 
 	[Theory]
@@ -821,7 +831,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedAddedAsync(CancellationToken);
@@ -834,7 +844,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	public async Task AddAsync_ShouldAddPostCommentImages_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.AddAsync(_request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -850,7 +860,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -863,14 +873,14 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var claims = _claimsBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(_request, claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		postComment.PostCommentImages.ShouldSatisfy(request);
+		postComment.PostCommentImages.ShouldSatisfy(_request);
 	}
 
 	[Theory]
@@ -888,7 +898,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.AddAsync(request, CancellationToken);
+		var response = await CommentApiClient.AddAsync(request, _claims, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert

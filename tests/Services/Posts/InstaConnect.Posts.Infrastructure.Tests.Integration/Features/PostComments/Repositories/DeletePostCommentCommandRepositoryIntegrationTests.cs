@@ -23,6 +23,7 @@ public class DeletePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 	}
 

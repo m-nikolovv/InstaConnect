@@ -7,11 +7,6 @@ public record UserId(string Id) : IEntityId
 		return Id.EqualsOrdinalIgnoreCase(id.Id);
 	}
 
-	public bool IsNot(UserId id)
-	{
-		return !Is(id);
-	}
-
 	public bool IsEmpty()
 	{
 		return Id.IsNullOrEmptyOrWhiteSpace();

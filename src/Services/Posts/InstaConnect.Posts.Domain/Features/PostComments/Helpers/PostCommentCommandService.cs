@@ -117,11 +117,6 @@ internal class PostCommentCommandService : IPostCommentCommandService
 			throw new PostCommentNotFoundException(command.Id);
 		}
 
-		if (postComment.IsNotOwnedByUser(command.UserId))
-		{
-			throw new PostCommentForbiddenException(command.Id, command.UserId);
-		}
-
 		postComment.Update(command.Content, _dateTimeProvider.GetOffsetUtcNow());
 
 		var summary = await _commentSummarizer.SummarizeAsync(postComment, cancellationToken);
@@ -154,11 +149,6 @@ internal class PostCommentCommandService : IPostCommentCommandService
 		if (postComment == null)
 		{
 			throw new PostCommentNotFoundException(command.Id);
-		}
-
-		if (postComment.IsNotOwnedByUser(command.UserId))
-		{
-			throw new PostCommentForbiddenException(command.Id, command.UserId);
 		}
 
 		await _commentRepository.DeleteAsync(postComment, cancellationToken);

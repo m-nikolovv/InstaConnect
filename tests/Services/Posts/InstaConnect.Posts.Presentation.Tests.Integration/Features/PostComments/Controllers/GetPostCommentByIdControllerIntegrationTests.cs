@@ -16,8 +16,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetPostCommentByIdAsync(
 			Users,
 			Post,
 			PostLikes,
@@ -210,7 +209,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 	{
 		// Act
 		await Controller.GetByIdAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(_request, PostComment);
@@ -226,7 +225,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -242,7 +241,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);
@@ -259,7 +258,7 @@ public class GetPostCommentByIdControllerIntegrationTests : BasePostCommentPrese
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(request, PostComment);

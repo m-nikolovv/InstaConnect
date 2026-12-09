@@ -23,8 +23,7 @@ public class GetAllPostCommentsForUserControllerIntegrationTests : BasePostComme
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostCommentsForUserAsync(
 			Users,
 			Posts,
 			PostLikes,

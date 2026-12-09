@@ -2,8 +2,8 @@ using InstaConnect.Common.Domain.Features.Common.Abstractions;
 
 namespace InstaConnect.Posts.Presentation.Features.PostComments.Models.Options;
 
-public record PostCommentOptions(
+public record PostCommentHubOptions(
 	string HubRoute) : IApplicationOptions
 {
-	public const string SectionName = "PostCommentConfiguration";
+	public const string SectionName = "PostCommentHubConfiguration";
 }
