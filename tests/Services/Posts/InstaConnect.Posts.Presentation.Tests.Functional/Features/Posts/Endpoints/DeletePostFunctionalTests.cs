@@ -1,5 +1,4 @@
-using System.Security.Claims;
-
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
@@ -13,9 +12,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	private readonly DeletePostApiRequestBuilder _requestBuilder;
 	private readonly DeletePostApiRequest _request;
 
-	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
-	private readonly ClaimsBuilder _claimsBuilder;
-	private readonly ICollection<Claim> _claims;
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
 
 	public DeletePostFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
@@ -24,9 +23,9 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		_requestBuilder = _requestBuilderFactory.Create(Post);
 		_request = _requestBuilder.Build();
 
-		_claimsBuilderFactory = new();
-		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.Build();
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -66,10 +65,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).Build();
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -83,10 +82,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -102,7 +101,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -118,7 +117,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -131,7 +130,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -144,7 +143,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await ApiClient.DeleteProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -154,7 +153,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -169,7 +168,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -183,10 +182,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -196,7 +195,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePost_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(PostId, CancellationToken);
 
 		// Assert
@@ -212,7 +211,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(PostId, CancellationToken);
 
 		// Assert
@@ -227,10 +226,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(PostId, CancellationToken);
 
 		// Assert
@@ -241,7 +240,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeleteCachedPost_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -257,7 +256,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -272,10 +271,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -286,7 +285,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -302,7 +301,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -317,10 +316,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -331,7 +330,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -347,7 +346,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -362,10 +361,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -376,7 +375,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -392,7 +391,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -407,10 +406,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -421,7 +420,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePostPostImages_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postPostImages = await ServiceScope.GetByIdRangeAsync(PostPostImageIds, CancellationToken);
 
 		// Assert
@@ -437,7 +436,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postPostImages = await ServiceScope.GetByIdRangeAsync(PostPostImageIds, CancellationToken);
 
 		// Assert
@@ -452,10 +451,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postPostImages = await ServiceScope.GetByIdRangeAsync(PostPostImageIds, CancellationToken);
 
 		// Assert
@@ -466,7 +465,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePostPostLikes_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postPostLikes = await ServiceScope.GetByIdRangeAsync(PostPostLikeIds, CancellationToken);
 
 		// Assert
@@ -482,7 +481,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postPostLikes = await ServiceScope.GetByIdRangeAsync(PostPostLikeIds, CancellationToken);
 
 		// Assert
@@ -497,10 +496,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postPostLikes = await ServiceScope.GetByIdRangeAsync(PostPostLikeIds, CancellationToken);
 
 		// Assert
@@ -511,7 +510,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePostPostComments_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postPostComments = await ServiceScope.GetByIdRangeAsync(PostPostCommentIds, CancellationToken);
 
 		// Assert
@@ -527,7 +526,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postPostComments = await ServiceScope.GetByIdRangeAsync(PostPostCommentIds, CancellationToken);
 
 		// Assert
@@ -542,10 +541,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postPostComments = await ServiceScope.GetByIdRangeAsync(PostPostCommentIds, CancellationToken);
 
 		// Assert
@@ -556,7 +555,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePostPostCommentsPostCommentImages_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postPostCommentsPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -572,7 +571,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postPostCommentsPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -587,10 +586,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postPostCommentsPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -601,7 +600,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldDeletePostPostCommentsPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postPostCommentsPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -617,7 +616,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postPostCommentsPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -632,10 +631,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postPostCommentsPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostPostCommentsPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -646,7 +645,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -663,7 +662,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -679,10 +678,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -694,7 +693,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task DeleteAsync_ShouldPublishPostDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -711,7 +710,7 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -727,10 +726,10 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 

@@ -1,7 +1,6 @@
 using System.Net;
-using System.Security.Claims;
 
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Extensions;
 using InstaConnect.Posts.Presentation.Features.Posts.Models.Responses;
@@ -13,14 +12,10 @@ namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Helper
 internal class PostApiClient : IPostApiClient
 {
 	private readonly HttpClient _httpClient;
-	private readonly IBaseAccessTokenGenerator _baseAccessTokenGenerator;
 
-	public PostApiClient(
-		HttpClient httpClient,
-		IBaseAccessTokenGenerator baseAccessTokenGenerator)
+	public PostApiClient(HttpClient httpClient)
 	{
 		_httpClient = httpClient;
-		_baseAccessTokenGenerator = baseAccessTokenGenerator;
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -34,10 +29,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
 		GetAllPostsApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -53,10 +48,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<GetAllPostsApiResponse> GetAllAsync(
 		GetAllPostsApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetFromJsonAsync<GetAllPostsApiResponse>(cancellationToken);
 	}
@@ -72,10 +67,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
 		GetAllPostsApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -92,13 +87,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> GetAllResponseMessageAsync(
 		GetAllPostsApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -113,10 +108,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> GetAllForUserProblemDetailsAsync(
 		GetAllPostsForUserApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllForUserResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -132,10 +127,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<GetAllPostsForUserApiResponse> GetAllForUserAsync(
 		GetAllPostsForUserApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllForUserResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetFromJsonAsync<GetAllPostsForUserApiResponse>(cancellationToken);
 	}
@@ -151,10 +146,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> GetAllForUserStatusCodeAsync(
 		GetAllPostsForUserApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetAllForUserResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -171,13 +166,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> GetAllForUserResponseMessageAsync(
 		GetAllPostsForUserApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -192,10 +187,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(
 		GetPostByIdApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetByIdResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -211,10 +206,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<GetPostByIdApiResponse> GetByIdAsync(
 		GetPostByIdApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetByIdResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetFromJsonAsync<GetPostByIdApiResponse>(cancellationToken);
 	}
@@ -230,10 +225,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
 		GetPostByIdApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await GetByIdResponseMessageAsync(request, claims, cancellationToken);
+		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -250,13 +245,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> GetByIdResponseMessageAsync(
 		GetPostByIdApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -271,10 +266,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
 		AddPostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await AddResponseMessageAsync(request, claims, cancellationToken);
+		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -290,10 +285,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<AddPostApiResponse> AddAsync(
 		AddPostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await AddResponseMessageAsync(request, claims, cancellationToken);
+		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetFromJsonAsync<AddPostApiResponse>(cancellationToken);
 	}
@@ -309,10 +304,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
 		AddPostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await AddResponseMessageAsync(request, claims, cancellationToken);
+		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -329,13 +324,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
 		AddPostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
@@ -350,10 +345,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
 		UpdatePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateResponseMessageAsync(request, claims, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -369,10 +364,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<UpdatePostApiResponse> UpdateAsync(
 		UpdatePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateResponseMessageAsync(request, claims, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetFromJsonAsync<UpdatePostApiResponse>(cancellationToken);
 	}
@@ -388,10 +383,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
 		UpdatePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateResponseMessageAsync(request, claims, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -408,13 +403,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
 		UpdatePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.PutAsJsonAsync(route, request.Body, cancellationToken);
 	}
 
@@ -429,10 +424,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(
 		DeletePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await DeleteResponseMessageAsync(request, claims, cancellationToken);
+		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
@@ -446,10 +441,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task DeleteAsync(
 		DeletePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		await DeleteResponseMessageAsync(request, claims, cancellationToken);
+		await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> DeleteStatusCodeAsync(
@@ -463,10 +458,10 @@ internal class PostApiClient : IPostApiClient
 
 	public async Task<HttpStatusCode> DeleteStatusCodeAsync(
 		DeletePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await DeleteResponseMessageAsync(request, claims, cancellationToken);
+		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
@@ -483,13 +478,13 @@ internal class PostApiClient : IPostApiClient
 
 	private async Task<HttpResponseMessage> DeleteResponseMessageAsync(
 		DeletePostApiRequest request,
-		ICollection<Claim> claims,
+		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
 		var route = PostRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.WithAuthorization(claims, _baseAccessTokenGenerator)
+			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}
 }

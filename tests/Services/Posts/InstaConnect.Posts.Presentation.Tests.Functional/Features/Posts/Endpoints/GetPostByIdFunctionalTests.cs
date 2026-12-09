@@ -1,5 +1,4 @@
-using System.Security.Claims;
-
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Endpoints;
@@ -10,9 +9,9 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 	private readonly GetPostByIdApiRequestBuilder _requestBuilder;
 	private readonly GetPostByIdApiRequest _request;
 
-	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
-	private readonly ClaimsBuilder _claimsBuilder;
-	private readonly ICollection<Claim> _claims;
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
 
 	public GetPostByIdFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
@@ -21,9 +20,9 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		_requestBuilder = _requestBuilderFactory.Create(Post);
 		_request = _requestBuilder.Build();
 
-		_claimsBuilderFactory = new();
-		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.Build();
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -49,7 +48,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -65,7 +64,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -77,10 +76,10 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -92,10 +91,10 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
@@ -108,7 +107,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -121,7 +120,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -131,7 +130,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -146,7 +145,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -159,10 +158,10 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -172,7 +171,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Post);
@@ -187,7 +186,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post);
@@ -200,10 +199,10 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Post);
@@ -213,7 +212,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldCachePost_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.GetByIdAsync(_request, _claims, CancellationToken);
+		await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -229,7 +228,7 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -243,10 +242,10 @@ public class GetPostByIdFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(_request, claims, CancellationToken);
+		await ApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert

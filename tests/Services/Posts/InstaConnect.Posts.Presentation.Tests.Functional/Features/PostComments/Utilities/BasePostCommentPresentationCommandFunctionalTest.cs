@@ -1,3 +1,5 @@
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Extensions;
 using InstaConnect.Posts.Tests.Features.PostComments.Abstractions;
@@ -11,12 +13,15 @@ public abstract class BasePostCommentPresentationCommandFunctionalTest : BasePos
 
 	protected IPostCommentEventClient CommentEventClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected IPostCommentNotificationClient CommentNotificationClient { get; }
 
 	protected BasePostCommentPresentationCommandFunctionalTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		CommentApiClient = webApplicationFactory.CreateCommentApiClient();
 		CommentEventClient = webApplicationFactory.CreateCommentEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		CommentNotificationClient = webApplicationFactory.CreateCommentNotificationClient(UserId);
 	}
 

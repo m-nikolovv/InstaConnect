@@ -1,5 +1,4 @@
-using System.Security.Claims;
-
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
@@ -14,9 +13,9 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	private readonly DeletePostCommentApiRequestBuilder _requestBuilder;
 	private readonly DeletePostCommentApiRequest _request;
 
-	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
-	private readonly ClaimsBuilder _claimsBuilder;
-	private readonly ICollection<Claim> _claims;
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
 
 	public DeletePostCommentFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
@@ -25,9 +24,9 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		_requestBuilder = _requestBuilderFactory.Create(PostComment);
 		_request = _requestBuilder.Build();
 
-		_claimsBuilderFactory = new();
-		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.Build();
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -65,10 +64,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -82,10 +81,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -101,7 +100,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -117,7 +116,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -133,7 +132,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -149,7 +148,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCommentId(request, messageTransformer);
@@ -162,7 +161,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -175,7 +174,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.DeleteProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -188,7 +187,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.DeleteAsync(PostComment, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -201,7 +200,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.DeleteAsync(PostComment, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.DeleteProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostCommentNotFound(_request);
@@ -211,7 +210,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -226,7 +225,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -241,7 +240,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -259,7 +258,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -279,7 +278,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -293,10 +292,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -306,7 +305,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeletePostComment_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(PostCommentId, CancellationToken);
 
 		// Assert
@@ -322,7 +321,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(PostCommentId, CancellationToken);
 
 		// Assert
@@ -338,7 +337,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(PostCommentId, CancellationToken);
 
 		// Assert
@@ -357,7 +356,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var deletedPostComment = await ServiceScope.GetByIdAsync(postComment.Id, CancellationToken);
 
 		// Assert
@@ -378,7 +377,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var deletedPostComment = await ServiceScope.GetByIdAsync(postComment.Id, CancellationToken);
 
 		// Assert
@@ -393,10 +392,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postComment = await ServiceScope.GetByIdAsync(PostCommentId, CancellationToken);
 
 		// Assert
@@ -407,7 +406,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -423,7 +422,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -439,7 +438,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -458,7 +457,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(postComment.Id, UserId, CancellationToken);
 
 		// Assert
@@ -479,7 +478,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(postComment.Id, UserId, CancellationToken);
 
 		// Assert
@@ -494,10 +493,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -508,7 +507,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -524,7 +523,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -540,7 +539,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -559,7 +558,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync([.. postComment.PostCommentLikes.Select(p => p.Id)], UserId, CancellationToken);
 
 		// Assert
@@ -580,7 +579,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync([.. postComment.PostCommentLikes.Select(p => p.Id)], UserId, CancellationToken);
 
 		// Assert
@@ -595,10 +594,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -609,7 +608,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPost_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -625,7 +624,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -641,7 +640,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -660,7 +659,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -681,7 +680,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -696,10 +695,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -710,7 +709,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -726,7 +725,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -742,7 +741,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -761,7 +760,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -782,7 +781,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -797,10 +796,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -811,7 +810,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -827,7 +826,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -843,7 +842,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -862,7 +861,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -883,7 +882,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -898,10 +897,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -912,7 +911,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -928,7 +927,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -944,7 +943,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -963,7 +962,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -984,7 +983,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -999,10 +998,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -1013,7 +1012,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentImages_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -1029,7 +1028,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -1045,7 +1044,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -1064,7 +1063,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync([.. postComment.PostCommentImages.Select(p => p.Id)], CancellationToken);
 
 		// Assert
@@ -1085,7 +1084,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync([.. postComment.PostCommentImages.Select(p => p.Id)], CancellationToken);
 
 		// Assert
@@ -1100,10 +1099,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postCommentPostCommentImages = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentImageIds, CancellationToken);
 
 		// Assert
@@ -1114,7 +1113,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -1130,7 +1129,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -1146,7 +1145,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -1165,7 +1164,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync([.. postComment.PostCommentLikes.Select(p => p.Id)], CancellationToken);
 
 		// Assert
@@ -1186,7 +1185,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync([.. postComment.PostCommentLikes.Select(p => p.Id)], CancellationToken);
 
 		// Assert
@@ -1201,10 +1200,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var postCommentPostCommentLikes = await ServiceScope.GetByIdRangeAsync(PostCommentPostCommentLikeIds, CancellationToken);
 
 		// Assert
@@ -1215,7 +1214,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1232,7 +1231,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1249,7 +1248,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1269,7 +1268,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1291,7 +1290,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1307,10 +1306,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 
 		var eventRequest = await CommentEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1322,7 +1321,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.DeleteAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1339,7 +1338,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1356,7 +1355,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1376,7 +1375,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1398,7 +1397,7 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(request, _claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -1414,10 +1413,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var claims = _claimsBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
 
 		// Act
-		await CommentApiClient.DeleteAsync(_request, claims, CancellationToken);
+		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 
 		var notificationRequest = await CommentNotificationClient.PublishedDeletedAsync(CancellationToken);
 

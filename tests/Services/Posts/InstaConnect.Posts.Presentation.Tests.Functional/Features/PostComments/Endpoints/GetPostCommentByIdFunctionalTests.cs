@@ -1,5 +1,4 @@
-using System.Security.Claims;
-
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
@@ -11,9 +10,9 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 	private readonly GetPostCommentByIdApiRequestBuilder _requestBuilder;
 	private readonly GetPostCommentByIdApiRequest _request;
 
-	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
-	private readonly ClaimsBuilder _claimsBuilder;
-	private readonly ICollection<Claim> _claims;
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
 
 	public GetPostCommentByIdFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
@@ -22,9 +21,9 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		_requestBuilder = _requestBuilderFactory.Create(PostComment);
 		_request = _requestBuilder.Build();
 
-		_claimsBuilderFactory = new();
-		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.Build();
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -50,7 +49,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -66,7 +65,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -82,7 +81,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -98,7 +97,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCommentId(request, messageTransformer);
@@ -110,10 +109,10 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -125,10 +124,10 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
@@ -141,7 +140,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -154,7 +153,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -167,7 +166,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		await ServiceScope.DeleteAsync(PostComment, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -180,7 +179,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		await ServiceScope.DeleteAsync(PostComment, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostCommentNotFound(_request);
@@ -190,7 +189,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 	public async Task GetByIdAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -205,7 +204,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -220,7 +219,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -233,10 +232,10 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -246,7 +245,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.GetByIdAsync(_request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, PostComment);
@@ -261,7 +260,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, PostComment);
@@ -276,7 +275,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, PostComment);
@@ -289,10 +288,10 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetByIdAsync(_request, claims, CancellationToken);
+		var response = await CommentApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, PostComment);
@@ -302,7 +301,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 	public async Task GetByIdAsync_ShouldCachePostComment_WhenRequestIsValid()
 	{
 		// Act
-		await CommentApiClient.GetByIdAsync(_request, _claims, CancellationToken);
+		await CommentApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -318,7 +317,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		await CommentApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -334,7 +333,7 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await CommentApiClient.GetByIdAsync(request, _claims, CancellationToken);
+		await CommentApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -348,10 +347,10 @@ public class GetPostCommentByIdFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentApiClient.GetByIdAsync(_request, claims, CancellationToken);
+		await CommentApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert

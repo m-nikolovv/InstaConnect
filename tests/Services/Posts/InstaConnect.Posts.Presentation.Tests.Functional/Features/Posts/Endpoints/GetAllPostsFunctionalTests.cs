@@ -1,5 +1,4 @@
-using System.Security.Claims;
-
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Domain.Features.Posts.Models.Entities;
 using InstaConnect.Posts.Domain.Features.Posts.Models.Requests;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Page;
@@ -18,9 +17,9 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 	private readonly GetAllPostsApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostsApiRequest _request;
 
-	private readonly ClaimsBuilderFactory _claimsBuilderFactory;
-	private readonly ClaimsBuilder _claimsBuilder;
-	private readonly ICollection<Claim> _claims;
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
 
 	public GetAllPostsFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
@@ -29,9 +28,9 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		_requestBuilder = _requestBuilderFactory.Create(Post);
 		_request = _requestBuilder.Build();
 
-		_claimsBuilderFactory = new();
-		_claimsBuilder = _claimsBuilderFactory.Create(User);
-		_claims = _claimsBuilder.Build();
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
@@ -56,7 +55,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -71,7 +70,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForUserName(request, messageTransformer);
@@ -83,10 +82,10 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -98,10 +97,10 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
@@ -116,7 +115,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -131,7 +130,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForTitle(request, messageTransformer);
@@ -146,7 +145,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -161,7 +160,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -176,7 +175,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -191,7 +190,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -207,7 +206,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -223,7 +222,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -239,7 +238,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -255,7 +254,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllProblemDetailsAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -265,7 +264,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -282,7 +281,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -295,10 +294,10 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -315,7 +314,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -331,7 +330,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -348,7 +347,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllStatusCodeAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -358,7 +357,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 	public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetAllAsync(_request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Posts);
@@ -375,7 +374,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Posts);
@@ -388,10 +387,10 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var claims = _claimsBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllAsync(_request, claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Posts);
@@ -408,7 +407,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Posts);
@@ -424,7 +423,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Posts, termTransformer);
@@ -441,7 +440,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllAsync(request, _claims, CancellationToken);
+		var response = await ApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Posts, termTransformer);

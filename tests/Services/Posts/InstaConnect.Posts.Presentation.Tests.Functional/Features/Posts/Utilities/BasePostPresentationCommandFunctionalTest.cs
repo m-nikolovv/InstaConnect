@@ -1,3 +1,5 @@
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Extensions;
 using InstaConnect.Posts.Tests.Features.Posts.Abstractions;
@@ -13,10 +15,13 @@ public abstract class BasePostPresentationCommandFunctionalTest : BasePostWebCom
 
 	protected IPostNotificationClient NotificationClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected BasePostPresentationCommandFunctionalTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
 		EventClient = webApplicationFactory.CreateEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 	}
 
