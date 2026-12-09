@@ -13,13 +13,6 @@ public class UpdatePostCommandBuilder
 		_content = PostDataFaker.GetContent();
 	}
 
-	public UpdatePostCommandBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public UpdatePostCommandBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);

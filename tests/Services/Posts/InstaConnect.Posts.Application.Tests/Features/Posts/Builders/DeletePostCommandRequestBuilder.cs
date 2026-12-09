@@ -9,13 +9,6 @@ public class DeletePostCommandRequestBuilder
 		_id = post.Id.Id;
 	}
 
-	public DeletePostCommandRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public DeletePostCommandRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);

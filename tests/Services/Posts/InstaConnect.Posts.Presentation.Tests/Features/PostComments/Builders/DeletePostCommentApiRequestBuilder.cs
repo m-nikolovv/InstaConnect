@@ -11,23 +11,9 @@ public class DeletePostCommentApiRequestBuilder
 		_commentId = postComment.Id.CommentId;
 	}
 
-	public DeletePostCommentApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public DeletePostCommentApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
-
-		return this;
-	}
-
-	public DeletePostCommentApiRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
-	{
-		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}

@@ -20,23 +20,9 @@ public class AddPostCommentApiRequestBuilder
 		_images = PostCommentImageDataFaker.GetImages();
 	}
 
-	public AddPostCommentApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public AddPostCommentApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
-
-		return this;
-	}
-
-	public AddPostCommentApiRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

@@ -35,13 +35,6 @@ public class GetAllPostsQueryBuilder
 		return this;
 	}
 
-	public GetAllPostsQueryBuilder WithCurrentUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
 	public GetAllPostsQueryBuilder WithCurrentUserId(IStringTransformer transformer)
 	{
 		_currentUserId = transformer.Transform(_currentUserId);

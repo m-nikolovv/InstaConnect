@@ -33,13 +33,6 @@ public class GetAllPostCommentsForUserQueryRequestBuilder
 		return this;
 	}
 
-	public GetAllPostCommentsForUserQueryRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(currentUserId.Id);
-
-		return this;
-	}
-
 	public GetAllPostCommentsForUserQueryRequestBuilder WithCurrentUserId(IStringTransformer transformer)
 	{
 		_currentUserId = transformer.Transform(_currentUserId);

@@ -28,13 +28,6 @@ public class GetAllPostsApiRequestBuilder
 		return this;
 	}
 
-	public GetAllPostsApiRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(currentUserId.Id);
-
-		return this;
-	}
-
 	public GetAllPostsApiRequestBuilder WithCurrentUserId(IStringTransformer transformer)
 	{
 		_currentUserId = transformer.Transform(_currentUserId);

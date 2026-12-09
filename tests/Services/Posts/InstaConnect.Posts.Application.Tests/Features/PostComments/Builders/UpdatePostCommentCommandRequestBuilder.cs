@@ -13,23 +13,9 @@ public class UpdatePostCommentCommandRequestBuilder
 		_content = PostCommentDataFaker.GetContent();
 	}
 
-	public UpdatePostCommentCommandRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public UpdatePostCommentCommandRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
-
-		return this;
-	}
-
-	public UpdatePostCommentCommandRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
-	{
-		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}

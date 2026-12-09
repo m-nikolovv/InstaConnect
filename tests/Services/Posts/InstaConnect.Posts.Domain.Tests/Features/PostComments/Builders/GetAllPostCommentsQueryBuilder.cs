@@ -21,13 +21,6 @@ public class GetAllPostCommentsQueryBuilder
 		_sortTerm = PostCommentDataFaker.GetSortTerm();
 	}
 
-	public GetAllPostCommentsQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public GetAllPostCommentsQueryBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -38,13 +31,6 @@ public class GetAllPostCommentsQueryBuilder
 	public GetAllPostCommentsQueryBuilder WithUserName(IStringTransformer transformer)
 	{
 		_userName = transformer.Transform(_userName);
-
-		return this;
-	}
-
-	public GetAllPostCommentsQueryBuilder WithCurrentUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

@@ -20,13 +20,6 @@ public class AddPostCommandRequestBuilder
 		_images = PostImageDataFaker.GetImages();
 	}
 
-	public AddPostCommandRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
 	public AddPostCommandRequestBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
