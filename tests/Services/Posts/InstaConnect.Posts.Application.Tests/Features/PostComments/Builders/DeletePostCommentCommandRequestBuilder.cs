@@ -11,9 +11,23 @@ public class DeletePostCommentCommandRequestBuilder
 		_commentId = postComment.Id.CommentId;
 	}
 
+	public DeletePostCommentCommandRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public DeletePostCommentCommandRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
+
+		return this;
+	}
+
+	public DeletePostCommentCommandRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
+	{
+		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}

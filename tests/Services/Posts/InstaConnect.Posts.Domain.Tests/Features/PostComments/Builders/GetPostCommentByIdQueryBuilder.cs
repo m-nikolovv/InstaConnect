@@ -13,6 +13,13 @@ public class GetPostCommentByIdQueryBuilder
 		_currentUserId = postComment.UserId.Id;
 	}
 
+	public GetPostCommentByIdQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public GetPostCommentByIdQueryBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -20,9 +27,23 @@ public class GetPostCommentByIdQueryBuilder
 		return this;
 	}
 
+	public GetPostCommentByIdQueryBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
+	{
+		_commentId = transformer.TryTransform(commentId.CommentId);
+
+		return this;
+	}
+
 	public GetPostCommentByIdQueryBuilder WithCommentId(IStringTransformer transformer)
 	{
 		_commentId = transformer.Transform(_commentId);
+
+		return this;
+	}
+
+	public GetPostCommentByIdQueryBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

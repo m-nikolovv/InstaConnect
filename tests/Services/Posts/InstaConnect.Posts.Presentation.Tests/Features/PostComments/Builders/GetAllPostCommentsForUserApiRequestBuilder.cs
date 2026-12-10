@@ -19,9 +19,23 @@ public class GetAllPostCommentsForUserApiRequestBuilder
 		_sortTerm = PostCommentDataFaker.GetForUserSortTerm();
 	}
 
+	public GetAllPostCommentsForUserApiRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
+
+		return this;
+	}
+
 	public GetAllPostCommentsForUserApiRequestBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
+
+		return this;
+	}
+
+	public GetAllPostCommentsForUserApiRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

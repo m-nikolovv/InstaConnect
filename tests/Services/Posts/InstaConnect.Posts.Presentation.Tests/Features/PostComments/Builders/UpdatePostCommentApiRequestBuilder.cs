@@ -13,9 +13,23 @@ public class UpdatePostCommentApiRequestBuilder
 		_content = PostCommentDataFaker.GetContent();
 	}
 
+	public UpdatePostCommentApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public UpdatePostCommentApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
+
+		return this;
+	}
+
+	public UpdatePostCommentApiRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
+	{
+		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}

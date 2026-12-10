@@ -21,6 +21,13 @@ public class GetAllPostsForUserQueryRequestBuilder
 		_sortTerm = PostDataFaker.GetForUserSortTerm();
 	}
 
+	public GetAllPostsForUserQueryRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
+
+		return this;
+	}
+
 	public GetAllPostsForUserQueryRequestBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
@@ -31,6 +38,13 @@ public class GetAllPostsForUserQueryRequestBuilder
 	public GetAllPostsForUserQueryRequestBuilder WithTitle(IStringTransformer transformer)
 	{
 		_title = transformer.Transform(_title);
+
+		return this;
+	}
+
+	public GetAllPostsForUserQueryRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

@@ -20,6 +20,13 @@ public class AddPostCommentCommandBuilder
 		_images = PostCommentImageDataFaker.GetImages();
 	}
 
+	public AddPostCommentCommandBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public AddPostCommentCommandBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -30,6 +37,13 @@ public class AddPostCommentCommandBuilder
 	public AddPostCommentCommandBuilder WithContent(IStringTransformer transformer)
 	{
 		_content = transformer.Transform(_content);
+
+		return this;
+	}
+
+	public AddPostCommentCommandBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

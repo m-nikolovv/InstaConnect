@@ -13,6 +13,13 @@ public class GetPostLikeByIdQueryBuilder
 		_currentUserId = currentUserId.Id;
 	}
 
+	public GetPostLikeByIdQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public GetPostLikeByIdQueryBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -20,9 +27,23 @@ public class GetPostLikeByIdQueryBuilder
 		return this;
 	}
 
+	public GetPostLikeByIdQueryBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
+
+		return this;
+	}
+
 	public GetPostLikeByIdQueryBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
+
+		return this;
+	}
+
+	public GetPostLikeByIdQueryBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

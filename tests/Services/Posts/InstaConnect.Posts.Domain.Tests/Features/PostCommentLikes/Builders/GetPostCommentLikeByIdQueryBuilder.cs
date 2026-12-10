@@ -15,9 +15,23 @@ public class GetPostCommentLikeByIdQueryBuilder
 		_currentUserId = currentUserId.Id;
 	}
 
+	public GetPostCommentLikeByIdQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public GetPostCommentLikeByIdQueryBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
+
+		return this;
+	}
+
+	public GetPostCommentLikeByIdQueryBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
+	{
+		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}
@@ -29,9 +43,23 @@ public class GetPostCommentLikeByIdQueryBuilder
 		return this;
 	}
 
+	public GetPostCommentLikeByIdQueryBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
+
+		return this;
+	}
+
 	public GetPostCommentLikeByIdQueryBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
+
+		return this;
+	}
+
+	public GetPostCommentLikeByIdQueryBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

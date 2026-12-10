@@ -21,6 +21,13 @@ public class GetAllPostLikesApiRequestBuilder
 		_sortTerm = PostLikeDataFaker.GetSortTerm();
 	}
 
+	public GetAllPostLikesApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public GetAllPostLikesApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -31,6 +38,13 @@ public class GetAllPostLikesApiRequestBuilder
 	public GetAllPostLikesApiRequestBuilder WithUserName(IStringTransformer transformer)
 	{
 		_userName = transformer.Transform(_userName);
+
+		return this;
+	}
+
+	public GetAllPostLikesApiRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

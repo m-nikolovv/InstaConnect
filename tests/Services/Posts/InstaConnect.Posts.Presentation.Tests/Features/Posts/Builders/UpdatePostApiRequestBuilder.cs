@@ -13,6 +13,13 @@ public class UpdatePostApiRequestBuilder
 		_content = PostDataFaker.GetContent();
 	}
 
+	public UpdatePostApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public UpdatePostApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);

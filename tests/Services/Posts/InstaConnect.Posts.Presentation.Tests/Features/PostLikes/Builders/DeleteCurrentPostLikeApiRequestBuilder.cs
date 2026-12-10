@@ -11,9 +11,23 @@ public class DeleteCurrentPostLikeApiRequestBuilder
 		_userId = postLike.Id.UserId.Id;
 	}
 
+	public DeleteCurrentPostLikeApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public DeleteCurrentPostLikeApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
+
+		return this;
+	}
+
+	public DeleteCurrentPostLikeApiRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

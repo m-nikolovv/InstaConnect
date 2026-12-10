@@ -13,6 +13,13 @@ public class GetPostCommentByIdApiRequestBuilder
 		_currentUserId = postComment.UserId.Id;
 	}
 
+	public GetPostCommentByIdApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public GetPostCommentByIdApiRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -20,9 +27,23 @@ public class GetPostCommentByIdApiRequestBuilder
 		return this;
 	}
 
+	public GetPostCommentByIdApiRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
+	{
+		_commentId = transformer.TryTransform(commentId.CommentId);
+
+		return this;
+	}
+
 	public GetPostCommentByIdApiRequestBuilder WithCommentId(IStringTransformer transformer)
 	{
 		_commentId = transformer.Transform(_commentId);
+
+		return this;
+	}
+
+	public GetPostCommentByIdApiRequestBuilder WithCurrentUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_currentUserId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

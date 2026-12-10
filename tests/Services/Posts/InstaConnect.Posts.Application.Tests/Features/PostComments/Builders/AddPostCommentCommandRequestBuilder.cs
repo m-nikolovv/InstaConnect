@@ -20,9 +20,23 @@ public class AddPostCommentCommandRequestBuilder
 		_images = PostCommentImageDataFaker.GetImages();
 	}
 
+	public AddPostCommentCommandRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
+	{
+		_id = transformer.TryTransform(id.Id);
+
+		return this;
+	}
+
 	public AddPostCommentCommandRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
+
+		return this;
+	}
+
+	public AddPostCommentCommandRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
+	{
+		_userId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}
