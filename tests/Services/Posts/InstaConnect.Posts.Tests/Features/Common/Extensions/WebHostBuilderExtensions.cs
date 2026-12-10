@@ -35,7 +35,7 @@ public static class WebHostBuilderExtensions
 		public void UpdatePostCommentLikeConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				PostCommentLikeOptions.SectionName.ToSectionKey(nameof(PostCommentLikeOptions.HubRoute)),
+				PostCommentLikeHubOptions.SectionName.ToSectionKey(nameof(PostCommentLikeHubOptions.HubRoute)),
 				PostsMockValues.PostCommentLikeHubRoute);
 		}
 	}

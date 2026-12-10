@@ -21,11 +21,11 @@ public static class PostCommentLikeValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -49,11 +49,11 @@ public static class PostCommentLikeValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForCommentIdAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -77,11 +77,11 @@ public static class PostCommentLikeValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

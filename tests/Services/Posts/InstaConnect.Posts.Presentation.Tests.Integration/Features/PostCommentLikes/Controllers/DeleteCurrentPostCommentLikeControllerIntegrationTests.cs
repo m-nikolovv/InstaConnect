@@ -1,12 +1,12 @@
 namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.PostCommentLikes.Controllers;
 
-public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLikePresentationCommandIntegrationTest
+public class DeleteCurrentPostCommentLikeControllerIntegrationTests : BasePostCommentLikePresentationCommandIntegrationTest
 {
-	private readonly DeletePostCommentLikeApiRequestBuilderFactory _requestBuilderFactory;
-	private readonly DeletePostCommentLikeApiRequestBuilder _requestBuilder;
-	private readonly DeletePostCommentLikeApiRequest _request;
+	private readonly DeleteCurrentPostCommentLikeApiRequestBuilderFactory _requestBuilderFactory;
+	private readonly DeleteCurrentPostCommentLikeApiRequestBuilder _requestBuilder;
+	private readonly DeleteCurrentPostCommentLikeApiRequest _request;
 
-	public DeletePostCommentLikeControllerIntegrationTests(PostsWebApplicationFactory webApplicationFactory)
+	public DeleteCurrentPostCommentLikeControllerIntegrationTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
@@ -16,18 +16,17 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeletePostCommentLikeAsync(
 			User,
 			Post,
 			PostComment,
 			PostCommentLike,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(
-			_request,
+		await ServiceScope.SetupDeletePostCommentLikeCacheAsync(
 			PostComment,
 			PostCommentLike,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -37,7 +36,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	[PostIdEmptyWithMessageData]
 	[PostIdTooShortWithMessageData]
 	[PostIdTooLongWithMessageData]
-	public async Task DeleteAsync_ShouldThrowValidationException_WhenIdIsInvalid(
+	public async Task DeleteCurrentAsync_ShouldThrowValidationException_WhenIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -53,7 +52,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	[PostCommentIdEmptyWithMessageData]
 	[PostCommentIdTooShortWithMessageData]
 	[PostCommentIdTooLongWithMessageData]
-	public async Task DeleteAsync_ShouldThrowValidationException_WhenCommentIdIsInvalid(
+	public async Task DeleteCurrentAsync_ShouldThrowValidationException_WhenCommentIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -69,7 +68,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	[UserIdEmptyWithMessageData]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task DeleteAsync_ShouldThrowValidationException_WhenUserIdIsInvalid(
+	public async Task DeleteCurrentAsync_ShouldThrowValidationException_WhenUserIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -81,7 +80,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowPostNotFoundException_WhenPostNotFound()
+	public async Task DeleteCurrentAsync_ShouldThrowPostNotFoundException_WhenPostNotFound()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
@@ -91,7 +90,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowPostCommentNotFoundException_WhenPostCommentNotFound()
+	public async Task DeleteCurrentAsync_ShouldThrowPostCommentNotFoundException_WhenPostCommentNotFound()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(PostComment, CancellationToken);
@@ -101,7 +100,7 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowPostCommentLikeNotFoundException_WhenPostCommentLikeNotFound()
+	public async Task DeleteCurrentAsync_ShouldThrowPostCommentLikeNotFoundException_WhenPostCommentLikeNotFound()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(PostCommentLike, CancellationToken);
@@ -111,10 +110,10 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.DeleteAsync(_request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
@@ -122,14 +121,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await Controller.DeleteAsync(request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
@@ -137,14 +136,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		var response = await Controller.DeleteAsync(request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
@@ -152,24 +151,24 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		var response = await Controller.DeleteAsync(request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeletePostCommentLike_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeletePostCommentLike_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(PostCommentLikeId, CancellationToken);
 
 		// Assert
@@ -178,14 +177,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeletePostCommentLike_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeletePostCommentLike_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(PostCommentLikeId, CancellationToken);
 
 		// Assert
@@ -194,14 +193,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeletePostCommentLike_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeletePostCommentLike_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(PostCommentLikeId, CancellationToken);
 
 		// Assert
@@ -210,14 +209,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeletePostCommentLike_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeletePostCommentLike_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(PostCommentLikeId, CancellationToken);
 
 		// Assert
@@ -225,11 +224,11 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentLike_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentLike_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -237,16 +236,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheAsync(request, PostCommentLike, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -254,16 +252,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheAsync(request, PostCommentLike, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
@@ -271,27 +268,26 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentLike_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheAsync(request, PostCommentLike, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldBeNull();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostComment_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, PostComment.Id, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -299,16 +295,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostComment_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -316,16 +311,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostComment_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -333,27 +327,26 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostComment_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostCommentPostCommentLikeIds, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -361,16 +354,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -378,16 +370,15 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -395,26 +386,25 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -424,14 +414,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -441,14 +431,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -458,14 +448,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedEvent_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -474,10 +464,10 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -487,14 +477,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -504,14 +494,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndCommentIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndCommentIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -521,14 +511,14 @@ public class DeletePostCommentLikeControllerIntegrationTests : BasePostCommentLi
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndUserIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishPostCommentLikeDeletedNotification_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 

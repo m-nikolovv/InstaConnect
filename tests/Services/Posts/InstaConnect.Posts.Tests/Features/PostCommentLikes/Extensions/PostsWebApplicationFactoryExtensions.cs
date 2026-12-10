@@ -19,7 +19,7 @@ public static class PostsWebApplicationFactoryExtensions
 		public IPostCommentLikeNotificationClient CreateCommentLikeNotificationClient(UserId userId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<PostCommentLikeOptions>()
+				.GetRequiredService<PostCommentLikeHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());

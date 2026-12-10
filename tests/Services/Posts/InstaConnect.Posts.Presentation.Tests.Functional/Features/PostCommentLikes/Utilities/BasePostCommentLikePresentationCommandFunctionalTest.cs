@@ -1,5 +1,7 @@
-using InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Abstractions;
-using InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Extensions;
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Extensions;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.Extensions;
 
@@ -11,10 +13,13 @@ public abstract class BasePostCommentLikePresentationCommandFunctionalTest : Bas
 
 	protected IPostCommentLikeEventClient CommentLikeEventClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected IPostCommentLikeNotificationClient CommentLikeNotificationClient { get; }
 
 	protected BasePostCommentLikePresentationCommandFunctionalTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		CommentLikeApiClient = webApplicationFactory.CreateCommentLikeApiClient();
 		CommentLikeEventClient = webApplicationFactory.CreateCommentLikeEventClient();
 		CommentLikeNotificationClient = webApplicationFactory.CreateCommentLikeNotificationClient(UserId);

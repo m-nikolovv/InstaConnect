@@ -69,7 +69,7 @@ public static class PostCommentLikeRouteFactory
 		return GetDefault(request.Id, request.CommentId);
 	}
 
-	public static string GetRoute(DeletePostCommentLikeApiRequest request)
+	public static string GetRoute(DeleteCurrentPostCommentLikeApiRequest request)
 	{
 		return GetCurrent(request.Id, request.CommentId);
 	}

@@ -1,0 +1,41 @@
+using System.Net;
+
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Common.Presentation.Features.Exceptions.Models;
+using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Models.Responses;
+
+namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Abstractions;
+
+public interface IPostCommentLikeApiClient
+{
+	public Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(GetAllPostCommentLikesApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(GetAllPostCommentLikesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetAllPostCommentLikesApiResponse> GetAllAsync(GetAllPostCommentLikesApiRequest request, CancellationToken cancellationToken);
+	public Task<GetAllPostCommentLikesApiResponse> GetAllAsync(GetAllPostCommentLikesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllStatusCodeAsync(GetAllPostCommentLikesApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllStatusCodeAsync(GetAllPostCommentLikesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllForUserProblemDetailsAsync(GetAllPostCommentLikesForUserApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllForUserProblemDetailsAsync(GetAllPostCommentLikesForUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetAllPostCommentLikesForUserApiResponse> GetAllForUserAsync(GetAllPostCommentLikesForUserApiRequest request, CancellationToken cancellationToken);
+	public Task<GetAllPostCommentLikesForUserApiResponse> GetAllForUserAsync(GetAllPostCommentLikesForUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllForUserStatusCodeAsync(GetAllPostCommentLikesForUserApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllForUserStatusCodeAsync(GetAllPostCommentLikesForUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(GetPostCommentLikeByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(GetPostCommentLikeByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetPostCommentLikeByIdApiResponse> GetByIdAsync(GetPostCommentLikeByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<GetPostCommentLikeByIdApiResponse> GetByIdAsync(GetPostCommentLikeByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetByIdStatusCodeAsync(GetPostCommentLikeByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetByIdStatusCodeAsync(GetPostCommentLikeByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<AddPostCommentLikeApiResponse> AddAsync(AddPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task<AddPostCommentLikeApiResponse> AddAsync(AddPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> AddStatusCodeAsync(AddPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> AddStatusCodeAsync(AddPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(DeleteCurrentPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(DeleteCurrentPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task DeleteCurrentAsync(DeleteCurrentPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task DeleteCurrentAsync(DeleteCurrentPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(DeleteCurrentPostCommentLikeApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(DeleteCurrentPostCommentLikeApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+}

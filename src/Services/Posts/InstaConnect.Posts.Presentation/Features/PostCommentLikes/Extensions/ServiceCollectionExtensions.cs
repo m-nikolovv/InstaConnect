@@ -8,7 +8,7 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostCommentLikeServices()
 		{
-			serviceCollection.AddValidatedOptions<PostCommentLikeOptions>(PostCommentLikeOptions.SectionName);
+			serviceCollection.AddValidatedOptions<PostCommentLikeHubOptions>(PostCommentLikeHubOptions.SectionName);
 
 			return serviceCollection;
 		}

@@ -4,9 +4,9 @@ using InstaConnect.Common.Domain.Features.Validations.Extensions;
 
 namespace InstaConnect.Posts.Presentation.Features.PostCommentLikes.Models.Options;
 
-public class PostCommentLikeOptionsValidator : AbstractValidator<PostCommentLikeOptions>
+public class PostCommentLikeHubOptionsValidator : AbstractValidator<PostCommentLikeHubOptions>
 {
-	public PostCommentLikeOptionsValidator()
+	public PostCommentLikeHubOptionsValidator()
 	{
 		RuleFor(o => o.HubRoute)
 			.NotEmptyWithMessage();

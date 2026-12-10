@@ -32,7 +32,7 @@ public static class PostCommentLikeProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyPostNotFound(
-			DeletePostCommentLikeApiRequest request)
+			DeleteCurrentPostCommentLikeApiRequest request)
 		{
 			problemDetails.ShouldSatisfyPostNotFound(
 				request,
@@ -65,7 +65,7 @@ public static class PostCommentLikeProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyPostCommentNotFound(
-			DeletePostCommentLikeApiRequest request)
+			DeleteCurrentPostCommentLikeApiRequest request)
 		{
 			problemDetails.ShouldSatisfyPostCommentNotFound(
 				request,
@@ -92,7 +92,7 @@ public static class PostCommentLikeProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyPostCommentLikeNotFound(
-			DeletePostCommentLikeApiRequest request)
+			DeleteCurrentPostCommentLikeApiRequest request)
 		{
 			problemDetails.ShouldSatisfyPostCommentLikeNotFound(
 				request,

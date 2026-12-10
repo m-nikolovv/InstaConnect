@@ -10,7 +10,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builde
 public class AccessTokenBuilder
 {
 	private string _id;
-	private ApplicationClaims? _applicationClaim;
+	private ApplicationClaims _applicationClaim;
 	private readonly IBaseAccessTokenGenerator _baseAccessTokenGenerator;
 
 	public AccessTokenBuilder(User user, IBaseAccessTokenGenerator baseAccessTokenGenerator)
@@ -29,18 +29,13 @@ public class AccessTokenBuilder
 
 	public AccessTokenBuilder WithApplicationClaim(IApplicationClaimTransformer transformer)
 	{
-		_applicationClaim = transformer.Transform(_applicationClaim ?? ApplicationClaims.None);
+		_applicationClaim = transformer.Transform(_applicationClaim);
 
 		return this;
 	}
 
 	public AccessToken Build()
 	{
-		if (_applicationClaim == null)
-		{
-			return _baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, _id)]);
-		}
-
-		return _baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, _id), new(_applicationClaim.Value.GetName(), _applicationClaim.Value.GetName())]);
+		return _baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, _id), new(_applicationClaim.GetName(), _applicationClaim.GetName())]);
 	}
 }

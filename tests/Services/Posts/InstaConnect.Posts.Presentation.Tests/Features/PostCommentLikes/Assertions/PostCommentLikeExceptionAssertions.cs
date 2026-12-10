@@ -31,10 +31,10 @@ public static class PostCommentLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostNotFoundExceptionAsync(
 				request,
@@ -56,10 +56,10 @@ public static class PostCommentLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostCommentNotFoundExceptionAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostCommentNotFoundExceptionAsync(
 				request,
@@ -69,10 +69,10 @@ public static class PostCommentLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostCommentLikeNotFoundExceptionAsync(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostCommentLikeNotFoundExceptionAsync(
 				request,

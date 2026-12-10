@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostCommentLikeHub()
 		{
-			var options = application.Services.GetRequiredService<PostCommentLikeOptions>();
+			var options = application.Services.GetRequiredService<PostCommentLikeHubOptions>();
 
 			application.MapHub<PostCommentLikeHub>(options.HubRoute);
 

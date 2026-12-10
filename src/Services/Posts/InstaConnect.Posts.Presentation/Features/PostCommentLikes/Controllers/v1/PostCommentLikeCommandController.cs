@@ -48,8 +48,8 @@ public class PostCommentLikeCommandController : ControllerBase
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult> DeleteAsync(
-		DeletePostCommentLikeApiRequest request,
+	public async Task<ActionResult> DeleteCurrentAsync(
+		DeleteCurrentPostCommentLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var commandRequest = _mapper.Map<DeletePostCommentLikeCommandRequest>(request);

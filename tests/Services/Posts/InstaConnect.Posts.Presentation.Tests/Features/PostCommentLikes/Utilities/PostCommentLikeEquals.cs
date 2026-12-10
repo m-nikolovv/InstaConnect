@@ -25,7 +25,7 @@ public static class PostCommentLikeEquals
 
 	extension(PostCommentLikeDeletedEventRequest r)
 	{
-		public bool Matches(DeletePostCommentLikeApiRequest command, PostCommentLike entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest command, PostCommentLike entity)
 		{
 			return r.PostCommentLike.Matches(command, entity);
 		}
@@ -43,7 +43,7 @@ public static class PostCommentLikeEquals
 				   r.PostComment.Matches(request, entity.PostComment) &&
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, PostCommentLike? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, PostCommentLike? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -70,7 +70,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, PostComment? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, PostComment? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -99,7 +99,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, Post? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, Post? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -127,7 +127,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, User? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.UserId) &&
@@ -198,7 +198,7 @@ public static class PostCommentLikeEquals
 
 	extension(DeletePostCommentLikeCommandRequest command)
 	{
-		public bool Matches(DeletePostCommentLikeApiRequest request)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request)
 		{
 			return command.Id == request.Id &&
 				   command.CommentId == request.CommentId &&
@@ -456,7 +456,7 @@ public static class PostCommentLikeEquals
 
 	extension(PostCommentLikeDeletedNotificationRequest r)
 	{
-		public bool Matches(DeletePostCommentLikeApiRequest command, PostCommentLike entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest command, PostCommentLike entity)
 		{
 			return r.PostCommentLike.Matches(command, entity);
 		}
@@ -474,7 +474,7 @@ public static class PostCommentLikeEquals
 				   r.PostComment.Matches(request, entity.PostComment) &&
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, PostCommentLike? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, PostCommentLike? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -501,7 +501,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, PostComment? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, PostComment? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -530,7 +530,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, Post? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, Post? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -558,7 +558,7 @@ public static class PostCommentLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc &&
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
-		public bool Matches(DeletePostCommentLikeApiRequest request, User? entity)
+		public bool Matches(DeleteCurrentPostCommentLikeApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.UserId) &&

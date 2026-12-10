@@ -19,23 +19,9 @@ public class GetAllPostCommentLikesForUserApiRequestBuilder
 		_sortTerm = PostCommentLikeDataFaker.GetForUserSortTerm();
 	}
 
-	public GetAllPostCommentLikesForUserApiRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
 	public GetAllPostCommentLikesForUserApiRequestBuilder WithUserId(IStringTransformer transformer)
 	{
 		_userId = transformer.Transform(_userId);
-
-		return this;
-	}
-
-	public GetAllPostCommentLikesForUserApiRequestBuilder WithCurrentUserId(UserId currentUserId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(currentUserId.Id);
 
 		return this;
 	}

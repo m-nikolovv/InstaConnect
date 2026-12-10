@@ -23,23 +23,9 @@ public class GetAllPostCommentLikesQueryRequestBuilder
 		_sortTerm = PostCommentLikeDataFaker.GetSortTerm();
 	}
 
-	public GetAllPostCommentLikesQueryRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public GetAllPostCommentLikesQueryRequestBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
-
-		return this;
-	}
-
-	public GetAllPostCommentLikesQueryRequestBuilder WithCommentId(PostCommentId commentId, IStringTransformer? transformer = null)
-	{
-		_commentId = transformer.TryTransform(commentId.CommentId);
 
 		return this;
 	}
@@ -54,13 +40,6 @@ public class GetAllPostCommentLikesQueryRequestBuilder
 	public GetAllPostCommentLikesQueryRequestBuilder WithUserName(IStringTransformer transformer)
 	{
 		_userName = transformer.Transform(_userName);
-
-		return this;
-	}
-
-	public GetAllPostCommentLikesQueryRequestBuilder WithCurrentUserId(User user, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(user.Id.Id);
 
 		return this;
 	}

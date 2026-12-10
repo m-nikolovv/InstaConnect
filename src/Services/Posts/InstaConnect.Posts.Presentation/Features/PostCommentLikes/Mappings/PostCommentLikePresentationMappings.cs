@@ -58,7 +58,7 @@ internal class PostCommentLikePresentationMappings : IRegister
 		config.NewConfig<AddPostCommentLikeCommandResponse, AddPostCommentLikeApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<PostCommentLikeIdApiResponse>(config)));
 
-		config.NewConfig<DeletePostCommentLikeApiRequest, DeletePostCommentLikeCommandRequest>()
+		config.NewConfig<DeleteCurrentPostCommentLikeApiRequest, DeletePostCommentLikeCommandRequest>()
 			.ConstructUsing(src => new(
 				src.Id,
 				src.CommentId,
