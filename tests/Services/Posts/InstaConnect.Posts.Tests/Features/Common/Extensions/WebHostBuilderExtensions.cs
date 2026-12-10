@@ -21,7 +21,7 @@ public static class WebHostBuilderExtensions
 		public void UpdatePostLikeConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				PostLikeOptions.SectionName.ToSectionKey(nameof(PostLikeOptions.HubRoute)),
+				PostLikeHubOptions.SectionName.ToSectionKey(nameof(PostLikeHubOptions.HubRoute)),
 				PostsMockValues.PostLikeHubRoute);
 		}
 

@@ -33,7 +33,7 @@ public static class PostLikeMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneSendAsync(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			await sender.ShouldHaveReceivedOneSendAsync(request.IsDeletePostLikeCommandRequest(), cancellationToken);

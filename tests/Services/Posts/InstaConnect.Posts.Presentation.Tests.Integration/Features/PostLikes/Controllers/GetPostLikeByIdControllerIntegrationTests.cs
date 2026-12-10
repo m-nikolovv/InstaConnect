@@ -16,8 +16,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetPostLikeByIdAsync(
 			Users,
 			Post,
 			PostLikes,
@@ -208,7 +207,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 	{
 		// Act
 		await Controller.GetByIdAsync(_request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(_request, PostLike);
@@ -224,7 +223,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);
@@ -240,7 +239,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);
@@ -257,7 +256,7 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(request, PostLike);

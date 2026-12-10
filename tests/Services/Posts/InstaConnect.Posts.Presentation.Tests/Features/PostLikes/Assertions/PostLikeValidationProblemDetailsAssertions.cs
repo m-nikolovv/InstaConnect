@@ -5,7 +5,7 @@ public static class PostLikeValidationProblemDetailsAssertions
 	extension(ApplicationProblemDetails problemDetails)
 	{
 		public void ShouldSatisfyInvalidValidationForId(
-		DeletePostLikeApiRequest request,
+		DeleteCurrentPostLikeApiRequest request,
 		IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -105,7 +105,7 @@ public static class PostLikeValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForUserId(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

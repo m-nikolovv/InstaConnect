@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostLikeHub()
 		{
-			var options = application.Services.GetRequiredService<PostLikeOptions>();
+			var options = application.Services.GetRequiredService<PostLikeHubOptions>();
 
 			application.MapHub<PostLikeHub>(options.HubRoute);
 

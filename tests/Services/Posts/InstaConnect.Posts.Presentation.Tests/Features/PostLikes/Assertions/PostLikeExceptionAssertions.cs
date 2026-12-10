@@ -31,10 +31,10 @@ public static class PostLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostNotFoundExceptionAsync(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostNotFoundExceptionAsync(
 				request,
@@ -43,10 +43,10 @@ public static class PostLikeExceptionAssertions
 		}
 
 		public async Task ShouldThrowPostLikeNotFoundExceptionAsync(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowPostLikeNotFoundExceptionAsync(
 				request,

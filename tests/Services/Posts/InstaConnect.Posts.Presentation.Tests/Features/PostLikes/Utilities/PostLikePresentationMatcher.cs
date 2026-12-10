@@ -40,7 +40,7 @@ public static class PostLikePresentationMatcher
 		}
 	}
 
-	extension(DeletePostLikeApiRequest request)
+	extension(DeleteCurrentPostLikeApiRequest request)
 	{
 		public DeletePostLikeCommandRequest IsDeletePostLikeCommandRequest()
 		{

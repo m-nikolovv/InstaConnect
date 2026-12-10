@@ -21,13 +21,6 @@ public class GetAllPostLikesQueryBuilder
 		_sortTerm = PostLikeDataFaker.GetSortTerm();
 	}
 
-	public GetAllPostLikesQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)
-	{
-		_id = transformer.TryTransform(id.Id);
-
-		return this;
-	}
-
 	public GetAllPostLikesQueryBuilder WithId(IStringTransformer transformer)
 	{
 		_id = transformer.Transform(_id);
@@ -38,13 +31,6 @@ public class GetAllPostLikesQueryBuilder
 	public GetAllPostLikesQueryBuilder WithUserName(IStringTransformer transformer)
 	{
 		_userName = transformer.Transform(_userName);
-
-		return this;
-	}
-
-	public GetAllPostLikesQueryBuilder WithCurrentUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_currentUserId = transformer.TryTransform(userId.Id);
 
 		return this;
 	}

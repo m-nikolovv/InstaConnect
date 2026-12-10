@@ -1,3 +1,6 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
+
 using InstaConnect.Posts.Domain.Features.PostLikes.Models.Entities;
 using InstaConnect.Posts.Domain.Features.PostLikes.Models.Requests;
 using InstaConnect.Posts.Tests.Features.PostLikes.DataAttributes.Page;
@@ -14,18 +17,25 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 	private readonly GetAllPostLikesApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostLikesApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetAllPostLikesFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostLikesAsync(
 			Users,
 			Posts,
 			PostLikes,
@@ -44,7 +54,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -60,7 +70,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -75,7 +85,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -90,7 +100,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForUserName(request, messageTransformer);
@@ -102,10 +112,10 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -117,13 +127,13 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
 	}
 
 	[Theory]
@@ -135,7 +145,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -151,7 +161,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -166,7 +176,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -182,7 +192,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -198,7 +208,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -214,7 +224,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -230,7 +240,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -246,7 +256,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -259,7 +269,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -272,7 +282,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.GetAllProblemDetailsAsync(_request, CancellationToken);
+		var response = await LikeApiClient.GetAllProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -282,7 +292,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -297,7 +307,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -314,7 +324,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -327,10 +337,10 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -346,7 +356,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -362,7 +372,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -372,7 +382,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 	public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.GetAllAsync(_request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Post, PostLikes);
@@ -387,7 +397,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostLikes);
@@ -404,7 +414,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostLikes);
@@ -417,13 +427,13 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(request, Post, PostLikes);
+		response.ShouldSatisfy(_request, Post, PostLikes);
 	}
 
 	[Theory]
@@ -436,7 +446,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostLikes, termTransformer);
@@ -452,7 +462,7 @@ public class GetAllPostLikesFunctionalTests : BasePostLikePresentationQueryFunct
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllAsync(request, CancellationToken);
+		var response = await LikeApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostLikes, termTransformer);

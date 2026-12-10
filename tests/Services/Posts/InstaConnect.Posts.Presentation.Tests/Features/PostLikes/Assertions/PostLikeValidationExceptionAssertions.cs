@@ -21,11 +21,11 @@ public static class PostLikeValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -49,11 +49,11 @@ public static class PostLikeValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			DeletePostLikeApiRequest request,
+			DeleteCurrentPostLikeApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

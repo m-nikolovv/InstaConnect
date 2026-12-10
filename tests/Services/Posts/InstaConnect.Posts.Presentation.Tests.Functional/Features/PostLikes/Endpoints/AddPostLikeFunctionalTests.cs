@@ -1,3 +1,6 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
+
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Endpoints;
 
 public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctionalTest
@@ -6,27 +9,34 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	private readonly AddPostLikeApiRequestBuilder _requestBuilder;
 	private readonly AddPostLikeApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public AddPostLikeFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(Post, User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddPostLikeAsync(
 			User,
 			Post,
 			CancellationToken);
-		await ServiceScope.SetupAddCacheAsync(
-			_request,
+		await ServiceScope.SetupAddPostLikeCacheAsync(
 			Post,
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -35,7 +45,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await LikeApiClient.AddUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
@@ -51,7 +61,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -67,7 +77,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -81,10 +91,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -98,13 +108,13 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
 	}
 
 	[Fact]
@@ -114,7 +124,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -127,7 +137,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostNotFound(_request);
@@ -140,7 +150,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -153,7 +163,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -166,7 +176,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.AddAsync(PostLike, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -182,7 +192,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -195,10 +205,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostLike, CancellationToken);
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -211,7 +221,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		await ServiceScope.AddAsync(PostLike, CancellationToken);
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostLikeAlreadyExists(_request);
@@ -227,7 +237,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyPostLikeAlreadyExists(request);
@@ -240,20 +250,20 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostLike, CancellationToken);
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyPostLikeAlreadyExists(request);
+		response.ShouldSatisfyPostLikeAlreadyExists(_request);
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -268,7 +278,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -280,10 +290,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -293,7 +303,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.AddAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -309,7 +319,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -322,21 +332,21 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(request, postLike);
+		response.ShouldSatisfy(_request, postLike);
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldAddPostLike_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.AddAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -352,7 +362,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -365,22 +375,22 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		postLike.ShouldSatisfy(request);
+		postLike.ShouldSatisfy(_request);
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldDeleteCachedPost_WhenRequestIsValid()
 	{
 		// Act
-		await LikeApiClient.AddAsync(_request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(_request, Post.Id, CancellationToken);
+		await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -393,11 +403,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCacheAsync(request, Post, CancellationToken);
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, Post.Id, CancellationToken);
+		await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -409,12 +418,11 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCacheAsync(request, Post, CancellationToken);
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(request, Post.Id, CancellationToken);
+		await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldBeNull();
@@ -424,8 +432,8 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldDeleteCachedPostPostLikes_WhenRequestIsValid()
 	{
 		// Act
-		await LikeApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -438,11 +446,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(request, PostPostLikes, CancellationToken);
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -454,12 +461,11 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(request, PostPostLikes, CancellationToken);
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostLikes.ShouldBeEmpty();
@@ -469,8 +475,8 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldDeleteCachedPostPostComments_WhenRequestIsValid()
 	{
 		// Act
-		await LikeApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostCommentIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -483,11 +489,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(request, PostPostComments, CancellationToken);
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentIds, CancellationToken);
+		await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -499,12 +504,11 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(request, PostPostComments, CancellationToken);
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostComments.ShouldBeEmpty();
@@ -514,8 +518,8 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenRequestIsValid()
 	{
 		// Act
-		await LikeApiClient.AddAsync(_request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -528,11 +532,10 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -544,12 +547,11 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostPostCommentsPostCommentLikes, CancellationToken);
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.AddAsync(request, CancellationToken);
-		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostPostCommentsPostCommentLikeIds, CancellationToken);
+		await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -559,7 +561,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	public async Task AddAsync_ShouldPublishPostLikeAddedEvent_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.AddAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await LikeEventClient.PublishedAddedAsync(CancellationToken);
@@ -577,7 +579,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await LikeEventClient.PublishedAddedAsync(CancellationToken);
@@ -592,23 +594,23 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await LikeEventClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(request, postLike);
+		eventRequest.ShouldSatisfy(_request, postLike);
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldPublishPostLikeAddedNotification_WhenRequestIsValid()
 	{
 		// Act
-		var response = await LikeApiClient.AddAsync(_request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
@@ -626,7 +628,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
@@ -641,15 +643,15 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.AddAsync(request, CancellationToken);
+		var response = await LikeApiClient.AddAsync(_request, accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await LikeNotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(request, postLike);
+		notificationRequest.ShouldSatisfy(_request, postLike);
 	}
 }
