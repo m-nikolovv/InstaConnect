@@ -1,5 +1,4 @@
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entities;
-using InstaConnect.Posts.Domain.Tests.Features.PostCommentLikes.Utilities;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.SortOrder;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.SortTerm.ForUser;
 
@@ -21,8 +20,7 @@ public class GetAllPostCommentLikesForUserQueryServiceIntegrationTests : BasePos
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_query,
+		await ServiceScope.SetupGetAllPostCommentLikesForUserAsync(
 			Users,
 			Posts,
 			PostLikes,

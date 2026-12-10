@@ -24,8 +24,7 @@ public class GetAllPostCommentLikesForUserQueryHandlerIntegrationTests : BasePos
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostCommentLikesForUserAsync(
 			Users,
 			Posts,
 			PostLikes,

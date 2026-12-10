@@ -1,4 +1,3 @@
-using InstaConnect.Posts.Domain.Tests.Features.PostLikes.Utilities;
 
 namespace InstaConnect.Posts.Domain.Tests.Integration.Features.PostLikes.Services;
 
@@ -18,8 +17,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetPostLikeByIdAsync(
 			Users,
 			Post,
 			PostLikes,
@@ -110,7 +108,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(_query, PostLike);
@@ -126,7 +124,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(query, PostLike);
@@ -142,7 +140,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(query, PostLike);
@@ -160,7 +158,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
+		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostLike.ShouldSatisfy(query, PostLike);
