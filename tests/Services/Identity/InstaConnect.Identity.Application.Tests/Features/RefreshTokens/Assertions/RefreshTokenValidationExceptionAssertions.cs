@@ -33,7 +33,7 @@ public static class RefreshTokenValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -61,7 +61,7 @@ public static class RefreshTokenValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForValueAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{

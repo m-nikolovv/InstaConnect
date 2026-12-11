@@ -1,17 +1,17 @@
-using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 using InstaConnect.Identity.Tests.Features.RefreshTokens.DataAttributes.Value;
 
-namespace InstaConnect.Identity.Application.Tests.Unit.Features.RefreshTokens.Handlers.DeleteCurrent;
+namespace InstaConnect.Identity.Application.Tests.Unit.Features.RefreshTokens.Handlers.Delete;
 
-public class DeleteCurrentRefreshTokenCommandRequestValidatorUnitTests : BaseRefreshTokenApplicationCommandUnitTest
+public class DeleteRefreshTokenCommandRequestValidatorUnitTests : BaseRefreshTokenApplicationCommandUnitTest
 {
-	private readonly DeleteCurrentRefreshTokenCommandRequestBuilderFactory _requestBuilderFactory;
-	private readonly DeleteCurrentRefreshTokenCommandRequestBuilder _requestBuilder;
-	private readonly DeleteCurrentRefreshTokenCommandRequest _request;
+	private readonly DeleteRefreshTokenCommandRequestBuilderFactory _requestBuilderFactory;
+	private readonly DeleteRefreshTokenCommandRequestBuilder _requestBuilder;
+	private readonly DeleteRefreshTokenCommandRequest _request;
 
-	private readonly DeleteCurrentRefreshTokenCommandRequestValidator _requestValidator;
+	private readonly DeleteRefreshTokenCommandRequestValidator _requestValidator;
 
-	public DeleteCurrentRefreshTokenCommandRequestValidatorUnitTests()
+	public DeleteRefreshTokenCommandRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(RefreshToken);

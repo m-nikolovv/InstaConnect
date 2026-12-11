@@ -1,10 +1,10 @@
 using InstaConnect.Identity.Application.Features.RefreshTokens.Extensions;
 
-namespace InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+namespace InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 
-public class DeleteCurrentRefreshTokenCommandRequestValidator : AbstractValidator<DeleteCurrentRefreshTokenCommandRequest>
+public class DeleteRefreshTokenCommandRequestValidator : AbstractValidator<DeleteRefreshTokenCommandRequest>
 {
-	public DeleteCurrentRefreshTokenCommandRequestValidator()
+	public DeleteRefreshTokenCommandRequestValidator()
 	{
 		RuleFor(r => r.Id)
 			.NotEmptyWithMessage()

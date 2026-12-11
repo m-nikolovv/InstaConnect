@@ -26,7 +26,7 @@ public static class RefreshTokenMockAssertions
 			DeleteCurrentRefreshTokenApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			await sender.ShouldHaveReceivedOneSendAsync(request.IsDeleteCurrentRefreshTokenCommandRequest(), cancellationToken);
+			await sender.ShouldHaveReceivedOneSendAsync(request.IsDeleteRefreshTokenCommandRequest(), cancellationToken);
 		}
 	}
 

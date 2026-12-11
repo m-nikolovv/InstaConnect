@@ -34,7 +34,7 @@
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">
-    <Using Include="InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent" />
+    <Using Include="InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete" />
     <Using Include="InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Issue" />
     <Using Include="InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Rotate" />
     <Using Include="InstaConnect.Identity.Application.Tests.Features.RefreshTokens.Assertions" />

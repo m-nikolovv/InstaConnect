@@ -1,4 +1,4 @@
-using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Issue;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Rotate;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Abstractions;
@@ -73,7 +73,7 @@ public class RefreshTokenCommandController : ControllerBase
 		DeleteCurrentRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var commandRequest = _mapper.Map<DeleteCurrentRefreshTokenCommandRequest>(request);
+		var commandRequest = _mapper.Map<DeleteRefreshTokenCommandRequest>(request);
 		await _sender.SendAsync(commandRequest, cancellationToken);
 
 		_refreshTokenCookieStore.Delete();

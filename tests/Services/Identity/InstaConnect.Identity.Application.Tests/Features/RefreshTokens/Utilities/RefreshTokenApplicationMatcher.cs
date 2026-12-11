@@ -20,7 +20,7 @@ public static class RefreshTokenApplicationMatcher
 		}
 	}
 
-	extension(DeleteCurrentRefreshTokenCommandRequest request)
+	extension(DeleteRefreshTokenCommandRequest request)
 	{
 		public DeleteRefreshTokenCommand IsDeleteRefreshTokenCommand()
 		{

@@ -2,17 +2,17 @@ namespace InstaConnect.Identity.Application.Tests.Features.RefreshTokens.Asserti
 
 public static class RefreshTokenValidationAssertions
 {
-	extension(TestValidationResult<DeleteCurrentRefreshTokenCommandRequest> response)
+	extension(TestValidationResult<DeleteRefreshTokenCommandRequest> response)
 	{
 		public void ShouldHaveValidationErrorForId(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Id, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForValue(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Value, messageTransformer);

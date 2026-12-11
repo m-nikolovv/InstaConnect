@@ -1,14 +1,14 @@
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Abstractions;
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.Requests;
 
-namespace InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+namespace InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 
-internal class DeleteCurrentRefreshTokenCommandHandler : ICommandHandler<DeleteCurrentRefreshTokenCommandRequest>
+internal class DeleteRefreshTokenCommandHandler : ICommandHandler<DeleteRefreshTokenCommandRequest>
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IRefreshTokenCommandService _refreshTokenService;
 
-	public DeleteCurrentRefreshTokenCommandHandler(
+	public DeleteRefreshTokenCommandHandler(
 		IApplicationMapper mapper,
 		IRefreshTokenCommandService refreshTokenService)
 	{
@@ -17,7 +17,7 @@ internal class DeleteCurrentRefreshTokenCommandHandler : ICommandHandler<DeleteC
 	}
 
 	public async Task Handle(
-		DeleteCurrentRefreshTokenCommandRequest request,
+		DeleteRefreshTokenCommandRequest request,
 		CancellationToken cancellationToken)
 	{
 		var serviceRequest = _mapper.Map<DeleteRefreshTokenCommand>(request);

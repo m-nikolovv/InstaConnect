@@ -1,5 +1,5 @@
 using InstaConnect.Common.Application.Features.AccessTokens.Models;
-using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Issue;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Rotate;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Models;
@@ -36,7 +36,7 @@ public class RefreshTokenApplicationMappings : IRegister
 		config.NewConfig<SessionToken, RotateRefreshTokenCommandResponse>()
 			.ConstructUsing(src => new(src.Adapt<SessionTokenCommandResponse>(config)));
 
-		config.NewConfig<DeleteCurrentRefreshTokenCommandRequest, DeleteRefreshTokenCommand>()
+		config.NewConfig<DeleteRefreshTokenCommandRequest, DeleteRefreshTokenCommand>()
 			.ConstructUsing(src => new(
 									   new(
 										   new(src.Id),
