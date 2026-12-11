@@ -21,11 +21,11 @@ public static class FollowValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForFollowerIdAsync(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -49,11 +49,11 @@ public static class FollowValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

@@ -1,4 +1,3 @@
-using InstaConnect.Follows.Domain.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.Assertions;
 
 namespace InstaConnect.Follows.Domain.Tests.Integration.Features.Follows.Services;
@@ -19,13 +18,12 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_command,
+		await ServiceScope.SetupDeleteFollowAsync(
 			Follower,
 			Following,
 			Follow,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_command, Follow, CancellationToken);
+		await ServiceScope.SetupDeleteFollowCacheAsync(Follow, FollowerId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -87,7 +85,7 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -100,11 +98,10 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 	{
 		// Arrange
 		var command = _commandBuilder.WithFollowerId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(command, Follow, CancellationToken);
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -117,11 +114,10 @@ public class DeleteFollowCommandServiceIntegrationTests : BaseFollowDomainComman
 	{
 		// Arrange
 		var command = _commandBuilder.WithFollowingId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(command, Follow, CancellationToken);
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();

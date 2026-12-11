@@ -1,6 +1,5 @@
 using InstaConnect.Follows.Domain.Features.Follows.Models.Entities;
 using InstaConnect.Follows.Domain.Features.Follows.Models.Requests;
-using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.Page;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.PageSize;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.SortOrder;
@@ -25,8 +24,7 @@ public class GetAllFollowsForFollowingControllerIntegrationTests : BaseFollowPre
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllFollowsAsync(
 			Followers,
 			Followings,
 			Follows,

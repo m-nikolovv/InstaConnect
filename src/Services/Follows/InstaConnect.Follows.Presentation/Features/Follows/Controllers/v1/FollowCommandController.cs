@@ -48,8 +48,8 @@ public class FollowCommandController : ControllerBase
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult> DeleteAsync(
-		DeleteFollowApiRequest request,
+	public async Task<ActionResult> DeleteCurrentAsync(
+		DeleteCurrentFollowApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var commandRequest = _mapper.Map<DeleteFollowCommandRequest>(request);

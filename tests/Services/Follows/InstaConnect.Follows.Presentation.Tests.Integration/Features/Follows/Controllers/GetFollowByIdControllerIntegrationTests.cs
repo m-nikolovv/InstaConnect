@@ -1,4 +1,3 @@
-using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 
 namespace InstaConnect.Follows.Presentation.Tests.Integration.Features.Follows.Controllers;
 
@@ -18,8 +17,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetFollowByIdAsync(
 			Follower,
 			Following,
 			Follow,
@@ -198,7 +196,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 	{
 		// Act
 		await Controller.GetByIdAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_request, Follow);
@@ -214,7 +212,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -230,7 +228,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -247,7 +245,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);

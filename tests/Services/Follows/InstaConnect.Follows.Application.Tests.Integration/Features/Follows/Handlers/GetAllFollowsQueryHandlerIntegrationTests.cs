@@ -25,8 +25,7 @@ public class GetAllFollowsQueryHandlerIntegrationTests : BaseFollowApplicationQu
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllFollowsAsync(
 			Followers,
 			Followings,
 			Follows,

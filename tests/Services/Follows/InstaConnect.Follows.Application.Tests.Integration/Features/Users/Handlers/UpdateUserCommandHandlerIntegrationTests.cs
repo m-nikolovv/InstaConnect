@@ -29,11 +29,11 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(_request, User, CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_request,
+		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
 			Follows,
+			UserId,
 			CancellationToken);
 	}
 
@@ -487,7 +487,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -500,11 +500,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -517,11 +516,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -532,11 +530,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -549,11 +546,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -566,11 +562,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -581,11 +576,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -598,11 +592,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -616,11 +609,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -631,7 +623,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(_request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -644,11 +636,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -661,11 +652,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -676,11 +666,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -693,11 +682,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -710,11 +698,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -725,11 +712,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -742,11 +728,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -760,11 +745,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowers, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -775,7 +759,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(_request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -788,11 +772,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -805,11 +788,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -820,11 +802,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -837,11 +818,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -854,11 +834,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -869,11 +848,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -886,11 +864,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -904,11 +881,10 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddFollowCacheRangeAsync(request, UserFollowFollowings, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(request, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();

@@ -2,13 +2,13 @@ using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 
 namespace InstaConnect.Follows.Presentation.Tests.Integration.Features.Follows.Controllers;
 
-public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationCommandIntegrationTest
+public class DeleteCurrentFollowControllerIntegrationTests : BaseFollowPresentationCommandIntegrationTest
 {
-	private readonly DeleteFollowApiRequestBuilderFactory _requestBuilderFactory;
-	private readonly DeleteFollowApiRequestBuilder _requestBuilder;
-	private readonly DeleteFollowApiRequest _request;
+	private readonly DeleteCurrentFollowApiRequestBuilderFactory _requestBuilderFactory;
+	private readonly DeleteCurrentFollowApiRequestBuilder _requestBuilder;
+	private readonly DeleteCurrentFollowApiRequest _request;
 
-	public DeleteFollowControllerIntegrationTests(FollowsWebApplicationFactory webApplicationFactory)
+	public DeleteCurrentFollowControllerIntegrationTests(FollowsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
@@ -18,13 +18,12 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteFollowAsync(
 			Follower,
 			Following,
 			Follow,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_request, Follow, CancellationToken);
+		await ServiceScope.SetupDeleteFollowCacheAsync(Follow, FollowerId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -33,7 +32,7 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	[UserIdEmptyWithMessageData]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task DeleteAsync_ShouldThrowValidationException_WhenFollowerIdIsInvalid(
+	public async Task DeleteCurrentAsync_ShouldThrowValidationException_WhenFollowerIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -49,7 +48,7 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	[UserIdEmptyWithMessageData]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task DeleteAsync_ShouldThrowValidationException_WhenFollowingIdIsInvalid(
+	public async Task DeleteCurrentAsync_ShouldThrowValidationException_WhenFollowingIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
@@ -61,7 +60,7 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowFollowNotFoundException_WhenFollowNotFound()
+	public async Task DeleteCurrentAsync_ShouldThrowFollowNotFoundException_WhenFollowNotFound()
 	{
 		// Arrange
 		await ServiceScope.DeleteAsync(Follow, CancellationToken);
@@ -71,10 +70,10 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await Controller.DeleteAsync(_request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
@@ -82,14 +81,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestAndFollowerIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestAndFollowerIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		var response = await Controller.DeleteAsync(request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
@@ -97,24 +96,24 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldReturnNoContentStatusCode_WhenRequestAndFollowingIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await Controller.DeleteAsync(request, CancellationToken);
+		var response = await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithNoContentStatusCode();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteFollow_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeleteFollow_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 		var follow = await ServiceScope.GetByIdAsync(FollowId, CancellationToken);
 
 		// Assert
@@ -123,14 +122,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteFollow_WhenRequestAndFollowerIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteFollow_WhenRequestAndFollowerIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 		var follow = await ServiceScope.GetByIdAsync(FollowId, CancellationToken);
 
 		// Assert
@@ -139,14 +138,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteFollow_WhenRequestAndFollowingIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteFollow_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 		var follow = await ServiceScope.GetByIdAsync(FollowId, CancellationToken);
 
 		// Assert
@@ -154,11 +153,11 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedFollow_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -166,16 +165,15 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenRequestAndFollowerIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedFollow_WhenRequestAndFollowerIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(request, Follow, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -183,26 +181,25 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedFollow_WhenRequestAndFollowingIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldDeleteCachedFollow_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(request, Follow, CancellationToken);
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -212,14 +209,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowerIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowerIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -229,14 +226,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowingIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedEvent_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
@@ -245,10 +242,10 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await Controller.DeleteAsync(_request, CancellationToken);
+		await Controller.DeleteCurrentAsync(_request, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -258,14 +255,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowerIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
@@ -275,14 +272,14 @@ public class DeleteFollowControllerIntegrationTests : BaseFollowPresentationComm
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowingIdAreValid(
+	public async Task DeleteCurrentAsync_ShouldPublishFollowDeletedNotification_WhenRequestAndFollowingIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		await Controller.DeleteAsync(request, CancellationToken);
+		await Controller.DeleteCurrentAsync(request, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 

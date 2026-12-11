@@ -12,7 +12,7 @@ public static class WebHostBuilderExtensions
 		public void UpdateFollowConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				FollowOptions.SectionName.ToSectionKey(nameof(FollowOptions.HubRoute)),
+				FollowHubOptions.SectionName.ToSectionKey(nameof(FollowHubOptions.HubRoute)),
 				FollowsMockValues.FollowHubRoute);
 		}
 	}

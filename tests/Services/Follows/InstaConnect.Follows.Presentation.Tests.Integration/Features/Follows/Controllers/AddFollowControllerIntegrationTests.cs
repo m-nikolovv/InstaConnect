@@ -18,8 +18,7 @@ public class AddFollowControllerIntegrationTests : BaseFollowPresentationCommand
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddFollowAsync(
 			Follower,
 			Following,
 			CancellationToken);

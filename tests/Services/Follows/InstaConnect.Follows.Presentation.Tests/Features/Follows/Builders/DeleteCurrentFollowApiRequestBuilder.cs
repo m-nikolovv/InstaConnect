@@ -1,45 +1,45 @@
 namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Builders;
 
-public class DeleteFollowApiRequestBuilder
+public class DeleteCurrentFollowApiRequestBuilder
 {
 	private string _followerId;
 	private string _followingId;
 
-	public DeleteFollowApiRequestBuilder(Follow follow)
+	public DeleteCurrentFollowApiRequestBuilder(Follow follow)
 	{
 		_followerId = follow.Id.FollowerId.Id;
 		_followingId = follow.Id.FollowingId.Id;
 	}
 
-	public DeleteFollowApiRequestBuilder WithFollowerId(UserId followerId, IStringTransformer? transformer = null)
+	public DeleteCurrentFollowApiRequestBuilder WithFollowerId(UserId followerId, IStringTransformer? transformer = null)
 	{
 		_followerId = transformer.TryTransform(followerId.Id);
 
 		return this;
 	}
 
-	public DeleteFollowApiRequestBuilder WithFollowerId(IStringTransformer transformer)
+	public DeleteCurrentFollowApiRequestBuilder WithFollowerId(IStringTransformer transformer)
 	{
 		_followerId = transformer.Transform(_followerId);
 
 		return this;
 	}
 
-	public DeleteFollowApiRequestBuilder WithFollowingId(UserId followingId, IStringTransformer? transformer = null)
+	public DeleteCurrentFollowApiRequestBuilder WithFollowingId(UserId followingId, IStringTransformer? transformer = null)
 	{
 		_followingId = transformer.TryTransform(followingId.Id);
 
 		return this;
 	}
 
-	public DeleteFollowApiRequestBuilder WithFollowingId(IStringTransformer transformer)
+	public DeleteCurrentFollowApiRequestBuilder WithFollowingId(IStringTransformer transformer)
 	{
 		_followingId = transformer.Transform(_followingId);
 
 		return this;
 	}
 
-	public DeleteFollowApiRequest Build()
+	public DeleteCurrentFollowApiRequest Build()
 	{
 		return new(_followerId, _followingId);
 	}

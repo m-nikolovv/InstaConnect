@@ -4,9 +4,9 @@ using InstaConnect.Common.Domain.Features.Validations.Extensions;
 
 namespace InstaConnect.Follows.Presentation.Features.Follows.Models.Options;
 
-public class FollowOptionsValidator : AbstractValidator<FollowOptions>
+public class FollowHubOptionsValidator : AbstractValidator<FollowHubOptions>
 {
-	public FollowOptionsValidator()
+	public FollowHubOptionsValidator()
 	{
 		RuleFor(o => o.HubRoute)
 			.NotEmptyWithMessage();

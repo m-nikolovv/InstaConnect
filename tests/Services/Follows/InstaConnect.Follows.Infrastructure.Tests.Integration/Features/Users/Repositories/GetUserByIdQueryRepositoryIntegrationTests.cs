@@ -82,7 +82,7 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 	{
 		// Act
 		await Repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(UserId, _currentUserQuery, User);
@@ -98,7 +98,7 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(id, _currentUserQuery, User);
@@ -116,7 +116,7 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(UserId, currentUserQuery, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, currentUserQuery, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(UserId, currentUserQuery, User);

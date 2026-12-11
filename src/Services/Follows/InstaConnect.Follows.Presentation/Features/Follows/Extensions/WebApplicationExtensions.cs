@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapFollowHub()
 		{
-			var options = application.Services.GetRequiredService<FollowOptions>();
+			var options = application.Services.GetRequiredService<FollowHubOptions>();
 
 			application.MapHub<FollowHub>(options.HubRoute);
 

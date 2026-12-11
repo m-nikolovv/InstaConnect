@@ -40,7 +40,7 @@ public static class FollowPresentationMatcher
 		}
 	}
 
-	extension(DeleteFollowApiRequest request)
+	extension(DeleteCurrentFollowApiRequest request)
 	{
 		public DeleteFollowCommandRequest IsDeleteFollowCommandRequest()
 		{

@@ -34,10 +34,10 @@ public static class FollowExceptionAssertions
 		}
 
 		public async Task ShouldThrowFollowNotFoundExceptionAsync(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowFollowNotFoundExceptionAsync(
 				request,

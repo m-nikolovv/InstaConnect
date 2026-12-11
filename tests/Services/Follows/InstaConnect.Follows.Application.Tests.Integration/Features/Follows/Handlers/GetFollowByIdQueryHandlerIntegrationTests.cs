@@ -18,8 +18,7 @@ public class GetFollowByIdQueryHandlerIntegrationTests : BaseFollowApplicationQu
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetFollowByIdAsync(
 			Follower,
 			Following,
 			Follow,
@@ -143,7 +142,7 @@ public class GetFollowByIdQueryHandlerIntegrationTests : BaseFollowApplicationQu
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_request, Follow);
@@ -159,7 +158,7 @@ public class GetFollowByIdQueryHandlerIntegrationTests : BaseFollowApplicationQu
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -175,7 +174,7 @@ public class GetFollowByIdQueryHandlerIntegrationTests : BaseFollowApplicationQu
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -193,7 +192,7 @@ public class GetFollowByIdQueryHandlerIntegrationTests : BaseFollowApplicationQu
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);

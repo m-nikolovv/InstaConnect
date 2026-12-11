@@ -13,7 +13,7 @@ public static class FollowsWebApplicationFactoryExtensions
 		public IFollowNotificationClient CreateNotificationClient(UserId followingId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<FollowOptions>()
+				.GetRequiredService<FollowHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(followingId.Id, hubRoute.TrimLeadingSlash());

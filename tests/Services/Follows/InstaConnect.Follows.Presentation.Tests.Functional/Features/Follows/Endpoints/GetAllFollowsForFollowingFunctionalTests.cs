@@ -1,6 +1,8 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
+
 using InstaConnect.Follows.Domain.Features.Follows.Models.Entities;
 using InstaConnect.Follows.Domain.Features.Follows.Models.Requests;
-using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.Page;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.PageSize;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.SortOrder;
@@ -15,18 +17,25 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 	private readonly GetAllFollowsForFollowingApiRequestBuilder _requestBuilder;
 	private readonly GetAllFollowsForFollowingApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetAllFollowsForFollowingFunctionalTests(FollowsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllFollowsAsync(
 			Followers,
 			Followings,
 			Follows,
@@ -43,7 +52,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -59,7 +68,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForFollowingId(request, messageTransformer);
@@ -74,7 +83,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowerName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -89,7 +98,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowerName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForFollowerName(request, messageTransformer);
@@ -101,10 +110,10 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -116,13 +125,13 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
 	}
 
 	[Theory]
@@ -134,7 +143,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -149,7 +158,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -164,7 +173,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -179,7 +188,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -195,7 +204,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -211,7 +220,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -227,7 +236,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -243,7 +252,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -253,7 +262,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 	public async Task GetAllForFollowingAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -268,7 +277,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -285,7 +294,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowerName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -298,10 +307,10 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -317,7 +326,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -333,7 +342,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -343,7 +352,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 	public async Task GetAllForFollowingAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(_request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Following, Follows);
@@ -358,7 +367,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Following, Follows);
@@ -375,7 +384,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithFollowerName(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Following, Follows);
@@ -388,13 +397,13 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(request, Following, Follows);
+		response.ShouldSatisfy(_request, Following, Follows);
 	}
 
 	[Theory]
@@ -407,7 +416,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Following, Follows, termTransformer);
@@ -423,7 +432,7 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(request, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Following, Follows, termTransformer);

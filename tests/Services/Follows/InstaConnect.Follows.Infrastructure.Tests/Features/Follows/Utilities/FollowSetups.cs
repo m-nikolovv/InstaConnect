@@ -15,14 +15,6 @@ public static class FollowSetups
 			return await serviceScope.GetCacheByIdAsync(follow.Id, follow.Id.FollowerId, cancellationToken);
 		}
 
-		public async Task<FollowResponse?> GetCacheByIdAsync(
-			FollowId id,
-			CurrentUserQuery currentUserQuery,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
-		}
-
 		public async Task SetupDeleteFollowCacheAsync(
 			Follow follow,
 			CancellationToken cancellationToken)

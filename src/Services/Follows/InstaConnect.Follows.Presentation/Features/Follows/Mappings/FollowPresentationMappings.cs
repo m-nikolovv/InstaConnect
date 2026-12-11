@@ -55,7 +55,7 @@ internal class FollowPresentationMappings : IRegister
 		config.NewConfig<AddFollowCommandResponse, AddFollowApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<FollowIdApiResponse>(config)));
 
-		config.NewConfig<DeleteFollowApiRequest, DeleteFollowCommandRequest>()
+		config.NewConfig<DeleteCurrentFollowApiRequest, DeleteFollowCommandRequest>()
 			.ConstructUsing(src => new(src.FollowerId,
 									   src.FollowingId));
 

@@ -15,14 +15,6 @@ public static class UserClaimSetups
 			return await serviceScope.GetCacheByIdAsync(userClaim.Id, userClaim.Id.Id, cancellationToken);
 		}
 
-		public async Task<UserClaimResponse?> GetCacheByIdAsync(
-			UserClaimId id,
-			CurrentUserQuery currentUserQuery,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
-		}
-
 		public async Task SetupDeleteUserClaimCacheAsync(
 			UserClaim userClaim,
 			CancellationToken cancellationToken)

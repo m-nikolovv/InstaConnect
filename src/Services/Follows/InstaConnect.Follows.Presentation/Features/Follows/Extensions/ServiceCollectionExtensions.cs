@@ -8,7 +8,7 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddFollowServices()
 		{
-			serviceCollection.AddValidatedOptions<FollowOptions>(FollowOptions.SectionName);
+			serviceCollection.AddValidatedOptions<FollowHubOptions>(FollowHubOptions.SectionName);
 
 			return serviceCollection;
 		}

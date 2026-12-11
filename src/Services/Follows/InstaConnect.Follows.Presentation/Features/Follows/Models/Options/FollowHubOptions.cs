@@ -2,8 +2,8 @@ using InstaConnect.Common.Domain.Features.Common.Abstractions;
 
 namespace InstaConnect.Follows.Presentation.Features.Follows.Models.Options;
 
-public record FollowOptions(
+public record FollowHubOptions(
 	string HubRoute) : IApplicationOptions
 {
-	public const string SectionName = "FollowConfiguration";
+	public const string SectionName = "FollowHubConfiguration";
 }

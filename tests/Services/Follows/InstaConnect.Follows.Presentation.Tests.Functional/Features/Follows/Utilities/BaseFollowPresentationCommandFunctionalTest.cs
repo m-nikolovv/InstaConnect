@@ -1,5 +1,7 @@
-using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
-using InstaConnect.Follows.Presentation.Tests.Features.Follows.Extensions;
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
+using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Abstractions;
+using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Extensions;
 using InstaConnect.Follows.Tests.Features.Follows.Abstractions;
 using InstaConnect.Follows.Tests.Features.Follows.Extensions;
 
@@ -13,10 +15,13 @@ public abstract class BaseFollowPresentationCommandFunctionalTest : BaseFollowWe
 
 	protected IFollowNotificationClient NotificationClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected BaseFollowPresentationCommandFunctionalTest(FollowsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
 		EventClient = webApplicationFactory.CreateEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(FollowingId);
 	}
 

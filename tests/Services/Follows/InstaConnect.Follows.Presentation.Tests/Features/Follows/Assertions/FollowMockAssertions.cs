@@ -35,7 +35,7 @@ public static class FollowMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneSendAsync(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			await sender.ShouldHaveReceivedOneSendAsync(request.IsDeleteFollowCommandRequest(), cancellationToken);

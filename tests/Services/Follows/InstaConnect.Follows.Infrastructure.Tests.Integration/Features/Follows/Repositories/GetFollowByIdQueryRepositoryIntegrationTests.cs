@@ -102,7 +102,7 @@ public class GetFollowByIdQueryRepositoryIntegrationTests : BaseFollowInfrastruc
 	{
 		// Act
 		await Repository.GetByIdAsync(FollowId, _currentUserQuery, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, _currentUserQuery, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(FollowId, _currentUserQuery, Follow);
@@ -118,7 +118,7 @@ public class GetFollowByIdQueryRepositoryIntegrationTests : BaseFollowInfrastruc
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(id, _currentUserQuery, Follow);
@@ -134,7 +134,7 @@ public class GetFollowByIdQueryRepositoryIntegrationTests : BaseFollowInfrastruc
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(id, _currentUserQuery, Follow);
@@ -152,7 +152,7 @@ public class GetFollowByIdQueryRepositoryIntegrationTests : BaseFollowInfrastruc
 
 		// Act
 		await Repository.GetByIdAsync(FollowId, currentUserQuery, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, currentUserQuery, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(FollowId, currentUserQuery, Follow);
