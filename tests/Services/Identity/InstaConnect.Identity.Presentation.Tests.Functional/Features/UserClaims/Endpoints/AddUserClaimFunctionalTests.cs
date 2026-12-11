@@ -1,8 +1,11 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Builders;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Utilities;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.Claim;
+using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ApplicationClaim;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Endpoints;
 
@@ -12,17 +15,25 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	private readonly AddUserClaimApiRequestBuilder _requestBuilder;
 	private readonly AddUserClaimApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public AddUserClaimFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithApplicationClaimAdmin();
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddUserClaimAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -30,17 +41,22 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ClaimApiClient.AddUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
 	}
 
-	[Fact]
-	public async Task AddAsync_ShouldReturnForbiddenStatusCode_WhenRequestIsForbidden()
+	[Theory]
+	[UserApplicationClaimEmptyData]
+	public async Task AddAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
+		IApplicationClaimTransformer transformer)
 	{
+		// Arrange
+		var accessToken = _accessTokenBuilder.WithApplicationClaim(transformer).Build();
+
 		// Act
-		var response = await ClaimApiClient.AddForbiddenStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -55,7 +71,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -72,7 +88,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -86,7 +102,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithClaim(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -102,7 +118,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithClaim(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForClaim(request, messageTransformer);
@@ -115,7 +131,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -128,7 +144,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -141,7 +157,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		await ServiceScope.AddAsync(UserClaim, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -157,7 +173,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -170,7 +186,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		await ServiceScope.AddAsync(UserClaim, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserClaimAlreadyExists(_request);
@@ -186,7 +202,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserClaimAlreadyExists(request);
@@ -196,7 +212,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -210,7 +226,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -220,7 +236,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -235,7 +251,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -246,7 +262,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldAddUserClaim_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -261,7 +277,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -272,7 +288,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldPublishUserClaimAddedEvent_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await ClaimEventClient.PublishedAddedAsync(CancellationToken);
 
@@ -288,7 +304,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await ClaimEventClient.PublishedAddedAsync(CancellationToken);
 
@@ -300,7 +316,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 	public async Task AddAsync_ShouldPublishUserClaimAddedNotification_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.AddAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
 
@@ -316,7 +332,7 @@ public class AddUserClaimFunctionalTests : BaseUserClaimPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.AddAsync(request, CancellationToken);
+		var response = await ClaimApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await ClaimNotificationClient.PublishedAddedAsync(CancellationToken);
 

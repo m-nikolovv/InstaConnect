@@ -2,8 +2,8 @@ using InstaConnect.Common.Domain.Features.Common.Abstractions;
 
 namespace InstaConnect.Identity.Presentation.Features.UserClaims.Models.Options;
 
-public record UserClaimOptions(
+public record UserClaimHubOptions(
 	string HubRoute) : IApplicationOptions
 {
-	public const string SectionName = "UserClaimConfiguration";
+	public const string SectionName = "UserClaimHubConfiguration";
 }

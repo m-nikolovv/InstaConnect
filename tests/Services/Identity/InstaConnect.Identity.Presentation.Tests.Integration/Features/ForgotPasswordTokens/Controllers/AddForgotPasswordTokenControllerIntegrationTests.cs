@@ -1,6 +1,5 @@
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Builders;
-using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Integration.Features.ForgotPasswordTokens.Utilities;
 
 namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.ForgotPasswordTokens.Controllers;
@@ -21,7 +20,7 @@ public class AddForgotPasswordTokenControllerIntegrationTests : BaseForgotPasswo
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddForgotPasswordTokenAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

@@ -22,8 +22,7 @@ public class RotateRefreshTokenCommandHandlerIntegrationTests : BaseRefreshToken
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_request,
+		await ServiceScope.SetupUpdateRefreshTokenAsync(
 			User,
 			RefreshToken,
 			CancellationToken);

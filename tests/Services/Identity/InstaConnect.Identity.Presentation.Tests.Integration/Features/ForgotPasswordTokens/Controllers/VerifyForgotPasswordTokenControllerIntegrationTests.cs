@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Models.Bodies;
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Builders;
-using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Integration.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.Builders;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.DataAttributes.Value;
@@ -28,15 +27,14 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupVerifyAsync(
-			_request,
+		await ServiceScope.SetupVerifyForgotPasswordTokenAsync(
 			User,
 			ForgotPasswordTokens,
 			CancellationToken);
-		await ServiceScope.SetupVerifyCacheAsync(
-			_request,
+		await ServiceScope.SetupVerifyForgotPasswordTokenCacheAsync(
 			User,
 			UserClaims,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -221,7 +219,7 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Act
 		await Controller.VerifyAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -234,11 +232,10 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -251,11 +248,10 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Arrange
 		var request = _requestBuilder.WithValue(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -266,7 +262,7 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Act
 		await Controller.VerifyAsync(_request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -279,11 +275,10 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -296,11 +291,10 @@ public class VerifyForgotPasswordTokenControllerIntegrationTests : BaseForgotPas
 	{
 		// Arrange
 		var request = _requestBuilder.WithValue(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();

@@ -1,8 +1,11 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Builders;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Utilities;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.Claim;
+using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ApplicationClaim;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Endpoints;
 
@@ -12,22 +15,29 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	private readonly DeleteUserClaimApiRequestBuilder _requestBuilder;
 	private readonly DeleteUserClaimApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public DeleteUserClaimFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(UserClaim);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithApplicationClaimAdmin();
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteUserClaimAsync(
 			User,
 			UserClaim,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_request, UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimCacheAsync(UserClaim, UserId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -35,17 +45,22 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ClaimApiClient.DeleteUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
 	}
 
-	[Fact]
-	public async Task DeleteAsync_ShouldReturnForbiddenStatusCode_WhenRequestIsForbidden()
+	[Theory]
+	[UserApplicationClaimEmptyData]
+	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
+		IApplicationClaimTransformer transformer)
 	{
+		// Arrange
+		var accessToken = _accessTokenBuilder.WithApplicationClaim(transformer).Build();
+
 		// Act
-		var response = await ClaimApiClient.DeleteForbiddenStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -61,7 +76,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -78,7 +93,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.DeleteProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.DeleteProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -92,7 +107,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithClaim(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -108,7 +123,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithClaim(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.DeleteProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.DeleteProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForClaim(request, messageTransformer);
@@ -121,7 +136,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -134,7 +149,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.DeleteProblemDetailsAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -147,7 +162,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		await ServiceScope.DeleteAsync(UserClaim, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -160,7 +175,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		await ServiceScope.DeleteAsync(UserClaim, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.DeleteProblemDetailsAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserClaimNotFound(_request);
@@ -170,7 +185,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -185,7 +200,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.DeleteStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -195,7 +210,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldDeleteUserClaim_WhenRequestIsValid()
 	{
 		// Act
-		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(UserClaimId, CancellationToken);
 
 		// Assert
@@ -211,7 +226,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ClaimApiClient.DeleteAsync(request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var userClaim = await ServiceScope.GetByIdAsync(UserClaimId, CancellationToken);
 
 		// Assert
@@ -222,8 +237,8 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldDeleteCachedUserClaim_WhenRequestIsValid()
 	{
 		// Act
-		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();
@@ -236,11 +251,10 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheAsync(request, UserClaim, CancellationToken);
 
 		// Act
-		await ClaimApiClient.DeleteAsync(request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(request, _accessToken, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();
@@ -250,7 +264,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldPublishUserClaimDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var eventRequest = await ClaimEventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -266,7 +280,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ClaimApiClient.DeleteAsync(request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var eventRequest = await ClaimEventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -277,7 +291,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 	public async Task DeleteAsync_ShouldPublishUserClaimDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await ClaimApiClient.DeleteAsync(_request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
 		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -293,7 +307,7 @@ public class DeleteUserClaimFunctionalTests : BaseUserClaimPresentationCommandFu
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ClaimApiClient.DeleteAsync(request, CancellationToken);
+		await ClaimApiClient.DeleteAsync(request, _accessToken, CancellationToken);
 		var notificationRequest = await ClaimNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert

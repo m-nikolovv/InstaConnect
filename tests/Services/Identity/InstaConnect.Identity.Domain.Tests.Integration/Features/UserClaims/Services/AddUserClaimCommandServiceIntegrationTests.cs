@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Assertions;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Builders;
-using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Domain.Tests.Integration.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Tests.Features.UserClaims.Assertions;
 
@@ -23,7 +22,7 @@ public class AddUserClaimCommandServiceIntegrationTests : BaseUserClaimDomainCom
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_command, User, CancellationToken);
+		await ServiceScope.SetupAddUserClaimAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

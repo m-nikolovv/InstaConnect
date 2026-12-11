@@ -22,12 +22,11 @@ public class DeleteUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplic
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteUserClaimAsync(
 			User,
 			UserClaim,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_request, UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimCacheAsync(UserClaim, UserId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -110,7 +109,7 @@ public class DeleteUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplic
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();
@@ -123,11 +122,10 @@ public class DeleteUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplic
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheAsync(request, UserClaim, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();

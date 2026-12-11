@@ -22,7 +22,7 @@ public class AddUserClaimCommandHandlerIntegrationTests : BaseUserClaimApplicati
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddUserClaimAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

@@ -8,7 +8,7 @@ internal static class ServiceCollectionExtensions
 	{
 		public IServiceCollection AddUserServices()
 		{
-			serviceCollection.AddValidatedOptions<UserOptions>(UserOptions.SectionName);
+			serviceCollection.AddValidatedOptions<UserHubOptions>(UserHubOptions.SectionName);
 
 			return serviceCollection;
 		}

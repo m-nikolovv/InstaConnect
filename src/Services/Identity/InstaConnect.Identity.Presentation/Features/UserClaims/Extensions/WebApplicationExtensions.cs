@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapUserClaimHub()
 		{
-			var options = application.Services.GetRequiredService<UserClaimOptions>();
+			var options = application.Services.GetRequiredService<UserClaimHubOptions>();
 
 			application.MapHub<UserClaimHub>(options.HubRoute);
 

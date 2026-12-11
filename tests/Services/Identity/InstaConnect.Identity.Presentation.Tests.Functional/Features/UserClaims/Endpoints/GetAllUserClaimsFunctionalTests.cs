@@ -1,12 +1,16 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities;
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Builders;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Utilities;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.Page;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.PageSize;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.SortOrder;
 using InstaConnect.Identity.Tests.Features.UserClaims.DataAttributes.SortTerm;
+using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ApplicationClaim;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserClaims.Endpoints;
 
@@ -16,18 +20,25 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 	private readonly GetAllUserClaimsApiRequestBuilder _requestBuilder;
 	private readonly GetAllUserClaimsApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetAllUserClaimsFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(UserClaim, UserId);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithApplicationClaimAdmin();
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllUserClaimsAsync(
 			Users,
 			UserClaims,
 			CancellationToken);
@@ -37,17 +48,22 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 	public async Task GetAllAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ClaimApiClient.GetAllUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
 	}
 
-	[Fact]
-	public async Task GetAllAsync_ShouldReturnForbiddenStatusCode_WhenRequestIsForbidden()
+	[Theory]
+	[UserApplicationClaimEmptyData]
+	public async Task GetAllAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
+		IApplicationClaimTransformer transformer)
 	{
+		// Arrange
+		var accessToken = _accessTokenBuilder.WithApplicationClaim(transformer).Build();
+
 		// Act
-		var response = await ClaimApiClient.GetAllForbiddenStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -63,7 +79,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -80,7 +96,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -92,10 +108,10 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -107,13 +123,13 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentId(_request, messageTransformer);
 	}
 
 	[Theory]
@@ -125,7 +141,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -140,7 +156,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -155,7 +171,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -170,7 +186,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -186,7 +202,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -202,7 +218,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -218,7 +234,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -234,7 +250,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -247,7 +263,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -260,7 +276,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ClaimApiClient.GetAllProblemDetailsAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -270,7 +286,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -285,7 +301,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -298,10 +314,10 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -317,7 +333,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -332,7 +348,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -342,7 +358,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 	public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ClaimApiClient.GetAllAsync(_request, CancellationToken);
+		var response = await ClaimApiClient.GetAllAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, User, UserClaims);
@@ -357,7 +373,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, UserClaims);
@@ -370,13 +386,13 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(request, User, UserClaims);
+		response.ShouldSatisfy(_request, User, UserClaims);
 	}
 
 	[Theory]
@@ -389,7 +405,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, UserClaims, termTransformer);
@@ -404,7 +420,7 @@ public class GetAllUserClaimsFunctionalTests : BaseUserClaimPresentationQueryFun
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await ClaimApiClient.GetAllAsync(request, CancellationToken);
+		var response = await ClaimApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, UserClaims, termTransformer);

@@ -19,7 +19,7 @@ public static class IdentityWebApplicationFactoryExtensions
 		public IUserNotificationClient CreateNotificationClient(UserId userId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<UserOptions>()
+				.GetRequiredService<UserHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());

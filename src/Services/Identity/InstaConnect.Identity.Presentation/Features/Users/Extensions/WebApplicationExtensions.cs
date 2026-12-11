@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapUserHub()
 		{
-			var options = application.Services.GetRequiredService<UserOptions>();
+			var options = application.Services.GetRequiredService<UserHubOptions>();
 
 			application.MapHub<UserHub>(options.HubRoute);
 

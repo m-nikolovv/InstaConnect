@@ -21,8 +21,7 @@ public class DeleteCurrentRefreshTokenCommandHandlerIntegrationTests : BaseRefre
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteRefreshTokenAsync(
 			User,
 			RefreshToken,
 			CancellationToken);

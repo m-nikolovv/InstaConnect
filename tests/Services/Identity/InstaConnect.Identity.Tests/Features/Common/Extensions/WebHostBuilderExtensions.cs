@@ -24,14 +24,14 @@ public static class WebHostBuilderExtensions
 		public void UpdateUserConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				UserOptions.SectionName.ToSectionKey(nameof(UserOptions.HubRoute)),
+				UserHubOptions.SectionName.ToSectionKey(nameof(UserHubOptions.HubRoute)),
 				IdentityMockValues.UserHubRoute);
 		}
 
 		public void UpdateUserClaimConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				UserClaimOptions.SectionName.ToSectionKey(nameof(UserClaimOptions.HubRoute)),
+				UserClaimHubOptions.SectionName.ToSectionKey(nameof(UserClaimHubOptions.HubRoute)),
 				IdentityMockValues.UserClaimHubRoute);
 		}
 	}

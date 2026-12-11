@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Assertions;
 using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Builders;
-using InstaConnect.Identity.Domain.Tests.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Domain.Tests.Integration.Features.UserClaims.Utilities;
 using InstaConnect.Identity.Tests.Features.UserClaims.Assertions;
 
@@ -23,12 +22,11 @@ public class DeleteUserClaimCommandServiceIntegrationTests : BaseUserClaimDomain
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_command,
+		await ServiceScope.SetupDeleteUserClaimAsync(
 			User,
 			UserClaim,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_command, UserClaim, CancellationToken);
+		await ServiceScope.SetupDeleteUserClaimCacheAsync(UserClaim, UserId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -84,7 +82,7 @@ public class DeleteUserClaimCommandServiceIntegrationTests : BaseUserClaimDomain
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();
@@ -97,11 +95,10 @@ public class DeleteUserClaimCommandServiceIntegrationTests : BaseUserClaimDomain
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheAsync(command, UserClaim, CancellationToken);
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUserClaim = await ServiceScope.GetCacheByIdAsync(UserClaimId, UserId, CancellationToken);
 
 		// Assert
 		cachedUserClaim.ShouldBeNull();

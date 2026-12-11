@@ -19,7 +19,7 @@ public static class IdentityWebApplicationFactoryExtensions
 		public IUserClaimNotificationClient CreateClaimNotificationClient(UserId userId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<UserClaimOptions>()
+				.GetRequiredService<UserClaimHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());

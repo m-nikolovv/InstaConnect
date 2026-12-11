@@ -8,7 +8,7 @@ internal static class ServiceCollectionExtensions
 	{
 		public IServiceCollection AddUserClaimServices()
 		{
-			serviceCollection.AddValidatedOptions<UserClaimOptions>(UserClaimOptions.SectionName);
+			serviceCollection.AddValidatedOptions<UserClaimHubOptions>(UserClaimHubOptions.SectionName);
 
 			return serviceCollection;
 		}
