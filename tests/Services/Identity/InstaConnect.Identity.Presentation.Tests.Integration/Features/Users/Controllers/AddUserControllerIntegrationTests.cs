@@ -27,7 +27,7 @@ public class AddUserControllerIntegrationTests : BaseUserPresentationCommandInte
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddUserAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

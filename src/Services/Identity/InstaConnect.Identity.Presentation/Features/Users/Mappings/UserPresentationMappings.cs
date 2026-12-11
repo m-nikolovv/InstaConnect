@@ -1,12 +1,9 @@
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Models;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Presentation.Features.Users.Models.Requests;
 
@@ -36,10 +33,10 @@ internal class UserPresentationMappings : IRegister
 		config.NewConfig<GetUserByIdQueryResponse, GetUserByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserApiResponse>(config)));
 
-		config.NewConfig<GetCurrentUserByIdApiRequest, GetCurrentUserByIdQueryRequest>()
-			.ConstructUsing(src => new(src.CurrentId));
+		config.NewConfig<GetCurrentUserByIdApiRequest, GetUserByIdQueryRequest>()
+			.ConstructUsing(src => new(src.CurrentId, src.CurrentId));
 
-		config.NewConfig<GetCurrentUserByIdQueryResponse, GetCurrentUserByIdApiResponse>()
+		config.NewConfig<GetUserByIdQueryResponse, GetCurrentUserByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserApiResponse>(config)));
 
 		config.NewConfig<GetUserDetailsByIdApiRequest, GetUserDetailsByIdQueryRequest>()
@@ -48,7 +45,10 @@ internal class UserPresentationMappings : IRegister
 		config.NewConfig<GetUserDetailsByIdQueryResponse, GetUserDetailsByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserDetailsApiResponse>(config)));
 
-		config.NewConfig<GetCurrentUserDetailsByIdQueryResponse, GetCurrentUserDetailsByIdApiResponse>()
+		config.NewConfig<GetCurrentUserDetailsByIdApiRequest, GetUserDetailsByIdQueryRequest>()
+			.ConstructUsing(src => new(src.CurrentId, src.CurrentId));
+
+		config.NewConfig<GetUserDetailsByIdQueryResponse, GetCurrentUserDetailsByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserDetailsApiResponse>(config)));
 
 		config.NewConfig<AddUserApiRequest, AddUserCommandRequest>()
@@ -64,7 +64,7 @@ internal class UserPresentationMappings : IRegister
 		config.NewConfig<AddUserCommandResponse, AddUserApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserIdApiResponse>(config)));
 
-		config.NewConfig<UpdateCurrentUserApiRequest, UpdateCurrentUserCommandRequest>()
+		config.NewConfig<UpdateCurrentUserApiRequest, UpdateUserCommandRequest>()
 			.ConstructUsing(src => new(
 				src.Id,
 				src.Form.Email,
@@ -73,13 +73,13 @@ internal class UserPresentationMappings : IRegister
 				src.Form.Name,
 				src.Form.ProfileImage));
 
-		config.NewConfig<UpdateCurrentUserCommandResponse, UpdateCurrentUserApiResponse>()
+		config.NewConfig<UpdateUserCommandResponse, UpdateCurrentUserApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserIdApiResponse>(config)));
 
 		config.NewConfig<DeleteUserApiRequest, DeleteUserCommandRequest>()
 			.ConstructUsing(src => new(src.Id));
 
-		config.NewConfig<DeleteCurrentUserApiRequest, DeleteCurrentUserCommandRequest>()
+		config.NewConfig<DeleteCurrentUserApiRequest, DeleteUserCommandRequest>()
 			.ConstructUsing(src => new(src.CurrentId));
 
 		config.NewConfig<UserIdCommandResponse, UserIdApiResponse>()

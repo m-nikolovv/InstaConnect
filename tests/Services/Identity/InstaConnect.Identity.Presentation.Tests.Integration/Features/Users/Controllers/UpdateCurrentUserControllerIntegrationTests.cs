@@ -23,15 +23,14 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_request,
+		await ServiceScope.SetupUpdateUserAsync(
 			User,
 			EmailConfirmationTokens,
 			CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_request,
+		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
 			UserClaims,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -612,7 +611,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Act
 		await Controller.UpdateCurrentAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -625,11 +624,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -642,11 +640,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -657,11 +654,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -674,11 +670,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -691,11 +686,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -706,11 +700,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -723,11 +716,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -746,11 +738,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -761,7 +752,7 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Act
 		await Controller.UpdateCurrentAsync(_request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -774,11 +765,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -791,11 +781,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -806,11 +795,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -823,11 +811,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -840,11 +827,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -855,11 +841,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -872,11 +857,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -895,11 +879,10 @@ public class UpdateCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
 		await Controller.UpdateCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();

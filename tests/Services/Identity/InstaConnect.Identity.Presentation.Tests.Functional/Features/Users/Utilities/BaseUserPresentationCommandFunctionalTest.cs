@@ -1,5 +1,7 @@
-using InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Features.Users.Extensions;
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Extensions;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Abstractions;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Tests.Features.Users.Abstractions;
@@ -15,12 +17,15 @@ public abstract class BaseUserPresentationCommandFunctionalTest : BaseUserWebCom
 
 	protected IUserNotificationClient NotificationClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected IEmailConfirmationTokenEventClient EmailConfirmationTokenEventClient { get; }
 
 	protected BaseUserPresentationCommandFunctionalTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
 		EventClient = webApplicationFactory.CreateEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(UserId);
 		EmailConfirmationTokenEventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();
 	}

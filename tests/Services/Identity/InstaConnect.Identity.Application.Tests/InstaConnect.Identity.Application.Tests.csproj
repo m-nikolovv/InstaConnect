@@ -8,12 +8,9 @@
   <ItemGroup Label="Users">
     <Using Include="InstaConnect.Identity.Application.Features.Users.Commands.Add" />
     <Using Include="InstaConnect.Identity.Application.Features.Users.Commands.Delete" />
-    <Using Include="InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent" />
-    <Using Include="InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent" />
+    <Using Include="InstaConnect.Identity.Application.Features.Users.Commands.Update" />
     <Using Include="InstaConnect.Identity.Application.Features.Users.Queries.GetAll" />
     <Using Include="InstaConnect.Identity.Application.Features.Users.Queries.GetById" />
-    <Using Include="InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById" />
-    <Using Include="InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById" />
     <Using Include="InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById" />
     <Using Include="InstaConnect.Identity.Application.Tests.Features.Users.Assertions" />
     <Using Include="InstaConnect.Identity.Application.Tests.Features.Users.Utilities" />

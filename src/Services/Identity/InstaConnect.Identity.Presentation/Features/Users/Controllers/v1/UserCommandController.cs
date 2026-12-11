@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Presentation.Features.Users.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.Users.Utilities;
 
@@ -51,7 +50,7 @@ public class UserCommandController : ControllerBase
 		UpdateCurrentUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var commandRequest = _mapper.Map<UpdateCurrentUserCommandRequest>(request);
+		var commandRequest = _mapper.Map<UpdateUserCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<UpdateCurrentUserApiResponse>(commandResponse);
 
@@ -67,7 +66,7 @@ public class UserCommandController : ControllerBase
 		DeleteCurrentUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var commandRequest = _mapper.Map<DeleteCurrentUserCommandRequest>(request);
+		var commandRequest = _mapper.Map<DeleteUserCommandRequest>(request);
 		await _sender.SendAsync(commandRequest, cancellationToken);
 
 		return NoContent();

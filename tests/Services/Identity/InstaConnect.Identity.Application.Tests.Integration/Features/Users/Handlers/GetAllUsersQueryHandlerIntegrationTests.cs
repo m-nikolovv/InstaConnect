@@ -25,7 +25,7 @@ public class GetAllUsersQueryHandlerIntegrationTests : BaseUserApplicationQueryI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(_request, Users, CancellationToken);
+		await ServiceScope.SetupGetAllUsersAsync(Users, CancellationToken);
 	}
 
 	[Theory]

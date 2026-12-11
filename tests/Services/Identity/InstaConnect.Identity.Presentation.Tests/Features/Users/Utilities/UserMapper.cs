@@ -1,11 +1,9 @@
 using InstaConnect.Common.Infrastructure.Features.Databases.Helpers;
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Models;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Presentation.Features.Users.Abstractions;
 
@@ -50,7 +48,7 @@ public static class UserMapper
 			return new(user.ToIdCommandResponse());
 		}
 
-		public UpdateCurrentUserCommandResponse ToResponse(
+		public UpdateUserCommandResponse ToResponse(
 			UpdateCurrentUserApiRequest request)
 		{
 			return new(user.ToIdCommandResponse());
@@ -68,13 +66,13 @@ public static class UserMapper
 			return new(user.ToFullQueryDetailsResponse());
 		}
 
-		public GetCurrentUserByIdQueryResponse ToResponse(
+		public GetUserByIdQueryResponse ToResponse(
 			GetCurrentUserByIdApiRequest request)
 		{
 			return new(user.ToFullQueryResponse());
 		}
 
-		public GetCurrentUserDetailsByIdQueryResponse ToResponse(
+		public GetUserDetailsByIdQueryResponse ToResponse(
 			GetCurrentUserDetailsByIdApiRequest request)
 		{
 			return new(user.ToFullQueryDetailsResponse());

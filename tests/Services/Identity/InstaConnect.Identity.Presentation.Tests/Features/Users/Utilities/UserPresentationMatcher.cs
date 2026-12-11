@@ -1,11 +1,8 @@
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 
 namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Utilities;
@@ -30,9 +27,9 @@ public static class UserPresentationMatcher
 
 	extension(GetCurrentUserByIdApiRequest request)
 	{
-		public GetCurrentUserByIdQueryRequest IsGetCurrentUserByIdQueryRequest()
+		public GetUserByIdQueryRequest IsGetUserByIdQueryRequest()
 		{
-			return Matcher.Is<GetCurrentUserByIdQueryRequest>(p => p.Matches(request));
+			return Matcher.Is<GetUserByIdQueryRequest>(p => p.Matches(request));
 		}
 	}
 
@@ -46,9 +43,9 @@ public static class UserPresentationMatcher
 
 	extension(GetCurrentUserDetailsByIdApiRequest request)
 	{
-		public GetCurrentUserDetailsByIdQueryRequest IsGetCurrentUserDetailsByIdQueryRequest()
+		public GetUserDetailsByIdQueryRequest IsGetUserDetailsByIdQueryRequest()
 		{
-			return Matcher.Is<GetCurrentUserDetailsByIdQueryRequest>(p => p.Matches(request));
+			return Matcher.Is<GetUserDetailsByIdQueryRequest>(p => p.Matches(request));
 		}
 	}
 
@@ -62,9 +59,9 @@ public static class UserPresentationMatcher
 
 	extension(UpdateCurrentUserApiRequest request)
 	{
-		public UpdateCurrentUserCommandRequest IsUpdateCurrentUserCommandRequest()
+		public UpdateUserCommandRequest IsUpdateUserCommandRequest()
 		{
-			return Matcher.Is<UpdateCurrentUserCommandRequest>(p => p.Matches(request));
+			return Matcher.Is<UpdateUserCommandRequest>(p => p.Matches(request));
 		}
 	}
 
@@ -78,9 +75,9 @@ public static class UserPresentationMatcher
 
 	extension(DeleteCurrentUserApiRequest request)
 	{
-		public DeleteCurrentUserCommandRequest IsDeleteCurrentUserCommandRequest()
+		public DeleteUserCommandRequest IsDeleteUserCommandRequest()
 		{
-			return Matcher.Is<DeleteCurrentUserCommandRequest>(p => p.Matches(request));
+			return Matcher.Is<DeleteUserCommandRequest>(p => p.Matches(request));
 		}
 	}
 }

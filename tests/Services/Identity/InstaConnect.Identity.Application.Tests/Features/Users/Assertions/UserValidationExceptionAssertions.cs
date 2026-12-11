@@ -7,7 +7,7 @@ public static class UserValidationExceptionAssertions
 	extension(IApplicationSender sender)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -30,20 +30,6 @@ public static class UserValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				p => p.Id,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			DeleteCurrentUserCommandRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.CurrentId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -77,7 +63,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForNameAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -119,7 +105,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForFirstNameAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -161,7 +147,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForLastNameAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -203,7 +189,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForEmailAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -273,35 +259,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
-			GetCurrentUserByIdQueryRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.CurrentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
 			GetUserDetailsByIdQueryRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.CurrentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
-			GetCurrentUserDetailsByIdQueryRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
@@ -399,7 +357,7 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForProfileImageAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IFormFileMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{

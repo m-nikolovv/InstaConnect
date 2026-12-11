@@ -1,7 +1,5 @@
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Presentation.Features.Users.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.Users.Utilities;
@@ -52,7 +50,7 @@ public class UserQueryController : ControllerBase
 		GetCurrentUserDetailsByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var queryRequest = _mapper.Map<GetCurrentUserDetailsByIdQueryRequest>(request);
+		var queryRequest = _mapper.Map<GetUserDetailsByIdQueryRequest>(request);
 		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
 
 		var response = _mapper.Map<GetCurrentUserDetailsByIdApiResponse>(queryResponse);
@@ -87,7 +85,7 @@ public class UserQueryController : ControllerBase
 		GetCurrentUserByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var queryRequest = _mapper.Map<GetCurrentUserByIdQueryRequest>(request);
+		var queryRequest = _mapper.Map<GetUserByIdQueryRequest>(request);
 		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
 
 		var response = _mapper.Map<GetCurrentUserByIdApiResponse>(queryResponse);

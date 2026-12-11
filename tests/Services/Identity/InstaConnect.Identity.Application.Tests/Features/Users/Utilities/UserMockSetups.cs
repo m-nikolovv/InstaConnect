@@ -34,23 +34,7 @@ public static class UserMockSetups
 		}
 
 		public void SetupGetByIdAsync(
-			GetCurrentUserByIdQueryRequest request,
-			User user,
-			CancellationToken cancellationToken)
-		{
-			service.SetupGetByIdAsync(request.IsGetUserByIdQuery(), user.ToResponse(request), cancellationToken);
-		}
-
-		public void SetupGetByIdAsync(
 			GetUserDetailsByIdQueryRequest request,
-			User user,
-			CancellationToken cancellationToken)
-		{
-			service.SetupGetByIdAsync(request.IsGetUserByIdQuery(), user.ToResponse(request), cancellationToken);
-		}
-
-		public void SetupGetByIdAsync(
-			GetCurrentUserDetailsByIdQueryRequest request,
 			User user,
 			CancellationToken cancellationToken)
 		{
@@ -89,7 +73,7 @@ public static class UserMockSetups
 		}
 
 		public void SetupUpdateAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			User user,
 			CancellationToken cancellationToken)
 		{

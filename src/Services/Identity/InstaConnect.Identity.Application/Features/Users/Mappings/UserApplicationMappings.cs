@@ -1,11 +1,8 @@
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Domain.Features.Users.Models.ValueObjects;
@@ -42,15 +39,6 @@ public class UserApplicationMappings : IRegister
 		config.NewConfig<UserResponse, GetUserByIdQueryResponse>()
 			.ConstructUsing(src => new(src.Adapt<UserQueryResponse>(config)));
 
-		config.NewConfig<GetCurrentUserByIdQueryRequest, GetUserByIdQuery>()
-			.ConstructUsing(src => new(
-									   new(src.CurrentId),
-									   new(
-										   new(src.CurrentId))));
-
-		config.NewConfig<UserResponse, GetCurrentUserByIdQueryResponse>()
-			.ConstructUsing(src => new(src.Adapt<UserQueryResponse>(config)));
-
 		config.NewConfig<GetUserDetailsByIdQueryRequest, GetUserByIdQuery>()
 			.ConstructUsing(src => new(
 									   new(src.Id),
@@ -58,15 +46,6 @@ public class UserApplicationMappings : IRegister
 										   new(src.CurrentId))));
 
 		config.NewConfig<UserResponse, GetUserDetailsByIdQueryResponse>()
-			.ConstructUsing(src => new(src.Adapt<UserDetailsQueryResponse>(config)));
-
-		config.NewConfig<GetCurrentUserDetailsByIdQueryRequest, GetUserByIdQuery>()
-			.ConstructUsing(src => new(
-									   new(src.CurrentId),
-									   new(
-										   new(src.CurrentId))));
-
-		config.NewConfig<UserResponse, GetCurrentUserDetailsByIdQueryResponse>()
 			.ConstructUsing(src => new(src.Adapt<UserDetailsQueryResponse>(config)));
 
 		config.NewConfig<AddUserCommandRequest, AddUserCommand>()
@@ -82,7 +61,7 @@ public class UserApplicationMappings : IRegister
 		config.NewConfig<UserId, AddUserCommandResponse>()
 			.ConstructUsing(src => new(src.Adapt<UserIdCommandResponse>(config)));
 
-		config.NewConfig<UpdateCurrentUserCommandRequest, UpdateUserCommand>()
+		config.NewConfig<UpdateUserCommandRequest, UpdateUserCommand>()
 			.ConstructUsing(src => new(
 				new(src.Id),
 				new(src.Email),
@@ -91,16 +70,12 @@ public class UserApplicationMappings : IRegister
 				new(src.Name),
 				src.ProfileImage));
 
-		config.NewConfig<UserId, UpdateCurrentUserCommandResponse>()
+		config.NewConfig<UserId, UpdateUserCommandResponse>()
 			.ConstructUsing(src => new(src.Adapt<UserIdCommandResponse>(config)));
 
 		config.NewConfig<DeleteUserCommandRequest, DeleteUserCommand>()
 			.ConstructUsing(src => new(
 									   new(src.Id)));
-
-		config.NewConfig<DeleteCurrentUserCommandRequest, DeleteUserCommand>()
-			.ConstructUsing(src => new(
-									   new(src.CurrentId)));
 
 		config.NewConfig<UserId, UserIdCommandResponse>()
 			.ConstructUsing(src => new(src.Id));

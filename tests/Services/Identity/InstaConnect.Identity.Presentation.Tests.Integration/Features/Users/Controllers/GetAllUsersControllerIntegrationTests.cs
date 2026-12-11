@@ -24,7 +24,7 @@ public class GetAllUsersControllerIntegrationTests : BaseUserPresentationQueryIn
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(_request, Users, CancellationToken);
+		await ServiceScope.SetupGetAllUsersAsync(Users, CancellationToken);
 	}
 
 	[Theory]

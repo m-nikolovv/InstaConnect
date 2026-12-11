@@ -1,3 +1,6 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
+
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
 public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunctionalTest
@@ -6,28 +9,35 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	private readonly DeleteCurrentUserApiRequestBuilder _requestBuilder;
 	private readonly DeleteCurrentUserApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public DeleteCurrentUserFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteUserAsync(
 			User,
 			UserClaims,
 			RefreshTokens,
 			ForgotPasswordTokens,
 			EmailConfirmationTokens,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(
-			_request,
+		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
 			UserClaims,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -36,7 +46,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ApiClient.DeleteCurrentUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
@@ -53,7 +63,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -71,7 +81,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -84,7 +94,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -97,7 +107,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -107,7 +117,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -122,7 +132,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -132,7 +142,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteUser_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
 
 		// Assert
@@ -148,7 +158,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
 
 		// Assert
@@ -159,8 +169,8 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -173,11 +183,10 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(request, User, CancellationToken);
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -187,8 +196,8 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_request, UserUserClaimIds, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -201,11 +210,10 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(request, UserUserClaims, CancellationToken);
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(request, UserUserClaimIds, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
+		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserUserClaims.ShouldBeEmpty();
@@ -215,7 +223,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteUserUserClaims_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
 
 		// Assert
@@ -231,7 +239,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
 
 		// Assert
@@ -242,7 +250,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteUserRefreshTokens_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var userRefreshTokens = await ServiceScope.GetByIdRangeAsync(UserRefreshTokenIds, CancellationToken);
 
 		// Assert
@@ -258,7 +266,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var userRefreshTokens = await ServiceScope.GetByIdRangeAsync(UserRefreshTokenIds, CancellationToken);
 
 		// Assert
@@ -269,7 +277,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteUserForgotPasswordTokens_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var userForgotPasswordTokens = await ServiceScope.GetByIdRangeAsync(UserForgotPasswordTokenIds, CancellationToken);
 
 		// Assert
@@ -285,7 +293,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var userForgotPasswordTokens = await ServiceScope.GetByIdRangeAsync(UserForgotPasswordTokenIds, CancellationToken);
 
 		// Assert
@@ -296,7 +304,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldDeleteUserEmailConfirmationTokens_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var userEmailConfirmationTokens = await ServiceScope.GetByIdRangeAsync(UserEmailConfirmationTokenIds, CancellationToken);
 
 		// Assert
@@ -312,7 +320,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var userEmailConfirmationTokens = await ServiceScope.GetByIdRangeAsync(UserEmailConfirmationTokenIds, CancellationToken);
 
 		// Assert
@@ -323,7 +331,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldPublishUserDeletedEvent_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -339,7 +347,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -350,7 +358,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public async Task DeleteCurrentAsync_ShouldPublishUserDeletedNotification_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(_request, _accessToken, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
@@ -366,7 +374,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(request, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, _accessToken, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert

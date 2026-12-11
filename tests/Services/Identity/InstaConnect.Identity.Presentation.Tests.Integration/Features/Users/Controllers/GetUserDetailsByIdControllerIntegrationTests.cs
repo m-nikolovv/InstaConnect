@@ -17,7 +17,7 @@ public class GetUserDetailsByIdControllerIntegrationTests : BaseUserPresentation
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
 	}
 
 	[Theory]
@@ -146,7 +146,7 @@ public class GetUserDetailsByIdControllerIntegrationTests : BaseUserPresentation
 	{
 		// Act
 		await Controller.GetDetailsByIdAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_request, User);
@@ -162,7 +162,7 @@ public class GetUserDetailsByIdControllerIntegrationTests : BaseUserPresentation
 
 		// Act
 		await Controller.GetDetailsByIdAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);
@@ -179,7 +179,7 @@ public class GetUserDetailsByIdControllerIntegrationTests : BaseUserPresentation
 
 		// Act
 		await Controller.GetDetailsByIdAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);

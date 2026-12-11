@@ -28,21 +28,7 @@ public static class UserMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetCurrentUserByIdQueryRequest request,
-			CancellationToken cancellationToken)
-		{
-			await userService.ShouldHaveReceivedOneGetByIdAsync(request.IsGetUserByIdQuery(), cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
 			GetUserDetailsByIdQueryRequest request,
-			CancellationToken cancellationToken)
-		{
-			await userService.ShouldHaveReceivedOneGetByIdAsync(request.IsGetUserByIdQuery(), cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneGetByIdAsync(
-			GetCurrentUserDetailsByIdQueryRequest request,
 			CancellationToken cancellationToken)
 		{
 			await userService.ShouldHaveReceivedOneGetByIdAsync(request.IsGetUserByIdQuery(), cancellationToken);
@@ -73,7 +59,7 @@ public static class UserMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneUpdateAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			await userService.ShouldHaveReceivedOneUpdateAsync(request.IsUpdateUserCommand(), cancellationToken);
@@ -88,13 +74,6 @@ public static class UserMockAssertions
 
 		public async Task ShouldHaveReceivedOneDeleteAsync(
 			DeleteUserCommandRequest request,
-			CancellationToken cancellationToken)
-		{
-			await userService.ShouldHaveReceivedOneDeleteAsync(request.IsDeleteUserCommand(), cancellationToken);
-		}
-
-		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteCurrentUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			await userService.ShouldHaveReceivedOneDeleteAsync(request.IsDeleteUserCommand(), cancellationToken);

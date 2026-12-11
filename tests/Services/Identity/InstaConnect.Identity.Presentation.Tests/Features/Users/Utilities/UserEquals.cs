@@ -2,12 +2,9 @@ using InstaConnect.Common.Tests.Features.Extensions;
 using InstaConnect.Identity.Application.Features.Users.Abstractions;
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Domain.Features.Common.Helpers;
 using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
@@ -128,6 +125,12 @@ public static class UserEquals
 			return query.Id == request.Id &&
 				   query.MatchesCurrentUserable(request);
 		}
+
+		public bool Matches(GetCurrentUserByIdApiRequest request)
+		{
+			return query.Id == request.CurrentId &&
+				   query.MatchesCurrentUserable(request);
+		}
 	}
 
 	extension(GetUserDetailsByIdQueryRequest query)
@@ -137,22 +140,10 @@ public static class UserEquals
 			return query.Id == request.Id &&
 				   query.MatchesCurrentUserable(request);
 		}
-	}
 
-	extension(GetCurrentUserByIdQueryRequest query)
-	{
-		public bool Matches(GetCurrentUserByIdApiRequest request)
-		{
-			return query.CurrentId == request.CurrentId &&
-				   query.MatchesCurrentUserable(request);
-		}
-	}
-
-	extension(GetCurrentUserDetailsByIdQueryRequest query)
-	{
 		public bool Matches(GetCurrentUserDetailsByIdApiRequest request)
 		{
-			return query.CurrentId == request.CurrentId &&
+			return query.Id == request.CurrentId &&
 				   query.MatchesCurrentUserable(request);
 		}
 	}
@@ -171,7 +162,7 @@ public static class UserEquals
 		}
 	}
 
-	extension(UpdateCurrentUserCommandRequest command)
+	extension(UpdateUserCommandRequest command)
 	{
 		public bool Matches(UpdateCurrentUserApiRequest request)
 		{
@@ -190,13 +181,10 @@ public static class UserEquals
 		{
 			return command.Id == request.Id;
 		}
-	}
 
-	extension(DeleteCurrentUserCommandRequest command)
-	{
 		public bool Matches(DeleteCurrentUserApiRequest request)
 		{
-			return command.CurrentId == request.CurrentId;
+			return command.Id == request.CurrentId;
 		}
 	}
 
