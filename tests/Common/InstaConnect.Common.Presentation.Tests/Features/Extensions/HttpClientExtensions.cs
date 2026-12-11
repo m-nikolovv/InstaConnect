@@ -36,15 +36,6 @@ public static class HttpClientExtensions
 			return httpClient;
 		}
 
-		public HttpClient WithAdminAuthorization(string userId, IBaseAccessTokenGenerator baseAccessTokenGenerator)
-		{
-			httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-				JwtBearerDefaults.AuthenticationScheme,
-				baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, userId), new(ApplicationClaims.Admin.GetName(), ApplicationClaims.Admin.GetName())]).Value);
-
-			return httpClient;
-		}
-
 		public HttpClient WithCookies(params Cookie[] cookies)
 		{
 			const string CookieHeader = "Cookie";
