@@ -35,7 +35,7 @@ public class UserCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddUserApiResponse>(commandResponse);
 
-		return Ok(response);
+		return Created((string?)null, response);
 	}
 
 	// PUT: api/users/current

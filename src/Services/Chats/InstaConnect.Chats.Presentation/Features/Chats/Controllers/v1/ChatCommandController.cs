@@ -34,6 +34,6 @@ public class ChatCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddChatApiResponse>(commandResponse);
 
-		return Ok(response);
+		return Created((string?)null, response);
 	}
 }

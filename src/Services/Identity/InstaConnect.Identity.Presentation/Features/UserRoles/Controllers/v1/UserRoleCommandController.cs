@@ -36,7 +36,7 @@ public class UserRoleCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddUserRoleApiResponse>(commandResponse);
 
-		return Ok(response);
+		return Created((string?)null, response);
 	}
 
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles/admin

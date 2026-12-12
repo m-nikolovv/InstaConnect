@@ -224,17 +224,17 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveInvertedCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Arrange
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
@@ -243,12 +243,12 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -258,12 +258,12 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
+	public async Task AddAsync_ShouldHaveInvertedCreatedStatusCode_WhenRequestAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -273,12 +273,12 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -288,12 +288,12 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+	public async Task AddAsync_ShouldHaveInvertedCreatedStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -304,7 +304,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
@@ -315,7 +315,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	[ChatMessageImagesJpegDifferentCaseData]
 	[ChatMessageImagesPngDifferentCaseData]
 	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
@@ -325,7 +325,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
@@ -336,7 +336,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 	[ChatMessageImagesJpegDifferentCaseData]
 	[ChatMessageImagesPngDifferentCaseData]
 	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldHaveInvertedCreatedStatusCode_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
@@ -347,7 +347,7 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]

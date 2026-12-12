@@ -99,18 +99,18 @@ public class AddPostControllerIntegrationTests : BasePostPresentationCommandInte
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await Controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestAndUserIdAreValid(
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -120,7 +120,7 @@ public class AddPostControllerIntegrationTests : BasePostPresentationCommandInte
 		var response = await Controller.AddAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Theory]
@@ -131,7 +131,7 @@ public class AddPostControllerIntegrationTests : BasePostPresentationCommandInte
 	[PostImagesJpegDifferentCaseData]
 	[PostImagesPngDifferentCaseData]
 	[PostImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
@@ -141,7 +141,7 @@ public class AddPostControllerIntegrationTests : BasePostPresentationCommandInte
 		var response = await Controller.AddAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

@@ -388,13 +388,13 @@ public class AddUserFunctionalTests : BaseUserPresentationCommandFunctionalTest
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
@@ -405,7 +405,7 @@ public class AddUserFunctionalTests : BaseUserPresentationCommandFunctionalTest
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndProfileImageAreValid(IFormFileTransformer transformer)
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndProfileImageAreValid(IFormFileTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithProfileImage(transformer).Build();
@@ -414,7 +414,7 @@ public class AddUserFunctionalTests : BaseUserPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]

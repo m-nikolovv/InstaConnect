@@ -243,18 +243,18 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await CommentApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -264,12 +264,12 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var response = await CommentApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndUserIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -279,7 +279,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var response = await CommentApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
@@ -290,7 +290,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 	[PostCommentImagesJpegDifferentCaseData]
 	[PostCommentImagesPngDifferentCaseData]
 	[PostCommentImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
@@ -300,7 +300,7 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		var response = await CommentApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]

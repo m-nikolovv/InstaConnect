@@ -21,6 +21,11 @@ public static class MatchAssertions
 			statusCode.ShouldBe(HttpStatusCode.OK);
 		}
 
+		public void ShouldBeCreated()
+		{
+			statusCode.ShouldBe(HttpStatusCode.Created);
+		}
+
 		public void ShouldBeBadRequest()
 		{
 			statusCode.ShouldBe(HttpStatusCode.BadRequest);
@@ -69,6 +74,11 @@ public static class MatchAssertions
 		public void ShouldBeActionResultWithOkStatusCode()
 		{
 			actionResult.ShouldBeActionResultWithStatusCode(StatusCodes.Status200OK);
+		}
+
+		public void ShouldBeActionResultWithCreatedStatusCode()
+		{
+			actionResult.ShouldBeActionResultWithStatusCode(StatusCodes.Status201Created);
 		}
 	}
 

@@ -362,18 +362,18 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -383,12 +383,12 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -398,7 +398,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]

@@ -211,18 +211,18 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndIdAreValid(IStringTransformer transformer)
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndIdAreValid(IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
@@ -231,12 +231,12 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		var response = await RoleApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserRolesAdminData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRoleIsValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRoleIsValid(
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
@@ -248,7 +248,7 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]
