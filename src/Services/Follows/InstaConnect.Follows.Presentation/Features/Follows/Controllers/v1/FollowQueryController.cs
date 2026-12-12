@@ -10,7 +10,7 @@ namespace InstaConnect.Follows.Presentation.Features.Follows.Controllers.v1;
 [ApiVersion(FollowRoutes.Version1)]
 [Route(FollowRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class FollowQueryController : ControllerBase
+public class FollowQueryController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

@@ -8,7 +8,7 @@ namespace InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Contr
 [ApiVersion(ForgotPasswordTokenRoutes.Version1)]
 [Route(ForgotPasswordTokenRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class ForgotPasswordTokenCommandController : ControllerBase
+public class ForgotPasswordTokenCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

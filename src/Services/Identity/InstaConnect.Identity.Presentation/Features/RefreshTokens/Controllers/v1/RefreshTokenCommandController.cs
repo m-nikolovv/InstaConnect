@@ -11,7 +11,7 @@ namespace InstaConnect.Identity.Presentation.Features.RefreshTokens.Controllers.
 [ApiVersion(RefreshTokenRoutes.Version1)]
 [Route(RefreshTokenRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class RefreshTokenCommandController : ControllerBase
+public class RefreshTokenCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

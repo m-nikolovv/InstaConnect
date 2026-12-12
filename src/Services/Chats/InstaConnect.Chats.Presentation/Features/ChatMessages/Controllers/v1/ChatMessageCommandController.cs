@@ -14,7 +14,7 @@ namespace InstaConnect.Chats.Presentation.Features.ChatMessages.Controllers.v1;
 [ApiVersion(ChatMessageRoutes.Version1)]
 [Route(ChatMessageRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class ChatMessageCommandController : ControllerBase
+public class ChatMessageCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -37,7 +37,7 @@ public class ChatMessageCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddChatMessageApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// PUT: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95

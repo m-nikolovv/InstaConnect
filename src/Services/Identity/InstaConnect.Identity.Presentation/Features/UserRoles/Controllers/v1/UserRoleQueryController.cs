@@ -11,7 +11,7 @@ namespace InstaConnect.Identity.Presentation.Features.UserRoles.Controllers.v1;
 [ApiVersion(UserRoleRoutes.Version1)]
 [Route(UserRoleRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserRoleQueryController : ControllerBase
+public class UserRoleQueryController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

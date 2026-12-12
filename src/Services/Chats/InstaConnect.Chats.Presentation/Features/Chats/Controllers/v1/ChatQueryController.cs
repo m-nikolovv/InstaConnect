@@ -12,7 +12,7 @@ namespace InstaConnect.Chats.Presentation.Features.Chats.Controllers.v1;
 [ApiVersion(ChatRoutes.Version1)]
 [Route(ChatRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class ChatQueryController : ControllerBase
+public class ChatQueryController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

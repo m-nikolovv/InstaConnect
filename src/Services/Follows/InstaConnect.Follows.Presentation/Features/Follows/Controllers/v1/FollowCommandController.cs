@@ -12,7 +12,7 @@ namespace InstaConnect.Follows.Presentation.Features.Follows.Controllers.v1;
 [ApiVersion(FollowRoutes.Version1)]
 [Route(FollowRoutes.CurrentResource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class FollowCommandController : ControllerBase
+public class FollowCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -36,7 +36,7 @@ public class FollowCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddFollowApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// DELETE: api/followers/current/follows/5f0f2dd0-e957-4d72-8141-767a36fc6e95

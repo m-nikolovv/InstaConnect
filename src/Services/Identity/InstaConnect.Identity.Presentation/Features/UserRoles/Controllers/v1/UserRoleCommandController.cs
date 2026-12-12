@@ -12,7 +12,7 @@ namespace InstaConnect.Identity.Presentation.Features.UserRoles.Controllers.v1;
 [ApiVersion(UserRoleRoutes.Version1)]
 [Route(UserRoleRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserRoleCommandController : ControllerBase
+public class UserRoleCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -36,7 +36,7 @@ public class UserRoleCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddUserRoleApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles/admin

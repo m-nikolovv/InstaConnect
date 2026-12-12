@@ -12,7 +12,7 @@ namespace InstaConnect.Identity.Presentation.Features.Users.Controllers.v1;
 [ApiVersion(UserRoutes.Version1)]
 [Route(UserRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserCommandController : ControllerBase
+public class UserCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -35,7 +35,7 @@ public class UserCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddUserApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// PUT: api/users/current

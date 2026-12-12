@@ -8,7 +8,7 @@ namespace InstaConnect.Posts.Presentation.Features.Posts.Controllers.v1;
 [ApiVersion(PostRoutes.Version1)]
 [Route(PostRoutes.UserResource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserPostQueryController : ControllerBase
+public class UserPostQueryController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;

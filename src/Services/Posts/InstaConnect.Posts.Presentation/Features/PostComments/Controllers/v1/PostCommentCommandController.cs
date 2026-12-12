@@ -12,7 +12,7 @@ namespace InstaConnect.Posts.Presentation.Features.PostComments.Controllers.v1;
 [ApiVersion(PostCommentRoutes.Version1)]
 [Route(PostCommentRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class PostCommentCommandController : ControllerBase
+public class PostCommentCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -36,7 +36,7 @@ public class PostCommentCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddPostCommentApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95

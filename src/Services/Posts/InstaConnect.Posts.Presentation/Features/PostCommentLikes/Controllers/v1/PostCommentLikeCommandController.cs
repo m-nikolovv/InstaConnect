@@ -12,7 +12,7 @@ namespace InstaConnect.Posts.Presentation.Features.PostCommentLikes.Controllers.
 [ApiVersion(PostCommentLikeRoutes.Version1)]
 [Route(PostCommentLikeRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class PostCommentLikeCommandController : ControllerBase
+public class PostCommentLikeCommandController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
@@ -36,7 +36,7 @@ public class PostCommentLikeCommandController : ControllerBase
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddPostCommentLikeApiResponse>(commandResponse);
 
-		return Created((string?)null, response);
+		return Created(response);
 	}
 
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current

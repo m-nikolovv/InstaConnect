@@ -12,7 +12,7 @@ namespace InstaConnect.Identity.Presentation.Features.Users.Controllers.v1;
 [ApiVersion(UserRoutes.Version1)]
 [Route(UserRoutes.Resource)]
 [EnableRateLimiting(RateLimiterPolicies.Default)]
-public class UserQueryController : ControllerBase
+public class UserQueryController : ApiController
 {
 	private readonly IApplicationMapper _mapper;
 	private readonly IApplicationSender _sender;
