@@ -2,7 +2,7 @@ using System.Net;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 using InstaConnect.Posts.Presentation.Features.PostLikes.Models.Responses;
 using InstaConnect.Posts.Presentation.Features.PostLikes.Utilities;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Abstractions;
@@ -11,11 +11,11 @@ namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.He
 
 internal class PostLikeApiClient : IPostLikeApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public PostLikeApiClient(HttpClient httpClient)
+	public PostLikeApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -24,7 +24,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -34,7 +34,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetAllPostLikesApiResponse> GetAllAsync(
@@ -43,7 +43,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostLikesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllPostLikesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetAllPostLikesApiResponse> GetAllAsync(
@@ -53,7 +53,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostLikesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllPostLikesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -62,7 +62,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -72,7 +72,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetAllResponseMessageAsync(
@@ -81,7 +81,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -92,7 +92,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -103,7 +103,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllForUserProblemDetailsAsync(
@@ -113,7 +113,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetAllPostLikesForUserApiResponse> GetAllForUserAsync(
@@ -122,7 +122,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostLikesForUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllPostLikesForUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetAllPostLikesForUserApiResponse> GetAllForUserAsync(
@@ -132,7 +132,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostLikesForUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllPostLikesForUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllForUserStatusCodeAsync(
@@ -141,7 +141,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetAllForUserStatusCodeAsync(
@@ -151,7 +151,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetAllForUserResponseMessageAsync(
@@ -160,7 +160,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -171,7 +171,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -182,7 +182,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(
@@ -192,7 +192,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetPostLikeByIdApiResponse> GetByIdAsync(
@@ -201,7 +201,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetPostLikeByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetPostLikeByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetPostLikeByIdApiResponse> GetByIdAsync(
@@ -211,7 +211,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetPostLikeByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetPostLikeByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
@@ -220,7 +220,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
@@ -230,7 +230,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetByIdResponseMessageAsync(
@@ -239,7 +239,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -250,7 +250,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -261,7 +261,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
@@ -271,7 +271,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<AddPostLikeApiResponse> AddAsync(
@@ -280,7 +280,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddPostLikeApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddPostLikeApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<AddPostLikeApiResponse> AddAsync(
@@ -290,7 +290,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddPostLikeApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddPostLikeApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -299,7 +299,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -309,7 +309,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
@@ -318,7 +318,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsync(route, null, cancellationToken);
 	}
 
@@ -329,7 +329,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PostAsync(route, null, cancellationToken);
 	}
@@ -340,7 +340,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(
@@ -350,7 +350,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteCurrentAsync(
@@ -374,7 +374,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(
@@ -384,7 +384,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> DeleteCurrentResponseMessageAsync(
@@ -393,7 +393,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -404,7 +404,7 @@ internal class PostLikeApiClient : IPostLikeApiClient
 	{
 		var route = PostLikeRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}

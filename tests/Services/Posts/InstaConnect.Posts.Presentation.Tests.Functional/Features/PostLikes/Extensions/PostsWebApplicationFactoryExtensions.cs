@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Helpers;
 
@@ -9,7 +10,7 @@ public static class PostsWebApplicationFactoryExtensions
 	{
 		public IPostLikeApiClient CreateLikeApiClient()
 		{
-			return new PostLikeApiClient(webApplicationFactory.CreateClient());
+			return new PostLikeApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

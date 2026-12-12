@@ -1,7 +1,7 @@
 using System.Net;
 
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Utilities;
@@ -13,11 +13,11 @@ namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTo
 
 internal class RefreshTokenApiClient : IRefreshTokenApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public RefreshTokenApiClient(HttpClient httpClient)
+	public RefreshTokenApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> IssueProblemDetailsAsync(
@@ -26,7 +26,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await IssueResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<IssueRefreshTokenApiResponse> IssueAsync(
@@ -35,7 +35,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await IssueResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<IssueRefreshTokenApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<IssueRefreshTokenApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<RefreshTokenCookieApiResponse> IssueCookieResponseAsync(
@@ -44,7 +44,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await IssueResponseMessageAsync(request, cancellationToken);
 
-		return response.GetRefreshTokenCookieApiResponse();
+		return _apiClient.GetRefreshTokenCookieApiResponse(response);
 	}
 
 	public async Task<HttpStatusCode> IssueStatusCodeAsync(
@@ -53,7 +53,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await IssueResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> IssueResponseMessageAsync(
@@ -62,7 +62,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var route = RefreshTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsJsonAsync(route, request.Body, cancellationToken);
 	}
 
@@ -72,7 +72,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateWithoutCookiesResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> RotateProblemDetailsAsync(
@@ -81,7 +81,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<RotateRefreshTokenApiResponse> RotateAsync(
@@ -90,7 +90,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<RotateRefreshTokenApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<RotateRefreshTokenApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<RefreshTokenCookieApiResponse> RotateCookieResponseAsync(
@@ -99,7 +99,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateResponseMessageAsync(request, cancellationToken);
 
-		return response.GetRefreshTokenCookieApiResponse();
+		return _apiClient.GetRefreshTokenCookieApiResponse(response);
 	}
 
 	public async Task<HttpStatusCode> RotateWithoutCookiesStatusCodeAsync(
@@ -108,7 +108,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateWithoutCookiesResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> RotateStatusCodeAsync(
@@ -117,7 +117,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await RotateResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> RotateWithoutCookiesResponseMessageAsync(
@@ -126,7 +126,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var route = RefreshTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsync(route, null, cancellationToken);
 	}
 
@@ -136,7 +136,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var route = RefreshTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithCookies(
 				new(RefreshTokenCookieKeys.Id, request.Id),
 				new(RefreshTokenCookieKeys.Value, request.Value))
@@ -149,7 +149,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await DeleteCurrentWithoutCookiesResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(
@@ -158,7 +158,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteCurrentAsync(
@@ -174,7 +174,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetRefreshTokenCookieApiResponse();
+		return _apiClient.GetRefreshTokenCookieApiResponse(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteCurrentWithoutCookiesStatusCodeAsync(
@@ -183,7 +183,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await DeleteCurrentWithoutCookiesResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(
@@ -192,7 +192,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 	private async Task<HttpResponseMessage> DeleteCurrentWithoutCookiesResponseMessageAsync(
 		DeleteCurrentRefreshTokenApiRequest request,
@@ -200,7 +200,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var route = RefreshTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -210,7 +210,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 	{
 		var route = RefreshTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithCookies(
 				new(RefreshTokenCookieKeys.Id, request.Id),
 				new(RefreshTokenCookieKeys.Value, request.Value))

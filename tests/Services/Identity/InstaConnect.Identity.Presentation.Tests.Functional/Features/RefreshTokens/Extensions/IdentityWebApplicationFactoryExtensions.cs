@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Helpers;
 
@@ -9,7 +10,7 @@ public static class IdentityWebApplicationFactoryExtensions
 	{
 		public IRefreshTokenApiClient CreateRefreshTokenApiClient()
 		{
-			return new RefreshTokenApiClient(webApplicationFactory.CreateClient());
+			return new RefreshTokenApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Helpers;
 
@@ -9,7 +10,7 @@ public static class PostsWebApplicationFactoryExtensions
 	{
 		public IPostCommentApiClient CreateCommentApiClient()
 		{
-			return new PostCommentApiClient(webApplicationFactory.CreateClient());
+			return new PostCommentApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

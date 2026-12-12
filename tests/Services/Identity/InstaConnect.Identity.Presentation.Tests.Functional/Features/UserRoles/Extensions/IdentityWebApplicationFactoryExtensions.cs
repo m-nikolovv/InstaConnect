@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Helpers;
 
@@ -9,7 +10,7 @@ public static class IdentityWebApplicationFactoryExtensions
 	{
 		public IUserRoleApiClient CreateRoleApiClient()
 		{
-			return new UserRoleApiClient(webApplicationFactory.CreateClient());
+			return new UserRoleApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

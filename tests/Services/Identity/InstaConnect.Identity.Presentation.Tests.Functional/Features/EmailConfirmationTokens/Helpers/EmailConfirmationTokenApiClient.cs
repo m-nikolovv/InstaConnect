@@ -1,7 +1,7 @@
 using System.Net;
 
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Abstractions;
@@ -10,11 +10,11 @@ namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConf
 
 internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public EmailConfirmationTokenApiClient(HttpClient httpClient)
+	public EmailConfirmationTokenApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
@@ -23,7 +23,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task AddAsync(
@@ -39,7 +39,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
@@ -48,7 +48,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var route = EmailConfirmationTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsync(route, null, cancellationToken);
 	}
 
@@ -58,7 +58,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var response = await VerifyResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task VerifyAsync(
@@ -74,7 +74,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var response = await VerifyResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 	private async Task<HttpResponseMessage> VerifyResponseMessageAsync(
 		VerifyEmailConfirmationTokenApiRequest request,
@@ -82,7 +82,7 @@ internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClien
 	{
 		var route = EmailConfirmationTokenRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PutAsync(route, null, cancellationToken);
 	}
 }

@@ -2,7 +2,7 @@ using System.Net;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 using InstaConnect.Identity.Presentation.Features.Users.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.Users.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
@@ -11,11 +11,11 @@ namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Hel
 
 internal class UserApiClient : IUserApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public UserApiClient(HttpClient httpClient)
+	public UserApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -24,7 +24,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -34,7 +34,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetAllUsersApiResponse> GetAllAsync(
@@ -43,7 +43,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllUsersApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllUsersApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetAllUsersApiResponse> GetAllAsync(
@@ -53,7 +53,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllUsersApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllUsersApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -62,7 +62,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -72,7 +72,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetAllResponseMessageAsync(
@@ -81,7 +81,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -92,7 +92,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -103,7 +103,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(
@@ -113,7 +113,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetUserByIdApiResponse> GetByIdAsync(
@@ -122,7 +122,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetUserByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetUserByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetUserByIdApiResponse> GetByIdAsync(
@@ -132,7 +132,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetUserByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetUserByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
@@ -141,7 +141,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
@@ -151,7 +151,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetByIdResponseMessageAsync(
@@ -160,7 +160,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -171,7 +171,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -182,7 +182,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(
@@ -192,7 +192,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentUserByIdApiResponse> GetCurrentByIdAsync(
@@ -201,7 +201,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentUserByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentUserByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentUserByIdApiResponse> GetCurrentByIdAsync(
@@ -211,7 +211,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentUserByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentUserByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(
@@ -220,7 +220,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(
@@ -230,7 +230,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetCurrentByIdResponseMessageAsync(
@@ -239,7 +239,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -250,7 +250,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -261,7 +261,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetDetailsByIdProblemDetailsAsync(
@@ -271,7 +271,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetUserDetailsByIdApiResponse> GetDetailsByIdAsync(
@@ -280,7 +280,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetUserDetailsByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetUserDetailsByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetUserDetailsByIdApiResponse> GetDetailsByIdAsync(
@@ -290,7 +290,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetUserDetailsByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetUserDetailsByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetDetailsByIdStatusCodeAsync(
@@ -299,7 +299,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetDetailsByIdStatusCodeAsync(
@@ -309,7 +309,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetDetailsByIdResponseMessageAsync(
@@ -318,7 +318,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -329,7 +329,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -340,7 +340,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetCurrentDetailsByIdProblemDetailsAsync(
@@ -350,7 +350,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentUserDetailsByIdApiResponse> GetCurrentDetailsByIdAsync(
@@ -359,7 +359,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentUserDetailsByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentUserDetailsByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentUserDetailsByIdApiResponse> GetCurrentDetailsByIdAsync(
@@ -369,7 +369,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentUserDetailsByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentUserDetailsByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentDetailsByIdStatusCodeAsync(
@@ -378,7 +378,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentDetailsByIdStatusCodeAsync(
@@ -388,7 +388,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await GetCurrentDetailsByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetCurrentDetailsByIdResponseMessageAsync(
@@ -397,7 +397,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -408,7 +408,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -419,7 +419,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
@@ -429,7 +429,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<AddUserApiResponse> AddAsync(
@@ -438,7 +438,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<AddUserApiResponse> AddAsync(
@@ -448,7 +448,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -457,7 +457,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -467,7 +467,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
@@ -476,7 +476,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
@@ -487,7 +487,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
@@ -498,7 +498,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
@@ -508,7 +508,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<UpdateUserApiResponse> UpdateAsync(
@@ -517,7 +517,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<UpdateUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<UpdateUserApiResponse> UpdateAsync(
@@ -527,7 +527,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateUserApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<UpdateUserApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
@@ -536,7 +536,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
@@ -546,7 +546,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
@@ -555,7 +555,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PutAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
@@ -566,7 +566,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PutAsync(route, request.Form.GetContent(), cancellationToken);
 	}
@@ -577,7 +577,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(
@@ -587,7 +587,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteAsync(
@@ -611,7 +611,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteStatusCodeAsync(
@@ -621,7 +621,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> DeleteResponseMessageAsync(
@@ -630,7 +630,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -641,7 +641,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}
@@ -652,7 +652,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(
@@ -662,7 +662,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteCurrentAsync(
@@ -686,7 +686,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(
@@ -696,7 +696,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> DeleteCurrentResponseMessageAsync(
@@ -705,7 +705,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -716,7 +716,7 @@ internal class UserApiClient : IUserApiClient
 	{
 		var route = UserRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}

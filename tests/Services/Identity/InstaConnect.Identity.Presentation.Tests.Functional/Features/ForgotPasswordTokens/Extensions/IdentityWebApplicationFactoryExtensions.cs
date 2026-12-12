@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Helpers;
 
@@ -9,7 +10,7 @@ public static class IdentityWebApplicationFactoryExtensions
 	{
 		public IForgotPasswordTokenApiClient CreateForgotPasswordTokenApiClient()
 		{
-			return new ForgotPasswordTokenApiClient(webApplicationFactory.CreateClient());
+			return new ForgotPasswordTokenApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

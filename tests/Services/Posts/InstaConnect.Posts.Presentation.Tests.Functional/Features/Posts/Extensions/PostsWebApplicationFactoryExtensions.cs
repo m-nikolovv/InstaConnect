@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Helpers;
 
@@ -9,7 +10,7 @@ public static class PostsWebApplicationFactoryExtensions
 	{
 		public IPostApiClient CreateApiClient()
 		{
-			return new PostApiClient(webApplicationFactory.CreateClient());
+			return new PostApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

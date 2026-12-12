@@ -6,17 +6,17 @@ using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Presentation.Tests.Functional.Features.ChatMessages.Abstractions;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 
 namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.ChatMessages.Helpers;
 
 internal class ChatMessageApiClient : IChatMessageApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public ChatMessageApiClient(HttpClient httpClient)
+	public ChatMessageApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(
@@ -25,7 +25,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(
@@ -35,7 +35,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetAllCurrentChatMessagesApiResponse> GetAllCurrentAsync(
@@ -44,7 +44,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllCurrentChatMessagesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllCurrentChatMessagesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetAllCurrentChatMessagesApiResponse> GetAllCurrentAsync(
@@ -54,7 +54,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllCurrentChatMessagesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllCurrentChatMessagesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(
@@ -63,7 +63,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(
@@ -73,7 +73,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetAllCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetAllCurrentResponseMessageAsync(
@@ -82,7 +82,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -93,7 +93,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -104,7 +104,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(
@@ -114,7 +114,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentChatMessageByIdApiResponse> GetCurrentByIdAsync(
@@ -123,7 +123,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentChatMessageByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentChatMessageByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetCurrentChatMessageByIdApiResponse> GetCurrentByIdAsync(
@@ -133,7 +133,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetCurrentChatMessageByIdApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetCurrentChatMessageByIdApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(
@@ -142,7 +142,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(
@@ -152,7 +152,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await GetCurrentByIdResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetCurrentByIdResponseMessageAsync(
@@ -161,7 +161,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -172,7 +172,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -183,7 +183,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
@@ -193,7 +193,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<AddChatMessageApiResponse> AddAsync(
@@ -202,7 +202,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddChatMessageApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddChatMessageApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<AddChatMessageApiResponse> AddAsync(
@@ -212,7 +212,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddChatMessageApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddChatMessageApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -221,7 +221,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -231,7 +231,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
@@ -240,7 +240,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
@@ -251,7 +251,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
@@ -262,7 +262,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
@@ -272,7 +272,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<UpdateChatMessageApiResponse> UpdateAsync(
@@ -281,7 +281,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateChatMessageApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<UpdateChatMessageApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<UpdateChatMessageApiResponse> UpdateAsync(
@@ -291,7 +291,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateChatMessageApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<UpdateChatMessageApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
@@ -300,7 +300,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
@@ -310,7 +310,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
@@ -319,7 +319,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PutAsJsonAsync(route, request.Body, cancellationToken);
 	}
 
@@ -330,7 +330,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PutAsJsonAsync(route, request.Body, cancellationToken);
 	}
@@ -341,7 +341,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(
@@ -351,7 +351,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteCurrentAsync(
@@ -375,7 +375,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(
@@ -385,7 +385,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var response = await DeleteCurrentResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> DeleteCurrentResponseMessageAsync(
@@ -394,7 +394,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -405,7 +405,7 @@ internal class ChatMessageApiClient : IChatMessageApiClient
 	{
 		var route = ChatMessageRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}

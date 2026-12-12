@@ -2,7 +2,7 @@ using System.Net;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Common.Presentation.Tests.Features.Extensions;
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.UserRoles.Utilities;
@@ -12,11 +12,11 @@ namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles
 
 internal class UserRoleApiClient : IUserRoleApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public UserRoleApiClient(HttpClient httpClient)
+	public UserRoleApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -25,7 +25,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
@@ -35,7 +35,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<GetAllUserRolesApiResponse> GetAllAsync(
@@ -44,7 +44,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllUserRolesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllUserRolesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<GetAllUserRolesApiResponse> GetAllAsync(
@@ -54,7 +54,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllUserRolesApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<GetAllUserRolesApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -63,7 +63,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
@@ -73,7 +73,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await GetAllResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> GetAllResponseMessageAsync(
@@ -82,7 +82,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.GetAsync(route, cancellationToken);
 	}
 
@@ -93,7 +93,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.GetAsync(route, cancellationToken);
 	}
@@ -104,7 +104,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
@@ -114,7 +114,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<AddUserRoleApiResponse> AddAsync(
@@ -123,7 +123,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddUserRoleApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddUserRoleApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<AddUserRoleApiResponse> AddAsync(
@@ -133,7 +133,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddUserRoleApiResponse>(cancellationToken);
+		return await _apiClient.GetFromJsonAsync<AddUserRoleApiResponse>(response, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -142,7 +142,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
@@ -152,7 +152,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await AddResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
@@ -161,7 +161,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.PostAsJsonAsync(route, request.Body, cancellationToken);
 	}
 
@@ -172,7 +172,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.PostAsJsonAsync(route, request.Body, cancellationToken);
 	}
@@ -183,7 +183,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(
@@ -193,7 +193,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task DeleteAsync(
@@ -217,7 +217,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	public async Task<HttpStatusCode> DeleteStatusCodeAsync(
@@ -227,7 +227,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var response = await DeleteResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
 	}
 
 	private async Task<HttpResponseMessage> DeleteResponseMessageAsync(
@@ -236,7 +236,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
@@ -247,7 +247,7 @@ internal class UserRoleApiClient : IUserRoleApiClient
 	{
 		var route = UserRoleRouteFactory.GetRoute(request);
 
-		return await _httpClient
+		return await _apiClient
 			.WithAuthorization(accessToken)
 			.DeleteAsync(route, cancellationToken);
 	}

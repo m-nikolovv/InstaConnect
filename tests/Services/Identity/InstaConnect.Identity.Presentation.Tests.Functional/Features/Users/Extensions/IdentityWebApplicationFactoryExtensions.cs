@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Helpers;
 
@@ -9,7 +10,7 @@ public static class IdentityWebApplicationFactoryExtensions
 	{
 		public IUserApiClient CreateApiClient()
 		{
-			return new UserApiClient(webApplicationFactory.CreateClient());
+			return new UserApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

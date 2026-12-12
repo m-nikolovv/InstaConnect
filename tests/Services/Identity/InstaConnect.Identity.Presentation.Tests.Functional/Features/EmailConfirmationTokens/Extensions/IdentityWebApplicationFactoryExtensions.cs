@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Helpers;
 
@@ -9,7 +10,7 @@ public static class IdentityWebApplicationFactoryExtensions
 	{
 		public IEmailConfirmationTokenApiClient CreateEmailConfirmationTokenApiClient()
 		{
-			return new EmailConfirmationTokenApiClient(webApplicationFactory.CreateClient());
+			return new EmailConfirmationTokenApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }
