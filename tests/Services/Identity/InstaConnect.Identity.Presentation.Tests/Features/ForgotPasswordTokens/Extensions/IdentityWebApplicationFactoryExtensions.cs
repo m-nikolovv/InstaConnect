@@ -1,8 +1,8 @@
 using InstaConnect.Common.Presentation.Tests.Features.Helpers;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Helpers;
+using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Helpers;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Extensions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Extensions;
 
 public static class IdentityWebApplicationFactoryExtensions
 {

@@ -1,8 +1,9 @@
 using InstaConnect.Common.Presentation.Tests.Features.Helpers;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Abstractions;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Helpers;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Helpers;
+using InstaConnect.Follows.Tests.Features.Common.Utilities;
 
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Extensions;
+namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Extensions;
 
 public static class FollowsWebApplicationFactoryExtensions
 {

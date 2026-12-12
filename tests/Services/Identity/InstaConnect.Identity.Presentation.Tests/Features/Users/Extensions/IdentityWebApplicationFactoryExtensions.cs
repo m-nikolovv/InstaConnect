@@ -1,8 +1,8 @@
 using InstaConnect.Common.Presentation.Tests.Features.Helpers;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Helpers;
+using InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.Users.Helpers;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Extensions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Extensions;
 
 public static class IdentityWebApplicationFactoryExtensions
 {

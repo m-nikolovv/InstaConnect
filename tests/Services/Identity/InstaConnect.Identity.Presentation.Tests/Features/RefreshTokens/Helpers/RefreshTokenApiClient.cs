@@ -1,15 +1,10 @@
-using System.Net;
-
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Identity.Presentation.Features.RefreshTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Models;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Extensions;
+using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Extensions;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Helpers;
+namespace InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Helpers;
 
 internal class RefreshTokenApiClient : IRefreshTokenApiClient
 {
@@ -38,7 +33,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 		return await _apiClient.GetFromJsonAsync<IssueRefreshTokenApiResponse>(response, cancellationToken);
 	}
 
-	public async Task<RefreshTokenCookieApiResponse> IssueCookieResponseAsync(
+	public async Task<RefreshTokenCookieApiResponse?> IssueCookieResponseAsync(
 		IssueRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
@@ -93,7 +88,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 		return await _apiClient.GetFromJsonAsync<RotateRefreshTokenApiResponse>(response, cancellationToken);
 	}
 
-	public async Task<RefreshTokenCookieApiResponse> RotateCookieResponseAsync(
+	public async Task<RefreshTokenCookieApiResponse?> RotateCookieResponseAsync(
 		RotateRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
@@ -168,7 +163,7 @@ internal class RefreshTokenApiClient : IRefreshTokenApiClient
 		await DeleteCurrentResponseMessageAsync(request, cancellationToken);
 	}
 
-	public async Task<RefreshTokenCookieApiResponse> DeleteCurrentCookieResponseAsync(
+	public async Task<RefreshTokenCookieApiResponse?> DeleteCurrentCookieResponseAsync(
 		DeleteCurrentRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{

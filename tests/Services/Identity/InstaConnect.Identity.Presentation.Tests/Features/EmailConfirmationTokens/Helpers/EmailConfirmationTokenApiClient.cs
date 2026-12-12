@@ -1,12 +1,8 @@
-using System.Net;
-
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Abstractions;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Helpers;
+namespace InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Helpers;
 
 internal class EmailConfirmationTokenApiClient : IEmailConfirmationTokenApiClient
 {

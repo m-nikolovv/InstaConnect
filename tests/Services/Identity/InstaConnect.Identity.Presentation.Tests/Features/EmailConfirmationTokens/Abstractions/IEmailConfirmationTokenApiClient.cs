@@ -1,9 +1,4 @@
-using System.Net;
-
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests;
-
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Abstractions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Abstractions;
 
 public interface IEmailConfirmationTokenApiClient
 {

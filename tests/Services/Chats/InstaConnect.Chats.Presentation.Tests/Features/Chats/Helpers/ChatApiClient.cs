@@ -1,14 +1,9 @@
-using System.Net;
-
-using InstaConnect.Chats.Presentation.Features.Chats.Models.Requests;
-using InstaConnect.Chats.Presentation.Features.Chats.Models.Responses;
 using InstaConnect.Chats.Presentation.Features.Chats.Utilities;
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Abstractions;
+using InstaConnect.Chats.Presentation.Tests.Features.Chats.Abstractions;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
 
-namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Helpers;
+namespace InstaConnect.Chats.Presentation.Tests.Features.Chats.Helpers;
 
 internal class ChatApiClient : IChatApiClient
 {

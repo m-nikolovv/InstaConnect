@@ -1,5 +1,5 @@
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.ChatMessages.Abstractions;
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.ChatMessages.Extensions;
+using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Abstractions;
+using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Extensions;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Abstractions;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;

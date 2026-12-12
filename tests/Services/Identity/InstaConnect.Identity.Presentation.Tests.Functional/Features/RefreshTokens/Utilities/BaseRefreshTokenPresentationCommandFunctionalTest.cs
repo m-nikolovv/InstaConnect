@@ -1,5 +1,5 @@
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Extensions;
+using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.RefreshTokens.Utilities;
 

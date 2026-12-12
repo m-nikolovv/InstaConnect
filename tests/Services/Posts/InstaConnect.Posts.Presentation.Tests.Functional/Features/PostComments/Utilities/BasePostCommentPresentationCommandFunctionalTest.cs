@@ -1,7 +1,7 @@
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.Utilities;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Abstractions;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Extensions;
+using InstaConnect.Posts.Presentation.Tests.Features.PostComments.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Features.PostComments.Extensions;
 using InstaConnect.Posts.Tests.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostComments.Extensions;
 

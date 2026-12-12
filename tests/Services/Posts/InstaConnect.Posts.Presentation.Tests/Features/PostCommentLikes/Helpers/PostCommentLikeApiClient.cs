@@ -1,13 +1,9 @@
-using System.Net;
-
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Models.Responses;
 using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Utilities;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Abstractions;
 
-namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Helpers;
+namespace InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Helpers;
 
 internal class PostCommentLikeApiClient : IPostCommentLikeApiClient
 {

@@ -1,7 +1,7 @@
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Extensions;
+using InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Utilities;
 

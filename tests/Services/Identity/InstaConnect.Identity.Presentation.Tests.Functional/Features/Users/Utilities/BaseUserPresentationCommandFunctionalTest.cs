@@ -1,7 +1,7 @@
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Extensions;
+using InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.Users.Extensions;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Abstractions;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Tests.Features.Users.Abstractions;

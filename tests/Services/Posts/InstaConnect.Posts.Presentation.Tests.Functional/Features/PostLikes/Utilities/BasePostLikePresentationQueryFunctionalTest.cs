@@ -1,7 +1,7 @@
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.Utilities;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Abstractions;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Extensions;
+using InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Extensions;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Utilities;
 

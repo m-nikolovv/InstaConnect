@@ -1,13 +1,9 @@
-using System.Net;
-
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Follows.Presentation.Features.Follows.Models.Responses;
 using InstaConnect.Follows.Presentation.Features.Follows.Utilities;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Abstractions;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
 
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Helpers;
+namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Helpers;
 
 internal class FollowApiClient : IFollowApiClient
 {

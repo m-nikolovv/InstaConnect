@@ -1,13 +1,9 @@
-using System.Net;
-
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Posts.Presentation.Features.Posts.Models.Responses;
 using InstaConnect.Posts.Presentation.Features.Posts.Utilities;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Abstractions;
+using InstaConnect.Posts.Presentation.Tests.Features.Posts.Abstractions;
 
-namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Helpers;
+namespace InstaConnect.Posts.Presentation.Tests.Features.Posts.Helpers;
 
 internal class PostApiClient : IPostApiClient
 {

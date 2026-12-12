@@ -1,10 +1,4 @@
-using System.Net;
-
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Identity.Presentation.Features.Users.Models.Responses;
-
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
 
 public interface IUserApiClient
 {

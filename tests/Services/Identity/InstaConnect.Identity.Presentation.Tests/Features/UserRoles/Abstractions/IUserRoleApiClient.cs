@@ -1,11 +1,4 @@
-using System.Net;
-
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Requests;
-using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Responses;
-
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Abstractions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Abstractions;
 
 public interface IUserRoleApiClient
 {

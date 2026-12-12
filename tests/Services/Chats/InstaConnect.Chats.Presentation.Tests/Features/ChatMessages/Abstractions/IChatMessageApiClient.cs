@@ -1,10 +1,6 @@
-using System.Net;
-
-using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Responses;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 
-namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.ChatMessages.Abstractions;
+namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Abstractions;
 
 public interface IChatMessageApiClient
 {

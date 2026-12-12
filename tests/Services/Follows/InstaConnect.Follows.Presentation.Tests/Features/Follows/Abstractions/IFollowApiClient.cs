@@ -1,10 +1,6 @@
-using System.Net;
-
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Follows.Presentation.Features.Follows.Models.Responses;
 
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Abstractions;
+namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
 
 public interface IFollowApiClient
 {

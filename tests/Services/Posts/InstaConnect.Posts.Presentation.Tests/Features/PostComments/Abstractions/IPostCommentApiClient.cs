@@ -1,10 +1,6 @@
-using System.Net;
-
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Posts.Presentation.Features.PostComments.Models.Responses;
 
-namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Abstractions;
+namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Abstractions;
 
 public interface IPostCommentApiClient
 {

@@ -1,13 +1,8 @@
-using System.Net;
-
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Identity.Presentation.Features.Users.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.Users.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Helpers;
+namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Helpers;
 
 internal class UserApiClient : IUserApiClient
 {

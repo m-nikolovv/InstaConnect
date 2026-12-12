@@ -1,9 +1,4 @@
-using System.Net;
-
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
-using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests;
-
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Abstractions;
+namespace InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Abstractions;
 
 public interface IForgotPasswordTokenApiClient
 {

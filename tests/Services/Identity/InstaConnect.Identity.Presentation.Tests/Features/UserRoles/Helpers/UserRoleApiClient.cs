@@ -1,14 +1,8 @@
-using System.Net;
-
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
-using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Requests;
-using InstaConnect.Identity.Presentation.Features.UserRoles.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.UserRoles.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Abstractions;
+using InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Abstractions;
 
-namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.UserRoles.Helpers;
+namespace InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Helpers;
 
 internal class UserRoleApiClient : IUserRoleApiClient
 {

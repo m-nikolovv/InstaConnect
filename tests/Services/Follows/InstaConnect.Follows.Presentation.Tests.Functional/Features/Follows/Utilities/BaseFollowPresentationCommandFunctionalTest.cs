@@ -1,7 +1,7 @@
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.Utilities;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Abstractions;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Extensions;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Extensions;
 using InstaConnect.Follows.Tests.Features.Follows.Abstractions;
 using InstaConnect.Follows.Tests.Features.Follows.Extensions;
 
