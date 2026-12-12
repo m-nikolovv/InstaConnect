@@ -1,48 +1,38 @@
-using System.Threading.Channels;
-
+using InstaConnect.Common.Tests.Features.Abstractions;
 using InstaConnect.Identity.Presentation.Features.UserRoles.Abstractions;
 using InstaConnect.Identity.Tests.Features.UserRoles.Abstractions;
-
-using Microsoft.AspNetCore.SignalR.Client;
 
 namespace InstaConnect.Identity.Tests.Features.UserRoles.Helpers;
 
 public class UserRoleNotificationClient : IUserRoleNotificationClient
 {
-	private readonly HubConnection _connection;
-	private readonly Channel<UserRoleAddedNotificationRequest> _addedChannel = Channel.CreateUnbounded<UserRoleAddedNotificationRequest>();
-	private readonly Channel<UserRoleDeletedNotificationRequest> _deletedChannel = Channel.CreateUnbounded<UserRoleDeletedNotificationRequest>();
+	private readonly INotificationClient _notificationClient;
 
-	public UserRoleNotificationClient(HubConnection connection)
+	public UserRoleNotificationClient(INotificationClient notificationClient)
 	{
-		_connection = connection;
-		_connection.On<UserRoleAddedNotificationRequest>(nameof(IUserRoleHubClient.Added), request =>
-			_addedChannel.Writer.TryWrite(request));
-		_connection.On<UserRoleDeletedNotificationRequest>(nameof(IUserRoleHubClient.Deleted), request =>
-			_deletedChannel.Writer.TryWrite(request));
+		_notificationClient = notificationClient;
+		_notificationClient
+			.On<UserRoleAddedNotificationRequest>(nameof(IUserRoleHubClient.Added))
+			.On<UserRoleDeletedNotificationRequest>(nameof(IUserRoleHubClient.Deleted));
 	}
 
 	public async Task StartAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StartAsync(cancellationToken);
+		await _notificationClient.StartAsync(cancellationToken);
 	}
 
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StopAsync(cancellationToken);
+		await _notificationClient.StopAsync(cancellationToken);
 	}
 
 	public async Task<UserRoleAddedNotificationRequest> PublishedAddedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _addedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<UserRoleAddedNotificationRequest>(cancellationToken);
 	}
 
 	public async Task<UserRoleDeletedNotificationRequest> PublishedDeletedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _deletedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<UserRoleDeletedNotificationRequest>(cancellationToken);
 	}
 }

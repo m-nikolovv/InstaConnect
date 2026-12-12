@@ -1,4 +1,5 @@
 using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Common.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Features.PostComments.Utilities;
 using InstaConnect.Posts.Tests.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostComments.Helpers;
@@ -20,7 +21,7 @@ public static class PostsWebApplicationFactoryExtensions
 		{
 			var connection = webApplicationFactory.CreateHubConnection(userId.Id, PostCommentRoutes.Hub);
 
-			return new PostCommentNotificationClient(connection);
+			return new PostCommentNotificationClient(new NotificationClient(connection));
 		}
 	}
 }

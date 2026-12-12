@@ -2,6 +2,7 @@ using InstaConnect.Chats.Presentation.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Abstractions;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Helpers;
 using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Common.Tests.Features.Helpers;
 
 namespace InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
 
@@ -20,7 +21,7 @@ public static class ChatsWebApplicationFactoryExtensions
 		{
 			var connection = webApplicationFactory.CreateHubConnection(participantTwoId.Id, ChatMessageRoutes.Hub);
 
-			return new ChatMessageNotificationClient(connection);
+			return new ChatMessageNotificationClient(new NotificationClient(connection));
 		}
 	}
 }
