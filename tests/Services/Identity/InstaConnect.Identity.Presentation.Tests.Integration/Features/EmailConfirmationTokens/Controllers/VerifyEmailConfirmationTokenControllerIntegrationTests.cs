@@ -28,7 +28,7 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 			CancellationToken);
 		await ServiceScope.SetupVerifyEmailConfirmationTokenCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -235,19 +235,19 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 	}
 
 	[Fact]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestIsValid()
 	{
 		// Act
 		await Controller.VerifyAsync(_request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -255,15 +255,15 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[EmailConfirmationTokenValueDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndValueAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndValueAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -271,10 +271,10 @@ public class VerifyEmailConfirmationTokenControllerIntegrationTests : BaseEmailC
 
 		// Act
 		await Controller.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

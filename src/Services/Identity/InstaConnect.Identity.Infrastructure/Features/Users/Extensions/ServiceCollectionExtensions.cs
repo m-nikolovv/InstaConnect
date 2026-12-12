@@ -38,7 +38,7 @@ internal static class ServiceCollectionExtensions
 				cm.MapDateTimeMember(c => c.CreatedAtUtc);
 				cm.MapDateTimeMember(c => c.UpdatedAtUtc);
 
-				cm.MapMemberWithoutSerialization(c => c.UserClaims);
+				cm.MapMemberWithoutSerialization(c => c.UserRoles);
 				cm.MapMemberWithoutSerialization(c => c.RefreshTokens);
 				cm.MapMemberWithoutSerialization(c => c.ForgotPasswordTokens);
 				cm.MapMemberWithoutSerialization(c => c.EmailConfirmationTokens);

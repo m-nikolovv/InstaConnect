@@ -11,7 +11,7 @@ internal class RolesAuthorizationHandler : AuthorizationHandler<IRolesRequiremen
 		AuthorizationHandlerContext context,
 		IRolesRequirement requirement)
 	{
-		if (context.User.HasAnyClaim(requirement.AllowedRoles))
+		if (context.User.HasAnyRole(requirement.AllowedRoles))
 		{
 			context.Succeed(requirement);
 		}

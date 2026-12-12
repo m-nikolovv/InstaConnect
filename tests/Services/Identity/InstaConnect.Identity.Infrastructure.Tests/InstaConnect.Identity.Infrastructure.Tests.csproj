@@ -13,11 +13,11 @@
     <Using Include="InstaConnect.Identity.Tests.Features.Users.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.ValueObjects" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Requests" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.ValueObjects" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
 </Project>

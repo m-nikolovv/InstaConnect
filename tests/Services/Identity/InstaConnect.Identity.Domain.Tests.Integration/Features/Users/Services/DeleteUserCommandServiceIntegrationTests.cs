@@ -22,14 +22,14 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -100,19 +100,19 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndIdAreValid(
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -120,26 +120,26 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteUserUserClaims_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Service.DeleteAsync(_command, CancellationToken);
-		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
-		userUserClaims.ShouldBeEmpty();
+		userUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteUserUserClaims_WhenCommandAndIdAreValid(
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenCommandAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -147,10 +147,10 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await Service.DeleteAsync(command, CancellationToken);
-		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
-		userUserClaims.ShouldBeEmpty();
+		userUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

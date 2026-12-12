@@ -34,7 +34,7 @@ public class VerifyForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenP
 			CancellationToken);
 		await ServiceScope.SetupVerifyForgotPasswordTokenCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -379,19 +379,19 @@ public class VerifyForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenP
 	}
 
 	[Fact]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestIsValid()
 	{
 		// Act
 		await ForgotPasswordTokenApiClient.VerifyAsync(_request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -399,15 +399,15 @@ public class VerifyForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenP
 
 		// Act
 		await ForgotPasswordTokenApiClient.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[ForgotPasswordTokenValueDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndValueAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndValueAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -415,10 +415,10 @@ public class VerifyForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenP
 
 		// Act
 		await ForgotPasswordTokenApiClient.VerifyAsync(request, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

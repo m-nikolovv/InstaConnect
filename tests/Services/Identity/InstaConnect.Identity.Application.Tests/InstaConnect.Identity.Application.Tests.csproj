@@ -22,15 +22,15 @@
     <Using Include="InstaConnect.Identity.Tests.Features.Users.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Application.Features.UserClaims.Commands.Add" />
-    <Using Include="InstaConnect.Identity.Application.Features.UserClaims.Commands.Delete" />
-    <Using Include="InstaConnect.Identity.Application.Features.UserClaims.Queries.GetAll" />
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Application.Features.UserRoles.Commands.Add" />
+    <Using Include="InstaConnect.Identity.Application.Features.UserRoles.Commands.Delete" />
+    <Using Include="InstaConnect.Identity.Application.Features.UserRoles.Queries.GetAll" />
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Requests" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">

@@ -1,18 +1,18 @@
-using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
+using InstaConnect.Identity.Domain.Features.UserRoles.Models.Responses;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Builders;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.Builders;
 using InstaConnect.Identity.Tests.Features.RefreshTokens.Builders;
-using InstaConnect.Identity.Tests.Features.UserClaims.Builders;
+using InstaConnect.Identity.Tests.Features.UserRoles.Builders;
 
 namespace InstaConnect.Identity.Tests.Features.Users.Utilities;
 
 public abstract class BaseUserTest : BaseIdentityTest
 {
-	protected ICollection<UserClaim> UserUserClaims { get; }
-	protected UserClaimIdRangeBuilderFactory UserUserClaimIdRangeBuilderFactory { get; }
-	protected UserClaimIdRangeBuilder UserUserClaimIdRangeBuilder { get; }
-	protected ICollection<UserClaimId> UserUserClaimIds { get; }
-	protected ICollection<UserClaimResponse> UserUserClaimResponses { get; }
+	protected ICollection<UserRole> UserUserRoles { get; }
+	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
+	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
+	protected ICollection<UserRoleId> UserUserRoleIds { get; }
+	protected ICollection<UserRoleResponse> UserUserRoleResponses { get; }
 
 	protected ICollection<RefreshToken> UserRefreshTokens { get; }
 	protected RefreshTokenIdRangeBuilderFactory UserRefreshTokenIdRangeBuilderFactory { get; }
@@ -31,11 +31,11 @@ public abstract class BaseUserTest : BaseIdentityTest
 
 	protected BaseUserTest(IPasswordHasher passwordHasher, bool isEmailConfirmed = true) : base(passwordHasher, isEmailConfirmed)
 	{
-		UserUserClaims = [.. User.UserClaims];
-		UserUserClaimIdRangeBuilderFactory = new();
-		UserUserClaimIdRangeBuilder = UserUserClaimIdRangeBuilderFactory.Create([.. UserUserClaims.Select(u => u.Id)]);
-		UserUserClaimIds = UserUserClaimIdRangeBuilder.Build();
-		UserUserClaimResponses = UserUserClaims.ToFullResponse();
+		UserUserRoles = [.. User.UserRoles];
+		UserUserRoleIdRangeBuilderFactory = new();
+		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create([.. UserUserRoles.Select(u => u.Id)]);
+		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();
+		UserUserRoleResponses = UserUserRoles.ToFullResponse();
 
 		UserRefreshTokens = [.. User.RefreshTokens];
 		UserRefreshTokenIdRangeBuilderFactory = new();

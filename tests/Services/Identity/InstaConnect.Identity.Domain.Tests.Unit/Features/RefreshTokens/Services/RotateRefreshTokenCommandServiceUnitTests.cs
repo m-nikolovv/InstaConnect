@@ -25,7 +25,7 @@ public class RotateRefreshTokenCommandServiceUnitTests : BaseRefreshTokenDomainC
 		_commandBuilder = _commandBuilderFactory.Create(RefreshToken);
 		_command = _commandBuilder.Build();
 
-		_include = IncludeBuilderFactory.Create().WithUserClaims().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().Build();
 
 		_refreshToken = RefreshTokenBuilderFactory.Create(User).Build();
 

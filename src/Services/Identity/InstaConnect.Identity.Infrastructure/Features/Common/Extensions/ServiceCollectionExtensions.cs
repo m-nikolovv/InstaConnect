@@ -17,7 +17,7 @@ using InstaConnect.Identity.Infrastructure.Features.Common.Helpers;
 using InstaConnect.Identity.Infrastructure.Features.Common.Models.Options;
 using InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Infrastructure.Features.ForgotPasswordTokens.Extensions;
-using InstaConnect.Identity.Infrastructure.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Infrastructure.Features.UserRoles.Extensions;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -38,7 +38,7 @@ public static class ServiceCollectionExtensions
 
 			serviceCollection
 				.AddUserServices()
-				.AddUserClaimServices()
+				.AddUserRoleServices()
 				.AddRefreshTokenServices()
 				.AddForgotPasswordTokenServices()
 				.AddEmailConfirmationTokenServices();
@@ -53,7 +53,7 @@ public static class ServiceCollectionExtensions
 				.AddServicesWithMatchingInterfaces(IdentityInfrastructureReference.Assembly)
 				.AddDatabases(configuration, IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddImages(configuration)
-				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapUserEventProducer().MapUserClaimEventProducer().MapEmailConfirmationTokenEventProducer().MapForgotPasswordTokenEventProducer(), null, IdentityInfrastructureReference.Assembly)
+				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapUserEventProducer().MapUserRoleEventProducer().MapEmailConfirmationTokenEventProducer().MapForgotPasswordTokenEventProducer(), null, IdentityInfrastructureReference.Assembly)
 				.AddOutboxEvents()
 				.AddAccessTokens(configuration)
 				.AddJsons()

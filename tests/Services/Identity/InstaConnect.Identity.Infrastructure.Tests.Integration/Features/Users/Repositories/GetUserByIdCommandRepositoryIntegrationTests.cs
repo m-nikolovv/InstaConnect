@@ -9,7 +9,7 @@ public class GetUserByIdCommandRepositoryIntegrationTests : BaseUserInfrastructu
 	public GetUserByIdCommandRepositoryIntegrationTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
-		_include = IncludeBuilderFactory.Create().WithUserClaims().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 	}
 
 	public override async Task InitializeAsync()

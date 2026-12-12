@@ -8,7 +8,7 @@ using InstaConnect.Common.Presentation.Features.Exceptions.Extensions;
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Extensions;
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Extensions;
-using InstaConnect.Identity.Presentation.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Presentation.Features.UserRoles.Extensions;
 using InstaConnect.Identity.Presentation.Features.Users.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Features.Common.Extensions;
@@ -23,7 +23,7 @@ internal static class ServiceCollectionExtensions
 
 			serviceCollection
 				.AddUserServices()
-				.AddUserClaimServices()
+				.AddUserRoleServices()
 				.AddRefreshTokenServices()
 				.AddForgotPasswordTokenServices()
 				.AddEmailConfirmationTokenServices();

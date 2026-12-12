@@ -1,7 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
+using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
-using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ApplicationClaim;
+using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Roles;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
@@ -23,7 +23,7 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		_request = _requestBuilder.Build();
 
 		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
-		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithApplicationClaimAdmin();
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithAdminRole();
 		_accessToken = _accessTokenBuilder.Build();
 	}
 
@@ -31,14 +31,14 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -55,12 +55,12 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	}
 
 	[Theory]
-	[UserApplicationClaimEmptyData]
-	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesEmptyData]
+	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenRoleIsInvalid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -208,19 +208,19 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenRequestIsValid()
 	{
 		// Act
 		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -228,26 +228,26 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteUserUserClaims_WhenRequestIsValid()
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenRequestIsValid()
 	{
 		// Act
 		await ApiClient.DeleteAsync(_request, _accessToken, CancellationToken);
-		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
-		userUserClaims.ShouldBeEmpty();
+		userUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task DeleteAsync_ShouldDeleteUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -255,10 +255,10 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
-		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
-		userUserClaims.ShouldBeEmpty();
+		userUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

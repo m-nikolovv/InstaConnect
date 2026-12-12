@@ -4,7 +4,7 @@ using InstaConnect.Common.Domain.Features.Mappers.Extensions;
 using InstaConnect.Identity.Application.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Application.Features.ForgotPasswordTokens.Extensions;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Extensions;
-using InstaConnect.Identity.Application.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Application.Features.UserRoles.Extensions;
 
 namespace InstaConnect.Identity.Application.Features.Common.Extensions;
 
@@ -16,7 +16,7 @@ public static class ServiceCollectionExtensions
 		{
 			serviceCollection
 				.AddUserServices()
-				.AddUserClaimServices()
+				.AddUserRoleServices()
 				.AddRefreshTokenServices()
 				.AddForgotPasswordTokenServices()
 				.AddEmailConfirmationTokenServices();

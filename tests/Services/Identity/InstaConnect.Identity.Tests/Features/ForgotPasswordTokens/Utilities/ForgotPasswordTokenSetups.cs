@@ -140,21 +140,21 @@ public static class ForgotPasswordTokenSetups
 
 		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
+			ICollection<UserRole> userRoles,
 			string currentUserId,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddUserCacheAsync(user, currentUserId, cancellationToken);
-			await serviceScope.AddUserClaimCacheRangeAsync(userClaims, currentUserId, cancellationToken);
+			await serviceScope.AddUserRoleCacheRangeAsync(userRoles, currentUserId, cancellationToken);
 		}
 
 		public async Task SetupVerifyForgotPasswordTokenCacheAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
+			ICollection<UserRole> userRoles,
 			UserId currentUserId,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userClaims, currentUserId.Id, cancellationToken);
+			await serviceScope.SetupVerifyForgotPasswordTokenCacheAsync(user, userRoles, currentUserId.Id, cancellationToken);
 		}
 	}
 }

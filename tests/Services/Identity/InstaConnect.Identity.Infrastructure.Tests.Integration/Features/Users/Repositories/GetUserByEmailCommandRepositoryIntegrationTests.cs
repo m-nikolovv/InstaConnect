@@ -19,7 +19,7 @@ public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastru
 		_emailBuilder = _emailBuilderFactory.Create(User.Email);
 		_email = _emailBuilder.Build();
 
-		_include = IncludeBuilderFactory.Create().WithUserClaims().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 	}
 
 	public override async Task InitializeAsync()

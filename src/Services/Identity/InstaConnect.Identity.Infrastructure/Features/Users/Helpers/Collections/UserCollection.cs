@@ -1,13 +1,13 @@
 using InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Infrastructure.Features.ForgotPasswordTokens.Extensions;
-using InstaConnect.Identity.Infrastructure.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Infrastructure.Features.UserRoles.Extensions;
 
 namespace InstaConnect.Identity.Infrastructure.Features.Users.Helpers.Collections;
 
 internal class UserCollection : IUserCollection
 {
 	private readonly IUserFluentFactory _fluentFactory;
-	private readonly IUserClaimCollection _claimCollection;
+	private readonly IUserRoleCollection _roleCollection;
 	private readonly IRefreshTokenCollection _refreshTokenCollection;
 	private readonly IMongoDbCollectionHandler<User, UserId> _collectionHandler;
 	private readonly IForgotPasswordTokenCollection _forgotPasswordTokenCollection;
@@ -15,14 +15,14 @@ internal class UserCollection : IUserCollection
 
 	public UserCollection(
 		IUserFluentFactory fluentFactory,
-		IUserClaimCollection claimCollection,
+		IUserRoleCollection roleCollection,
 		IRefreshTokenCollection refreshTokenCollection,
 		IMongoDbCollectionHandler<User, UserId> collectionHandler,
 		IForgotPasswordTokenCollection forgotPasswordTokenCollection,
 		IEmailConfirmationTokenCollection emailConfirmationTokenCollection)
 	{
 		_fluentFactory = fluentFactory;
-		_claimCollection = claimCollection;
+		_roleCollection = roleCollection;
 		_collectionHandler = collectionHandler;
 		_refreshTokenCollection = refreshTokenCollection;
 		_forgotPasswordTokenCollection = forgotPasswordTokenCollection;
@@ -61,7 +61,7 @@ internal class UserCollection : IUserCollection
 		User entity,
 		CancellationToken cancellationToken)
 	{
-		await _claimCollection.DeleteByParentAsync(entity.Id.GetUserClaimByParentFilter(), cancellationToken);
+		await _roleCollection.DeleteByParentAsync(entity.Id.GetUserRoleByParentFilter(), cancellationToken);
 		await _refreshTokenCollection.DeleteByParentAsync(entity.Id.GetRefreshTokenByParentFilter(), cancellationToken);
 		await _forgotPasswordTokenCollection.DeleteByParentAsync(entity.Id.GetForgotPasswordTokenByParentFilter(), cancellationToken);
 		await _emailConfirmationTokenCollection.DeleteByParentAsync(entity.Id.GetEmailConfirmationTokenByParentFilter(), cancellationToken);

@@ -2,9 +2,9 @@ namespace InstaConnect.Identity.Domain.Features.Users.Helpers;
 
 public class UserIncludeDescriptorFactory : IUserIncludeDescriptorFactory
 {
-	public IdentityIncludeDescriptor CreateUserClaims()
+	public IdentityIncludeDescriptor CreateUserRoles()
 	{
-		return new(IdentityDestinationType.User, IdentityIncludeType.UserClaim);
+		return new(IdentityDestinationType.User, IdentityIncludeType.UserRole);
 	}
 
 	public IdentityIncludeDescriptor CreateRefreshTokens()

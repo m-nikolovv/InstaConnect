@@ -1,7 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
+using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
-using InstaConnect.Identity.Tests.Features.Users.DataAttributes.ApplicationClaim;
+using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Roles;
 
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
@@ -24,7 +24,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		_request = _requestBuilder.Build();
 
 		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
-		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithApplicationClaimAdmin();
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User).WithAdminRole();
 		_accessToken = _accessTokenBuilder.Build();
 	}
 
@@ -44,12 +44,12 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	}
 
 	[Theory]
-	[UserApplicationClaimEmptyData]
-	public async Task GetDetailsByIdAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesEmptyData]
+	public async Task GetDetailsByIdAsync_ShouldHaveForbiddenStatusCode_WhenRoleIsInvalid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);

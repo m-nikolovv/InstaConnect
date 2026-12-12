@@ -11,7 +11,7 @@ public class User : IEntityWithId<UserId>
 		Name = new(string.Empty);
 		PasswordHash = string.Empty;
 		IsEmailConfirmed = false;
-		UserClaims = [];
+		UserRoles = [];
 		RefreshTokens = [];
 		ForgotPasswordTokens = [];
 		EmailConfirmationTokens = [];
@@ -37,7 +37,7 @@ public class User : IEntityWithId<UserId>
 		PasswordHash = passwordHash;
 		IsEmailConfirmed = isEmailConfirmed;
 		ProfileImageUrl = profileImageUrl;
-		UserClaims = [];
+		UserRoles = [];
 		RefreshTokens = [];
 		ForgotPasswordTokens = [];
 		EmailConfirmationTokens = [];
@@ -56,7 +56,7 @@ public class User : IEntityWithId<UserId>
 		Url? profileImageUrl,
 		DateTimeOffset createdAtUtc,
 		DateTimeOffset updatedAtUtc,
-		ICollection<UserClaim> userClaims,
+		ICollection<UserRole> userRoles,
 		ICollection<RefreshToken> refreshTokens,
 		ICollection<ForgotPasswordToken> forgotPasswordTokens,
 		ICollection<EmailConfirmationToken> emailConfirmationTokens)
@@ -71,7 +71,7 @@ public class User : IEntityWithId<UserId>
 		ProfileImageUrl = profileImageUrl;
 		CreatedAtUtc = createdAtUtc;
 		UpdatedAtUtc = updatedAtUtc;
-		UserClaims = userClaims;
+		UserRoles = userRoles;
 		RefreshTokens = refreshTokens;
 		ForgotPasswordTokens = forgotPasswordTokens;
 		EmailConfirmationTokens = emailConfirmationTokens;
@@ -93,7 +93,7 @@ public class User : IEntityWithId<UserId>
 
 	public Url? ProfileImageUrl { get; private set; }
 
-	public ICollection<UserClaim> UserClaims { get; private set; }
+	public ICollection<UserRole> UserRoles { get; private set; }
 
 	public ICollection<RefreshToken> RefreshTokens { get; private set; }
 
@@ -140,16 +140,16 @@ public class User : IEntityWithId<UserId>
 		UpdatedAtUtc = updatedAtUtc;
 	}
 
-	public User AddUserClaim(UserClaim userClaim)
+	public User AddUserRole(UserRole userRole)
 	{
-		UserClaims.Add(userClaim);
+		UserRoles.Add(userRole);
 
 		return this;
 	}
 
-	public User AddUserClaims(ICollection<UserClaim> userClaims)
+	public User AddUserRoles(ICollection<UserRole> userRoles)
 	{
-		UserClaims.AddRange(userClaims);
+		UserRoles.AddRange(userRoles);
 
 		return this;
 	}

@@ -13,7 +13,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(User, EmailConfirmationTokens, CancellationToken);
-		await ServiceScope.SetupUpdateUserCacheAsync(User, UserClaims, CancellationToken);
+		await ServiceScope.SetupUpdateUserCacheAsync(User, UserRoles, CancellationToken);
 	}
 
 	[Fact]
@@ -45,16 +45,16 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandIsValid()
 	{
 		// Arrange
 		var updatedUser = UserBuilderFactory.Create(PasswordHasher.Hash(Password)).WithId(UserId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserUserRoleIds, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 }

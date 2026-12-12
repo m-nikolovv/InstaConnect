@@ -17,7 +17,7 @@ internal static class ServiceCollectionExtensions
 
 			serviceCollection.AddAuthorizationBuilder()
 				.AddRequirementPolicy(PostAuthorizationPolicies.Update, new PostUpdateRequirement(nameof(UpdatePostApiRequest.Id)))
-				.AddRequirementPolicy(PostAuthorizationPolicies.Delete, new PostDeleteRequirement(nameof(DeletePostApiRequest.Id), [ApplicationClaims.Admin]));
+				.AddRequirementPolicy(PostAuthorizationPolicies.Delete, new PostDeleteRequirement(nameof(DeletePostApiRequest.Id), [Role.Admin]));
 
 			return serviceCollection;
 		}

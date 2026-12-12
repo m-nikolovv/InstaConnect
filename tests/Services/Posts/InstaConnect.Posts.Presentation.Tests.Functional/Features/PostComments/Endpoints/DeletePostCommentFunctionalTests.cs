@@ -1,9 +1,9 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Tests.Features.DataAttributes.Claims.Base;
+using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Tests.Features.Users.Builders;
-using InstaConnect.Posts.Tests.Features.Users.DataAttributes.ApplicationClaim;
+using InstaConnect.Posts.Tests.Features.Users.DataAttributes.Roles;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Endpoints;
 
@@ -74,14 +74,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimEmptyData]
-	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenApplicationClaimIsInvalid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesEmptyData]
+	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenRoleIsInvalid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -285,14 +285,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await CommentApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -385,14 +385,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeletePostComment_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeletePostComment_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -486,14 +486,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostComment_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -587,14 +587,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostCommentPostCommentLikes_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -688,14 +688,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPost_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPost_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -789,14 +789,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostLikes_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -890,14 +890,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostComments_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -991,14 +991,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedPostPostCommentsPostCommentLikes_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -1092,14 +1092,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentImages_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentImages_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -1193,14 +1193,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentLikes_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeletePostCommentPostCommentLikes_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -1299,14 +1299,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedEvent_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -1406,14 +1406,14 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Theory]
-	[UserApplicationClaimAdminData]
-	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenApplicationClaimIsValid(
-		IApplicationClaimTransformer transformer)
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishPostCommentDeletedNotification_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithApplicationClaim(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await CommentApiClient.DeleteAsync(_request, accessToken, CancellationToken);

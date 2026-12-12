@@ -22,7 +22,7 @@ public class IssueRefreshTokenCommandServiceUnitTests : BaseRefreshTokenDomainCo
 		_commandBuilder = _commandBuilderFactory.Create(User, Password);
 		_command = _commandBuilder.Build();
 
-		_include = IncludeBuilderFactory.Create().WithUserClaims().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().Build();
 
 		_service = new(PasswordHasher, Repository, DateTimeProvider, Factory, SessionTokenGenerator, IncludeBuilderFactory, RefreshTokenRepository);
 

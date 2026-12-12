@@ -15,9 +15,9 @@ public static class ClaimsPrincipalExtensions
 			return claimsPrincipal.FindFirstValue(DefaultClaims.Id);
 		}
 
-		public bool HasAnyClaim(IEnumerable<ApplicationClaims> claims)
+		public bool HasAnyRole(IEnumerable<Role> roles)
 		{
-			return claims.Any(claim => claimsPrincipal.HasClaim(c => c.Type == claim.GetName()));
+			return roles.Any(role => claimsPrincipal.IsInRole(role.GetName()));
 		}
 	}
 }

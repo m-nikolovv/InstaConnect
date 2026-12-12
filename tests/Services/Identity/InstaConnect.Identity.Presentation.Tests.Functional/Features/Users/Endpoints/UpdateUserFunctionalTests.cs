@@ -40,7 +40,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 			CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -983,19 +983,19 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestIsValid()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenRequestIsValid()
 	{
 		// Act
 		await ApiClient.UpdateAsync(_request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndIdAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -1003,15 +1003,15 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndNameAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -1019,29 +1019,29 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(User.Name).Build();
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -1049,15 +1049,15 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndEmailAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -1065,29 +1065,29 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var request = _requestBuilder.WithEmail(User.Email).Build();
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -1095,10 +1095,10 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
@@ -1109,7 +1109,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenRequestAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
@@ -1117,10 +1117,10 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.UpdateAsync(request, _accessToken, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

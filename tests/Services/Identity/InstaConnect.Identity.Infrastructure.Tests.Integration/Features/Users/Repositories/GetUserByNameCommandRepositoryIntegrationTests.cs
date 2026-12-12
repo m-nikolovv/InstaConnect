@@ -19,7 +19,7 @@ public class GetUserByNameCommandRepositoryIntegrationTests : BaseUserInfrastruc
 		_nameBuilder = _nameBuilderFactory.Create(User.Name);
 		_name = _nameBuilder.Build();
 
-		_include = IncludeBuilderFactory.Create().WithUserClaims().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 	}
 
 	public override async Task InitializeAsync()

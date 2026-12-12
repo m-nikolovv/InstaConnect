@@ -1,4 +1,4 @@
-using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
+using InstaConnect.Identity.Domain.Features.UserRoles.Models.Responses;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -18,15 +18,15 @@ public static class UserSetups
 
 		public async Task SetupUpdateUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
+			ICollection<UserRole> userRoles,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupUpdateUserCacheAsync(user, userClaims, user.Id, cancellationToken);
+			await serviceScope.SetupUpdateUserCacheAsync(user, userRoles, user.Id, cancellationToken);
 		}
 
-		public async Task<ICollection<UserClaimResponse>> GetCacheByIdRangeAsync(
+		public async Task<ICollection<UserRoleResponse>> GetCacheByIdRangeAsync(
 			User user,
-			IEnumerable<UserClaimId> ids,
+			IEnumerable<UserRoleId> ids,
 			CancellationToken cancellationToken)
 		{
 			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
@@ -34,10 +34,10 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserCacheAsync(
 			User user,
-			ICollection<UserClaim> userClaims,
+			ICollection<UserRole> userRoles,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.SetupDeleteUserCacheAsync(user, userClaims, user.Id, cancellationToken);
+			await serviceScope.SetupDeleteUserCacheAsync(user, userRoles, user.Id, cancellationToken);
 		}
 	}
 

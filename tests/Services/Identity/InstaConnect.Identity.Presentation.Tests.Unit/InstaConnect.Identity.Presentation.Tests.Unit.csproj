@@ -19,9 +19,9 @@
     <Using Include="InstaConnect.Identity.Presentation.Tests.Unit.Features.Users.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">

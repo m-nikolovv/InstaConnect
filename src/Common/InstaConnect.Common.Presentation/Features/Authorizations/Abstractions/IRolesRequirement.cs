@@ -6,5 +6,5 @@ namespace InstaConnect.Common.Presentation.Features.Authorizations.Abstractions;
 
 public interface IRolesRequirement : IAuthorizationRequirement
 {
-	public ICollection<ApplicationClaims> AllowedRoles { get; }
+	public ICollection<Role> AllowedRoles { get; }
 }

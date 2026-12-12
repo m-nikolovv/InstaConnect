@@ -12,7 +12,7 @@ public class UserBuilder
 	private bool _isEmailConfirmed;
 	private string _passwordHash;
 	private readonly string? _profileImage;
-	private readonly ICollection<UserClaim> _userClaims;
+	private readonly ICollection<UserRole> _userRoles;
 	private readonly ICollection<RefreshToken> _refreshTokens;
 	private readonly ICollection<EmailConfirmationToken> _emailConfirmationTokens;
 	private readonly ICollection<ForgotPasswordToken> _forgotPasswordTokens;
@@ -29,7 +29,7 @@ public class UserBuilder
 		_isEmailConfirmed = UserDataFaker.GetIsEmailConfirmed();
 		_passwordHash = passwordHash;
 		_profileImage = UserDataFaker.GetProfileImageUrl();
-		_userClaims = [];
+		_userRoles = [];
 		_refreshTokens = [];
 		_emailConfirmationTokens = [];
 		_forgotPasswordTokens = [];
@@ -47,7 +47,7 @@ public class UserBuilder
 		_isEmailConfirmed = user.IsEmailConfirmed;
 		_passwordHash = user.PasswordHash;
 		_profileImage = user.ProfileImageUrl?.Value;
-		_userClaims = [.. user.UserClaims];
+		_userRoles = [.. user.UserRoles];
 		_refreshTokens = [.. user.RefreshTokens];
 		_emailConfirmationTokens = [.. user.EmailConfirmationTokens];
 		_forgotPasswordTokens = [.. user.ForgotPasswordTokens];
@@ -104,7 +104,7 @@ public class UserBuilder
 			_createdAtUtc,
 			_updatedAtUtc);
 
-		user.AddUserClaims(_userClaims);
+		user.AddUserRoles(_userRoles);
 		user.AddRefreshTokens(_refreshTokens);
 		user.AddEmailConfirmationTokens(_emailConfirmationTokens);
 		user.AddForgotPasswordTokens(_forgotPasswordTokens);

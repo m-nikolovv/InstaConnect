@@ -23,10 +23,10 @@
     <Using Include="InstaConnect.Identity.Tests.Features.RefreshTokens.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Integration.Features.UserClaims.Utilities" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Integration.Features.UserRoles.Utilities" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

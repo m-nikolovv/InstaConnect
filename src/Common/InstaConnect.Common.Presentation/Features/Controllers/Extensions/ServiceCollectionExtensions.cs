@@ -2,7 +2,6 @@ using System.Security.Claims;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 
-using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
 using InstaConnect.Common.Domain.Features.Common.Extensions;
 using InstaConnect.Common.Presentation.Features.Authorizations.Extensions;
@@ -33,8 +32,7 @@ public static class ServiceCollectionExtensions
 				.SetDefaultPolicy(new AuthorizationPolicyBuilder()
 					.RequireAuthenticatedUser()
 					.RequireClaim(DefaultClaims.Id)
-					.Build())
-				.AddPolicy(AuthorizationPolicies.Admin, policy => policy.RequireClaim(ApplicationClaims.Admin.GetName()));
+					.Build());
 
 			return serviceCollection;
 		}

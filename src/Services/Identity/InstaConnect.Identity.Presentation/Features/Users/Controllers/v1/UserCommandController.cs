@@ -73,7 +73,7 @@ public class UserCommandController : ControllerBase
 	}
 
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[Authorize(AuthorizationPolicies.Admin)]
+	[Authorize(UserAuthorizationPolicies.Delete)]
 	[HttpDelete(UserRoutes.Id)]
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]

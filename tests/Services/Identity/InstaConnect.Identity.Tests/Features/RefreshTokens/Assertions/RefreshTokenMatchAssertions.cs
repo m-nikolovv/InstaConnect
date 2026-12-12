@@ -1,5 +1,5 @@
 using InstaConnect.Identity.Tests.Features.RefreshTokens.Assertions;
-using InstaConnect.Identity.Tests.Features.UserClaims.Assertions;
+using InstaConnect.Identity.Tests.Features.UserRoles.Assertions;
 
 namespace InstaConnect.Identity.Tests.Features.RefreshTokens.Assertions;
 

@@ -5,4 +5,4 @@ using InstaConnect.Posts.Presentation.Features.Posts.Abstractions;
 
 namespace InstaConnect.Posts.Presentation.Features.PostComments.Models.Requirements;
 
-public record PostCommentDeleteRequirement(string IdRouteKey, string CommentIdRouteKey, ICollection<ApplicationClaims> AllowedRoles) : IPostCommentOwnerRequirement, IPostOwnerRequirement, IRolesRequirement;
+public record PostCommentDeleteRequirement(string IdRouteKey, string CommentIdRouteKey, ICollection<Role> AllowedRoles) : IPostCommentOwnerRequirement, IPostOwnerRequirement, IRolesRequirement;

@@ -30,7 +30,7 @@ public class VerifyForgotPasswordTokenCommandServiceIntegrationTests : BaseForgo
 			CancellationToken);
 		await ServiceScope.SetupVerifyForgotPasswordTokenCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
@@ -154,19 +154,19 @@ public class VerifyForgotPasswordTokenCommandServiceIntegrationTests : BaseForgo
 	}
 
 	[Fact]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Service.VerifyAsync(_command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndIdAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -174,15 +174,15 @@ public class VerifyForgotPasswordTokenCommandServiceIntegrationTests : BaseForgo
 
 		// Act
 		await Service.VerifyAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[ForgotPasswordTokenValueDifferentCaseData]
-	public async Task VerifyAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndValueAreValid(
+	public async Task VerifyAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndValueAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -190,10 +190,10 @@ public class VerifyForgotPasswordTokenCommandServiceIntegrationTests : BaseForgo
 
 		// Act
 		await Service.VerifyAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(UserUserClaimIds, UserId, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

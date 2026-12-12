@@ -1,9 +1,9 @@
-using InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses;
+using InstaConnect.Identity.Domain.Features.UserRoles.Models.Responses;
 using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Builders;
 using InstaConnect.Identity.Tests.Features.ForgotPasswordTokens.Builders;
 using InstaConnect.Identity.Tests.Features.RefreshTokens.Builders;
-using InstaConnect.Identity.Tests.Features.UserClaims.Builders;
+using InstaConnect.Identity.Tests.Features.UserRoles.Builders;
 
 namespace InstaConnect.Identity.Tests.Features.Common.Utilities;
 
@@ -37,20 +37,20 @@ public abstract class BaseIdentityTest : BaseTest
 	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
 	protected ICollection<UserId> UserIds { get; }
 
-	protected UserClaimBuilderFactory UserClaimBuilderFactory { get; }
-	protected UserClaimBuilder UserClaimBuilder { get; }
-	protected UserClaim UserClaim { get; }
-	protected ICollection<UserClaim> UserClaims { get; }
-	protected UserClaimResponse UserClaimResponse { get; }
-	protected ICollection<UserClaimResponse> UserClaimResponses { get; }
+	protected UserRoleBuilderFactory UserRoleBuilderFactory { get; }
+	protected UserRoleBuilder UserRoleBuilder { get; }
+	protected UserRole UserRole { get; }
+	protected ICollection<UserRole> UserRoles { get; }
+	protected UserRoleResponse UserRoleResponse { get; }
+	protected ICollection<UserRoleResponse> UserRoleResponses { get; }
 
-	protected UserClaimIdBuilderFactory UserClaimIdBuilderFactory { get; }
-	protected UserClaimIdBuilder UserClaimIdBuilder { get; }
-	protected UserClaimId UserClaimId { get; }
+	protected UserRoleIdBuilderFactory UserRoleIdBuilderFactory { get; }
+	protected UserRoleIdBuilder UserRoleIdBuilder { get; }
+	protected UserRoleId UserRoleId { get; }
 
-	protected UserClaimIdRangeBuilderFactory UserClaimIdRangeBuilderFactory { get; }
-	protected UserClaimIdRangeBuilder UserClaimIdRangeBuilder { get; }
-	protected ICollection<UserClaimId> UserClaimIds { get; }
+	protected UserRoleIdRangeBuilderFactory UserRoleIdRangeBuilderFactory { get; }
+	protected UserRoleIdRangeBuilder UserRoleIdRangeBuilder { get; }
+	protected ICollection<UserRoleId> UserRoleIds { get; }
 
 	protected RefreshTokenBuilderFactory RefreshTokenBuilderFactory { get; }
 	protected RefreshTokenBuilder RefreshTokenBuilder { get; }
@@ -112,20 +112,20 @@ public abstract class BaseIdentityTest : BaseTest
 		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(u => u.Id)]);
 		UserIds = UserIdRangeBuilder.Build();
 
-		UserClaimBuilderFactory = new();
-		UserClaimBuilder = UserClaimBuilderFactory.Create(User);
-		UserClaim = UserClaimBuilder.BuildAttached();
-		UserClaims = UserClaim.GenerateAttached(Users);
-		UserClaimResponse = UserClaim.ToFullResponse();
-		UserClaimResponses = UserClaims.ToFullResponse();
+		UserRoleBuilderFactory = new();
+		UserRoleBuilder = UserRoleBuilderFactory.Create(User);
+		UserRole = UserRoleBuilder.BuildAttached();
+		UserRoles = UserRole.GenerateAttached(Users);
+		UserRoleResponse = UserRole.ToFullResponse();
+		UserRoleResponses = UserRoles.ToFullResponse();
 
-		UserClaimIdBuilderFactory = new();
-		UserClaimIdBuilder = UserClaimIdBuilderFactory.Create(UserClaim.Id);
-		UserClaimId = UserClaimIdBuilder.Build();
+		UserRoleIdBuilderFactory = new();
+		UserRoleIdBuilder = UserRoleIdBuilderFactory.Create(UserRole.Id);
+		UserRoleId = UserRoleIdBuilder.Build();
 
-		UserClaimIdRangeBuilderFactory = new();
-		UserClaimIdRangeBuilder = UserClaimIdRangeBuilderFactory.Create([.. UserClaims.Select(u => u.Id)]);
-		UserClaimIds = UserClaimIdRangeBuilder.Build();
+		UserRoleIdRangeBuilderFactory = new();
+		UserRoleIdRangeBuilder = UserRoleIdRangeBuilderFactory.Create([.. UserRoles.Select(u => u.Id)]);
+		UserRoleIds = UserRoleIdRangeBuilder.Build();
 
 		RefreshTokenBuilderFactory = new();
 		RefreshTokenBuilder = RefreshTokenBuilderFactory.Create(User);

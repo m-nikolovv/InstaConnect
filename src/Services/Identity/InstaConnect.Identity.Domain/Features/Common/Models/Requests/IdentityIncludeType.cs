@@ -4,7 +4,7 @@ public enum IdentityIncludeType
 {
 	None,
 	User,
-	UserClaim,
+	UserRole,
 	RefreshToken,
 	ForgotPasswordToken,
 	EmailConfirmationToken

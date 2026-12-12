@@ -4,4 +4,4 @@ using InstaConnect.Posts.Presentation.Features.Posts.Abstractions;
 
 namespace InstaConnect.Posts.Presentation.Features.Posts.Models.Requirements;
 
-public record PostDeleteRequirement(string IdRouteKey, ICollection<ApplicationClaims> AllowedRoles) : IPostOwnerRequirement, IRolesRequirement;
+public record PostDeleteRequirement(string IdRouteKey, ICollection<Role> AllowedRoles) : IPostOwnerRequirement, IRolesRequirement;

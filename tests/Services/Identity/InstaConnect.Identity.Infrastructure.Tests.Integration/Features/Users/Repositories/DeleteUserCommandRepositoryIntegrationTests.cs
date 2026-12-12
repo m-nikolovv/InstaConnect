@@ -13,12 +13,12 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	{
 		await ServiceScope.SetupDeleteUserAsync(
 			User,
-			UserClaims,
+			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,
 			EmailConfirmationTokens,
 			CancellationToken);
-		await ServiceScope.SetupDeleteUserCacheAsync(User, UserClaims, CancellationToken);
+		await ServiceScope.SetupDeleteUserCacheAsync(User, UserRoles, CancellationToken);
 	}
 
 	[Fact]
@@ -44,25 +44,25 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(User, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(User, UserUserRoleIds, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldDeleteUserUserClaims_WhenCommandIsValid()
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Repository.DeleteAsync(User, CancellationToken);
-		var userUserClaims = await ServiceScope.GetByIdRangeAsync(UserUserClaimIds, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
-		userUserClaims.ShouldBeEmpty();
+		userUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

@@ -60,7 +60,7 @@ public class UserQueryController : ControllerBase
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/details
 	[HttpGet(UserRoutes.IdDetails)]
-	[Authorize(AuthorizationPolicies.Admin)]
+	[Authorize(UserAuthorizationPolicies.GetDetailsById)]
 	[ProducesResponseType(StatusCodes.Status200OK)]
 	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
