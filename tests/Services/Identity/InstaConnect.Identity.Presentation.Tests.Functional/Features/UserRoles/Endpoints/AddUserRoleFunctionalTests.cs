@@ -53,7 +53,9 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -232,6 +234,23 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		response.ShouldBeOk();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -258,6 +277,24 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		response.ShouldSatisfy(request, userRole);
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task AddAsync_ShouldReturnResponse_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var userRole = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_request, userRole);
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldAddUserRole_WhenRequestIsValid()
 	{
@@ -282,6 +319,24 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 
 		// Assert
 		userRole.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task AddAsync_ShouldAddUserRole_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var userRole = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		userRole.ShouldSatisfy(_request);
 	}
 
 	[Fact]
@@ -312,6 +367,25 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		eventRequest.ShouldSatisfy(request, userRole);
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task AddAsync_ShouldPublishUserRoleAddedEvent_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var userRole = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var eventRequest = await RoleEventClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request, userRole);
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldPublishUserRoleAddedNotification_WhenRequestIsValid()
 	{
@@ -338,5 +412,24 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, userRole);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task AddAsync_ShouldPublishUserRoleAddedNotification_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var userRole = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await RoleNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, userRole);
 	}
 }

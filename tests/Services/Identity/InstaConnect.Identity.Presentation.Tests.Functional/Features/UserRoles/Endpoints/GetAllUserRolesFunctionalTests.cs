@@ -60,7 +60,9 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -354,6 +356,23 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		response.ShouldBeOk();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Fact]
 	public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -424,5 +443,22 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 
 		// Assert
 		response.ShouldSatisfy(request, User, UserRoles, termTransformer);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.GetAllAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_request, User, UserRoles);
 	}
 }

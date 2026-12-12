@@ -60,7 +60,9 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -153,6 +155,23 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		response.ShouldBeNoContent();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeNoContent();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteUser_WhenRequestIsValid()
 	{
@@ -180,6 +199,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		user.ShouldBeNull();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUser_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var deletedUser = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+
+		// Assert
+		deletedUser.ShouldBeNull();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteCachedUser_WhenRequestIsValid()
 	{
@@ -201,6 +238,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedUser_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -234,6 +289,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserUserRoles_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
+
+		// Assert
+		cachedUserUserRoles.ShouldBeEmpty();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenRequestIsValid()
 	{
@@ -255,6 +328,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
+		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
+
+		// Assert
+		userUserRoles.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUserUserRoles_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var userUserRoles = await ServiceScope.GetByIdRangeAsync(UserUserRoleIds, CancellationToken);
 
 		// Assert
@@ -288,6 +379,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		userRefreshTokens.ShouldBeEmpty();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUserRefreshTokens_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var userRefreshTokens = await ServiceScope.GetByIdRangeAsync(UserRefreshTokenIds, CancellationToken);
+
+		// Assert
+		userRefreshTokens.ShouldBeEmpty();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteUserForgotPasswordTokens_WhenRequestIsValid()
 	{
@@ -309,6 +418,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Act
 		await ApiClient.DeleteAsync(request, _accessToken, CancellationToken);
+		var userForgotPasswordTokens = await ServiceScope.GetByIdRangeAsync(UserForgotPasswordTokenIds, CancellationToken);
+
+		// Assert
+		userForgotPasswordTokens.ShouldBeEmpty();
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUserForgotPasswordTokens_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var userForgotPasswordTokens = await ServiceScope.GetByIdRangeAsync(UserForgotPasswordTokenIds, CancellationToken);
 
 		// Assert
@@ -342,6 +469,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		userEmailConfirmationTokens.ShouldBeEmpty();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUserEmailConfirmationTokens_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var userEmailConfirmationTokens = await ServiceScope.GetByIdRangeAsync(UserEmailConfirmationTokenIds, CancellationToken);
+
+		// Assert
+		userEmailConfirmationTokens.ShouldBeEmpty();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldPublishUserDeletedEvent_WhenRequestIsValid()
 	{
@@ -369,6 +514,24 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		eventRequest.ShouldSatisfy(request, User);
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishUserDeletedEvent_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request, User);
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRequestIsValid()
 	{
@@ -394,5 +557,23 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, User);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishUserDeletedNotification_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, User);
 	}
 }

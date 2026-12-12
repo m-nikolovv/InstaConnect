@@ -57,7 +57,9 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -206,6 +208,23 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 		response.ShouldBeNoContent();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldHaveNoContentStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await RoleApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeNoContent();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteUserRole_WhenRequestIsValid()
 	{
@@ -227,6 +246,24 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 
 		// Act
 		await RoleApiClient.DeleteAsync(request, _accessToken, CancellationToken);
+		var userRole = await ServiceScope.GetByIdAsync(UserRoleId, CancellationToken);
+
+		// Assert
+		userRole.ShouldBeNull();
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteUserRole_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await RoleApiClient.DeleteAsync(_request, accessToken, CancellationToken);
 		var userRole = await ServiceScope.GetByIdAsync(UserRoleId, CancellationToken);
 
 		// Assert
@@ -260,6 +297,24 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 		cachedUserRole.ShouldBeNull();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldDeleteCachedUserRole_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await RoleApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, UserId, CancellationToken);
+
+		// Assert
+		cachedUserRole.ShouldBeNull();
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldPublishUserRoleDeletedEvent_WhenRequestIsValid()
 	{
@@ -287,6 +342,24 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 		eventRequest.ShouldSatisfy(request, UserRole);
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishUserRoleDeletedEvent_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await RoleApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var eventRequest = await RoleEventClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		eventRequest.ShouldSatisfy(_request, UserRole);
+	}
+
 	[Fact]
 	public async Task DeleteAsync_ShouldPublishUserRoleDeletedNotification_WhenRequestIsValid()
 	{
@@ -312,5 +385,23 @@ public class DeleteUserRoleFunctionalTests : BaseUserRolePresentationCommandFunc
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, UserRole);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task DeleteAsync_ShouldPublishUserRoleDeletedNotification_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		await RoleApiClient.DeleteAsync(_request, accessToken, CancellationToken);
+		var notificationRequest = await RoleNotificationClient.PublishedDeletedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(_request, UserRole);
 	}
 }

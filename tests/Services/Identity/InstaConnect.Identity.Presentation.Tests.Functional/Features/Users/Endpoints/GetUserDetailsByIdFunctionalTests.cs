@@ -49,7 +49,9 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var accessToken = _accessTokenBuilder.WithRoles(transformer).Build();
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -187,6 +189,23 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		response.ShouldBeOk();
 	}
 
+	[Theory]
+	[UserRolesAdminData]
+	public async Task GetDetailsByIdAsync_ShouldHaveOkStatusCode_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+
+		// Act
+		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Fact]
 	public async Task GetDetailsByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -220,6 +239,23 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	{
 		// Arrange
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_request, User);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task GetDetailsByIdAsync_ShouldReturnResponse_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
@@ -263,6 +299,24 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	{
 		// Arrange
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
+
+		// Act
+		await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+
+		// Assert
+		cachedUser.ShouldSatisfy(_request, User);
+	}
+
+	[Theory]
+	[UserRolesAdminData]
+	public async Task GetDetailsByIdAsync_ShouldCacheUser_WhenRoleIsValid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
+		await ServiceScope.AddAsync(user, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
