@@ -13,17 +13,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "follows";
 
-			serviceCollection.AddImplementationsOf<IFollowsSortTermer>(FollowsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IFollowsForFollowingSortTermer>(FollowsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IFollowIncluder>(FollowsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IFollowIncluder>(FollowsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IFollowsSortTermer>(FollowsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IFollowsForFollowingSortTermer>(FollowsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<FollowCacheOptions>(FollowCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<Follow, FollowId>(CollectionName);
 
-			serviceCollection.AddScoped<IFollowCommandRepository, FollowCommandRepository>();
-
-			serviceCollection.AddScoped<IFollowQueryRepository, FollowQueryRepository>();
+			serviceCollection
+				.Decorate<IFollowQueryRepository, FollowCacheQueryRepository>()
+				.Decorate<IFollowCommandRepository, FollowCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<Follow>(cm =>
 			{

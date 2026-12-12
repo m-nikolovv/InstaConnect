@@ -5,14 +5,11 @@ namespace InstaConnect.Follows.Infrastructure.Features.Users.Helpers.Repositorie
 internal class UserQueryRepository : IUserQueryRepository
 {
 	private readonly IUserCollection _collection;
-	private readonly IUserCacheHandler _cacheHandler;
 
 	public UserQueryRepository(
-		IUserCollection collection,
-		IUserCacheHandler cacheHandler)
+		IUserCollection collection)
 	{
 		_collection = collection;
-		_cacheHandler = cacheHandler;
 	}
 
 	public async Task<UserResponse?> GetByIdAsync(
@@ -20,25 +17,11 @@ internal class UserQueryRepository : IUserQueryRepository
 		CurrentUserQuery currentUser,
 		CancellationToken cancellationToken)
 	{
-		var cachedResponse = await _cacheHandler.GetByIdAsync(id, currentUser.Id, cancellationToken);
-
-		if (cachedResponse != null)
-		{
-			return cachedResponse;
-		}
-
-		var response = await _collection
+		return await _collection
 			.AggregateFluent()
 			.Match(id)
 			.ProjectToFullResponse(currentUser)
 			.FirstOrDefaultAsync(cancellationToken);
-
-		if (response != null)
-		{
-			await _cacheHandler.AddAsync(response, currentUser.Id, cancellationToken);
-		}
-
-		return response;
 	}
 
 	public async Task<bool> ExistsByIdAsync(

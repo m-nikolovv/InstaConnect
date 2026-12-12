@@ -21,7 +21,7 @@ public class GetUserRoleByIdQueryRepositoryUnitTests : BaseUserRoleInfrastructur
 
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserRoleId, _currentUserQuery, Fluent);
 		Fluent.SetupInclude(UserRoleId, _currentUserQuery, _include);
@@ -38,16 +38,6 @@ public class GetUserRoleByIdQueryRepositoryUnitTests : BaseUserRoleInfrastructur
 
 		// Assert
 		response.ShouldSatisfy(UserRoleId, _currentUserQuery, UserRole);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -101,120 +91,6 @@ public class GetUserRoleByIdQueryRepositoryUnitTests : BaseUserRoleInfrastructur
 	}
 
 	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerAddAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneAddAsync(UserRole, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		var response = await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(UserRoleId, _currentUserQuery, UserRole);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCollectionAggregateFluent_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Collection.ShouldHaveReceivedZeroAggregateFluent(UserRoleId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentInclude_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroInclude(UserRoleId, _currentUserQuery, _include);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentMatch_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroMatch(UserRoleId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentProjectToFullResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroProjectToFullResponse(UserRoleId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheResponseFluentFirstOrDefaultAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await ResponseFluent.ShouldHaveReceivedZeroFirstOrDefaultAsync(UserRoleId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCacheHandlerAddAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(UserRoleId, _currentUserQuery, UserRole, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedZeroAddAsync(UserRole, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenUserRoleIsNotFound()
 	{
 		// Arrange
@@ -225,19 +101,6 @@ public class GetUserRoleByIdQueryRepositoryUnitTests : BaseUserRoleInfrastructur
 
 		// Assert
 		response.ShouldBeNull();
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenUserRoleIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -303,18 +166,5 @@ public class GetUserRoleByIdQueryRepositoryUnitTests : BaseUserRoleInfrastructur
 
 		// Assert
 		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(UserRoleId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCacheHandlerAddAsync_WhenUserRoleIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedZeroAddAsync(UserRole, _currentUserQuery, CancellationToken);
 	}
 }

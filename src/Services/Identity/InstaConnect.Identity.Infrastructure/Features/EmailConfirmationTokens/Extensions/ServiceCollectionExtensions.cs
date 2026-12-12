@@ -1,7 +1,5 @@
-using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Abstractions;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Options;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.ValueObjects;
-using InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Helpers.Repositories;
 
 namespace InstaConnect.Identity.Infrastructure.Features.EmailConfirmationTokens.Extensions;
 
@@ -18,8 +16,6 @@ internal static class ServiceCollectionExtensions
 			serviceCollection.AddImplementationsOf<IEmailConfirmationTokenIncluder>(IdentityInfrastructureReference.Assembly);
 
 			serviceCollection.AddCollection<EmailConfirmationToken, EmailConfirmationTokenId>(CollectionName);
-
-			serviceCollection.AddScoped<IEmailConfirmationTokenCommandRepository, EmailConfirmationTokenCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<EmailConfirmationToken>(cm =>
 			{

@@ -222,7 +222,9 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		// Assert
 		response.ShouldSatisfyChatMessageNotFound(_request);
 	}
-
+
+
+
 	[Fact]
 	public async Task DeleteCurrentAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{

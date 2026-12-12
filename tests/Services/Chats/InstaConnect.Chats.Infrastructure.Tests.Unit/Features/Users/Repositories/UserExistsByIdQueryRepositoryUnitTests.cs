@@ -6,7 +6,7 @@ public class UserExistsByIdQueryRepositoryUnitTests : BaseUserInfrastructureQuer
 
 	public UserExistsByIdQueryRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler);
+		_repository = new(Collection);
 
 		Collection.SetupAggregateFluent(UserId, Fluent);
 		Fluent.SetupMatch(UserId);

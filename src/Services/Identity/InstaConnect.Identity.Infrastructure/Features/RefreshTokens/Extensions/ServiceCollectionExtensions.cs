@@ -1,7 +1,5 @@
-using InstaConnect.Identity.Domain.Features.RefreshTokens.Abstractions;
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.Options;
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.ValueObjects;
-using InstaConnect.Identity.Infrastructure.Features.RefreshTokens.Helpers.Repositories;
 
 namespace InstaConnect.Identity.Infrastructure.Features.RefreshTokens.Extensions;
 
@@ -18,8 +16,6 @@ internal static class ServiceCollectionExtensions
 			serviceCollection.AddImplementationsOf<IRefreshTokenIncluder>(IdentityInfrastructureReference.Assembly);
 
 			serviceCollection.AddCollection<RefreshToken, RefreshTokenId>(CollectionName);
-
-			serviceCollection.AddScoped<IRefreshTokenCommandRepository, RefreshTokenCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<RefreshToken>(cm =>
 			{

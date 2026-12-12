@@ -6,7 +6,7 @@ public class AddRangePostCommentsCommandRepositoryUnitTests : BasePostCommentInf
 
 	public AddRangePostCommentsCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, CommentCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,15 +17,5 @@ public class AddRangePostCommentsCommandRepositoryUnitTests : BasePostCommentInf
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddRangeAsync(PostComments, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddRangeAsync(PostComments, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostComments, CancellationToken);
 	}
 }

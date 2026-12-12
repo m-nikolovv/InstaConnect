@@ -6,7 +6,7 @@ public class AddUserRoleCommandRepositoryUnitTests : BaseUserRoleInfrastructureC
 
 	public AddUserRoleCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 	}
 
 	[Fact]

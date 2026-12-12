@@ -21,7 +21,7 @@ public class GetUserByEmailCommandRepositoryUnitTests : BaseUserInfrastructureCo
 
 		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(_email, Fluent);
 		Fluent.SetupInclude(_email, _include);

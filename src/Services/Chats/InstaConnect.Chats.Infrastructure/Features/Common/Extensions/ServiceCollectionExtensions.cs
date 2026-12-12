@@ -29,6 +29,8 @@ public static class ServiceCollectionExtensions
 			IConfiguration configuration,
 			IWebHostEnvironment webHostEnvironment)
 		{
+			serviceCollection.AddServicesWithMatchingInterfaces(ChatsInfrastructureReference.Assembly);
+
 			serviceCollection
 				.AddUserServices()
 				.AddChatServices()
@@ -39,7 +41,6 @@ public static class ServiceCollectionExtensions
 				.AddTelemetries(configuration, webHostEnvironment)
 				.AddMappers(ChatsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddValidations(ChatsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
-				.AddServicesWithMatchingInterfaces(ChatsInfrastructureReference.Assembly)
 				.AddDatabases(configuration, ChatsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapChatEventProducer().MapChatMessageEventProducer(), (context, kafkaConfigurator) => kafkaConfigurator.MapUserEventHandler(context, ChatsEventHandlerUtilities.Prefix), ChatsInfrastructureReference.Assembly)
 				.AddOutboxEvents()

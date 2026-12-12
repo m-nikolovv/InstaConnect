@@ -1,3 +1,5 @@
+using InstaConnect.Posts.Domain.Features.PostComments.Abstractions;
+using InstaConnect.Posts.Infrastructure.Features.PostComments.Helpers.Repositories;
 using InstaConnect.Posts.Infrastructure.Features.PostComments.Models.Options;
 
 namespace InstaConnect.Posts.Infrastructure.Features.PostComments.Extensions;
@@ -10,13 +12,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "post_comments";
 
-			serviceCollection.AddImplementationsOf<IPostCommentsSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostCommentsForUserSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostCommentIncluder>(PostsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IPostCommentIncluder>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostCommentsSortTermer>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostCommentsForUserSortTermer>(PostsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<PostCommentCacheOptions>(PostCommentCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<PostComment, PostCommentId>(CollectionName);
+
+			serviceCollection
+				.Decorate<IPostCommentQueryRepository, PostCommentCacheQueryRepository>()
+				.Decorate<IPostCommentCommandRepository, PostCommentCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<PostComment>(cm =>
 			{

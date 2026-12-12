@@ -12,16 +12,17 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "users";
 
-			serviceCollection.AddImplementationsOf<IUsersSortTermer>(IdentityInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IUserIncluder>(IdentityInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IUserIncluder>(IdentityInfrastructureReference.Assembly)
+				.AddImplementationsOf<IUsersSortTermer>(IdentityInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<UserCacheOptions>(UserCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<User, UserId>(CollectionName);
 
-			serviceCollection.AddScoped<IUserCommandRepository, UserCommandRepository>();
-
-			serviceCollection.AddScoped<IUserQueryRepository, UserQueryRepository>();
+			serviceCollection
+				.Decorate<IUserQueryRepository, UserCacheQueryRepository>()
+				.Decorate<IUserCommandRepository, UserCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<User>(cm =>
 			{

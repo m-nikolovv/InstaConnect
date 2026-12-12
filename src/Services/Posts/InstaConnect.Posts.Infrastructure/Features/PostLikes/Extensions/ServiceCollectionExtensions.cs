@@ -12,17 +12,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "post_likes";
 
-			serviceCollection.AddImplementationsOf<IPostLikesSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostLikesForUserSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostLikeIncluder>(PostsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IPostLikeIncluder>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostLikesSortTermer>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostLikesForUserSortTermer>(PostsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<PostLikeCacheOptions>(PostLikeCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<PostLike, PostLikeId>(CollectionName);
 
-			serviceCollection.AddScoped<IPostLikeCommandRepository, PostLikeCommandRepository>();
-
-			serviceCollection.AddScoped<IPostLikeQueryRepository, PostLikeQueryRepository>();
+			serviceCollection
+				.Decorate<IPostLikeQueryRepository, PostLikeCacheQueryRepository>()
+				.Decorate<IPostLikeCommandRepository, PostLikeCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<PostLike>(cm =>
 			{

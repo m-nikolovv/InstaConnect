@@ -6,7 +6,7 @@ public class UserRoleExistsByIdQueryRepositoryUnitTests : BaseUserRoleInfrastruc
 
 	public UserRoleExistsByIdQueryRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserRoleId, Fluent);
 		Fluent.SetupMatch(UserRoleId);

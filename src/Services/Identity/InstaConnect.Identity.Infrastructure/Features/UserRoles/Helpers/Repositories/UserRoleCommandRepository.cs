@@ -5,16 +5,13 @@ namespace InstaConnect.Identity.Infrastructure.Features.UserRoles.Helpers.Reposi
 internal class UserRoleCommandRepository : IUserRoleCommandRepository
 {
 	private readonly IUserRoleCollection _collection;
-	private readonly IUserRoleCacheHandler _cacheHandler;
 	private readonly IUserRoleIncludeBuilderFactory _includeBuilderFactory;
 
 	public UserRoleCommandRepository(
 		IUserRoleCollection collection,
-		IUserRoleCacheHandler cacheHandler,
 		IUserRoleIncludeBuilderFactory includeBuilderFactory)
 	{
 		_collection = collection;
-		_cacheHandler = cacheHandler;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -72,6 +69,5 @@ internal class UserRoleCommandRepository : IUserRoleCommandRepository
 	public async Task DeleteAsync(UserRole entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteAsync(entity.Id, cancellationToken);
 	}
 }

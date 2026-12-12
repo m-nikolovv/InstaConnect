@@ -36,6 +36,8 @@ public static class ServiceCollectionExtensions
 
 			serviceCollection.AddSingleton<IPasswordHasher, PasswordHasher>();
 
+			serviceCollection.AddServicesWithMatchingInterfaces(IdentityInfrastructureReference.Assembly);
+
 			serviceCollection
 				.AddUserServices()
 				.AddUserRoleServices()
@@ -50,7 +52,6 @@ public static class ServiceCollectionExtensions
 				.AddEmailSenders(configuration)
 				.AddCaches(configuration)
 				.AddHubs(configuration)
-				.AddServicesWithMatchingInterfaces(IdentityInfrastructureReference.Assembly)
 				.AddDatabases(configuration, IdentityInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddImages(configuration)
 				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapUserEventProducer().MapUserRoleEventProducer().MapEmailConfirmationTokenEventProducer().MapForgotPasswordTokenEventProducer(), null, IdentityInfrastructureReference.Assembly)

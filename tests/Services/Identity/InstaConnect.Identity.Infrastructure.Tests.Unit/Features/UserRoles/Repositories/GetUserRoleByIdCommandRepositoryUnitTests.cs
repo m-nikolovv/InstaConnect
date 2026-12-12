@@ -12,7 +12,7 @@ public class GetUserRoleByIdCommandRepositoryUnitTests : BaseUserRoleInfrastruct
 	{
 		_include = IncludeBuilderFactory.Create().WithUser().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserRoleId, Fluent);
 		Fluent.SetupInclude(UserRoleId, _include);

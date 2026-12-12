@@ -18,7 +18,7 @@ public class GetPostCommentLikeByIdQueryRepositoryUnitTests : BasePostCommentLik
 
 		_include = CommentLikeIncludeBuilderFactory.Create().WithUser().WithPostComment(CommentIncludeBuilderFactory.Create().WithUser().WithPost(IncludeBuilderFactory.Create().WithUser().WithPostLikes().WithPostComments().WithPostImages().Build()).WithPostCommentLikes().WithPostCommentImages().Build()).Build();
 
-		_repository = new(Collection, IncludeBuilderFactory, CommentLikeCacheHandler, CommentIncludeBuilderFactory, CommentLikeIncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory, CommentIncludeBuilderFactory, CommentLikeIncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostCommentLikeId, _currentUserQuery, Fluent);
 		Fluent.SetupInclude(PostCommentLikeId, _currentUserQuery, _include);
@@ -35,16 +35,6 @@ public class GetPostCommentLikeByIdQueryRepositoryUnitTests : BasePostCommentLik
 
 		// Assert
 		response.ShouldSatisfy(PostCommentLikeId, _currentUserQuery, PostCommentLike);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCommentLikeCacheHandlerGetByIdAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -98,120 +88,6 @@ public class GetPostCommentLikeByIdQueryRepositoryUnitTests : BasePostCommentLik
 	}
 
 	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCommentLikeCacheHandlerAddAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedOneAddAsync(PostCommentLike, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		var response = await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(PostCommentLikeId, _currentUserQuery, PostCommentLike);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCommentLikeCacheHandlerGetByIdAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCollectionAggregateFluent_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Collection.ShouldHaveReceivedZeroAggregateFluent(PostCommentLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentInclude_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroInclude(PostCommentLikeId, _currentUserQuery, _include);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentMatch_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroMatch(PostCommentLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentProjectToFullResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroProjectToFullResponse(PostCommentLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheResponseFluentFirstOrDefaultAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await ResponseFluent.ShouldHaveReceivedZeroFirstOrDefaultAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCommentLikeCacheHandlerAddAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CommentLikeCacheHandler.SetupGetByIdAsync(PostCommentLikeId, _currentUserQuery, PostCommentLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedZeroAddAsync(PostCommentLike, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenPostCommentLikeIsNotFound()
 	{
 		// Arrange
@@ -222,19 +98,6 @@ public class GetPostCommentLikeByIdQueryRepositoryUnitTests : BasePostCommentLik
 
 		// Assert
 		response.ShouldBeNull();
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCommentLikeCacheHandlerGetByIdAsync_WhenPostCommentLikeIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -300,18 +163,5 @@ public class GetPostCommentLikeByIdQueryRepositoryUnitTests : BasePostCommentLik
 
 		// Assert
 		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCommentLikeCacheHandlerAddAsync_WhenPostCommentLikeIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostCommentLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CommentLikeCacheHandler.ShouldHaveReceivedZeroAddAsync(PostCommentLike, _currentUserQuery, CancellationToken);
 	}
 }

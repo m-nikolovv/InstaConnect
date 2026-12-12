@@ -18,7 +18,7 @@ public class GetChatByIdQueryRepositoryUnitTests : BaseChatInfrastructureQueryUn
 
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().WithChatMessages().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(ChatId, _currentUserQuery, Fluent);
 		Fluent.SetupInclude(ChatId, _currentUserQuery, _include);
@@ -35,16 +35,6 @@ public class GetChatByIdQueryRepositoryUnitTests : BaseChatInfrastructureQueryUn
 
 		// Assert
 		response.ShouldSatisfy(ChatId, _currentUserQuery, Chat);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -98,120 +88,6 @@ public class GetChatByIdQueryRepositoryUnitTests : BaseChatInfrastructureQueryUn
 	}
 
 	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerAddAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneAddAsync(Chat, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		var response = await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(ChatId, _currentUserQuery, Chat);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCollectionAggregateFluent_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Collection.ShouldHaveReceivedZeroAggregateFluent(ChatId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentInclude_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroInclude(ChatId, _currentUserQuery, _include);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentMatch_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroMatch(ChatId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentProjectToFullResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroProjectToFullResponse(ChatId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheResponseFluentFirstOrDefaultAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await ResponseFluent.ShouldHaveReceivedZeroFirstOrDefaultAsync(ChatId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCacheHandlerAddAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		CacheHandler.SetupGetByIdAsync(ChatId, _currentUserQuery, Chat, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedZeroAddAsync(Chat, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenChatIsNotFound()
 	{
 		// Arrange
@@ -222,19 +98,6 @@ public class GetChatByIdQueryRepositoryUnitTests : BaseChatInfrastructureQueryUn
 
 		// Assert
 		response.ShouldBeNull();
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheCacheHandlerGetByIdAsync_WhenChatIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneGetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -300,18 +163,5 @@ public class GetChatByIdQueryRepositoryUnitTests : BaseChatInfrastructureQueryUn
 
 		// Assert
 		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(ChatId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCacheHandlerAddAsync_WhenChatIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedZeroAddAsync(Chat, _currentUserQuery, CancellationToken);
 	}
 }

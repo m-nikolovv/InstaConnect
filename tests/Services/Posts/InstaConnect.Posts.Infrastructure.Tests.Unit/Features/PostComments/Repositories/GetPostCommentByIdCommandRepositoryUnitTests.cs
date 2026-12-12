@@ -10,7 +10,7 @@ public class GetPostCommentByIdCommandRepositoryUnitTests : BasePostCommentInfra
 	{
 		_include = IncludeBuilderFactory.Create().WithUser().WithPost().Build();
 
-		_repository = new(CacheHandler, Collection, CommentCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostCommentId, Fluent);
 		Fluent.SetupInclude(PostCommentId, _include);

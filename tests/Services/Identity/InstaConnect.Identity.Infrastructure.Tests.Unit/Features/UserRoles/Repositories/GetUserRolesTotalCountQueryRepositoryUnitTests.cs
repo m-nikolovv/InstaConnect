@@ -17,7 +17,7 @@ public class GetUserRolesTotalCountQueryRepositoryUnitTests : BaseUserRoleInfras
 		_filterQueryBuilder = _filterQueryBuilderFactory.Create(UserRole);
 		_filterQuery = _filterQueryBuilder.Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(_filterQuery, Fluent);
 		Fluent.SetupMatch(_filterQuery);

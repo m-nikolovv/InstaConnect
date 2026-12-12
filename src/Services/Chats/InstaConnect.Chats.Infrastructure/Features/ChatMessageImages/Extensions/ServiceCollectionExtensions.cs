@@ -13,7 +13,7 @@ internal static class ServiceCollectionExtensions
 
 			serviceCollection.AddCollection<ChatMessageImage, ChatMessageImageId>(CollectionName);
 
-			serviceCollection.AddScoped<IChatMessageImageCommandRepository, ChatMessageImageCommandRepository>();
+			serviceCollection.Decorate<IChatMessageImageCommandRepository, ChatMessageImageCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<ChatMessageImage>(cm =>
 			{

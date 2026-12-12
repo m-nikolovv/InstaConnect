@@ -5,16 +5,13 @@ namespace InstaConnect.Identity.Infrastructure.Features.UserRoles.Helpers.Reposi
 internal class UserRoleQueryRepository : IUserRoleQueryRepository
 {
 	private readonly IUserRoleCollection _collection;
-	private readonly IUserRoleCacheHandler _cacheHandler;
 	private readonly IUserRoleIncludeBuilderFactory _includeBuilderFactory;
 
 	public UserRoleQueryRepository(
 		IUserRoleCollection collection,
-		IUserRoleCacheHandler cacheHandler,
 		IUserRoleIncludeBuilderFactory includeBuilderFactory)
 	{
 		_collection = collection;
-		_cacheHandler = cacheHandler;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -49,27 +46,14 @@ internal class UserRoleQueryRepository : IUserRoleQueryRepository
 		CurrentUserQuery current,
 		CancellationToken cancellationToken)
 	{
-		var cachedResponse = await _cacheHandler.GetByIdAsync(id, current.Id, cancellationToken);
-
-		if (cachedResponse != null)
-		{
-			return cachedResponse;
-		}
-
 		var include = _includeBuilderFactory.Create().WithUser().Build();
-		var response = await _collection
+
+		return await _collection
 			.AggregateFluent()
 			.Match(id)
 			.Include(include)
 			.ProjectToFullResponse(current)
 			.FirstOrDefaultAsync(cancellationToken);
-
-		if (response != null)
-		{
-			await _cacheHandler.AddAsync(response, current.Id, cancellationToken);
-		}
-
-		return response;
 	}
 
 	public async Task<bool> ExistsByIdAsync(

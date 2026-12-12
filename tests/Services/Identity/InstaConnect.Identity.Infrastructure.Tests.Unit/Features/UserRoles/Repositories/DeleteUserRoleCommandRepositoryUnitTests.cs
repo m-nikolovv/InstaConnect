@@ -6,7 +6,7 @@ public class DeleteUserRoleCommandRepositoryUnitTests : BaseUserRoleInfrastructu
 
 	public DeleteUserRoleCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,15 +17,5 @@ public class DeleteUserRoleCommandRepositoryUnitTests : BaseUserRoleInfrastructu
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneDeleteAsync(UserRole, CancellationToken);
-	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.DeleteAsync(UserRole, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(UserRole, CancellationToken);
 	}
 }

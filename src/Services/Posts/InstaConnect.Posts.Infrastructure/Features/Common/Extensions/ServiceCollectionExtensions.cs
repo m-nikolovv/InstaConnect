@@ -31,6 +31,8 @@ public static class ServiceCollectionExtensions
 			IConfiguration configuration,
 			IWebHostEnvironment webHostEnvironment)
 		{
+			serviceCollection.AddServicesWithMatchingInterfaces(PostsInfrastructureReference.Assembly);
+
 			serviceCollection
 				.AddUserServices()
 				.AddPostServices()
@@ -44,7 +46,6 @@ public static class ServiceCollectionExtensions
 				.AddTelemetries(configuration, webHostEnvironment)
 				.AddMappers(PostsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddValidations(PostsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
-				.AddServicesWithMatchingInterfaces(PostsInfrastructureReference.Assembly)
 				.AddDatabases(configuration, PostsInfrastructureReference.Assembly, CommonInfrastructureReference.Assembly)
 				.AddEvents(configuration, riderConfigurator => riderConfigurator.MapPostEventProducer().MapPostCommentEventProducer().MapPostLikeEventProducer().MapPostCommentLikeEventProducer(), (context, kafkaConfigurator) => kafkaConfigurator.MapUserEventHandler(context, PostsEventHandlerUtilities.Prefix), PostsInfrastructureReference.Assembly)
 				.AddOutboxEvents()

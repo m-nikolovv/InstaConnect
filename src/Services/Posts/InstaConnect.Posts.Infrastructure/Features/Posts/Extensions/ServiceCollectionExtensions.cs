@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Infrastructure.Features.Posts.Helpers.Repositories;
 using InstaConnect.Posts.Infrastructure.Features.Posts.Models.Options;
 
 namespace InstaConnect.Posts.Infrastructure.Features.Posts.Extensions;
@@ -10,13 +11,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "posts";
 
-			serviceCollection.AddImplementationsOf<IPostsSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostsForUserSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostIncluder>(PostsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IPostIncluder>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostsSortTermer>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostsForUserSortTermer>(PostsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<PostCacheOptions>(PostCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<Post, PostId>(CollectionName);
+
+			serviceCollection
+				.Decorate<IPostQueryRepository, PostCacheQueryRepository>()
+				.Decorate<IPostCommandRepository, PostCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<Post>(cm =>
 			{

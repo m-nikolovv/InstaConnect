@@ -6,7 +6,7 @@ public class AddChatMessageCommandRepositoryUnitTests : BaseChatMessageInfrastru
 
 	public AddChatMessageCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, MessageCacheHandler, MessageIncludeBuilderFactory);
+		_repository = new(Collection, MessageIncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,15 +17,5 @@ public class AddChatMessageCommandRepositoryUnitTests : BaseChatMessageInfrastru
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddAsync(ChatMessage, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddAsync(ChatMessage, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(ChatMessage, CancellationToken);
 	}
 }

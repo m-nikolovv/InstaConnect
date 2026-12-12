@@ -14,7 +14,7 @@ internal static class ServiceCollectionExtensions
 
 			serviceCollection.AddCollection<PostImage, PostImageId>(CollectionName);
 
-			serviceCollection.AddScoped<IPostImageCommandRepository, PostImageCommandRepository>();
+			serviceCollection.Decorate<IPostImageCommandRepository, PostImageCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<PostImage>(cm =>
 			{

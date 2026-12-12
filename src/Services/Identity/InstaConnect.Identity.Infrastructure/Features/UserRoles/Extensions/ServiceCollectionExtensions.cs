@@ -12,16 +12,17 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "user_roles";
 
-			serviceCollection.AddImplementationsOf<IUserRolesSortTermer>(IdentityInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IUserRoleIncluder>(IdentityInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IUserRoleIncluder>(IdentityInfrastructureReference.Assembly)
+				.AddImplementationsOf<IUserRolesSortTermer>(IdentityInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<UserRoleCacheOptions>(UserRoleCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<UserRole, UserRoleId>(CollectionName);
 
-			serviceCollection.AddScoped<IUserRoleCommandRepository, UserRoleCommandRepository>();
-
-			serviceCollection.AddScoped<IUserRoleQueryRepository, UserRoleQueryRepository>();
+			serviceCollection
+				.Decorate<IUserRoleQueryRepository, UserRoleCacheQueryRepository>()
+				.Decorate<IUserRoleCommandRepository, UserRoleCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<UserRole>(cm =>
 			{

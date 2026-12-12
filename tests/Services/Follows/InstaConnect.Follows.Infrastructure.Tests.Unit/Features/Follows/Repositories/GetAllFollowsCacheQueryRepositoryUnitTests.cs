@@ -1,0 +1,138 @@
+using InstaConnect.Follows.Infrastructure.Tests.Features.Common.Builders;
+using InstaConnect.Follows.Infrastructure.Tests.Features.Follows.Builders;
+
+namespace InstaConnect.Follows.Infrastructure.Tests.Unit.Features.Follows.Repositories;
+
+public class GetAllFollowsCacheQueryRepositoryUnitTests : BaseFollowInfrastructureQueryUnitTest
+{
+	private readonly FollowsFilterQueryBuilderFactory _filterQueryBuilderFactory;
+	private readonly FollowsFilterQueryBuilder _filterQueryBuilder;
+	private readonly FollowsFilterQuery _filterQuery;
+
+	private readonly FollowsSortingQueryBuilderFactory _sortingQueryBuilderFactory;
+	private readonly FollowsSortingQueryBuilder _sortingQueryBuilder;
+	private readonly FollowsSortingQuery _sortingQuery;
+
+	private readonly FollowsPaginationQueryBuilderFactory _paginationQueryBuilderFactory;
+	private readonly FollowsPaginationQueryBuilder _paginationQueryBuilder;
+	private readonly FollowsPaginationQuery _paginationQuery;
+
+	private readonly CurrentUserQueryBuilderFactory _currentUserQueryBuilderFactory;
+	private readonly CurrentUserQueryBuilder _currentUserQueryBuilder;
+	private readonly CurrentUserQuery _currentUserQuery;
+
+	private readonly FollowInclude _include;
+
+	private readonly FollowCacheQueryRepository _repository;
+
+	public GetAllFollowsCacheQueryRepositoryUnitTests()
+	{
+		_filterQueryBuilderFactory = new();
+		_filterQueryBuilder = _filterQueryBuilderFactory.Create(Follow);
+		_filterQuery = _filterQueryBuilder.Build();
+
+		_sortingQueryBuilderFactory = new();
+		_sortingQueryBuilder = _sortingQueryBuilderFactory.Create();
+		_sortingQuery = _sortingQueryBuilder.Build();
+
+		_paginationQueryBuilderFactory = new();
+		_paginationQueryBuilder = _paginationQueryBuilderFactory.Create();
+		_paginationQuery = _paginationQueryBuilder.Build();
+
+		_currentUserQueryBuilderFactory = new();
+		_currentUserQueryBuilder = _currentUserQueryBuilderFactory.Create(Follower);
+		_currentUserQuery = _currentUserQueryBuilder.Build();
+
+		_include = IncludeBuilderFactory.Create().WithFollowing().Build();
+
+		_repository = new(CacheHandler, new FollowQueryRepository(Collection, IncludeBuilderFactory));
+
+		Collection.SetupAggregateFluent(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Fluent);
+		Fluent.SetupInclude(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, _include);
+		Fluent.SetupMatch(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+		Fluent.SetupProjectToResponseWithoutFollower(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, ResponseFluent);
+		ResponseFluent.SetupSort(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+		ResponseFluent.SetupPaginate(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+		ResponseFluent.SetupToListAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Follows, CancellationToken);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryIsValid()
+	{
+		// Act
+		var response = await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Follower, Follows);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheCollectionAggregateFluent_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		Collection.ShouldHaveReceivedOneAggregateFluent(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheFluentInclude_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneInclude(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, _include);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheFluentMatch_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneMatch(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheFluentProjectToResponseWithoutFollower_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneProjectToResponseWithoutFollower(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheResponseFluentSort_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		ResponseFluent.ShouldHaveReceivedOneSort(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheResponseFluentPaginate_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		ResponseFluent.ShouldHaveReceivedOnePaginate(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery);
+	}
+
+	[Fact]
+	public async Task GetAllAsync_ShouldCallTheResponseFluentToListAsync_WhenQueryIsValid()
+	{
+		// Act
+		await _repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		await ResponseFluent.ShouldHaveReceivedOneToListAsync(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+	}
+}

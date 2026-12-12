@@ -6,7 +6,7 @@ public class AddPostCommentCommandRepositoryUnitTests : BasePostCommentInfrastru
 
 	public AddPostCommentCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, CommentCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,15 +17,5 @@ public class AddPostCommentCommandRepositoryUnitTests : BasePostCommentInfrastru
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddAsync(PostComment, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddAsync(PostComment, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostComment, CancellationToken);
 	}
 }

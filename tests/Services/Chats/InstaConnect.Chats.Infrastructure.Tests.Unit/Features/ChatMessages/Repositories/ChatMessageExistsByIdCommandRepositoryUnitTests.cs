@@ -6,7 +6,7 @@ public class ChatMessageExistsByIdCommandRepositoryUnitTests : BaseChatMessageIn
 
 	public ChatMessageExistsByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, MessageCacheHandler, MessageIncludeBuilderFactory);
+		_repository = new(Collection, MessageIncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(ChatMessageId, Fluent);
 		Fluent.SetupMatch(ChatMessageId);

@@ -6,7 +6,7 @@ public class GetUserRoleByIdRangeCommandRepositoryUnitTests : BaseUserRoleInfras
 
 	public GetUserRoleByIdRangeCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserRoleIds, Fluent);
 		Fluent.SetupMatch(UserRoleIds);
