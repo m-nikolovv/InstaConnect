@@ -49,10 +49,10 @@ public static class ChatExceptionAssertions
 	extension(ChatQueryController controller)
 	{
 		public async Task ShouldThrowParticipantOneNotFoundExceptionAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
@@ -61,10 +61,10 @@ public static class ChatExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
-			GetChatByIdApiRequest request,
+			GetCurrentChatByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatNotFoundExceptionAsync(
 				request,

@@ -33,8 +33,7 @@ public class GetAllChatsQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllChatsAsync(
 			ParticipantOnes,
 			ParticipantTwos,
 			Chats,

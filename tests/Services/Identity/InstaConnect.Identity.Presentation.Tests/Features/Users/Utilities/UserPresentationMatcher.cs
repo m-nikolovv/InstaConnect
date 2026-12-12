@@ -57,7 +57,7 @@ public static class UserPresentationMatcher
 		}
 	}
 
-	extension(UpdateCurrentUserApiRequest request)
+	extension(UpdateUserApiRequest request)
 	{
 		public UpdateUserCommandRequest IsUpdateUserCommandRequest()
 		{

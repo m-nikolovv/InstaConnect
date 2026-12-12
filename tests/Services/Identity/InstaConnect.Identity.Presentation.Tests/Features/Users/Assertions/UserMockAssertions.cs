@@ -47,7 +47,7 @@ public static class UserMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneSendAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			await sender.ShouldHaveReceivedOneSendAsync(request.IsUpdateUserCommandRequest(), cancellationToken);

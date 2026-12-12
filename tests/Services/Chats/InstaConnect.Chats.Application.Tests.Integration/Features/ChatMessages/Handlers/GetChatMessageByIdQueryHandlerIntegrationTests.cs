@@ -25,8 +25,7 @@ public class GetChatMessageByIdQueryHandlerIntegrationTests : BaseChatMessageApp
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetChatMessageByIdAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
@@ -163,7 +162,7 @@ public class GetChatMessageByIdQueryHandlerIntegrationTests : BaseChatMessageApp
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(_request, ChatMessage);
@@ -179,7 +178,7 @@ public class GetChatMessageByIdQueryHandlerIntegrationTests : BaseChatMessageApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(request, ChatMessage);
@@ -195,7 +194,7 @@ public class GetChatMessageByIdQueryHandlerIntegrationTests : BaseChatMessageApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(request, ChatMessage);
@@ -211,7 +210,7 @@ public class GetChatMessageByIdQueryHandlerIntegrationTests : BaseChatMessageApp
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(request, ChatMessage);

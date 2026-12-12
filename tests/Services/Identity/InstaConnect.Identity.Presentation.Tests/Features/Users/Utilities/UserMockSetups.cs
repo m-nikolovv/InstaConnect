@@ -55,7 +55,7 @@ public static class UserMockSetups
 		}
 
 		public void SetupSendAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			User user,
 			CancellationToken cancellationToken)
 		{

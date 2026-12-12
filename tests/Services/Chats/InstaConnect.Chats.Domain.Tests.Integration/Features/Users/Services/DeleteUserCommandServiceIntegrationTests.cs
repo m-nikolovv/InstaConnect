@@ -1,7 +1,6 @@
 using InstaConnect.Chats.Domain.Features.Users.Models.Requests;
 using InstaConnect.Chats.Domain.Tests.Features.Users.Assertions;
 using InstaConnect.Chats.Domain.Tests.Features.Users.Builders;
-using InstaConnect.Chats.Domain.Tests.Features.Users.Utilities;
 using InstaConnect.Chats.Domain.Tests.Integration.Features.Users.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 
@@ -23,18 +22,17 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_command,
+		await ServiceScope.SetupDeleteUserAsync(
 			User,
 			Chats,
 			ChatMessages,
 			ChatMessageImages,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(
-			_command,
+		await ServiceScope.SetupDeleteUserCacheAsync(
 			User,
 			Chats,
 			ChatMessages,
+			UserId,
 			CancellationToken);
 	}
 
@@ -80,7 +78,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -93,11 +91,10 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -108,7 +105,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(_command, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(UserChatIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -121,11 +118,10 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddChatCacheRangeAsync(command, UserChats, CancellationToken);
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(command, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(UserChatIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -136,7 +132,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(_command, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(UserChatsChatMessageIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -149,11 +145,10 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddChatMessageCacheRangeAsync(command, UserChatsChatMessages, CancellationToken);
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(command, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(UserChatsChatMessageIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();

@@ -16,7 +16,7 @@ public static class ChatProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyParticipantOneNotFound(
-			GetAllChatsApiRequest request)
+			GetAllCurrentChatsApiRequest request)
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
@@ -32,7 +32,7 @@ public static class ChatProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatNotFound(
-			GetChatByIdApiRequest request)
+			GetCurrentChatByIdApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatNotFound(
 				request,

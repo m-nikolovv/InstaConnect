@@ -46,13 +46,13 @@ public class UserCommandController : ControllerBase
 	[ProducesResponseType(StatusCodes.Status204NoContent)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult<UpdateCurrentUserApiResponse>> UpdateCurrentAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<ActionResult<UpdateUserApiResponse>> UpdateAsync(
+		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var commandRequest = _mapper.Map<UpdateUserCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
-		var response = _mapper.Map<UpdateCurrentUserApiResponse>(commandResponse);
+		var response = _mapper.Map<UpdateUserApiResponse>(commandResponse);
 
 		return Ok(response);
 	}

@@ -1,5 +1,4 @@
 using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Entities;
-using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.DataAttributes.SortOrder;
 using InstaConnect.Chats.Tests.Features.ChatMessages.DataAttributes.SortTerm;
@@ -28,8 +27,7 @@ public class GetAllChatMessagesQueryServiceIntegrationTests : BaseChatMessageDom
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_query,
+		await ServiceScope.SetupGetAllChatMessagesAsync(
 			ParticipantOnes,
 			ParticipantTwos,
 			Chats,

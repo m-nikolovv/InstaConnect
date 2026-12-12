@@ -10,7 +10,7 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddChatServices()
 		{
-			serviceCollection.AddValidatedOptions<ChatOptions>(ChatOptions.SectionName);
+			serviceCollection.AddValidatedOptions<ChatHubOptions>(ChatHubOptions.SectionName);
 
 			serviceCollection.AddScoped<IChatNotificationService, ChatNotificationService>();
 

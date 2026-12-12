@@ -38,11 +38,11 @@ public static class ChatValidationExceptionAssertions
 	extension(ChatQueryController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoIdAsync(
-			GetChatByIdApiRequest request,
+			GetCurrentChatByIdApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -52,11 +52,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForParticipantTwoNameAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -66,11 +66,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
-			GetChatByIdApiRequest request,
+			GetCurrentChatByIdApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -80,11 +80,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -94,11 +94,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForSortOrderAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IEnumMessageTransformer<CommonSortOrder> messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -108,11 +108,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForSortTermAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IEnumMessageTransformer<ChatsSortTerm> messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -122,11 +122,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForPageAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IIntMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -136,11 +136,11 @@ public static class ChatValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForPageSizeAsync(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			IIntMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

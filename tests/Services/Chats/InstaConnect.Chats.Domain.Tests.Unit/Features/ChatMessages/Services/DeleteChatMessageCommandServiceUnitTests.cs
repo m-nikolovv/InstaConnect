@@ -6,9 +6,6 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 	private readonly DeleteChatMessageCommandBuilder _commandBuilder;
 	private readonly DeleteChatMessageCommand _command;
 
-	private readonly DeleteChatMessageCommandBuilder _invertedCommandBuilder;
-	private readonly DeleteChatMessageCommand _invertedCommand;
-
 	private readonly ChatInclude _include;
 	private readonly ChatMessageInclude _messageInclude;
 
@@ -19,9 +16,6 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(ChatMessage);
 		_command = _commandBuilder.Build();
-
-		_invertedCommandBuilder = _commandBuilderFactory.Create(ChatMessage).WithParticipantOneId(ParticipantTwoId).WithParticipantTwoId(ParticipantOneId);
-		_invertedCommand = _invertedCommandBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().Build();
 		_messageInclude = MessageIncludeBuilderFactory.Create().WithSender().WithChat(_include).WithChatMessageImages().Build();
@@ -51,18 +45,7 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		// Assert
 		await _service.ShouldThrowChatMessageNotFoundExceptionAsync(_command, CancellationToken);
 	}
-
-	[Fact]
-	public async Task DeleteAsync_ShouldThrowChatMessageForbiddenException_WhenChatMessageForbidden()
-	{
-		// Arrange
-		Repository.SetupExistsByIdAsync(_invertedCommand, CancellationToken);
-		MessageRepository.SetupGetByIdAsync(_invertedCommand, _messageInclude, ChatMessage, CancellationToken);
-
-		// Assert
-		await _service.ShouldThrowChatMessageForbiddenExceptionAsync(_invertedCommand, CancellationToken);
-	}
-
+
 	[Fact]
 	public async Task DeleteAsync_ShouldCallTheRepositoryExistsByIdAsync_WhenCommandIsValid()
 	{

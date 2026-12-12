@@ -8,7 +8,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
 
 public static class ChatMessagePresentationMatcher
 {
-	extension(GetAllChatMessagesApiRequest request)
+	extension(GetAllCurrentChatMessagesApiRequest request)
 	{
 		public GetAllChatMessagesQueryRequest IsGetAllChatMessagesQueryRequest()
 		{
@@ -16,7 +16,7 @@ public static class ChatMessagePresentationMatcher
 		}
 	}
 
-	extension(GetChatMessageByIdApiRequest request)
+	extension(GetCurrentChatMessageByIdApiRequest request)
 	{
 		public GetChatMessageByIdQueryRequest IsGetChatMessageByIdQueryRequest()
 		{
@@ -40,7 +40,7 @@ public static class ChatMessagePresentationMatcher
 		}
 	}
 
-	extension(DeleteChatMessageApiRequest request)
+	extension(DeleteCurrentChatMessageApiRequest request)
 	{
 		public DeleteChatMessageCommandRequest IsDeleteChatMessageCommandRequest()
 		{

@@ -9,7 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapChatHub()
 		{
-			var options = application.Services.GetRequiredService<ChatOptions>();
+			var options = application.Services.GetRequiredService<ChatHubOptions>();
 
 			application.MapHub<ChatHub>(options.HubRoute);
 

@@ -20,7 +20,7 @@ public static class ChatRouteFactory
 			participantTwoId);
 	}
 
-	public static string GetRoute(GetAllChatsApiRequest request)
+	public static string GetRoute(GetAllCurrentChatsApiRequest request)
 	{
 		const string Format = "{0}?participantTwoName={1}&sortOrder={2}&sortTerm={3}&page={4}&pageSize={5}";
 
@@ -33,7 +33,7 @@ public static class ChatRouteFactory
 			request.PageSize);
 	}
 
-	public static string GetRoute(GetChatByIdApiRequest request)
+	public static string GetRoute(GetCurrentChatByIdApiRequest request)
 	{
 		return GetId(request.ParticipantTwoId);
 	}

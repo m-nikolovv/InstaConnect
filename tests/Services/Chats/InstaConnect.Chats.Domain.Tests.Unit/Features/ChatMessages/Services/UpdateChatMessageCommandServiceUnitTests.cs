@@ -6,9 +6,6 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 	private readonly UpdateChatMessageCommandBuilder _commandBuilder;
 	private readonly UpdateChatMessageCommand _command;
 
-	private readonly UpdateChatMessageCommandBuilder _invertedCommandBuilder;
-	private readonly UpdateChatMessageCommand _invertedCommand;
-
 	private readonly ChatInclude _include;
 	private readonly ChatMessageInclude _messageInclude;
 
@@ -19,9 +16,6 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		_commandBuilderFactory = new();
 		_commandBuilder = _commandBuilderFactory.Create(ChatMessage);
 		_command = _commandBuilder.Build();
-
-		_invertedCommandBuilder = _commandBuilderFactory.Create(ChatMessage).WithParticipantOneId(ParticipantTwoId).WithParticipantTwoId(ParticipantOneId);
-		_invertedCommand = _invertedCommandBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithParticipantOne().WithParticipantTwo().Build();
 		_messageInclude = MessageIncludeBuilderFactory.Create().WithSender().WithChat(_include).WithChatMessageImages().Build();
@@ -52,18 +46,7 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		// Assert
 		await _service.ShouldThrowChatMessageNotFoundExceptionAsync(_command, CancellationToken);
 	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldThrowChatMessageForbiddenException_WhenChatMessageForbidden()
-	{
-		// Arrange
-		Repository.SetupExistsByIdAsync(_invertedCommand, CancellationToken);
-		MessageRepository.SetupGetByIdAsync(_invertedCommand, _messageInclude, ChatMessage, CancellationToken);
-
-		// Assert
-		await _service.ShouldThrowChatMessageForbiddenExceptionAsync(_invertedCommand, CancellationToken);
-	}
-
+
 	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{

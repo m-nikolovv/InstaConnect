@@ -48,7 +48,7 @@ public static class UserSetups
 		}
 
 		public async Task<User?> GetByIdAsync(
-		UpdateCurrentUserApiResponse response,
+		UpdateUserApiResponse response,
 		CancellationToken cancellationToken)
 		{
 			return await serviceScope.GetByIdAsync(
@@ -66,7 +66,7 @@ public static class UserSetups
 		}
 
 		public async Task<User?> GetByIdAsync(
-		ActionResult<UpdateCurrentUserApiResponse> response,
+		ActionResult<UpdateUserApiResponse> response,
 		CancellationToken cancellationToken)
 		{
 			return await serviceScope.GetByIdAsync(

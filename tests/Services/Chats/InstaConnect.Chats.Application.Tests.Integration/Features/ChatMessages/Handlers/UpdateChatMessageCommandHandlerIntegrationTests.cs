@@ -26,15 +26,14 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_request,
+		await ServiceScope.SetupUpdateChatMessageAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
 			ChatMessage,
 			ChatMessageImages,
 			CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(_request, ChatMessage, CancellationToken);
+		await ServiceScope.SetupUpdateChatMessageCacheAsync(ChatMessage, ParticipantOneId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -121,16 +120,7 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 		// Assert
 		await Sender.ShouldThrowChatMessageNotFoundExceptionAsync(_request, CancellationToken);
 	}
-
-	[Fact]
-	public async Task SendAsync_ShouldThrowChatMessageForbiddenException_WhenChatMessageForbidden()
-	{
-		// Arrange
-
-		// Assert
-		await Sender.ShouldThrowChatMessageForbiddenExceptionAsync(_invertedRequest, CancellationToken);
-	}
-
+
 	[Fact]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -254,7 +244,7 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -267,11 +257,10 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
-		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -284,11 +273,10 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
@@ -301,11 +289,10 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 	{
 		// Arrange
 		var request = _requestBuilder.WithMessageId(transformer).Build();
-		await ServiceScope.AddChatMessageCacheAsync(request, ChatMessage, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();

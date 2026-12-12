@@ -4,9 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
 using InstaConnect.Common.Domain.Features.Common.Extensions;
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Presentation.Features.Exceptions.Models;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -18,15 +16,6 @@ public static class HttpClientExtensions
 {
 	extension(HttpClient httpClient)
 	{
-		public HttpClient WithAuthorization(string userId, IBaseAccessTokenGenerator baseAccessTokenGenerator)
-		{
-			httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-				JwtBearerDefaults.AuthenticationScheme,
-				baseAccessTokenGenerator.Generate([new(DefaultClaims.Id, userId)]).Value);
-
-			return httpClient;
-		}
-
 		public HttpClient WithAuthorization(AccessToken accessToken)
 		{
 			httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(

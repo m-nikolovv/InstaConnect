@@ -37,11 +37,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -65,11 +65,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForNameAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -93,11 +93,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForFirstNameAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -121,11 +121,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForLastNameAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -149,11 +149,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForEmailAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -205,11 +205,11 @@ public static class UserValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForProfileImageAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IFormFileMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

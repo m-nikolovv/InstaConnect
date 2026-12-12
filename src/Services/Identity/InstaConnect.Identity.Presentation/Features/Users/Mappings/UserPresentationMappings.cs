@@ -64,7 +64,7 @@ internal class UserPresentationMappings : IRegister
 		config.NewConfig<AddUserCommandResponse, AddUserApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserIdApiResponse>(config)));
 
-		config.NewConfig<UpdateCurrentUserApiRequest, UpdateUserCommandRequest>()
+		config.NewConfig<UpdateUserApiRequest, UpdateUserCommandRequest>()
 			.ConstructUsing(src => new(
 				src.Id,
 				src.Form.Email,
@@ -73,7 +73,7 @@ internal class UserPresentationMappings : IRegister
 				src.Form.Name,
 				src.Form.ProfileImage));
 
-		config.NewConfig<UpdateUserCommandResponse, UpdateCurrentUserApiResponse>()
+		config.NewConfig<UpdateUserCommandResponse, UpdateUserApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserIdApiResponse>(config)));
 
 		config.NewConfig<DeleteUserApiRequest, DeleteUserCommandRequest>()

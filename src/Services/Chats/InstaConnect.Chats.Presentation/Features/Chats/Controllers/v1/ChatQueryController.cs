@@ -25,17 +25,17 @@ public class ChatQueryController : ControllerBase
 		_sender = sender;
 	}
 
-	// GET: api/participants/5f0f2dd0-e957-4d72-8141-767a36fc6e95/chats
+	// GET: api/participants/current/chats
 	[HttpGet]
 	[ProducesResponseType(StatusCodes.Status200OK)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	public async Task<ActionResult<GetAllChatsApiResponse>> GetAllAsync(
-		GetAllChatsApiRequest request,
+	public async Task<ActionResult<GetAllCurrentChatsApiResponse>> GetAllCurrentAsync(
+		GetAllCurrentChatsApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var queryRequest = _mapper.Map<GetAllChatsQueryRequest>(request);
 		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
-		var response = _mapper.Map<GetAllChatsApiResponse>(queryResponse);
+		var response = _mapper.Map<GetAllCurrentChatsApiResponse>(queryResponse);
 
 		return Ok(response);
 	}
@@ -44,13 +44,13 @@ public class ChatQueryController : ControllerBase
 	[HttpGet(ChatRoutes.Id)]
 	[ProducesResponseType(StatusCodes.Status200OK)]
 	[ProducesResponseType(StatusCodes.Status404NotFound)]
-	public async Task<ActionResult<GetChatByIdApiResponse>> GetByIdAsync(
-		GetChatByIdApiRequest request,
+	public async Task<ActionResult<GetCurrentChatByIdApiResponse>> GetCurrentByIdAsync(
+		GetCurrentChatByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var queryRequest = _mapper.Map<GetChatByIdQueryRequest>(request);
 		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
-		var response = _mapper.Map<GetChatByIdApiResponse>(queryResponse);
+		var response = _mapper.Map<GetCurrentChatByIdApiResponse>(queryResponse);
 
 		return Ok(response);
 	}

@@ -492,65 +492,65 @@ internal class UserApiClient : IUserApiClient
 			.PostAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
-	public async Task<ApplicationProblemDetails> UpdateCurrentProblemDetailsAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
+		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<ApplicationProblemDetails> UpdateCurrentProblemDetailsAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
+		UpdateUserApiRequest request,
 		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, accessToken, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<UpdateCurrentUserApiResponse> UpdateCurrentAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<UpdateUserApiResponse> UpdateAsync(
+		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateCurrentUserApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<UpdateUserApiResponse>(cancellationToken);
 	}
 
-	public async Task<UpdateCurrentUserApiResponse> UpdateCurrentAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<UpdateUserApiResponse> UpdateAsync(
+		UpdateUserApiRequest request,
 		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, accessToken, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
-		return await response.GetFromJsonAsync<UpdateCurrentUserApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<UpdateUserApiResponse>(cancellationToken);
 	}
 
-	public async Task<HttpStatusCode> UpdateCurrentStatusCodeAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
+		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, cancellationToken);
 
 		return response.GetStatusCode();
 	}
 
-	public async Task<HttpStatusCode> UpdateCurrentStatusCodeAsync(
-		UpdateCurrentUserApiRequest request,
+	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
+		UpdateUserApiRequest request,
 		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{
-		var response = await UpdateCurrentResponseMessageAsync(request, accessToken, cancellationToken);
+		var response = await UpdateResponseMessageAsync(request, accessToken, cancellationToken);
 
 		return response.GetStatusCode();
 	}
 
-	private async Task<HttpResponseMessage> UpdateCurrentResponseMessageAsync(
-		UpdateCurrentUserApiRequest request,
+	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
+		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var route = UserRouteFactory.GetRoute(request);
@@ -559,8 +559,8 @@ internal class UserApiClient : IUserApiClient
 			.PutAsync(route, request.Form.GetContent(), cancellationToken);
 	}
 
-	private async Task<HttpResponseMessage> UpdateCurrentResponseMessageAsync(
-		UpdateCurrentUserApiRequest request,
+	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
+		UpdateUserApiRequest request,
 		AccessToken accessToken,
 		CancellationToken cancellationToken)
 	{

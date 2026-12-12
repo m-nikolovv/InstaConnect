@@ -49,7 +49,7 @@ public static class UserMapper
 		}
 
 		public UpdateUserCommandResponse ToResponse(
-			UpdateCurrentUserApiRequest request)
+			UpdateUserApiRequest request)
 		{
 			return new(user.ToIdCommandResponse());
 		}

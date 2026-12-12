@@ -35,10 +35,10 @@ public static class ChatMessageExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatNotFoundExceptionAsync(
 				request,
@@ -62,46 +62,16 @@ public static class ChatMessageExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
 				request,
 				r => r.ParticipantOneId,
 				r => r.ParticipantTwoId,
 				r => r.MessageId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			UpdateChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			DeleteChatMessageApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId,
 				cancellationToken);
 		}
 	}
@@ -109,10 +79,10 @@ public static class ChatMessageExceptionAssertions
 	extension(ChatMessageQueryController controller)
 	{
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatNotFoundExceptionAsync(
 				request,
@@ -122,10 +92,10 @@ public static class ChatMessageExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatNotFoundExceptionAsync(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetAllAsync(request, cancellationToken);
+			var func = () => controller.GetAllCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatNotFoundExceptionAsync(
 				request,
@@ -135,10 +105,10 @@ public static class ChatMessageExceptionAssertions
 		}
 
 		public async Task ShouldThrowChatMessageNotFoundExceptionAsync(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.GetByIdAsync(request, cancellationToken);
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowChatMessageNotFoundExceptionAsync(
 				request,

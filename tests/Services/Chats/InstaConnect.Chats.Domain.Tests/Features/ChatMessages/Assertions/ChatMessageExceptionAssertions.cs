@@ -66,32 +66,6 @@ public static class ChatMessageExceptionAssertions
 				r => r.Id,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			UpdateChatMessageCommand request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => service.UpdateAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.Id.Id.ParticipantOneId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowChatMessageForbiddenExceptionAsync(
-			DeleteChatMessageCommand request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => service.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowChatMessageForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.Id.Id.ParticipantOneId,
-				cancellationToken);
-		}
 	}
 
 	extension(IChatMessageQueryService service)

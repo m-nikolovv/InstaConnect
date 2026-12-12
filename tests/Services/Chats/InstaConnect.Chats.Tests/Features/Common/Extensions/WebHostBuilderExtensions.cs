@@ -12,14 +12,14 @@ public static class WebHostBuilderExtensions
 		public void UpdateChatConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				ChatOptions.SectionName.ToSectionKey(nameof(ChatOptions.HubRoute)),
+				ChatHubOptions.SectionName.ToSectionKey(nameof(ChatHubOptions.HubRoute)),
 				ChatsMockValues.ChatHubRoute);
 		}
 
 		public void UpdateChatMessageConfiguration()
 		{
 			webHostBuilder.UseSetting(
-				ChatMessageOptions.SectionName.ToSectionKey(nameof(ChatMessageOptions.HubRoute)),
+				ChatMessageHubOptions.SectionName.ToSectionKey(nameof(ChatMessageHubOptions.HubRoute)),
 				ChatsMockValues.ChatMessageHubRoute);
 		}
 	}

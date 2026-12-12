@@ -16,7 +16,7 @@ internal class ChatMessagePresentationMappings : IRegister
 {
 	public void Register(TypeAdapterConfig config)
 	{
-		config.NewConfig<GetAllChatMessagesApiRequest, GetAllChatMessagesQueryRequest>()
+		config.NewConfig<GetAllCurrentChatMessagesApiRequest, GetAllChatMessagesQueryRequest>()
 			.ConstructUsing(src => new(
 				src.ParticipantTwoId,
 				src.CurrentUserId,
@@ -25,16 +25,16 @@ internal class ChatMessagePresentationMappings : IRegister
 				src.Page,
 				src.PageSize));
 
-		config.NewConfig<GetAllChatMessagesQueryResponse, GetAllChatMessagesApiResponse>()
+		config.NewConfig<GetAllChatMessagesQueryResponse, GetAllCurrentChatMessagesApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<ChatMessageCollectionApiResponse>(config)));
 
-		config.NewConfig<GetChatMessageByIdApiRequest, GetChatMessageByIdQueryRequest>()
+		config.NewConfig<GetCurrentChatMessageByIdApiRequest, GetChatMessageByIdQueryRequest>()
 			.ConstructUsing(src => new(
 				src.ParticipantTwoId,
 				src.MessageId,
 				src.CurrentUserId));
 
-		config.NewConfig<GetChatMessageByIdQueryResponse, GetChatMessageByIdApiResponse>()
+		config.NewConfig<GetChatMessageByIdQueryResponse, GetCurrentChatMessageByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<ChatMessageApiResponse>(config)));
 
 		config.NewConfig<AddChatMessageApiRequest, AddChatMessageCommandRequest>()
@@ -57,7 +57,7 @@ internal class ChatMessagePresentationMappings : IRegister
 		config.NewConfig<UpdateChatMessageCommandResponse, UpdateChatMessageApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<ChatMessageIdApiResponse>(config)));
 
-		config.NewConfig<DeleteChatMessageApiRequest, DeleteChatMessageCommandRequest>()
+		config.NewConfig<DeleteCurrentChatMessageApiRequest, DeleteChatMessageCommandRequest>()
 			.ConstructUsing(src => new(
 				src.ParticipantOneId,
 				src.ParticipantTwoId,

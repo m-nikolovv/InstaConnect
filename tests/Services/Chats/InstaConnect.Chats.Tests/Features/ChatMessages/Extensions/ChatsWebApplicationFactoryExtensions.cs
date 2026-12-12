@@ -19,7 +19,7 @@ public static class ChatsWebApplicationFactoryExtensions
 		public IChatMessageNotificationClient CreateMessageNotificationClient(UserId participantTwoId)
 		{
 			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<ChatMessageOptions>()
+				.GetRequiredService<ChatMessageHubOptions>()
 				.HubRoute;
 
 			var connection = webApplicationFactory.CreateHubConnection(participantTwoId.Id, hubRoute.TrimLeadingSlash());

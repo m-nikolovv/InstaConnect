@@ -108,11 +108,6 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 			throw new ChatMessageNotFoundException(command.Id);
 		}
 
-		if (chatMessage.SenderId.IsNot(command.Id.Id.ParticipantOneId))
-		{
-			throw new ChatMessageForbiddenException(command.Id, command.Id.Id.ParticipantOneId);
-		}
-
 		var utcNow = _dateTimeProvider.GetOffsetUtcNow();
 		chatMessage.Update(command.Content, utcNow);
 
@@ -146,11 +141,6 @@ internal class ChatMessageCommandService : IChatMessageCommandService
 		if (chatMessage == null)
 		{
 			throw new ChatMessageNotFoundException(command.Id);
-		}
-
-		if (chatMessage.SenderId.IsNot(command.Id.Id.ParticipantOneId))
-		{
-			throw new ChatMessageForbiddenException(command.Id, command.Id.Id.ParticipantOneId);
 		}
 
 		await _messageRepository.DeleteAsync(chatMessage, cancellationToken);

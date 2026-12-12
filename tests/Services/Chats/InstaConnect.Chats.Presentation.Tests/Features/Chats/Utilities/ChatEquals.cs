@@ -64,15 +64,15 @@ public static class ChatEquals
 
 	extension(GetAllChatsQueryRequest query)
 	{
-		public bool Matches(GetAllChatsApiRequest request)
+		public bool Matches(GetAllCurrentChatsApiRequest request)
 		{
 			return query.MatchesFilter(request) &&
-				   query.MatchesSortable<GetAllChatsQueryRequest, ChatsSortTerm, GetAllChatsApiRequest>(request) &&
+				   query.MatchesSortable<GetAllChatsQueryRequest, ChatsSortTerm, GetAllCurrentChatsApiRequest>(request) &&
 				   query.MatchesPaginatable(request) &&
 				   query.MatchesCurrentUserable(request);
 		}
 
-		public bool MatchesFilter(GetAllChatsApiRequest request)
+		public bool MatchesFilter(GetAllCurrentChatsApiRequest request)
 		{
 			return query.ParticipantTwoName == request.ParticipantTwoName;
 		}
@@ -80,7 +80,7 @@ public static class ChatEquals
 
 	extension(GetChatByIdQueryRequest query)
 	{
-		public bool Matches(GetChatByIdApiRequest request)
+		public bool Matches(GetCurrentChatByIdApiRequest request)
 		{
 			return query.ParticipantTwoId == request.ParticipantTwoId &&
 				   query.MatchesCurrentUserable(request);
@@ -106,23 +106,23 @@ public static class ChatEquals
 		}
 	}
 
-	extension(GetChatByIdApiResponse response)
+	extension(GetCurrentChatByIdApiResponse response)
 	{
-		public bool Matches(GetChatByIdApiRequest request, Chat chat)
+		public bool Matches(GetCurrentChatByIdApiRequest request, Chat chat)
 		{
 			return response.Response.MatchesFull(request, chat);
 		}
 
-		public bool MatchesInverted(GetChatByIdApiRequest request, Chat chat)
+		public bool MatchesInverted(GetCurrentChatByIdApiRequest request, Chat chat)
 		{
 			return response.Response.MatchesFullInverted(request, chat);
 		}
 	}
 
-	extension(GetAllChatsApiResponse response)
+	extension(GetAllCurrentChatsApiResponse response)
 	{
 		public bool Matches(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantOne,
 		ICollection<Chat> chats)
 		{
@@ -135,7 +135,7 @@ public static class ChatEquals
 		}
 
 		public bool Matches(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			User participantOne,
 			ICollection<Chat> chats,
 			ISortEnumTermTransformer<Chat> termTransformer)
@@ -150,7 +150,7 @@ public static class ChatEquals
 		}
 
 		public bool MatchesInverted(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantTwo,
 		ICollection<Chat> chats)
 		{
@@ -163,7 +163,7 @@ public static class ChatEquals
 		}
 
 		public bool MatchesInverted(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			User participantTwo,
 			ICollection<Chat> chats,
 			ISortEnumTermTransformer<Chat> termTransformer)
@@ -186,7 +186,7 @@ public static class ChatEquals
 				   chat.CreatedAtUtc != default;
 		}
 
-		public bool MatchesFilter(GetAllChatsApiRequest request)
+		public bool MatchesFilter(GetAllCurrentChatsApiRequest request)
 		{
 			return (chat.Id.ParticipantOneId.Matches(request.CurrentUserId) &&
 				   chat.ParticipantTwo.MatchesFilter(request)) ||
@@ -197,7 +197,7 @@ public static class ChatEquals
 
 	extension(User? u)
 	{
-		public bool MatchesFilter(GetAllChatsApiRequest request)
+		public bool MatchesFilter(GetAllCurrentChatsApiRequest request)
 		{
 			return u != null &&
 				   u.Name.Value.StartsWithOrdinalIgnoreCase(request.ParticipantTwoName);
@@ -444,7 +444,7 @@ public static class ChatEquals
 
 	extension(ChatResponse? response)
 	{
-		public bool Matches(GetChatByIdApiRequest request, Chat chat)
+		public bool Matches(GetCurrentChatByIdApiRequest request, Chat chat)
 		{
 			return response.MatchesFull(chat);
 		}

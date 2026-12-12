@@ -29,25 +29,25 @@ public static class ChatMessageMatchAssertions
 		}
 	}
 
-	extension(GetChatMessageByIdApiResponse response)
+	extension(GetCurrentChatMessageByIdApiResponse response)
 	{
 		public void ShouldSatisfy(
-		GetChatMessageByIdApiRequest request,
+		GetCurrentChatMessageByIdApiRequest request,
 		ChatMessage chatMessage)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, chatMessage));
 		}
 
-		public void ShouldSatisfyInverted(GetChatMessageByIdApiRequest request, ChatMessage chatMessage)
+		public void ShouldSatisfyInverted(GetCurrentChatMessageByIdApiRequest request, ChatMessage chatMessage)
 		{
 			response.ShouldSatisfy(p => p.MatchesInverted(request, chatMessage));
 		}
 	}
 
-	extension(GetAllChatMessagesApiResponse response)
+	extension(GetAllCurrentChatMessagesApiResponse response)
 	{
 		public void ShouldSatisfy(
-		GetAllChatMessagesApiRequest request,
+		GetAllCurrentChatMessagesApiRequest request,
 		Chat chat,
 		ICollection<ChatMessage> chatMessages)
 		{
@@ -55,7 +55,7 @@ public static class ChatMessageMatchAssertions
 		}
 
 		public void ShouldSatisfy(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,
 			ISortEnumTermTransformer<ChatMessage> termTransformer)
@@ -63,12 +63,12 @@ public static class ChatMessageMatchAssertions
 			response.ShouldSatisfy(p => p.Matches(request, chat, chatMessages, termTransformer));
 		}
 
-		public void ShouldSatisfyInverted(GetAllChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages)
+		public void ShouldSatisfyInverted(GetAllCurrentChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages)
 		{
 			response.ShouldSatisfy(p => p.MatchesInverted(request, chat, chatMessages));
 		}
 
-		public void ShouldSatisfyInverted(GetAllChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages, ISortEnumTermTransformer<ChatMessage> termTransformer)
+		public void ShouldSatisfyInverted(GetAllCurrentChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages, ISortEnumTermTransformer<ChatMessage> termTransformer)
 		{
 			response.ShouldSatisfy(p => p.MatchesInverted(request, chat, chatMessages, termTransformer));
 		}
@@ -94,27 +94,27 @@ public static class ChatMessageMatchAssertions
 		}
 	}
 
-	extension(ActionResult<GetChatMessageByIdApiResponse> response)
+	extension(ActionResult<GetCurrentChatMessageByIdApiResponse> response)
 	{
 		public void ShouldSatisfy(
-		GetChatMessageByIdApiRequest request,
+		GetCurrentChatMessageByIdApiRequest request,
 		ChatMessage chatMessage)
 		{
 			response.ShouldBeActionResultAndSatisfy(p => p.Matches(request, chatMessage));
 		}
 
 		public void ShouldSatisfyInverted(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			ChatMessage chatMessage)
 		{
 			response.ShouldBeActionResultAndSatisfy(p => p.MatchesInverted(request, chatMessage));
 		}
 	}
 
-	extension(ActionResult<GetAllChatMessagesApiResponse> response)
+	extension(ActionResult<GetAllCurrentChatMessagesApiResponse> response)
 	{
 		public void ShouldSatisfy(
-		GetAllChatMessagesApiRequest request,
+		GetAllCurrentChatMessagesApiRequest request,
 		Chat chat,
 		ICollection<ChatMessage> chatMessages)
 		{
@@ -122,7 +122,7 @@ public static class ChatMessageMatchAssertions
 		}
 
 		public void ShouldSatisfy(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,
 			ISortEnumTermTransformer<ChatMessage> termTransformer)
@@ -131,7 +131,7 @@ public static class ChatMessageMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat,
 			ICollection<ChatMessage> chatMessages)
 		{
@@ -139,7 +139,7 @@ public static class ChatMessageMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,
 			ISortEnumTermTransformer<ChatMessage> termTransformer)
@@ -221,14 +221,14 @@ public static class ChatMessageMatchAssertions
 	extension(ChatMessageDeletedNotificationRequest r)
 	{
 		public void ShouldSatisfy(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.Matches(request, chatMessage));
 		}
 
 		public void ShouldSatisfyInverted(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.MatchesInverted(request, chatMessage));
@@ -238,7 +238,7 @@ public static class ChatMessageMatchAssertions
 	extension(ChatMessageResponse? response)
 	{
 		public void ShouldSatisfy(
-		GetChatMessageByIdApiRequest request,
+		GetCurrentChatMessageByIdApiRequest request,
 		ChatMessage chatMessage)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, chatMessage));
@@ -268,7 +268,7 @@ public static class ChatMessageMatchAssertions
 	extension(ChatMessageDeletedEventRequest r)
 	{
 		public void ShouldSatisfy(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			ChatMessage chatMessage)
 		{
 			r.ShouldSatisfy(f => f.Matches(request, chatMessage));

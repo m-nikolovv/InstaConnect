@@ -6,7 +6,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Features.Chats.Utilities;
 
 public static class ChatPresentationMatcher
 {
-	extension(GetAllChatsApiRequest request)
+	extension(GetAllCurrentChatsApiRequest request)
 	{
 		public GetAllChatsQueryRequest IsGetAllChatsQueryRequest()
 		{
@@ -14,7 +14,7 @@ public static class ChatPresentationMatcher
 		}
 	}
 
-	extension(GetChatByIdApiRequest request)
+	extension(GetCurrentChatByIdApiRequest request)
 	{
 		public GetChatByIdQueryRequest IsGetChatByIdQueryRequest()
 		{

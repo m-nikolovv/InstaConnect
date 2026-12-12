@@ -1,3 +1,0 @@
-namespace InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Responses;
-
-public record GetAllChatMessagesApiResponse(ChatMessageCollectionApiResponse Response);

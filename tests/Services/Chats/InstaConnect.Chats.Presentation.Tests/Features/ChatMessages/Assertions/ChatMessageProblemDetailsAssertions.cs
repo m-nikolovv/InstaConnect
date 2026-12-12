@@ -25,7 +25,7 @@ public static class ChatMessageProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatNotFound(
-			DeleteChatMessageApiRequest request)
+			DeleteCurrentChatMessageApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatNotFound(
 				request,
@@ -34,7 +34,7 @@ public static class ChatMessageProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatNotFound(
-			GetChatMessageByIdApiRequest request)
+			GetCurrentChatMessageByIdApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatNotFound(
 				request,
@@ -43,7 +43,7 @@ public static class ChatMessageProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatNotFound(
-			GetAllChatMessagesApiRequest request)
+			GetAllCurrentChatMessagesApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatNotFound(
 				request,
@@ -62,7 +62,7 @@ public static class ChatMessageProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatMessageNotFound(
-			DeleteChatMessageApiRequest request)
+			DeleteCurrentChatMessageApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatMessageNotFound(
 				request,
@@ -72,35 +72,13 @@ public static class ChatMessageProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyChatMessageNotFound(
-			GetChatMessageByIdApiRequest request)
+			GetCurrentChatMessageByIdApiRequest request)
 		{
 			problemDetails.ShouldSatisfyChatMessageNotFound(
 				request,
 				r => r.CurrentUserId,
 				r => r.ParticipantTwoId,
 				r => r.MessageId);
-		}
-
-		public void ShouldSatisfyChatMessageForbidden(
-			DeleteChatMessageApiRequest request)
-		{
-			problemDetails.ShouldSatisfyChatMessageForbidden(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId);
-		}
-
-		public void ShouldSatisfyChatMessageForbidden(
-			UpdateChatMessageApiRequest request)
-		{
-			problemDetails.ShouldSatisfyChatMessageForbidden(
-				request,
-				r => r.ParticipantOneId,
-				r => r.ParticipantTwoId,
-				r => r.MessageId,
-				r => r.ParticipantOneId);
 		}
 
 		internal void ShouldSatisfyChatMessageNotFound<TRequest>(
@@ -110,16 +88,6 @@ public static class ChatMessageProblemDetailsAssertions
 			Func<TRequest, string> messageIdPropertyExpression)
 		{
 			problemDetails.ShouldSatisfyNotFound(ChatMessageExceptionErrorMessages.GetNotFoundMessage(new(new(new(participantOneIdPropertyExpression(request)), new(participantTwoIdPropertyExpression(request))), messageIdPropertyExpression(request))));
-		}
-
-		internal void ShouldSatisfyChatMessageForbidden<TRequest>(
-			TRequest request,
-			Func<TRequest, string> participantOneIdPropertyExpression,
-			Func<TRequest, string> participantTwoIdPropertyExpression,
-			Func<TRequest, string> messageIdPropertyExpression,
-			Func<TRequest, string> senderIdPropertyExpression)
-		{
-			problemDetails.ShouldSatisfyForbidden(ChatMessageExceptionErrorMessages.GetForbiddenMessage(new(new(new(participantOneIdPropertyExpression(request)), new(participantTwoIdPropertyExpression(request))), messageIdPropertyExpression(request)), new(senderIdPropertyExpression(request))));
 		}
 	}
 }

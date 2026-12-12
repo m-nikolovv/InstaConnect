@@ -18,7 +18,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForId(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -118,7 +118,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForFirstName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -148,7 +148,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForLastName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -178,7 +178,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -208,7 +208,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForEmail(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -288,7 +288,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForProfileImage(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IFormFileMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

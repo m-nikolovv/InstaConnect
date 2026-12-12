@@ -31,10 +31,10 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
@@ -55,10 +55,10 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserEmailAlreadyTakenExceptionAsync(
 				request,
@@ -79,10 +79,10 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
+			var func = () => controller.UpdateAsync(request, cancellationToken);
 
 			await func.ShouldThrowUserNameAlreadyTakenExceptionAsync(
 				request,

@@ -1,7 +1,9 @@
-using InstaConnect.Chats.Presentation.Tests.Features.Chats.Abstractions;
-using InstaConnect.Chats.Presentation.Tests.Features.Chats.Extensions;
+using InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Abstractions;
+using InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Extensions;
 using InstaConnect.Chats.Tests.Features.Chats.Abstractions;
 using InstaConnect.Chats.Tests.Features.Chats.Extensions;
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
 
 namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Utilities;
 
@@ -13,10 +15,13 @@ public abstract class BaseChatPresentationCommandFunctionalTest : BaseChatWebCom
 
 	protected IChatNotificationClient NotificationClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected BaseChatPresentationCommandFunctionalTest(ChatsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
 		EventClient = webApplicationFactory.CreateEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(ParticipantTwoId);
 	}
 

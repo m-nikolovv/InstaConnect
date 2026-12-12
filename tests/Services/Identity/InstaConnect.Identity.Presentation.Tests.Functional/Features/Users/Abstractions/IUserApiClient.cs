@@ -50,12 +50,12 @@ public interface IUserApiClient
 	public Task<HttpStatusCode> AddStatusCodeAsync(AddUserApiRequest request, CancellationToken cancellationToken);
 	public Task<HttpStatusCode> AddStatusCodeAsync(AddUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
 
-	public Task<ApplicationProblemDetails> UpdateCurrentProblemDetailsAsync(UpdateCurrentUserApiRequest request, CancellationToken cancellationToken);
-	public Task<ApplicationProblemDetails> UpdateCurrentProblemDetailsAsync(UpdateCurrentUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
-	public Task<UpdateCurrentUserApiResponse> UpdateCurrentAsync(UpdateCurrentUserApiRequest request, CancellationToken cancellationToken);
-	public Task<UpdateCurrentUserApiResponse> UpdateCurrentAsync(UpdateCurrentUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> UpdateCurrentStatusCodeAsync(UpdateCurrentUserApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> UpdateCurrentStatusCodeAsync(UpdateCurrentUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(UpdateUserApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(UpdateUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<UpdateUserApiResponse> UpdateAsync(UpdateUserApiRequest request, CancellationToken cancellationToken);
+	public Task<UpdateUserApiResponse> UpdateAsync(UpdateUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> UpdateStatusCodeAsync(UpdateUserApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> UpdateStatusCodeAsync(UpdateUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
 
 	public Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(DeleteUserApiRequest request, CancellationToken cancellationToken);
 	public Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(DeleteUserApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);

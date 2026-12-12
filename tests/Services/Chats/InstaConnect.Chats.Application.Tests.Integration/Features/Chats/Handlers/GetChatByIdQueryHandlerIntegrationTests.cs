@@ -26,8 +26,7 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetChatByIdAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
@@ -122,7 +121,7 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(_request, Chat);
@@ -138,7 +137,7 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);
@@ -154,7 +153,7 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);

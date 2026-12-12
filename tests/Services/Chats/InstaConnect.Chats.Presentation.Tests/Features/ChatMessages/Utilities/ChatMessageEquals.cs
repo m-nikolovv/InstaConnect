@@ -49,12 +49,12 @@ public static class ChatMessageEquals
 
 	extension(ChatMessageDeletedNotificationRequest r)
 	{
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessage entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessage entity)
 		{
 			return r.ChatMessage.Matches(request, entity);
 		}
 
-		public bool MatchesInverted(DeleteChatMessageApiRequest request, ChatMessage entity)
+		public bool MatchesInverted(DeleteCurrentChatMessageApiRequest request, ChatMessage entity)
 		{
 			return r.ChatMessage.MatchesInverted(request, entity);
 		}
@@ -92,7 +92,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessage? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -137,7 +137,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesInverted(DeleteChatMessageApiRequest request, ChatMessage? entity)
+		public bool MatchesInverted(DeleteCurrentChatMessageApiRequest request, ChatMessage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantTwoId) &&
@@ -177,7 +177,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessageImage? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessageImage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -210,7 +210,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool MatchesInverted(DeleteChatMessageApiRequest request, ChatMessageImage? entity)
+		public bool MatchesInverted(DeleteCurrentChatMessageApiRequest request, ChatMessageImage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantTwoId) &&
@@ -242,7 +242,7 @@ public static class ChatMessageEquals
 				(r, chatMessageImage) => r.Matches(request, chatMessageImage));
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
 		{
 			return r.MatchesCollectionAndNotEmpty(
 				entities,
@@ -269,7 +269,7 @@ public static class ChatMessageEquals
 				(r, chatMessageImage) => r.MatchesInverted(request, chatMessageImage));
 		}
 
-		public bool MatchesInverted(DeleteChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
+		public bool MatchesInverted(DeleteCurrentChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
 		{
 			return r.MatchesCollectionAndNotEmpty(
 				entities,
@@ -301,7 +301,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, Chat? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, Chat? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -331,7 +331,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool MatchesInverted(DeleteChatMessageApiRequest request, Chat? entity)
+		public bool MatchesInverted(DeleteCurrentChatMessageApiRequest request, Chat? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantTwoId) &&
@@ -370,7 +370,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesSender(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesSender(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -409,7 +409,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesSenderInverted(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesSenderInverted(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -448,7 +448,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesParticipantOne(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesParticipantOne(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -487,7 +487,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesParticipantTwo(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesParticipantTwo(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantTwoId) &&
@@ -503,15 +503,15 @@ public static class ChatMessageEquals
 
 	extension(GetAllChatMessagesQueryRequest query)
 	{
-		public bool Matches(GetAllChatMessagesApiRequest request)
+		public bool Matches(GetAllCurrentChatMessagesApiRequest request)
 		{
 			return query.MatchesFilter(request) &&
-				   query.MatchesSortable<GetAllChatMessagesQueryRequest, ChatMessagesSortTerm, GetAllChatMessagesApiRequest>(request) &&
+				   query.MatchesSortable<GetAllChatMessagesQueryRequest, ChatMessagesSortTerm, GetAllCurrentChatMessagesApiRequest>(request) &&
 				   query.MatchesPaginatable(request) &&
 				   query.MatchesCurrentUserable(request);
 		}
 
-		public bool MatchesFilter(GetAllChatMessagesApiRequest request)
+		public bool MatchesFilter(GetAllCurrentChatMessagesApiRequest request)
 		{
 			return query.ParticipantTwoId == request.ParticipantTwoId;
 		}
@@ -519,7 +519,7 @@ public static class ChatMessageEquals
 
 	extension(GetChatMessageByIdQueryRequest query)
 	{
-		public bool Matches(GetChatMessageByIdApiRequest request)
+		public bool Matches(GetCurrentChatMessageByIdApiRequest request)
 		{
 			return query.ParticipantTwoId == request.ParticipantTwoId &&
 				   query.MessageId == request.MessageId &&
@@ -551,7 +551,7 @@ public static class ChatMessageEquals
 
 	extension(DeleteChatMessageCommandRequest command)
 	{
-		public bool Matches(DeleteChatMessageApiRequest request)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request)
 		{
 			return command.ParticipantOneId == request.ParticipantOneId &&
 				   command.ParticipantTwoId == request.ParticipantTwoId &&
@@ -579,23 +579,23 @@ public static class ChatMessageEquals
 		}
 	}
 
-	extension(GetChatMessageByIdApiResponse response)
+	extension(GetCurrentChatMessageByIdApiResponse response)
 	{
-		public bool Matches(GetChatMessageByIdApiRequest request, ChatMessage chatMessage)
+		public bool Matches(GetCurrentChatMessageByIdApiRequest request, ChatMessage chatMessage)
 		{
 			return response.Response.MatchesFull(request, chatMessage);
 		}
 
-		public bool MatchesInverted(GetChatMessageByIdApiRequest request, ChatMessage chatMessage)
+		public bool MatchesInverted(GetCurrentChatMessageByIdApiRequest request, ChatMessage chatMessage)
 		{
 			return response.Response.MatchesFullInverted(request, chatMessage);
 		}
 	}
 
-	extension(GetAllChatMessagesApiResponse response)
+	extension(GetAllCurrentChatMessagesApiResponse response)
 	{
 		public bool Matches(
-		GetAllChatMessagesApiRequest request,
+		GetAllCurrentChatMessagesApiRequest request,
 		Chat chat,
 		ICollection<ChatMessage> chatMessages)
 		{
@@ -608,7 +608,7 @@ public static class ChatMessageEquals
 		}
 
 		public bool Matches(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,
 			ISortEnumTermTransformer<ChatMessage> termTransformer)
@@ -622,7 +622,7 @@ public static class ChatMessageEquals
 					   termTransformer);
 		}
 
-		public bool MatchesInverted(GetAllChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages)
+		public bool MatchesInverted(GetAllCurrentChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages)
 		{
 			return response.Response.MatchesWithoutSenderInverted(
 				request,
@@ -632,7 +632,7 @@ public static class ChatMessageEquals
 				chatMessages);
 		}
 
-		public bool MatchesInverted(GetAllChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages, ISortEnumTermTransformer<ChatMessage> termTransformer)
+		public bool MatchesInverted(GetAllCurrentChatMessagesApiRequest request, Chat chat, ICollection<ChatMessage> chatMessages, ISortEnumTermTransformer<ChatMessage> termTransformer)
 		{
 			return response.Response.MatchesWithoutSenderInverted(
 				request,
@@ -688,7 +688,7 @@ public static class ChatMessageEquals
 				   chatMessage.UpdatedAtUtc != default;
 		}
 
-		public bool MatchesFilter(GetAllChatMessagesApiRequest request)
+		public bool MatchesFilter(GetAllCurrentChatMessagesApiRequest request)
 		{
 			return (chatMessage.Id.Id.ParticipantOneId.Matches(request.CurrentUserId) &&
 				   chatMessage.Id.Id.ParticipantTwoId.Matches(request.ParticipantTwoId)) ||
@@ -966,7 +966,7 @@ public static class ChatMessageEquals
 
 	extension(ChatMessageResponse? response)
 	{
-		public bool Matches(GetChatMessageByIdApiRequest request, ChatMessage chatMessage)
+		public bool Matches(GetCurrentChatMessageByIdApiRequest request, ChatMessage chatMessage)
 		{
 			return response.MatchesFull(chatMessage);
 		}
@@ -990,7 +990,7 @@ public static class ChatMessageEquals
 
 	extension(ChatMessageDeletedEventRequest r)
 	{
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessage entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessage entity)
 		{
 			return r.ChatMessage.Matches(request, entity);
 		}
@@ -1028,7 +1028,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessage? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -1071,7 +1071,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ChatMessageImage? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ChatMessageImage? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -1106,7 +1106,7 @@ public static class ChatMessageEquals
 				(r, chatMessageImage) => r.Matches(request, chatMessageImage));
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, ICollection<ChatMessageImage> entities)
 		{
 			return r.MatchesCollectionAndNotEmpty(
 				entities,
@@ -1141,7 +1141,7 @@ public static class ChatMessageEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteChatMessageApiRequest request, Chat? entity)
+		public bool Matches(DeleteCurrentChatMessageApiRequest request, Chat? entity)
 		{
 			return entity != null &&
 				   r.ParticipantOneId.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -1183,7 +1183,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesSender(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesSender(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -1225,7 +1225,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesParticipantOne(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesParticipantOne(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantOneId) &&
@@ -1264,7 +1264,7 @@ public static class ChatMessageEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesParticipantTwo(DeleteChatMessageApiRequest request, User? entity)
+		public bool MatchesParticipantTwo(DeleteCurrentChatMessageApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.ParticipantTwoId) &&

@@ -26,8 +26,7 @@ public class AddChatCommandHandlerIntegrationTests : BaseChatApplicationCommandI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddChatAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			CancellationToken);
