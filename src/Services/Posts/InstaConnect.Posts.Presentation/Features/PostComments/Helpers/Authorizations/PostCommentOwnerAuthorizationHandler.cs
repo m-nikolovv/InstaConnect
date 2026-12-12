@@ -26,6 +26,8 @@ internal class PostCommentOwnerAuthorizationHandler : AuthorizationHandler<IPost
 
 		if (id.IsNullOrEmptyOrWhiteSpace() || commentId.IsNullOrEmptyOrWhiteSpace() || userId.IsNullOrEmptyOrWhiteSpace())
 		{
+			context.Succeed(requirement);
+
 			return;
 		}
 

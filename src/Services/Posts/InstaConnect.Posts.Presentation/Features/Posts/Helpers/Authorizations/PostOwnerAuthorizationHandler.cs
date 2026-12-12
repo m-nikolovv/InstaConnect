@@ -25,6 +25,8 @@ internal class PostOwnerAuthorizationHandler : AuthorizationHandler<IPostOwnerRe
 
 		if (id.IsNullOrEmptyOrWhiteSpace() || userId.IsNullOrEmptyOrWhiteSpace())
 		{
+			context.Succeed(requirement);
+
 			return;
 		}
 

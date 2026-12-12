@@ -26,6 +26,8 @@ internal class ChatMessageOwnerAuthorizationHandler : AuthorizationHandler<IChat
 
 		if (participantTwoId.IsNullOrEmptyOrWhiteSpace() || messageId.IsNullOrEmptyOrWhiteSpace() || userId.IsNullOrEmptyOrWhiteSpace())
 		{
+			context.Succeed(requirement);
+
 			return;
 		}
 
