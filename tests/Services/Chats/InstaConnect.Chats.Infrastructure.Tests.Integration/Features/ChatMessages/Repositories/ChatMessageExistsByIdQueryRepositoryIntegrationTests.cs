@@ -46,6 +46,17 @@ public class ChatMessageExistsByIdQueryRepositoryIntegrationTests : BaseChatMess
 		response.ShouldSatisfy(ChatMessageId, chatMessage);
 	}
 
+	[Fact]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
+	{
+		// Act
+		var response = await Repository.ExistsByIdAsync(InvertedChatMessageId, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(InvertedChatMessageId, chatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryAndParticipantOneIdAreValid(
@@ -60,49 +71,6 @@ public class ChatMessageExistsByIdQueryRepositoryIntegrationTests : BaseChatMess
 
 		// Assert
 		response.ShouldSatisfy(id, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatMessageIdBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, chatMessage);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatMessageIdBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, chatMessage);
-	}
-
-	[Fact]
-	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
-	{
-		// Act
-		var response = await Repository.ExistsByIdAsync(InvertedChatMessageId, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(InvertedChatMessageId, chatMessage);
 	}
 
 	[Theory]
@@ -123,6 +91,22 @@ public class ChatMessageExistsByIdQueryRepositoryIntegrationTests : BaseChatMess
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatMessageIdBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedQueryAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -135,6 +119,22 @@ public class ChatMessageExistsByIdQueryRepositoryIntegrationTests : BaseChatMess
 
 		// Assert
 		response.ShouldSatisfy(invertedId, chatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatMessageIdBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, chatMessage);
 	}
 
 	[Theory]

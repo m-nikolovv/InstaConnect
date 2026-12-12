@@ -233,6 +233,19 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		response.ShouldBeOk();
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
@@ -250,6 +263,21 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -258,6 +286,22 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -284,6 +328,28 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		response.ShouldBeOk();
 	}
 
+	[Theory]
+	[ChatMessageImagesEmptyData]
+	[ChatMessageImagesJpegData]
+	[ChatMessageImagesPngData]
+	[ChatMessageImagesWebpData]
+	[ChatMessageImagesJpegDifferentCaseData]
+	[ChatMessageImagesPngDifferentCaseData]
+	[ChatMessageImagesWebpDifferentCaseData]
+	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -293,6 +359,20 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		response.ShouldSatisfy(_request, chatMessage);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -313,6 +393,22 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_invertedRequest, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -325,6 +421,23 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		response.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -349,6 +462,29 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		response.ShouldSatisfy(request, chatMessage);
 	}
 
+	[Theory]
+	[ChatMessageImagesEmptyData]
+	[ChatMessageImagesJpegData]
+	[ChatMessageImagesPngData]
+	[ChatMessageImagesWebpData]
+	[ChatMessageImagesJpegDifferentCaseData]
+	[ChatMessageImagesPngDifferentCaseData]
+	[ChatMessageImagesWebpDifferentCaseData]
+	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(invertedRequest, chatMessage);
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldAddChatMessage_WhenRequestIsValid()
 	{
@@ -358,6 +494,20 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		chatMessage.ShouldSatisfy(_request);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(_invertedRequest);
 	}
 
 	[Theory]
@@ -378,6 +528,22 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(_invertedRequest);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldAddChatMessage_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -390,6 +556,23 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		chatMessage.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Theory]
@@ -412,6 +595,29 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		chatMessage.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[ChatMessageImagesEmptyData]
+	[ChatMessageImagesJpegData]
+	[ChatMessageImagesPngData]
+	[ChatMessageImagesWebpData]
+	[ChatMessageImagesJpegDifferentCaseData]
+	[ChatMessageImagesPngDifferentCaseData]
+	[ChatMessageImagesWebpDifferentCaseData]
+	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndImagesAreValid(
+		IFormFileCollectionTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Fact]
@@ -625,6 +831,21 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		notificationRequest.ShouldSatisfy(_request, chatMessage);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantOneIdAreValid(
@@ -644,6 +865,23 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldPublishChatMessageAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -657,6 +895,24 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfyInverted(invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -680,262 +936,6 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Theory]
-	[ChatMessageImagesEmptyData]
-	[ChatMessageImagesJpegData]
-	[ChatMessageImagesPngData]
-	[ChatMessageImagesWebpData]
-	[ChatMessageImagesJpegDifferentCaseData]
-	[ChatMessageImagesPngDifferentCaseData]
-	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndImagesAreValid(
-		IFormFileCollectionTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_invertedRequest, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_invertedRequest, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(invertedRequest, chatMessage);
-	}
-
-	[Theory]
-	[ChatMessageImagesEmptyData]
-	[ChatMessageImagesJpegData]
-	[ChatMessageImagesPngData]
-	[ChatMessageImagesWebpData]
-	[ChatMessageImagesJpegDifferentCaseData]
-	[ChatMessageImagesPngDifferentCaseData]
-	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldReturnInvertedResponse_WhenRequestAndImagesAreValid(
-		IFormFileCollectionTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(invertedRequest, chatMessage);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(invertedRequest);
-	}
-
-	[Theory]
-	[ChatMessageImagesEmptyData]
-	[ChatMessageImagesJpegData]
-	[ChatMessageImagesPngData]
-	[ChatMessageImagesWebpData]
-	[ChatMessageImagesJpegDifferentCaseData]
-	[ChatMessageImagesPngDifferentCaseData]
-	[ChatMessageImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldAddInvertedChatMessage_WhenRequestAndImagesAreValid(
-		IFormFileCollectionTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithImages(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(invertedRequest);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldPublishInvertedChatMessageAddedNotification_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedAddedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfyInverted(invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -973,6 +973,20 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 		chatMessage.ChatMessageImages.ShouldSatisfy(_request);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ChatMessageImages.ShouldSatisfyInverted(_invertedRequest);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldAddChatMessageImages_WhenRequestAndParticipantOneIdAreValid(
@@ -991,6 +1005,22 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ChatMessageImages.ShouldSatisfyInverted(_invertedRequest);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldAddChatMessageImages_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -1003,6 +1033,23 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		chatMessage.ChatMessageImages.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ChatMessageImages.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Theory]
@@ -1025,53 +1072,6 @@ public class AddChatMessageFunctionalTests : BaseChatMessagePresentationCommandF
 
 		// Assert
 		chatMessage.ChatMessageImages.ShouldSatisfy(request);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ChatMessageImages.ShouldSatisfyInverted(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(_invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ChatMessageImages.ShouldSatisfyInverted(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldAddInvertedChatMessageImages_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddAsync(invertedRequest, accessToken, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ChatMessageImages.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Theory]

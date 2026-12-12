@@ -144,6 +144,16 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
+	[Fact]
+	public async Task GetAllCurrentAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.GetAllCurrentAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
@@ -161,62 +171,6 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[ChatMessagesSortOrderAscendingData]
-	[ChatMessagesSortOrderDescendingData]
-	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndSortOrderAreValid(
-		IEnumTransformer<CommonSortOrder> transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortOrder(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[ChatMessagesSortTermCreatedAtData]
-	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndSortTermAreValid(
-		IEnumTransformer<ChatMessagesSortTerm> transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortTerm(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Fact]
-	public async Task GetAllCurrentAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Controller.GetAllCurrentAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task GetAllCurrentAsync_ShouldReturnInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -225,6 +179,21 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 		// Act
 		var response = await Controller.GetAllCurrentAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -248,6 +217,22 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 	[Theory]
 	[ChatMessagesSortOrderAscendingData]
 	[ChatMessagesSortOrderDescendingData]
+	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndSortOrderAreValid(
+		IEnumTransformer<CommonSortOrder> transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortOrder(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[ChatMessagesSortOrderAscendingData]
+	[ChatMessagesSortOrderDescendingData]
 	public async Task GetAllCurrentAsync_ShouldReturnInvertedOkStatusCode_WhenRequestAndSortOrderAreValid(
 		IEnumTransformer<CommonSortOrder> transformer)
 	{
@@ -256,6 +241,21 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 		// Act
 		var response = await Controller.GetAllCurrentAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[ChatMessagesSortTermCreatedAtData]
+	public async Task GetAllCurrentAsync_ShouldReturnOkStatusCode_WhenRequestAndSortTermAreValid(
+		IEnumTransformer<ChatMessagesSortTerm> transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortTerm(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -286,6 +286,16 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 		response.ShouldSatisfy(_request, Chat, ChatMessages);
 	}
 
+	[Fact]
+	public async Task GetAllCurrentAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.GetAllCurrentAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat, ChatMessages);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
@@ -303,62 +313,6 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[ChatMessagesSortOrderWithAscendingTermData]
-	[ChatMessagesSortOrderWithDescendingTermData]
-	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
-		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortOrder(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
-	}
-
-	[Theory]
-	[ChatMessagesSortTermWithCreatedAtTermData]
-	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndSortTermAreValid(
-		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortTerm(transformer).Build();
-
-		// Act
-		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
-	}
-
-	[Fact]
-	public async Task GetAllCurrentAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Controller.GetAllCurrentAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task GetAllCurrentAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -370,6 +324,21 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 		// Assert
 		response.ShouldSatisfyInverted(invertedRequest, Chat, ChatMessages);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages);
 	}
 
 	[Theory]
@@ -390,6 +359,22 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 	[Theory]
 	[ChatMessagesSortOrderWithAscendingTermData]
 	[ChatMessagesSortOrderWithDescendingTermData]
+	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
+		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortOrder(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortOrderWithAscendingTermData]
+	[ChatMessagesSortOrderWithDescendingTermData]
 	public async Task GetAllCurrentAsync_ShouldReturnInvertedResponse_WhenRequestAndSortOrderAreValid(
 		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
 	{
@@ -401,6 +386,21 @@ public class GetAllCurrentChatMessagesControllerIntegrationTests : BaseChatMessa
 
 		// Assert
 		response.ShouldSatisfyInverted(invertedRequest, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortTermWithCreatedAtTermData]
+	public async Task GetAllCurrentAsync_ShouldReturnResponse_WhenRequestAndSortTermAreValid(
+		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortTerm(transformer).Build();
+
+		// Act
+		var response = await Controller.GetAllCurrentAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
 	}
 
 	[Theory]

@@ -191,6 +191,20 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	}
 
 	[Fact]
+	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExists()
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeBadRequest();
+	}
+
+	[Fact]
 	public async Task AddAsync_ShouldHaveChatAlreadyExistsProblemDetails_WhenChatAlreadyExists()
 	{
 		// Arrange
@@ -201,6 +215,20 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 		// Assert
 		response.ShouldSatisfyChatAlreadyExists(_request);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldHaveChatAlreadyExistsProblemDetails_WhenInvertedChatAlreadyExists()
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyChatAlreadyExists(_invertedRequest);
 	}
 
 	[Theory]
@@ -214,6 +242,22 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeBadRequest();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -237,6 +281,22 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldHaveChatAlreadyExistsProblemDetails_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.AddProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyChatAlreadyExists(_invertedRequest);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
 		IStringTransformer transformer)
 	{
@@ -246,6 +306,23 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 		// Act
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeBadRequest();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantTwoIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -265,83 +342,6 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 		// Assert
 		response.ShouldSatisfyChatAlreadyExists(request);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExists()
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeBadRequest();
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldHaveChatAlreadyExistsProblemDetails_WhenInvertedChatAlreadyExists()
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyChatAlreadyExists(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeBadRequest();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveChatAlreadyExistsProblemDetails_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyChatAlreadyExists(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantTwoIdIsInvalid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeBadRequest();
 	}
 
 	[Theory]

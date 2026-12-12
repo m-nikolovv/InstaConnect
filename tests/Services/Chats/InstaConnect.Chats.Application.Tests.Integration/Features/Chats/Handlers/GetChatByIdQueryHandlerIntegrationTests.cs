@@ -86,6 +86,16 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 		response.ShouldSatisfy(_request, Chat);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
@@ -103,6 +113,21 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedRequest, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -114,6 +139,21 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 		// Assert
 		response.ShouldSatisfy(request, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedRequest, Chat);
 	}
 
 	[Fact]
@@ -157,45 +197,5 @@ public class GetChatByIdQueryHandlerIntegrationTests : BaseChatApplicationQueryI
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);
-	}
-
-	[Fact]
-	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedRequest, Chat);
 	}
 }

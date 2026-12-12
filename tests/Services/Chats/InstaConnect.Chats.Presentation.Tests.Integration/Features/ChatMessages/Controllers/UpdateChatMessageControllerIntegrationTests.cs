@@ -130,6 +130,19 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
+	[Fact]
+	public async Task UpdateAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+
+		// Act
+		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
@@ -140,49 +153,6 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Act
 		var response = await Controller.UpdateAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-
-		// Act
-		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -206,6 +176,21 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldReturnInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -215,6 +200,21 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Act
 		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -247,6 +247,20 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 		response.ShouldSatisfy(_request, chatMessage);
 	}
 
+	[Fact]
+	public async Task UpdateAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+
+		// Act
+		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_invertedRequest, chatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndParticipantOneIdAreValid(
@@ -261,52 +275,6 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		response.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-
-		// Act
-		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -328,6 +296,22 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -341,6 +325,22 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		response.ShouldSatisfy(invertedRequest, chatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldReturnResponse_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Theory]
@@ -371,6 +371,20 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 		chatMessage.ShouldSatisfy(_request);
 	}
 
+	[Fact]
+	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestIsValid()
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+
+		// Act
+		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(_invertedRequest);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldUpdateChatMessage_WhenRequestAndParticipantOneIdAreValid(
@@ -385,6 +399,23 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		chatMessage.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var invertedRequest = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Theory]
@@ -404,6 +435,23 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 	}
 
 	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(invertedRequest);
+	}
+
+	[Theory]
 	[ChatMessageIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldUpdateChatMessage_WhenRequestAndMessageIdAreValid(
 		IStringTransformer transformer)
@@ -417,6 +465,23 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		chatMessage.ShouldSatisfy(request);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var invertedRequest = _invertedRequestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Fact]
@@ -476,71 +541,6 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		cachedChatMessage.ShouldBeNull();
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestIsValid()
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-
-		// Act
-		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(_invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-		var invertedRequest = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(invertedRequest);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(invertedRequest);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldUpdateInvertedChatMessage_WhenRequestAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-		var invertedRequest = _invertedRequestBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-
-		// Assert
-		chatMessage.ShouldSatisfyInverted(invertedRequest);
 	}
 
 	[Fact]
@@ -618,6 +618,21 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 		notificationRequest.ShouldSatisfy(_request, chatMessage);
 	}
 
+	[Fact]
+	public async Task UpdateAsync_ShouldPublishInvertedChatMessageUpdatedNotification_WhenRequestIsValid()
+	{
+		// Arrange
+		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+
+		// Act
+		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantOneIdAreValid(
@@ -633,55 +648,6 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Controller.UpdateAsync(request, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfy(request, chatMessage);
-	}
-
-	[Fact]
-	public async Task UpdateAsync_ShouldPublishInvertedChatMessageUpdatedNotification_WhenRequestIsValid()
-	{
-		// Arrange
-		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
-
-		// Act
-		var response = await Controller.UpdateAsync(_invertedRequest, CancellationToken);
-		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
-		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
-
-		// Assert
-		notificationRequest.ShouldSatisfyInverted(_invertedRequest, chatMessage);
 	}
 
 	[Theory]
@@ -704,6 +670,23 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task UpdateAsync_ShouldPublishInvertedChatMessageUpdatedNotification_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -718,6 +701,23 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 
 		// Assert
 		notificationRequest.ShouldSatisfyInverted(invertedRequest, chatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task UpdateAsync_ShouldPublishChatMessageUpdatedNotification_WhenRequestAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Controller.UpdateAsync(request, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(response, CancellationToken);
+		var notificationRequest = await MessageNotificationClient.PublishedUpdatedAsync(CancellationToken);
+
+		// Assert
+		notificationRequest.ShouldSatisfy(request, chatMessage);
 	}
 
 	[Theory]

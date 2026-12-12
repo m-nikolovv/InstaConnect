@@ -46,6 +46,16 @@ public class GetChatByIdCommandRepositoryIntegrationTests : BaseChatInfrastructu
 		response.ShouldSatisfy(ChatId, Chat);
 	}
 
+	[Fact]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
+	{
+		// Act
+		var response = await Repository.GetByIdAsync(InvertedChatId, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(InvertedChatId, Chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantOneIdAreValid(
@@ -63,31 +73,6 @@ public class GetChatByIdCommandRepositoryIntegrationTests : BaseChatInfrastructu
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatIdBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, Chat);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
-	{
-		// Act
-		var response = await Repository.GetByIdAsync(InvertedChatId, _include, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(InvertedChatId, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -99,6 +84,21 @@ public class GetChatByIdCommandRepositoryIntegrationTests : BaseChatInfrastructu
 
 		// Assert
 		response.ShouldSatisfy(invertedId, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatIdBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, Chat);
 	}
 
 	[Theory]

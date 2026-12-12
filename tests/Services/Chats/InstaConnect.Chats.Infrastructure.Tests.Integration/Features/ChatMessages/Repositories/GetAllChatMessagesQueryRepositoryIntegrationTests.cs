@@ -77,6 +77,16 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 		response.ShouldSatisfy(_filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages);
 	}
 
+	[Fact]
+	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
+	{
+		// Act
+		var response = await Repository.GetAllAsync(_invertedFilterQuery, _sortingQuery, _paginationQuery, _invertedCurrentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedFilterQuery, _sortingQuery, _paginationQuery, _invertedCurrentUserQuery, Chat, ChatMessages);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndParticipantOneIdAreValid(
@@ -90,77 +100,6 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Assert
 		response.ShouldSatisfy(filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var filterQuery = _filterQueryBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetAllAsync(filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var currentUserQuery = _currentUserQueryBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_filterQuery, _sortingQuery, _paginationQuery, currentUserQuery, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[ChatMessagesSortOrderWithAscendingTermData]
-	[ChatMessagesSortOrderWithDescendingTermData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortOrderAreValid(
-		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var sortingQuery = _sortingQueryBuilder.WithSortOrder(transformer).Build();
-
-		// Act
-		var response = await Repository.GetAllAsync(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages, termTransformer);
-	}
-
-	[Theory]
-	[ChatMessagesSortTermWithCreatedAtTermData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortTermAreValid(
-		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var sortingQuery = _sortingQueryBuilder.WithSortTerm(transformer).Build();
-
-		// Act
-		var response = await Repository.GetAllAsync(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages, termTransformer);
-	}
-
-	[Fact]
-	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
-	{
-		// Act
-		var response = await Repository.GetAllAsync(_invertedFilterQuery, _sortingQuery, _paginationQuery, _invertedCurrentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedFilterQuery, _sortingQuery, _paginationQuery, _invertedCurrentUserQuery, Chat, ChatMessages);
 	}
 
 	[Theory]
@@ -180,6 +119,21 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var filterQuery = _filterQueryBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetAllAsync(filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(filterQuery, _sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -191,6 +145,21 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Assert
 		response.ShouldSatisfyInverted(invertedFilterQuery, _sortingQuery, _paginationQuery, _invertedCurrentUserQuery, Chat, ChatMessages);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var currentUserQuery = _currentUserQueryBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetAllAsync(_filterQuery, _sortingQuery, _paginationQuery, currentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_filterQuery, _sortingQuery, _paginationQuery, currentUserQuery, Chat, ChatMessages);
 	}
 
 	[Theory]
@@ -211,6 +180,22 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 	[Theory]
 	[ChatMessagesSortOrderWithAscendingTermData]
 	[ChatMessagesSortOrderWithDescendingTermData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortOrderAreValid(
+		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var sortingQuery = _sortingQueryBuilder.WithSortOrder(transformer).Build();
+
+		// Act
+		var response = await Repository.GetAllAsync(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortOrderWithAscendingTermData]
+	[ChatMessagesSortOrderWithDescendingTermData]
 	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryAndSortOrderAreValid(
 		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
 	{
@@ -222,6 +207,21 @@ public class GetAllChatMessagesQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Assert
 		response.ShouldSatisfyInverted(_invertedFilterQuery, sortingQuery, _paginationQuery, _invertedCurrentUserQuery, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortTermWithCreatedAtTermData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortTermAreValid(
+		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var sortingQuery = _sortingQueryBuilder.WithSortTerm(transformer).Build();
+
+		// Act
+		var response = await Repository.GetAllAsync(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_filterQuery, sortingQuery, _paginationQuery, _currentUserQuery, Chat, ChatMessages, termTransformer);
 	}
 
 	[Theory]

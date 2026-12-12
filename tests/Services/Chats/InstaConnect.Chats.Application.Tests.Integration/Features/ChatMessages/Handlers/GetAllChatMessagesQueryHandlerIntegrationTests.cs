@@ -145,6 +145,16 @@ public class GetAllChatMessagesQueryHandlerIntegrationTests : BaseChatMessageApp
 		response.ShouldSatisfy(_request, Chat, ChatMessages);
 	}
 
+	[Fact]
+	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Sender.SendAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat, ChatMessages);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
@@ -158,62 +168,6 @@ public class GetAllChatMessagesQueryHandlerIntegrationTests : BaseChatMessageApp
 
 		// Assert
 		response.ShouldSatisfy(request, Chat, ChatMessages);
-	}
-
-	[Theory]
-	[ChatMessagesSortOrderWithAscendingTermData]
-	[ChatMessagesSortOrderWithDescendingTermData]
-	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
-		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortOrder(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
-	}
-
-	[Theory]
-	[ChatMessagesSortTermWithCreatedAtTermData]
-	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortTermAreValid(
-		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithSortTerm(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Sender.SendAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(request, Chat, ChatMessages);
-	}
-
-	[Fact]
-	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Sender.SendAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat, ChatMessages);
 	}
 
 	[Theory]
@@ -234,6 +188,22 @@ public class GetAllChatMessagesQueryHandlerIntegrationTests : BaseChatMessageApp
 	[Theory]
 	[ChatMessagesSortOrderWithAscendingTermData]
 	[ChatMessagesSortOrderWithDescendingTermData]
+	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
+		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortOrder(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortOrderWithAscendingTermData]
+	[ChatMessagesSortOrderWithDescendingTermData]
 	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndSortOrderAreValid(
 		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
 	{
@@ -249,6 +219,21 @@ public class GetAllChatMessagesQueryHandlerIntegrationTests : BaseChatMessageApp
 
 	[Theory]
 	[ChatMessagesSortTermWithCreatedAtTermData]
+	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortTermAreValid(
+		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithSortTerm(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[ChatMessagesSortTermWithCreatedAtTermData]
 	public async Task SendAsync_ShouldReturnInvertedResponse_WhenRequestAndSortTermAreValid(
 		IEnumTransformer<ChatMessagesSortTerm> transformer, ISortEnumTermTransformer<ChatMessage> termTransformer)
 	{
@@ -260,6 +245,21 @@ public class GetAllChatMessagesQueryHandlerIntegrationTests : BaseChatMessageApp
 
 		// Assert
 		response.ShouldSatisfyInverted(invertedRequest, Chat, ChatMessages, termTransformer);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task SendAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Sender.SendAsync(request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(request, Chat, ChatMessages);
 	}
 
 	[Theory]

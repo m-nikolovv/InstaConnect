@@ -86,6 +86,16 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 		response.ShouldBeActionResultWithOkStatusCode();
 	}
 
+	[Fact]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.GetCurrentByIdAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
@@ -103,31 +113,6 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Controller.GetCurrentByIdAsync(request, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Fact]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedOkStatusCode_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Controller.GetCurrentByIdAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldReturnInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -136,6 +121,21 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 		// Act
 		var response = await Controller.GetCurrentByIdAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldBeActionResultWithOkStatusCode();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldReturnOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Controller.GetCurrentByIdAsync(request, CancellationToken);
 
 		// Assert
 		response.ShouldBeActionResultWithOkStatusCode();
@@ -166,6 +166,16 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 		response.ShouldSatisfy(_request, Chat);
 	}
 
+	[Fact]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Act
+		var response = await Controller.GetCurrentByIdAsync(_invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestAndParticipantTwoIdAreValid(
@@ -183,6 +193,21 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Controller.GetCurrentByIdAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedRequest, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -194,6 +219,21 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 		// Assert
 		response.ShouldSatisfy(request, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Controller.GetCurrentByIdAsync(invertedRequest, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedRequest, Chat);
 	}
 
 	[Fact]
@@ -237,45 +277,5 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);
-	}
-
-	[Fact]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Act
-		var response = await Controller.GetCurrentByIdAsync(_invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Controller.GetCurrentByIdAsync(invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Controller.GetCurrentByIdAsync(invertedRequest, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedRequest, Chat);
 	}
 }

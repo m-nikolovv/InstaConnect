@@ -44,6 +44,17 @@ public class ChatExistsByIdCommandRepositoryIntegrationTests : BaseChatInfrastru
 		response.ShouldSatisfy(ChatId, chat);
 	}
 
+	[Fact]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
+	{
+		// Act
+		var response = await Repository.ExistsByIdAsync(InvertedChatId, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(ChatId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(InvertedChatId, chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantOneIdAreValid(
@@ -62,33 +73,6 @@ public class ChatExistsByIdCommandRepositoryIntegrationTests : BaseChatInfrastru
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatIdBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
-		var chat = await ServiceScope.GetByIdAsync(ChatId, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, chat);
-	}
-
-	[Fact]
-	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
-	{
-		// Act
-		var response = await Repository.ExistsByIdAsync(InvertedChatId, CancellationToken);
-		var chat = await ServiceScope.GetByIdAsync(ChatId, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(InvertedChatId, chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenInvertedCommandAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -101,6 +85,22 @@ public class ChatExistsByIdCommandRepositoryIntegrationTests : BaseChatInfrastru
 
 		// Assert
 		response.ShouldSatisfy(invertedId, chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatIdBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(ChatId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, chat);
 	}
 
 	[Theory]

@@ -156,6 +156,19 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 		response.ShouldBeOk();
 	}
 
+	[Fact]
+	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldHaveOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
@@ -166,6 +179,22 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 
 		// Act
 		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(request, _accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -186,6 +215,21 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 		response.ShouldBeOk();
 	}
 
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldBeOk();
+	}
+
 	[Fact]
 	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
@@ -194,6 +238,19 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 
 		// Assert
 		response.ShouldSatisfy(_request, Chat);
+	}
+
+	[Fact]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat);
 	}
 
 	[Theory]
@@ -213,6 +270,22 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdAsync(invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedRequest, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -224,6 +297,21 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 
 		// Assert
 		response.ShouldSatisfy(_request, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
+
+		// Act
+		var response = await ApiClient.GetCurrentByIdAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedRequest, Chat);
 	}
 
 	[Fact]
@@ -267,93 +355,5 @@ public class GetCurrentChatByIdFunctionalTests : BaseChatPresentationQueryFuncti
 
 		// Assert
 		cachedChat.ShouldSatisfy(_request, Chat);
-	}
-
-	[Fact]
-	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldHaveInvertedOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldBeOk();
-	}
-
-	[Fact]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestIsValid()
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedRequest = _invertedRequestBuilder.WithParticipantTwoId(transformer).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdAsync(invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedRequest, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnInvertedResponse_WhenRequestAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
-
-		// Act
-		var response = await ApiClient.GetCurrentByIdAsync(_invertedRequest, accessToken, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, Chat);
 	}
 }

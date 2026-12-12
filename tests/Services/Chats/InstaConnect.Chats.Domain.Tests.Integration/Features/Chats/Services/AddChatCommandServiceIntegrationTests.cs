@@ -65,6 +65,16 @@ public class AddChatCommandServiceIntegrationTests : BaseChatDomainCommandIntegr
 		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(_command, CancellationToken);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExists()
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+
+		// Assert
+		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(_invertedCommand, CancellationToken);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantOneIdIsInvalid(
@@ -80,29 +90,6 @@ public class AddChatCommandServiceIntegrationTests : BaseChatDomainCommandIntegr
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var command = _commandBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Assert
-		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(command, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExists()
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-
-		// Assert
-		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(_invertedCommand, CancellationToken);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
 		IStringTransformer transformer)
 	{
@@ -112,6 +99,19 @@ public class AddChatCommandServiceIntegrationTests : BaseChatDomainCommandIntegr
 
 		// Assert
 		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(invertedCommand, CancellationToken);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var command = _commandBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Assert
+		await Service.ShouldThrowChatAlreadyExistsExceptionAsync(command, CancellationToken);
 	}
 
 	[Theory]

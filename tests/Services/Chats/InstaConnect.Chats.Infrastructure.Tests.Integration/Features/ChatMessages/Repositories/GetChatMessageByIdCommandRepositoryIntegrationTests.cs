@@ -48,6 +48,16 @@ public class GetChatMessageByIdCommandRepositoryIntegrationTests : BaseChatMessa
 		response.ShouldSatisfy(ChatMessageId, ChatMessage);
 	}
 
+	[Fact]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
+	{
+		// Act
+		var response = await Repository.GetByIdAsync(InvertedChatMessageId, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(InvertedChatMessageId, ChatMessage);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantOneIdAreValid(
@@ -61,46 +71,6 @@ public class GetChatMessageByIdCommandRepositoryIntegrationTests : BaseChatMessa
 
 		// Assert
 		response.ShouldSatisfy(id, ChatMessage);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatMessageIdBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, ChatMessage);
-	}
-
-	[Theory]
-	[ChatMessageIdDifferentCaseData]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndMessageIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var id = ChatMessageIdBuilder.WithMessageId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(id, ChatMessage);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandIsValid()
-	{
-		// Act
-		var response = await Repository.GetByIdAsync(InvertedChatMessageId, _include, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(InvertedChatMessageId, ChatMessage);
 	}
 
 	[Theory]
@@ -120,6 +90,21 @@ public class GetChatMessageByIdCommandRepositoryIntegrationTests : BaseChatMessa
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatMessageIdBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, ChatMessage);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenInvertedCommandAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -131,6 +116,21 @@ public class GetChatMessageByIdCommandRepositoryIntegrationTests : BaseChatMessa
 
 		// Assert
 		response.ShouldSatisfy(invertedId, ChatMessage);
+	}
+
+	[Theory]
+	[ChatMessageIdDifferentCaseData]
+	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandAndMessageIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = ChatMessageIdBuilder.WithMessageId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, ChatMessage);
 	}
 
 	[Theory]
