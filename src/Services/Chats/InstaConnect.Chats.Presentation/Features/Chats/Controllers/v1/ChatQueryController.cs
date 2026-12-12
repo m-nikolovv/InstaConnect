@@ -27,8 +27,6 @@ public class ChatQueryController : ControllerBase
 
 	// GET: api/participants/current/chats
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<GetAllCurrentChatsApiResponse>> GetAllCurrentAsync(
 		GetAllCurrentChatsApiRequest request,
 		CancellationToken cancellationToken)
@@ -42,8 +40,6 @@ public class ChatQueryController : ControllerBase
 
 	// GET: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpGet(ChatRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetCurrentChatByIdApiResponse>> GetCurrentByIdAsync(
 		GetCurrentChatByIdApiRequest request,
 		CancellationToken cancellationToken)

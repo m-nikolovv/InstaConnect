@@ -29,9 +29,6 @@ public class ChatMessageCommandController : ControllerBase
 
 	// POST: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages
 	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddChatMessageApiResponse>> AddAsync(
 		AddChatMessageApiRequest request,
 		CancellationToken cancellationToken)
@@ -46,10 +43,6 @@ public class ChatMessageCommandController : ControllerBase
 	// PUT: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpPut(ChatMessageRoutes.Id)]
 	[Authorize(ChatMessageAuthorizationPolicies.Update)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<UpdateChatMessageApiResponse>> UpdateAsync(
 		UpdateChatMessageApiRequest request,
 		CancellationToken cancellationToken)
@@ -64,9 +57,6 @@ public class ChatMessageCommandController : ControllerBase
 	// DELETE: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpDelete(ChatMessageRoutes.Id)]
 	[Authorize(ChatMessageAuthorizationPolicies.Delete)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentChatMessageApiRequest request,
 		CancellationToken cancellationToken)

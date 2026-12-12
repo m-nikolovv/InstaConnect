@@ -24,8 +24,6 @@ public class UserPostLikeQueryController : ControllerBase
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/post-likes
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<GetAllPostLikesForUserApiResponse>> GetAllAsync(
 		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)

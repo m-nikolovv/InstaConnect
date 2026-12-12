@@ -28,9 +28,6 @@ public class FollowCommandController : ControllerBase
 	// POST: api/followers/current/follows
 	[HttpPost]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddFollowApiResponse>> AddAsync(
 		AddFollowApiRequest request,
 		CancellationToken cancellationToken)
@@ -45,9 +42,6 @@ public class FollowCommandController : ControllerBase
 	// DELETE: api/followers/current/follows/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpDelete(FollowRoutes.Id)]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentFollowApiRequest request,
 		CancellationToken cancellationToken)

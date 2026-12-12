@@ -28,9 +28,6 @@ public class PostCommentCommandController : ControllerBase
 	// POST: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments
 	[HttpPost]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddPostCommentApiResponse>> AddAsync(
 		AddPostCommentApiRequest request,
 		CancellationToken cancellationToken)
@@ -45,9 +42,6 @@ public class PostCommentCommandController : ControllerBase
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpPut(PostCommentRoutes.Id)]
 	[Authorize(PostCommentAuthorizationPolicies.Update)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<UpdatePostCommentApiResponse>> UpdateAsync(
 		UpdatePostCommentApiRequest request,
 		CancellationToken cancellationToken)
@@ -62,9 +56,6 @@ public class PostCommentCommandController : ControllerBase
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpDelete(PostCommentRoutes.Id)]
 	[Authorize(PostCommentAuthorizationPolicies.Delete)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteAsync(
 		DeletePostCommentApiRequest request,
 		CancellationToken cancellationToken)

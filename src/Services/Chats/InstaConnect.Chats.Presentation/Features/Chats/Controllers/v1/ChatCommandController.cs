@@ -26,9 +26,6 @@ public class ChatCommandController : ControllerBase
 
 	// POST: api/participants/current/chats
 	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddChatApiResponse>> AddAsync(
 		AddChatApiRequest request,
 		CancellationToken cancellationToken)

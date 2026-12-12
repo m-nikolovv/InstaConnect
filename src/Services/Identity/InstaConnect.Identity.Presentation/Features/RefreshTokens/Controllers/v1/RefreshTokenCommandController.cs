@@ -29,8 +29,6 @@ public class RefreshTokenCommandController : ControllerBase
 
 	// POST: api/users/name/refresh-tokens/issue
 	[HttpPost(RefreshTokenRoutes.Issue)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<IssueRefreshTokenApiResponse>> IssueAsync(
 		IssueRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
@@ -48,8 +46,6 @@ public class RefreshTokenCommandController : ControllerBase
 
 	// POST: api/users/current/refresh-tokens/current/rotate
 	[HttpPost(RefreshTokenRoutes.CurrentRotate)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<RotateRefreshTokenApiResponse>> RotateAsync(
 		RotateRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)
@@ -67,8 +63,6 @@ public class RefreshTokenCommandController : ControllerBase
 
 	// DELETE: api/users/current/refresh-tokens/current
 	[HttpDelete(RefreshTokenRoutes.Current)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentRefreshTokenApiRequest request,
 		CancellationToken cancellationToken)

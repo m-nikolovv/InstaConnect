@@ -25,8 +25,6 @@ public class PostLikeQueryController : ControllerBase
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<GetAllPostLikesApiResponse>> GetAllAsync(
 		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
@@ -40,8 +38,6 @@ public class PostLikeQueryController : ControllerBase
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpGet(PostLikeRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetPostLikeByIdApiResponse>> GetByIdAsync(
 		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)

@@ -28,9 +28,6 @@ public class PostLikeCommandController : ControllerBase
 	// POST: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes
 	[HttpPost]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddPostLikeApiResponse>> AddAsync(
 		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
@@ -45,9 +42,6 @@ public class PostLikeCommandController : ControllerBase
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current
 	[HttpDelete(PostLikeRoutes.Current)]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentPostLikeApiRequest request,
 		CancellationToken cancellationToken)

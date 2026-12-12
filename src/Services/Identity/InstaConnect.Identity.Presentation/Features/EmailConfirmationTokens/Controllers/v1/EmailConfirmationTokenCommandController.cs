@@ -23,8 +23,6 @@ public class EmailConfirmationTokenCommandController : ControllerBase
 
 	// POST: api/users/name/email-confirmation-tokens
 	[HttpPost(EmailConfirmationTokenRoutes.Add)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult> AddAsync(
 		AddEmailConfirmationTokenApiRequest request,
 		CancellationToken cancellationToken)
@@ -37,8 +35,6 @@ public class EmailConfirmationTokenCommandController : ControllerBase
 
 	// PUT: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/email-confirmation-tokens/Q2ZESjhBTS9wV1d6MW9KS2hVZzBWd1oydStIellLdmhPU0VaNGl5zmtkltuvbahvcxqzsdg/verify
 	[HttpPut(EmailConfirmationTokenRoutes.Verify)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult> VerifyAsync(
 		VerifyEmailConfirmationTokenApiRequest request,
 		CancellationToken cancellationToken)

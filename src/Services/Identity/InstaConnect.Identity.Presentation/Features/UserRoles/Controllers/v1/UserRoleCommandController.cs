@@ -28,8 +28,6 @@ public class UserRoleCommandController : ControllerBase
 	// POST: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles
 	[HttpPost]
 	[Authorize(UserRoleAuthorizationPolicies.Add)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<AddUserRoleApiResponse>> AddAsync(
 		AddUserRoleApiRequest request,
 		CancellationToken cancellationToken)
@@ -44,8 +42,6 @@ public class UserRoleCommandController : ControllerBase
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles/admin
 	[HttpDelete(UserRoleRoutes.Id)]
 	[Authorize(UserRoleAuthorizationPolicies.Delete)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteAsync(
 		DeleteUserRoleApiRequest request,
 		CancellationToken cancellationToken)

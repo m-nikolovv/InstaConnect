@@ -24,8 +24,6 @@ public class PostQueryController : ControllerBase
 
 	// GET: api/posts
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<GetAllPostsApiResponse>> GetAllAsync(
 		GetAllPostsApiRequest request,
 		CancellationToken cancellationToken)
@@ -39,8 +37,6 @@ public class PostQueryController : ControllerBase
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpGet(PostRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetPostByIdApiResponse>> GetByIdAsync(
 		GetPostByIdApiRequest request,
 		CancellationToken cancellationToken)

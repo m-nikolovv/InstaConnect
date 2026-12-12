@@ -27,7 +27,6 @@ public class UserRoleQueryController : ControllerBase
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/roles
 	[HttpGet]
 	[Authorize(UserRoleAuthorizationPolicies.GetAll)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
 	public async Task<ActionResult<GetAllUserRolesApiResponse>> GetAllAsync(
 		GetAllUserRolesApiRequest request,
 		CancellationToken cancellationToken)

@@ -24,8 +24,6 @@ public class PostCommentQueryController : ControllerBase
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<GetAllPostCommentsApiResponse>> GetAllAsync(
 		GetAllPostCommentsApiRequest request,
 		CancellationToken cancellationToken)
@@ -39,8 +37,6 @@ public class PostCommentQueryController : ControllerBase
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpGet(PostCommentRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetPostCommentByIdApiResponse>> GetByIdAsync(
 		GetPostCommentByIdApiRequest request,
 		CancellationToken cancellationToken)

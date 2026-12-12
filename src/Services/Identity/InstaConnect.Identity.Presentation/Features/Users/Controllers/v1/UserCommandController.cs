@@ -27,8 +27,6 @@ public class UserCommandController : ControllerBase
 
 	// POST: api/users
 	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
 	public async Task<ActionResult<AddUserApiResponse>> AddAsync(
 		AddUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -43,9 +41,6 @@ public class UserCommandController : ControllerBase
 	// PUT: api/users/current
 	[Authorize]
 	[HttpPut(UserRoutes.Current)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<UpdateUserApiResponse>> UpdateAsync(
 		UpdateUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -60,8 +55,6 @@ public class UserCommandController : ControllerBase
 	// DELETE: api/users/current
 	[Authorize]
 	[HttpDelete(UserRoutes.Current)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentUserApiRequest request,
 		CancellationToken cancellationToken)
@@ -75,8 +68,6 @@ public class UserCommandController : ControllerBase
 	// DELETE: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[Authorize(UserAuthorizationPolicies.Delete)]
 	[HttpDelete(UserRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteAsync(
 		DeleteUserApiRequest request,
 		CancellationToken cancellationToken)

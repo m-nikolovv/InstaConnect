@@ -27,7 +27,6 @@ public class UserQueryController : ControllerBase
 
 	// GET: api/users
 	[HttpGet]
-	[ProducesResponseType(StatusCodes.Status200OK)]
 	public async Task<ActionResult<GetAllUsersApiResponse>> GetAllAsync(
 		GetAllUsersApiRequest request,
 		CancellationToken cancellationToken)
@@ -43,9 +42,6 @@ public class UserQueryController : ControllerBase
 	// GET: api/users/current/details
 	[HttpGet(UserRoutes.CurrentDetails)]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetCurrentUserDetailsByIdApiResponse>> GetCurrentDetailsByIdAsync(
 		GetCurrentUserDetailsByIdApiRequest request,
 		CancellationToken cancellationToken)
@@ -61,9 +57,6 @@ public class UserQueryController : ControllerBase
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/details
 	[HttpGet(UserRoutes.IdDetails)]
 	[Authorize(UserAuthorizationPolicies.GetDetailsById)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetUserDetailsByIdApiResponse>> GetDetailsByIdAsync(
 		GetUserDetailsByIdApiRequest request,
 		CancellationToken cancellationToken)
@@ -79,8 +72,6 @@ public class UserQueryController : ControllerBase
 	// GET: api/users/current
 	[HttpGet(UserRoutes.Current)]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetCurrentUserByIdApiResponse>> GetCurrentByIdAsync(
 		GetCurrentUserByIdApiRequest request,
 		CancellationToken cancellationToken)
@@ -95,8 +86,6 @@ public class UserQueryController : ControllerBase
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpGet(UserRoutes.Id)]
-	[ProducesResponseType(StatusCodes.Status200OK)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<GetUserByIdApiResponse>> GetByIdAsync(
 		GetUserByIdApiRequest request,
 		CancellationToken cancellationToken)

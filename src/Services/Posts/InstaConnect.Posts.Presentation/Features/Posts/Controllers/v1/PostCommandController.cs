@@ -28,9 +28,6 @@ public class PostCommandController : ControllerBase
 	// POST: api/posts
 	[HttpPost]
 	[Authorize]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<AddPostApiResponse>> AddAsync(
 		AddPostApiRequest request,
 		CancellationToken cancellationToken)
@@ -45,9 +42,6 @@ public class PostCommandController : ControllerBase
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpPut(PostRoutes.Id)]
 	[Authorize(PostAuthorizationPolicies.Update)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult<UpdatePostApiResponse>> UpdateAsync(
 		UpdatePostApiRequest request,
 		CancellationToken cancellationToken)
@@ -62,9 +56,6 @@ public class PostCommandController : ControllerBase
 	//DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
 	[HttpDelete(PostRoutes.Id)]
 	[Authorize(PostAuthorizationPolicies.Delete)]
-	[ProducesResponseType(StatusCodes.Status204NoContent)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	[ProducesResponseType(StatusCodes.Status404NotFound)]
 	public async Task<ActionResult> DeleteAsync(
 		DeletePostApiRequest request,
 		CancellationToken cancellationToken)
