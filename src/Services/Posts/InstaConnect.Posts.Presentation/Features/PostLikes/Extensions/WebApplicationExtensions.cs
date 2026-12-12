@@ -1,5 +1,5 @@
 using InstaConnect.Posts.Presentation.Features.PostLikes.Helpers;
-using InstaConnect.Posts.Presentation.Features.PostLikes.Models.Options;
+using InstaConnect.Posts.Presentation.Features.PostLikes.Utilities;
 
 namespace InstaConnect.Posts.Presentation.Features.PostLikes.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostLikeHub()
 		{
-			var options = application.Services.GetRequiredService<PostLikeHubOptions>();
-
-			application.MapHub<PostLikeHub>(options.HubRoute);
+			application.MapHub<PostLikeHub>(PostLikeRoutes.Hub);
 
 			return application;
 		}

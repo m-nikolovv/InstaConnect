@@ -1,5 +1,5 @@
 using InstaConnect.Identity.Presentation.Features.UserClaims.Helpers;
-using InstaConnect.Identity.Presentation.Features.UserClaims.Models.Options;
+using InstaConnect.Identity.Presentation.Features.UserClaims.Utilities;
 
 namespace InstaConnect.Identity.Presentation.Features.UserClaims.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapUserClaimHub()
 		{
-			var options = application.Services.GetRequiredService<UserClaimHubOptions>();
-
-			application.MapHub<UserClaimHub>(options.HubRoute);
+			application.MapHub<UserClaimHub>(UserClaimRoutes.Hub);
 
 			return application;
 		}

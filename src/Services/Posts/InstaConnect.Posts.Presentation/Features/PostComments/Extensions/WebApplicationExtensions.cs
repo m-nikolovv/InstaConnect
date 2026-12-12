@@ -1,5 +1,5 @@
 using InstaConnect.Posts.Presentation.Features.PostComments.Helpers;
-using InstaConnect.Posts.Presentation.Features.PostComments.Models.Options;
+using InstaConnect.Posts.Presentation.Features.PostComments.Utilities;
 
 namespace InstaConnect.Posts.Presentation.Features.PostComments.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostCommentHub()
 		{
-			var options = application.Services.GetRequiredService<PostCommentHubOptions>();
-
-			application.MapHub<PostCommentHub>(options.HubRoute);
+			application.MapHub<PostCommentHub>(PostCommentRoutes.Hub);
 
 			return application;
 		}

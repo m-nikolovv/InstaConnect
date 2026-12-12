@@ -12,5 +12,7 @@ public static class UserRoutes
 
 	public const string IdDetails = "{id}/details";
 
+	public const string Hub = "/hubs/users";
+
 	public const string Version1 = "1.0";
 }

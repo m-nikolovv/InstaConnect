@@ -10,5 +10,7 @@ public static class PostCommentLikeRoutes
 
 	public const string Current = "current";
 
+	public const string Hub = "/hubs/post-comment-likes";
+
 	public const string Version1 = "1.0";
 }

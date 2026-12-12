@@ -8,5 +8,7 @@ public static class PostCommentRoutes
 
 	public const string Id = "{commentId}";
 
+	public const string Hub = "/hubs/post-comments";
+
 	public const string Version1 = "1.0";
 }

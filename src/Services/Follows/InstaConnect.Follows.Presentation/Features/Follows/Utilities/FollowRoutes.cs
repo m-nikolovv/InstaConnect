@@ -10,6 +10,8 @@ public static class FollowRoutes
 
 	public const string Id = "{followingId}";
 
+	public const string Hub = "/hubs/follows";
+
 	public const string Version1 = "1.0";
 }
 

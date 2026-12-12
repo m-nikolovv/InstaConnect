@@ -1,5 +1,5 @@
 using InstaConnect.Common.Tests.Features.Extensions;
-using InstaConnect.Posts.Presentation.Features.PostComments.Models.Options;
+using InstaConnect.Posts.Presentation.Features.PostComments.Utilities;
 using InstaConnect.Posts.Tests.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostComments.Helpers;
 
@@ -18,11 +18,7 @@ public static class PostsWebApplicationFactoryExtensions
 
 		public IPostCommentNotificationClient CreateCommentNotificationClient(UserId userId)
 		{
-			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<PostCommentHubOptions>()
-				.HubRoute;
-
-			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, PostCommentRoutes.Hub);
 
 			return new PostCommentNotificationClient(connection);
 		}

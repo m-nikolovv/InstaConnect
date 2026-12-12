@@ -1,5 +1,5 @@
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Helpers;
-using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Options;
+using InstaConnect.Chats.Presentation.Features.ChatMessages.Utilities;
 
 namespace InstaConnect.Chats.Presentation.Features.ChatMessages.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapChatMessageHub()
 		{
-			var options = application.Services.GetRequiredService<ChatMessageHubOptions>();
-
-			application.MapHub<ChatMessageHub>(options.HubRoute);
+			application.MapHub<ChatMessageHub>(ChatMessageRoutes.Hub);
 
 			return application;
 		}

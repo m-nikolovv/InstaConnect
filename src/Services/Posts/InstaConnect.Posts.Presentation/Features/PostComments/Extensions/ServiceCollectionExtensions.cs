@@ -1,7 +1,6 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Authorizations.Extensions;
 using InstaConnect.Posts.Presentation.Features.PostComments.Helpers.Authorizations;
-using InstaConnect.Posts.Presentation.Features.PostComments.Models.Options;
 using InstaConnect.Posts.Presentation.Features.PostComments.Models.Requests;
 using InstaConnect.Posts.Presentation.Features.PostComments.Models.Requirements;
 using InstaConnect.Posts.Presentation.Features.PostComments.Utilities;
@@ -14,8 +13,6 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostCommentServices()
 		{
-			serviceCollection.AddValidatedOptions<PostCommentHubOptions>(PostCommentHubOptions.SectionName);
-
 			serviceCollection.AddAuthorizationHandler<PostCommentOwnerAuthorizationHandler>();
 
 			serviceCollection.AddAuthorizationBuilder()

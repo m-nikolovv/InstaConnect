@@ -1,7 +1,6 @@
 using InstaConnect.Common.Tests.Features.Extensions;
 using InstaConnect.Posts.Infrastructure.Features.Common.Extensions;
 using InstaConnect.Posts.Infrastructure.Features.Common.Utilities;
-using InstaConnect.Posts.Tests.Features.Common.Extensions;
 using InstaConnect.Posts.Tests.Features.PostComments.Extensions;
 using InstaConnect.Posts.Tests.Features.Posts.Extensions;
 
@@ -47,10 +46,6 @@ public class PostsWebApplicationFactory : WebApplicationFactory<Program>, IAsync
 		builder.UpdateOpenTelemetryConfiguration();
 		builder.UpdateCorsConfiguration();
 		builder.UpdateMainConfiguration();
-		builder.UpdatePostConfiguration();
-		builder.UpdatePostLikeConfiguration();
-		builder.UpdatePostCommentConfiguration();
-		builder.UpdatePostCommentLikeConfiguration();
 	}
 
 	public async Task InitializeAsync()

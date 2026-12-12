@@ -1,7 +1,6 @@
 using InstaConnect.Chats.Domain.Features.ChatMessages.Abstractions;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Helpers;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Helpers.Authorizations;
-using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Options;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Requests;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Requirements;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Utilities;
@@ -15,8 +14,6 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddChatMessageServices()
 		{
-			serviceCollection.AddValidatedOptions<ChatMessageHubOptions>(ChatMessageHubOptions.SectionName);
-
 			serviceCollection.AddScoped<IChatMessageNotificationService, ChatMessageNotificationService>();
 			serviceCollection.AddAuthorizationHandler<ChatMessageOwnerAuthorizationHandler>();
 			serviceCollection.AddAuthorizationBuilder()

@@ -1,5 +1,5 @@
 using InstaConnect.Posts.Presentation.Features.Posts.Helpers;
-using InstaConnect.Posts.Presentation.Features.Posts.Models.Options;
+using InstaConnect.Posts.Presentation.Features.Posts.Utilities;
 
 namespace InstaConnect.Posts.Presentation.Features.Posts.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapPostHub()
 		{
-			var options = application.Services.GetRequiredService<PostHubOptions>();
-
-			application.MapHub<PostHub>(options.HubRoute);
+			application.MapHub<PostHub>(PostRoutes.Hub);
 
 			return application;
 		}

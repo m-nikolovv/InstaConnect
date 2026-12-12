@@ -8,6 +8,8 @@ public static class PostRoutes
 
 	public const string Id = "{id}";
 
+	public const string Hub = "/hubs/posts";
+
 	public const string Version1 = "1.0";
 }
 

@@ -1,7 +1,6 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Presentation.Features.Authorizations.Extensions;
 using InstaConnect.Posts.Presentation.Features.Posts.Helpers.Authorizations;
-using InstaConnect.Posts.Presentation.Features.Posts.Models.Options;
 using InstaConnect.Posts.Presentation.Features.Posts.Models.Requests;
 using InstaConnect.Posts.Presentation.Features.Posts.Models.Requirements;
 using InstaConnect.Posts.Presentation.Features.Posts.Utilities;
@@ -14,8 +13,6 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostServices()
 		{
-			serviceCollection.AddValidatedOptions<PostHubOptions>(PostHubOptions.SectionName);
-
 			serviceCollection.AddAuthorizationHandler<PostOwnerAuthorizationHandler>();
 
 			serviceCollection.AddAuthorizationBuilder()

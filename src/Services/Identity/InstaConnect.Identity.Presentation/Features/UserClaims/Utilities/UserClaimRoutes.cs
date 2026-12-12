@@ -6,5 +6,7 @@ public static class UserClaimRoutes
 
 	public const string Id = "{claim}";
 
+	public const string Hub = "/hubs/user-claims";
+
 	public const string Version1 = "1.0";
 }

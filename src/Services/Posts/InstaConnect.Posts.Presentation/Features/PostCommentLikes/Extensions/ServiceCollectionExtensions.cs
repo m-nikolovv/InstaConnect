@@ -1,4 +1,3 @@
-using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Models.Options;
 
 namespace InstaConnect.Posts.Presentation.Features.PostCommentLikes.Extensions;
 
@@ -8,8 +7,6 @@ internal static class ServiceCollectionExtensions
 	{
 		internal IServiceCollection AddPostCommentLikeServices()
 		{
-			serviceCollection.AddValidatedOptions<PostCommentLikeHubOptions>(PostCommentLikeHubOptions.SectionName);
-
 			return serviceCollection;
 		}
 	}

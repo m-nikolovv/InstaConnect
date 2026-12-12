@@ -1,5 +1,5 @@
 using InstaConnect.Common.Tests.Features.Extensions;
-using InstaConnect.Posts.Presentation.Features.PostLikes.Models.Options;
+using InstaConnect.Posts.Presentation.Features.PostLikes.Utilities;
 using InstaConnect.Posts.Tests.Features.PostLikes.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostLikes.Helpers;
 
@@ -18,11 +18,7 @@ public static class PostsWebApplicationFactoryExtensions
 
 		public IPostLikeNotificationClient CreateLikeNotificationClient(UserId userId)
 		{
-			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<PostLikeHubOptions>()
-				.HubRoute;
-
-			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, PostLikeRoutes.Hub);
 
 			return new PostLikeNotificationClient(connection);
 		}

@@ -1,5 +1,5 @@
 using InstaConnect.Follows.Presentation.Features.Follows.Helpers;
-using InstaConnect.Follows.Presentation.Features.Follows.Models.Options;
+using InstaConnect.Follows.Presentation.Features.Follows.Utilities;
 
 namespace InstaConnect.Follows.Presentation.Features.Follows.Extensions;
 
@@ -9,9 +9,7 @@ public static class WebApplicationExtensions
 	{
 		public WebApplication MapFollowHub()
 		{
-			var options = application.Services.GetRequiredService<FollowHubOptions>();
-
-			application.MapHub<FollowHub>(options.HubRoute);
+			application.MapHub<FollowHub>(FollowRoutes.Hub);
 
 			return application;
 		}
