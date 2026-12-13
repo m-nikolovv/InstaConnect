@@ -5,10 +5,10 @@ public class GetCurrentChatByIdApiRequestBuilder
 	private string _participantTwoId;
 	private string _currentUserId;
 
-	public GetCurrentChatByIdApiRequestBuilder(Chat chat, UserId currentUserId)
+	public GetCurrentChatByIdApiRequestBuilder(Chat chat)
 	{
 		_participantTwoId = chat.Id.ParticipantTwoId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = chat.Id.ParticipantOneId.Id;
 	}
 
 	public GetCurrentChatByIdApiRequestBuilder WithParticipantTwoId(UserId participantTwoId, IStringTransformer? transformer = null)

@@ -11,12 +11,12 @@ public class GetAllUsersQueryRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private UsersSortTerm _sortTerm;
 
-	public GetAllUsersQueryRequestBuilder(User user, UserId currentId)
+	public GetAllUsersQueryRequestBuilder(User user)
 	{
 		_name = DataFaker.GetPrefixString(user.Name.Value);
 		_firstName = DataFaker.GetPrefixString(user.FirstName);
 		_lastName = DataFaker.GetPrefixString(user.LastName);
-		_currentId = currentId.Id;
+		_currentId = user.Id.Id;
 		_page = UserDataFaker.GetPage();
 		_pageSize = UserDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

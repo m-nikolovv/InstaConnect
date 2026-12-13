@@ -11,7 +11,7 @@ public class GetChatMessageByIdQueryServiceUnitTests : BaseChatMessageDomainQuer
 	public GetChatMessageByIdQueryServiceUnitTests()
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(ChatMessage, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(ChatMessage);
 		_query = _queryBuilder.Build();
 
 		_service = new(Repository, MessageRepository, CollectionResponseFactory);

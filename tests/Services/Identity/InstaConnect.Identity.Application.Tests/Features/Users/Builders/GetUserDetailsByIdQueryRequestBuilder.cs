@@ -5,10 +5,10 @@ public class GetUserDetailsByIdQueryRequestBuilder
 	private string _id;
 	private string _currentId;
 
-	public GetUserDetailsByIdQueryRequestBuilder(User user, UserId currentId)
+	public GetUserDetailsByIdQueryRequestBuilder(User user)
 	{
 		_id = user.Id.Id;
-		_currentId = currentId.Id;
+		_currentId = user.Id.Id;
 	}
 
 	public GetUserDetailsByIdQueryRequestBuilder WithId(UserId id, IStringTransformer? transformer = null)

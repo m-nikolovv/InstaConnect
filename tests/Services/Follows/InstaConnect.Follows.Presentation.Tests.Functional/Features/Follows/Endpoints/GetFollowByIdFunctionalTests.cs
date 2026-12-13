@@ -18,11 +18,11 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Follow);
 		_request = _requestBuilder.Build();
 
 		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
-		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(Follower);
 		_accessToken = _accessTokenBuilder.Build();
 	}
 

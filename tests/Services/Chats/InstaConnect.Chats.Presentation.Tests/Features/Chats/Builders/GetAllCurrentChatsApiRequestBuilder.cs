@@ -11,10 +11,10 @@ public class GetAllCurrentChatsApiRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private ChatsSortTerm _sortTerm;
 
-	public GetAllCurrentChatsApiRequestBuilder(Chat chat, UserId currentUserId)
+	public GetAllCurrentChatsApiRequestBuilder(Chat chat)
 	{
 		_participantTwoName = DataFaker.GetPrefixString(chat.ParticipantTwo!.Name.Value);
-		_currentUserId = currentUserId.Id;
+		_currentUserId = chat.Id.ParticipantOneId.Id;
 		_page = ChatDataFaker.GetPage();
 		_pageSize = ChatDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

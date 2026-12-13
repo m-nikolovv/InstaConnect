@@ -13,7 +13,7 @@ public class GetPostLikeByIdQueryRequestValidatorUnitTests : BasePostLikeApplica
 	public GetPostLikeByIdQueryRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

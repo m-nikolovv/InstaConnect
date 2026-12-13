@@ -9,10 +9,10 @@ public class GetAllUserRolesQueryRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private UserRolesSortTerm _sortTerm;
 
-	public GetAllUserRolesQueryRequestBuilder(UserRole userRole, UserId currentId)
+	public GetAllUserRolesQueryRequestBuilder(UserRole userRole)
 	{
 		_id = userRole.Id.Id.Id;
-		_currentId = currentId.Id;
+		_currentId = userRole.Id.Id.Id;
 		_page = UserRoleDataFaker.GetPage();
 		_pageSize = UserRoleDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

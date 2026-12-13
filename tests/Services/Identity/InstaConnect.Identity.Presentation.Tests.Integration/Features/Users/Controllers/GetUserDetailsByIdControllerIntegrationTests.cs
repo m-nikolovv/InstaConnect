@@ -11,7 +11,7 @@ public class GetUserDetailsByIdControllerIntegrationTests : BaseUserPresentation
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 	}
 

@@ -18,7 +18,7 @@ public class GetAllUserRolesQueryServiceIntegrationTests : BaseUserRoleDomainQue
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(UserRole, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(UserRole);
 		_query = _queryBuilder.Build();
 	}
 

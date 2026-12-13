@@ -11,10 +11,10 @@ public class GetAllUserRolesApiRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private UserRolesSortTerm _sortTerm;
 
-	public GetAllUserRolesApiRequestBuilder(UserRole userRole, UserId currentId)
+	public GetAllUserRolesApiRequestBuilder(UserRole userRole)
 	{
 		_id = userRole.Id.Id.Id;
-		_currentId = currentId.Id;
+		_currentId = userRole.Id.Id.Id;
 		_page = UserRoleDataFaker.GetPage();
 		_pageSize = UserRoleDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

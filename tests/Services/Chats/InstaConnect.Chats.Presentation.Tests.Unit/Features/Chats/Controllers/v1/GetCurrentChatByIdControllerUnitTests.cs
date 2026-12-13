@@ -16,7 +16,7 @@ public class GetCurrentChatByIdControllerUnitTests : BaseChatPresentationQueryUn
 	public GetCurrentChatByIdControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Chat, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Chat);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

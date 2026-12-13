@@ -11,7 +11,7 @@ public class GetCurrentChatMessageByIdControllerUnitTests : BaseChatMessagePrese
 	public GetCurrentChatMessageByIdControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(ChatMessage, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(ChatMessage);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

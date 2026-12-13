@@ -17,7 +17,7 @@ public class GetAllUserRolesQueryServiceUnitTests : BaseUserRoleDomainQueryUnitT
 	public GetAllUserRolesQueryServiceUnitTests()
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(UserRole, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(UserRole);
 		_query = _queryBuilder.Build();
 
 		_service = new(Repository, RoleRepository, CollectionResponseFactory);

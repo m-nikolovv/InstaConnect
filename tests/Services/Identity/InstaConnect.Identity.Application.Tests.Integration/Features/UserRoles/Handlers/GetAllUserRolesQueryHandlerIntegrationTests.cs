@@ -20,7 +20,7 @@ public class GetAllUserRolesQueryHandlerIntegrationTests : BaseUserRoleApplicati
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(UserRole, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(UserRole);
 		_request = _requestBuilder.Build();
 	}
 

@@ -11,7 +11,7 @@ public class GetAllPostLikesForUserControllerUnitTests : BasePostLikePresentatio
 	public GetAllPostLikesForUserControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

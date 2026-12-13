@@ -2,8 +2,8 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Builders;
 
 public class GetAllPostLikesApiRequestBuilderFactory
 {
-	public GetAllPostLikesApiRequestBuilder Create(PostLike postLike, UserId currentUserId)
+	public GetAllPostLikesApiRequestBuilder Create(PostLike postLike)
 	{
-		return new(postLike, currentUserId);
+		return new(postLike);
 	}
 }

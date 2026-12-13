@@ -12,7 +12,7 @@ public class GetPostLikeByIdQueryServiceIntegrationTests : BasePostLikeDomainQue
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(PostLike, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(PostLike);
 		_query = _queryBuilder.Build();
 	}
 

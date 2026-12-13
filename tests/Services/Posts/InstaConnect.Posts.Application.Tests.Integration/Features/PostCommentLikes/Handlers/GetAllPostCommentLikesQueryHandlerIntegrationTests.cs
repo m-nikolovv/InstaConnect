@@ -18,7 +18,7 @@ public class GetAllPostCommentLikesQueryHandlerIntegrationTests : BasePostCommen
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike);
 		_request = _requestBuilder.Build();
 	}
 

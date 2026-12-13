@@ -15,7 +15,7 @@ public class GetAllFollowsForFollowingQueryServiceIntegrationTests : BaseFollowD
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(Follow, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(Follow);
 		_query = _queryBuilder.Build();
 	}
 

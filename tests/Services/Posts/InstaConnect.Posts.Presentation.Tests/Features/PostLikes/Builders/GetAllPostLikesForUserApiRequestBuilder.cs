@@ -9,10 +9,10 @@ public class GetAllPostLikesForUserApiRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private PostLikesForUserSortTerm _sortTerm;
 
-	public GetAllPostLikesForUserApiRequestBuilder(PostLike postLike, UserId currentUserId)
+	public GetAllPostLikesForUserApiRequestBuilder(PostLike postLike)
 	{
 		_userId = postLike.Id.UserId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = postLike.Id.UserId.Id;
 		_page = PostLikeDataFaker.GetPage();
 		_pageSize = PostLikeDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

@@ -11,12 +11,12 @@ public class GetAllPostCommentLikesQueryRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private PostCommentLikesSortTerm _sortTerm;
 
-	public GetAllPostCommentLikesQueryRequestBuilder(PostCommentLike postCommentLike, UserId currentUserId)
+	public GetAllPostCommentLikesQueryRequestBuilder(PostCommentLike postCommentLike)
 	{
 		_id = postCommentLike.Id.CommentId.Id.Id;
 		_commentId = postCommentLike.Id.CommentId.CommentId;
 		_userName = DataFaker.GetPrefixString(postCommentLike.User!.Name.Value);
-		_currentUserId = currentUserId.Id;
+		_currentUserId = postCommentLike.Id.UserId.Id;
 		_page = PostCommentLikeDataFaker.GetPage();
 		_pageSize = PostCommentLikeDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

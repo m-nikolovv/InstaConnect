@@ -16,7 +16,7 @@ public class GetAllUserRolesControllerUnitTests : BaseUserRolePresentationQueryU
 	public GetAllUserRolesControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(UserRole, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(UserRole);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

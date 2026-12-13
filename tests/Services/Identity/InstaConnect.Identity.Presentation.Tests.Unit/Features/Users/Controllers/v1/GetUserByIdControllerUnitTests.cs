@@ -11,7 +11,7 @@ public class GetUserByIdControllerUnitTests : BaseUserPresentationQueryUnitTest
 	public GetUserByIdControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);
