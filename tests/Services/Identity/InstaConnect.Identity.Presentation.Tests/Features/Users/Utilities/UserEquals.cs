@@ -89,7 +89,7 @@ public static class UserEquals
 		public bool Matches(DeleteCurrentUserApiRequest request, User? entity)
 		{
 			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
 				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   r.FirstName == entity.FirstName &&
@@ -128,8 +128,8 @@ public static class UserEquals
 
 		public bool Matches(GetCurrentUserByIdApiRequest request)
 		{
-			return query.Id == request.CurrentId &&
-				   query.MatchesCurrentUserable(request);
+			return query.Id == request.Id &&
+				   query.CurrentId == request.Id;
 		}
 	}
 
@@ -143,8 +143,8 @@ public static class UserEquals
 
 		public bool Matches(GetCurrentUserDetailsByIdApiRequest request)
 		{
-			return query.Id == request.CurrentId &&
-				   query.MatchesCurrentUserable(request);
+			return query.Id == request.Id &&
+				   query.CurrentId == request.Id;
 		}
 	}
 
@@ -184,7 +184,7 @@ public static class UserEquals
 
 		public bool Matches(DeleteCurrentUserApiRequest request)
 		{
-			return command.Id == request.CurrentId;
+			return command.Id == request.Id;
 		}
 	}
 
@@ -564,7 +564,7 @@ public static class UserEquals
 		public bool Matches(DeleteCurrentUserApiRequest request, User? entity)
 		{
 			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
 				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   r.FirstName == entity.FirstName &&

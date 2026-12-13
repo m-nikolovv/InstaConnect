@@ -93,14 +93,14 @@ public static class UserSetups
 			GetCurrentUserByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 
 		public async Task<UserResponse?> GetCacheByIdAsync(
 			GetCurrentUserDetailsByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
-			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.Id), cancellationToken);
 		}
 	}
 }

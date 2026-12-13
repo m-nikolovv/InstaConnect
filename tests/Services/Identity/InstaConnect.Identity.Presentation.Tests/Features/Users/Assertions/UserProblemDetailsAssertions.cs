@@ -35,7 +35,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNotFound(
@@ -43,7 +43,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNotFound(
@@ -59,7 +59,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNameAlreadyTaken(

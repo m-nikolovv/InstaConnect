@@ -26,7 +26,7 @@ public static class UserExceptionAssertions
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
-				r => r.CurrentId,
+				r => r.Id,
 				cancellationToken);
 		}
 
@@ -125,7 +125,7 @@ public static class UserExceptionAssertions
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
-				r => r.CurrentId,
+				r => r.Id,
 				cancellationToken);
 		}
 
@@ -137,7 +137,7 @@ public static class UserExceptionAssertions
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
-				r => r.CurrentId,
+				r => r.Id,
 				cancellationToken);
 		}
 	}

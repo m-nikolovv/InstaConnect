@@ -31,7 +31,7 @@ public static class UserValidationExceptionAssertions
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
-				p => p.CurrentId,
+				p => p.Id,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -249,6 +249,34 @@ public static class UserValidationExceptionAssertions
 				cancellationToken);
 		}
 
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetCurrentUserByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				p => p.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForIdAsync(
+			GetCurrentUserDetailsByIdApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.GetCurrentDetailsByIdAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				p => p.Id,
+				messageTransformer,
+				cancellationToken);
+		}
+
 		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
 			GetUserByIdApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -269,34 +297,6 @@ public static class UserValidationExceptionAssertions
 			CancellationToken cancellationToken)
 		{
 			var func = () => controller.GetDetailsByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.CurrentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
-			GetCurrentUserByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetCurrentByIdAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.CurrentId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
-			GetCurrentUserDetailsByIdApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.GetCurrentDetailsByIdAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,

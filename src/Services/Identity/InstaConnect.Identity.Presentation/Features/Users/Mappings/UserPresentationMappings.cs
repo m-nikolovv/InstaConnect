@@ -34,7 +34,7 @@ internal class UserPresentationMappings : IRegister
 			.ConstructUsing(src => new(src.Response.Adapt<UserApiResponse>(config)));
 
 		config.NewConfig<GetCurrentUserByIdApiRequest, GetUserByIdQueryRequest>()
-			.ConstructUsing(src => new(src.CurrentId, src.CurrentId));
+			.ConstructUsing(src => new(src.Id, src.Id));
 
 		config.NewConfig<GetUserByIdQueryResponse, GetCurrentUserByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserApiResponse>(config)));
@@ -46,7 +46,7 @@ internal class UserPresentationMappings : IRegister
 			.ConstructUsing(src => new(src.Response.Adapt<UserDetailsApiResponse>(config)));
 
 		config.NewConfig<GetCurrentUserDetailsByIdApiRequest, GetUserDetailsByIdQueryRequest>()
-			.ConstructUsing(src => new(src.CurrentId, src.CurrentId));
+			.ConstructUsing(src => new(src.Id, src.Id));
 
 		config.NewConfig<GetUserDetailsByIdQueryResponse, GetCurrentUserDetailsByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<UserDetailsApiResponse>(config)));
@@ -80,7 +80,7 @@ internal class UserPresentationMappings : IRegister
 			.ConstructUsing(src => new(src.Id));
 
 		config.NewConfig<DeleteCurrentUserApiRequest, DeleteUserCommandRequest>()
-			.ConstructUsing(src => new(src.CurrentId));
+			.ConstructUsing(src => new(src.Id));
 
 		config.NewConfig<UserIdCommandResponse, UserIdApiResponse>()
 			.ConstructUsing(src => new(src.Id));

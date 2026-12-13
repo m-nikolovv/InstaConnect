@@ -18,7 +18,7 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 
 		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
@@ -44,11 +44,11 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	[Theory]
 	[UserIdTooShortData]
 	[UserIdTooLongData]
-	public async Task GetCurrentByIdAsync_ShouldHaveBadRequestStatusCode_WhenCurrentIdIsInvalid(
+	public async Task GetCurrentByIdAsync_ShouldHaveBadRequestStatusCode_WhenIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
@@ -61,18 +61,18 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	[Theory]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task GetCurrentByIdAsync_ShouldHaveBadRequestProblemDetails_WhenCurrentIdIsInvalid(
+	public async Task GetCurrentByIdAsync_ShouldHaveBadRequestProblemDetails_WhenIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await ApiClient.GetCurrentByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -113,11 +113,11 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldHaveOkStatusCode_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentByIdAsync_ShouldHaveOkStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
@@ -139,11 +139,11 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentByIdAsync_ShouldReturnResponse_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
@@ -166,11 +166,11 @@ public class GetCurrentUserByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentByIdAsync_ShouldCacheUser_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentByIdAsync_ShouldCacheUser_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act

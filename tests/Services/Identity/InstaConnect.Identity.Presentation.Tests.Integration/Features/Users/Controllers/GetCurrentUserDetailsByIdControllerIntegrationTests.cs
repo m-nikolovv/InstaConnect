@@ -11,7 +11,7 @@ public class GetCurrentUserDetailsByIdControllerIntegrationTests : BaseUserPrese
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 	}
 
@@ -25,14 +25,14 @@ public class GetCurrentUserDetailsByIdControllerIntegrationTests : BaseUserPrese
 	[UserIdEmptyWithMessageData]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldThrowValidationException_WhenCurrentIdIsInvalid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldThrowValidationException_WhenIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Assert
-		await Controller.ShouldThrowInvalidValidationExceptionForCurrentIdAsync(
+		await Controller.ShouldThrowInvalidValidationExceptionForIdAsync(
 			request, messageTransformer, CancellationToken);
 	}
 
@@ -58,11 +58,11 @@ public class GetCurrentUserDetailsByIdControllerIntegrationTests : BaseUserPrese
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldReturnOkStatusCode_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldReturnOkStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Controller.GetCurrentDetailsByIdAsync(request, CancellationToken);
@@ -83,11 +83,11 @@ public class GetCurrentUserDetailsByIdControllerIntegrationTests : BaseUserPrese
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldReturnResponse_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldReturnResponse_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Controller.GetCurrentDetailsByIdAsync(request, CancellationToken);
@@ -109,11 +109,11 @@ public class GetCurrentUserDetailsByIdControllerIntegrationTests : BaseUserPrese
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldCacheUser_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldCacheUser_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
 		await Controller.GetCurrentDetailsByIdAsync(request, CancellationToken);
