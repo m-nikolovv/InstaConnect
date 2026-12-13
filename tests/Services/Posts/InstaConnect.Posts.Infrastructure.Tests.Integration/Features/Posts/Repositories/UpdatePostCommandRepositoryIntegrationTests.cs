@@ -12,7 +12,7 @@ public class UpdatePostCommandRepositoryIntegrationTests : BasePostInfrastructur
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdatePostAsync(
-			User,
+			Users,
 			Post,
 			PostImages,
 			CancellationToken);

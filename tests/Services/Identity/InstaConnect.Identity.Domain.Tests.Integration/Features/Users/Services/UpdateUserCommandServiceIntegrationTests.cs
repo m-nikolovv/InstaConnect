@@ -25,7 +25,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(
-			User,
+			Users,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
@@ -50,10 +50,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 
 		// Assert
 		await Service.ShouldThrowUserEmailAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -65,10 +63,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await Service.ShouldThrowUserEmailAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -78,10 +74,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name).Build();
 
 		// Assert
 		await Service.ShouldThrowUserNameAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -93,10 +87,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await Service.ShouldThrowUserNameAlreadyTakenExceptionAsync(command, CancellationToken);

@@ -28,7 +28,7 @@ public class DeleteCurrentUserFunctionalTests : BaseUserPresentationCommandFunct
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			Users,
 			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,

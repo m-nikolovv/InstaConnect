@@ -11,7 +11,7 @@ public class AddUserRoleCommandRepositoryIntegrationTests : BaseUserRoleInfrastr
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserRoleAsync(User, CancellationToken);
+		await ServiceScope.SetupAddUserRoleAsync(Users, CancellationToken);
 	}
 
 	[Fact]

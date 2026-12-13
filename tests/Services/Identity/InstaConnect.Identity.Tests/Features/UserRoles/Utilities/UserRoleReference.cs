@@ -13,6 +13,16 @@ public static class UserRoleReference
 
 			return userRoles;
 		}
+
+		public UserRole FirstNot(UserRole userRole)
+		{
+			return userRoles.First(u => u.Id != userRole.Id);
+		}
+
+		public UserRole FirstByNotUser(User user)
+		{
+			return userRoles.First(u => u.Id.Id != user.Id);
+		}
 	}
 
 	extension(UserRole? userRole)

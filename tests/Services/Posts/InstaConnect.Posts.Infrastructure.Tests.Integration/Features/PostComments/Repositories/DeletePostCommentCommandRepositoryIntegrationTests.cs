@@ -14,7 +14,7 @@ public class DeletePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 		await ServiceScope.SetupDeletePostCommentAsync(
 			Users,
 			Post,
-			PostComment,
+			PostComments,
 			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);

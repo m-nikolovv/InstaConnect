@@ -111,7 +111,7 @@ public abstract class BaseChatMessageTest : BaseTest
 		InvertedChatMessageId = InvertedChatMessageIdBuilder.Build();
 
 		ChatMessageIdRangeBuilderFactory = new();
-		ChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create([.. ChatMessages.Select(c => c.Id)]);
+		ChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create(ChatMessages.Ids);
 		ChatMessageIds = ChatMessageIdRangeBuilder.Build();
 
 		ChatMessageImageBuilderFactory = new();
@@ -122,13 +122,13 @@ public abstract class BaseChatMessageTest : BaseTest
 
 		ChatMessageChatMessageImages = [.. ChatMessage.ChatMessageImages];
 		ChatMessageChatMessageImageIdRangeBuilderFactory = new();
-		ChatMessageChatMessageImageIdRangeBuilder = ChatMessageChatMessageImageIdRangeBuilderFactory.Create([.. ChatMessageChatMessageImages.Select(c => c.Id)]);
+		ChatMessageChatMessageImageIdRangeBuilder = ChatMessageChatMessageImageIdRangeBuilderFactory.Create(ChatMessageChatMessageImages.Ids);
 		ChatMessageChatMessageImageIds = ChatMessageChatMessageImageIdRangeBuilder.Build();
 		ChatMessageChatMessageImageResponses = ChatMessageChatMessageImages.ToFullResponse();
 
 		ChatChatMessages = [.. Chat.ChatMessages];
 		ChatChatMessageIdRangeBuilderFactory = new();
-		ChatChatMessageIdRangeBuilder = ChatChatMessageIdRangeBuilderFactory.Create([.. ChatChatMessages.Select(c => c.Id)]);
+		ChatChatMessageIdRangeBuilder = ChatChatMessageIdRangeBuilderFactory.Create(ChatChatMessages.Ids);
 		ChatChatMessageIds = ChatChatMessageIdRangeBuilder.Build();
 		ChatChatMessageResponses = ChatChatMessages.ToFullResponse();
 	}

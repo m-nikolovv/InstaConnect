@@ -17,7 +17,7 @@ public class GetCurrentUserByIdControllerIntegrationTests : BaseUserPresentation
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Users, CancellationToken);
 	}
 
 	[Theory]

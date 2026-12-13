@@ -89,7 +89,7 @@ public abstract class BasePostCommentImageTest : BaseTest
 		PostCommentImageId = PostCommentImageIdBuilder.Build();
 
 		PostCommentImageIdRangeBuilderFactory = new();
-		PostCommentImageIdRangeBuilder = PostCommentImageIdRangeBuilderFactory.Create([.. PostCommentImages.Select(p => p.Id)]);
+		PostCommentImageIdRangeBuilder = PostCommentImageIdRangeBuilderFactory.Create(PostCommentImages.Ids);
 		PostCommentImageIds = PostCommentImageIdRangeBuilder.Build();
 
 		PostCommentLikeBuilderFactory = new();
@@ -99,7 +99,7 @@ public abstract class BasePostCommentImageTest : BaseTest
 
 		PostCommentPostCommentLikes = [.. PostComment.PostCommentLikes];
 		PostCommentPostCommentLikeIdRangeBuilderFactory = new();
-		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create([.. PostCommentPostCommentLikes.Select(p => p.Id)]);
+		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create(PostCommentPostCommentLikes.Ids);
 		PostCommentPostCommentLikeIds = PostCommentPostCommentLikeIdRangeBuilder.Build();
 		PostCommentPostCommentLikeResponses = PostCommentPostCommentLikes.ToFullResponse(UserId);
 	}

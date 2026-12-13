@@ -85,7 +85,7 @@ public abstract class BaseUserTest : BaseTest
 		UserId = UserIdBuilder.Build();
 
 		UserIdRangeBuilderFactory = new();
-		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(p => p.Id)]);
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
 
 		ParticipantTwoBuilderFactory = new();
 		ParticipantTwoBuilder = ParticipantTwoBuilderFactory.Create();
@@ -109,31 +109,31 @@ public abstract class BaseUserTest : BaseTest
 
 		UserChats = [.. User.Chats];
 		UserChatIdRangeBuilderFactory = new();
-		UserChatIdRangeBuilder = UserChatIdRangeBuilderFactory.Create([.. UserChats.Select(c => c.Id)]);
+		UserChatIdRangeBuilder = UserChatIdRangeBuilderFactory.Create(UserChats.Ids);
 		UserChatIds = UserChatIdRangeBuilder.Build();
 		UserChatResponses = UserChats.ToFullResponse();
 
-		UserChatsChatMessages = [.. User.Chats.SelectMany(c => c.ChatMessages)];
+		UserChatsChatMessages = User.Chats.ChatMessages;
 		UserChatsChatMessageIdRangeBuilderFactory = new();
-		UserChatsChatMessageIdRangeBuilder = UserChatsChatMessageIdRangeBuilderFactory.Create([.. UserChatsChatMessages.Select(c => c.Id)]);
+		UserChatsChatMessageIdRangeBuilder = UserChatsChatMessageIdRangeBuilderFactory.Create(UserChatsChatMessages.Ids);
 		UserChatsChatMessageIds = UserChatsChatMessageIdRangeBuilder.Build();
 		UserChatsChatMessageResponses = UserChatsChatMessages.ToFullResponse();
 
-		UserChatsChatMessagesChatMessageImages = [.. User.Chats.SelectMany(c => c.ChatMessages).SelectMany(c => c.ChatMessageImages)];
+		UserChatsChatMessagesChatMessageImages = User.Chats.ChatMessages.ChatMessageImages;
 		UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory = new();
-		UserChatsChatMessagesChatMessageImageIdRangeBuilder = UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory.Create([.. UserChatsChatMessagesChatMessageImages.Select(c => c.Id)]);
+		UserChatsChatMessagesChatMessageImageIdRangeBuilder = UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory.Create(UserChatsChatMessagesChatMessageImages.Ids);
 		UserChatsChatMessagesChatMessageImageIds = UserChatsChatMessagesChatMessageImageIdRangeBuilder.Build();
 		UserChatsChatMessagesChatMessageImageResponses = UserChatsChatMessagesChatMessageImages.ToFullResponse();
 
 		UserChatMessages = [.. User.ChatMessages];
 		UserChatMessageIdRangeBuilderFactory = new();
-		UserChatMessageIdRangeBuilder = UserChatMessageIdRangeBuilderFactory.Create([.. UserChatMessages.Select(c => c.Id)]);
+		UserChatMessageIdRangeBuilder = UserChatMessageIdRangeBuilderFactory.Create(UserChatMessages.Ids);
 		UserChatMessageIds = UserChatMessageIdRangeBuilder.Build();
 		UserChatMessageResponses = UserChatMessages.ToFullResponse();
 
-		UserChatMessagesChatMessageImages = [.. User.ChatMessages.SelectMany(c => c.ChatMessageImages)];
+		UserChatMessagesChatMessageImages = User.ChatMessages.ChatMessageImages;
 		UserChatMessagesChatMessageImageIdRangeBuilderFactory = new();
-		UserChatMessagesChatMessageImageIdRangeBuilder = UserChatMessagesChatMessageImageIdRangeBuilderFactory.Create([.. UserChatMessagesChatMessageImages.Select(c => c.Id)]);
+		UserChatMessagesChatMessageImageIdRangeBuilder = UserChatMessagesChatMessageImageIdRangeBuilderFactory.Create(UserChatMessagesChatMessageImages.Ids);
 		UserChatMessagesChatMessageImageIds = UserChatMessagesChatMessageImageIdRangeBuilder.Build();
 		UserChatMessagesChatMessageImageResponses = UserChatMessagesChatMessageImages.ToFullResponse();
 	}

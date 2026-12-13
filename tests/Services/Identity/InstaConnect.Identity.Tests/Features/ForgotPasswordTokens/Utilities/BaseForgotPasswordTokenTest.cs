@@ -74,7 +74,7 @@ public abstract class BaseForgotPasswordTokenTest : BaseTest
 		ForgotPasswordTokenId = ForgotPasswordTokenIdBuilder.Build();
 
 		ForgotPasswordTokenIdRangeBuilderFactory = new();
-		ForgotPasswordTokenIdRangeBuilder = ForgotPasswordTokenIdRangeBuilderFactory.Create([.. ForgotPasswordTokens.Select(f => f.Id)]);
+		ForgotPasswordTokenIdRangeBuilder = ForgotPasswordTokenIdRangeBuilderFactory.Create(ForgotPasswordTokens.Ids);
 		ForgotPasswordTokenIds = ForgotPasswordTokenIdRangeBuilder.Build();
 
 		ForgotPasswordTokenExpiredDate = ForgotPasswordTokenDataFaker.GetExpired(ForgotPasswordToken.ExpiresAtUtc);
@@ -82,7 +82,7 @@ public abstract class BaseForgotPasswordTokenTest : BaseTest
 
 		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
-		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create([.. UserUserRoles.Select(u => u.Id)]);
+		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();
 		UserUserRoleResponses = UserUserRoles.ToFullResponse();
 	}

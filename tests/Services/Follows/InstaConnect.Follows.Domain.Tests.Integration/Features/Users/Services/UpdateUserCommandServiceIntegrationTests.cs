@@ -24,7 +24,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
 			Follows,
@@ -46,10 +46,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -61,10 +59,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -74,10 +70,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -89,10 +83,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);

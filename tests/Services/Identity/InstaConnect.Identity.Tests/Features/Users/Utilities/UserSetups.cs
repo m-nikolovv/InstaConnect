@@ -130,14 +130,14 @@ public static class UserSetups
 		}
 
 		public async Task SetupDeleteUserAsync(
-			User user,
+			ICollection<User> users,
 			ICollection<UserRole> userRoles,
 			ICollection<RefreshToken> refreshTokens,
 			ICollection<ForgotPasswordToken> forgotPasswordTokens,
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 			await serviceScope.AddRangeAsync(userRoles, cancellationToken);
 			await serviceScope.AddRangeAsync(refreshTokens, cancellationToken);
 			await serviceScope.AddRangeAsync(forgotPasswordTokens, cancellationToken);
@@ -171,18 +171,18 @@ public static class UserSetups
 		}
 
 		public async Task SetupGetUserByIdAsync(
-			User user,
+			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 		}
 
 		public async Task SetupUpdateUserAsync(
-			User user,
+			ICollection<User> users,
 			ICollection<EmailConfirmationToken> emailConfirmationTokens,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 			await serviceScope.AddRangeAsync(emailConfirmationTokens, cancellationToken);
 		}
 

@@ -32,7 +32,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
 			Follows,
@@ -153,9 +153,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -167,9 +166,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -179,9 +177,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -193,9 +190,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);

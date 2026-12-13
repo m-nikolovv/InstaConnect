@@ -81,7 +81,7 @@ public abstract class BaseChatMessageImageTest : BaseTest
 		ChatMessageImageId = ChatMessageImageIdBuilder.Build();
 
 		ChatMessageImageIdRangeBuilderFactory = new();
-		ChatMessageImageIdRangeBuilder = ChatMessageImageIdRangeBuilderFactory.Create([.. ChatMessageImages.Select(c => c.Id)]);
+		ChatMessageImageIdRangeBuilder = ChatMessageImageIdRangeBuilderFactory.Create(ChatMessageImages.Ids);
 		ChatMessageImageIds = ChatMessageImageIdRangeBuilder.Build();
 	}
 }

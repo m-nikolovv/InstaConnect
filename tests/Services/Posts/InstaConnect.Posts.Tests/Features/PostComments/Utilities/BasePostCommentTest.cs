@@ -132,7 +132,7 @@ public abstract class BasePostCommentTest : BaseTest
 		PostCommentId = PostCommentIdBuilder.Build();
 
 		PostCommentIdRangeBuilderFactory = new();
-		PostCommentIdRangeBuilder = PostCommentIdRangeBuilderFactory.Create([.. PostComments.Select(p => p.Id)]);
+		PostCommentIdRangeBuilder = PostCommentIdRangeBuilderFactory.Create(PostComments.Ids);
 		PostCommentIds = PostCommentIdRangeBuilder.Build();
 
 		PostCommentImageBuilderFactory = new();
@@ -147,31 +147,31 @@ public abstract class BasePostCommentTest : BaseTest
 
 		PostCommentPostCommentImages = [.. PostComment.PostCommentImages];
 		PostCommentPostCommentImageIdRangeBuilderFactory = new();
-		PostCommentPostCommentImageIdRangeBuilder = PostCommentPostCommentImageIdRangeBuilderFactory.Create([.. PostCommentPostCommentImages.Select(p => p.Id)]);
+		PostCommentPostCommentImageIdRangeBuilder = PostCommentPostCommentImageIdRangeBuilderFactory.Create(PostCommentPostCommentImages.Ids);
 		PostCommentPostCommentImageIds = PostCommentPostCommentImageIdRangeBuilder.Build();
 		PostCommentPostCommentImageResponses = PostCommentPostCommentImages.ToFullResponse();
 
 		PostCommentPostCommentLikes = [.. PostComment.PostCommentLikes];
 		PostCommentPostCommentLikeIdRangeBuilderFactory = new();
-		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create([.. PostCommentPostCommentLikes.Select(p => p.Id)]);
+		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create(PostCommentPostCommentLikes.Ids);
 		PostCommentPostCommentLikeIds = PostCommentPostCommentLikeIdRangeBuilder.Build();
 		PostCommentPostCommentLikeResponses = PostCommentPostCommentLikes.ToFullResponse(UserId);
 
 		PostPostLikes = [.. Post.PostLikes];
 		PostPostLikeIdRangeBuilderFactory = new();
-		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create([.. PostPostLikes.Select(p => p.Id)]);
+		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create(PostPostLikes.Ids);
 		PostPostLikeIds = PostPostLikeIdRangeBuilder.Build();
 		PostPostLikeResponses = PostPostLikes.ToFullResponse(UserId);
 
 		PostPostComments = [.. Post.PostComments];
 		PostPostCommentIdRangeBuilderFactory = new();
-		PostPostCommentIdRangeBuilder = PostPostCommentIdRangeBuilderFactory.Create([.. PostPostComments.Select(p => p.Id)]);
+		PostPostCommentIdRangeBuilder = PostPostCommentIdRangeBuilderFactory.Create(PostPostComments.Ids);
 		PostPostCommentIds = PostPostCommentIdRangeBuilder.Build();
 		PostPostCommentResponses = PostPostComments.ToFullResponse(UserId);
 
-		PostPostCommentsPostCommentLikes = [.. Post.PostComments.SelectMany(p => p.PostCommentLikes)];
+		PostPostCommentsPostCommentLikes = Post.PostComments.PostCommentLikes;
 		PostPostCommentsPostCommentLikeIdRangeBuilderFactory = new();
-		PostPostCommentsPostCommentLikeIdRangeBuilder = PostPostCommentsPostCommentLikeIdRangeBuilderFactory.Create([.. PostPostCommentsPostCommentLikes.Select(p => p.Id)]);
+		PostPostCommentsPostCommentLikeIdRangeBuilder = PostPostCommentsPostCommentLikeIdRangeBuilderFactory.Create(PostPostCommentsPostCommentLikes.Ids);
 		PostPostCommentsPostCommentLikeIds = PostPostCommentsPostCommentLikeIdRangeBuilder.Build();
 		PostPostCommentsPostCommentLikeResponses = PostPostCommentsPostCommentLikes.ToFullResponse(UserId);
 	}

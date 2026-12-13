@@ -34,7 +34,7 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(
-			User,
+			Users,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
@@ -304,9 +304,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
@@ -321,9 +320,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
@@ -336,9 +334,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public async Task UpdateAsync_ShouldHaveUserEmailAlreadyTakenProblemDetails_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
 		var response = await ApiClient.UpdateProblemDetailsAsync(request, _accessToken, CancellationToken);
@@ -353,9 +350,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
 		var response = await ApiClient.UpdateProblemDetailsAsync(request, _accessToken, CancellationToken);
@@ -368,9 +364,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public async Task UpdateAsync_ShouldHaveBadRequestStatusCode_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
@@ -385,9 +380,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
 		var response = await ApiClient.UpdateStatusCodeAsync(request, _accessToken, CancellationToken);
@@ -400,9 +394,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public async Task UpdateAsync_ShouldHaveUserNameAlreadyTakenProblemDetails_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
 		var response = await ApiClient.UpdateProblemDetailsAsync(request, _accessToken, CancellationToken);
@@ -417,9 +410,8 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
 		var response = await ApiClient.UpdateProblemDetailsAsync(request, _accessToken, CancellationToken);

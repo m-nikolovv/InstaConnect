@@ -58,7 +58,7 @@ public abstract class BaseRefreshTokenTest : BaseTest
 		RefreshTokenId = RefreshTokenIdBuilder.Build();
 
 		RefreshTokenIdRangeBuilderFactory = new();
-		RefreshTokenIdRangeBuilder = RefreshTokenIdRangeBuilderFactory.Create([.. RefreshTokens.Select(r => r.Id)]);
+		RefreshTokenIdRangeBuilder = RefreshTokenIdRangeBuilderFactory.Create(RefreshTokens.Ids);
 		RefreshTokenIds = RefreshTokenIdRangeBuilder.Build();
 
 		RefreshTokenExpiredDate = RefreshTokenDataFaker.GetExpired(RefreshToken.ExpiresAtUtc);

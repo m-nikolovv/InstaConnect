@@ -17,7 +17,7 @@ public class DeleteCurrentUserControllerIntegrationTests : BaseUserPresentationC
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			Users,
 			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,

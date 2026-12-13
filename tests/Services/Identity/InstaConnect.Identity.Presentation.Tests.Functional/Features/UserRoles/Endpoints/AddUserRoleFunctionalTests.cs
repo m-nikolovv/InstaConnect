@@ -33,7 +33,7 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserRoleAsync(User, CancellationToken);
+		await ServiceScope.SetupAddUserRoleAsync(Users, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -53,9 +53,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -240,9 +239,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -283,9 +281,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
@@ -327,9 +324,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
@@ -373,9 +369,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);
@@ -420,9 +415,8 @@ public class AddUserRoleFunctionalTests : BaseUserRolePresentationCommandFunctio
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.AddAsync(_request, accessToken, CancellationToken);

@@ -7,7 +7,6 @@ using InstaConnect.Posts.Infrastructure.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Infrastructure.Tests.Functional.Features.Users.Utilities;
 using InstaConnect.Posts.Tests.Features.Common.Utilities;
 using InstaConnect.Posts.Tests.Features.Users.Assertions;
-using InstaConnect.Posts.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.FirstName;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.Id;
@@ -35,7 +34,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -185,10 +184,8 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldFaultUserUpdatedEvent_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -204,10 +201,8 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -221,10 +216,8 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldFaultUserUpdatedEvent_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -240,10 +233,8 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);

@@ -30,7 +30,7 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			Users,
 			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,
@@ -60,9 +60,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -161,9 +160,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await ApiClient.DeleteStatusCodeAsync(_request, accessToken, CancellationToken);
@@ -205,9 +203,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -250,9 +247,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -295,9 +291,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -340,9 +335,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -385,9 +379,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -430,9 +423,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -475,9 +467,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -520,9 +511,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);
@@ -565,9 +555,8 @@ public class DeleteUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		await ApiClient.DeleteAsync(_request, accessToken, CancellationToken);

@@ -21,7 +21,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			Users,
 			UserRoles,
 			RefreshTokens,
 			ForgotPasswordTokens,

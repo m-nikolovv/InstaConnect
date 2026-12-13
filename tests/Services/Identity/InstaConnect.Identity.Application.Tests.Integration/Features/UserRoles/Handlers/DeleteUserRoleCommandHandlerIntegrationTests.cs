@@ -23,7 +23,7 @@ public class DeleteUserRoleCommandHandlerIntegrationTests : BaseUserRoleApplicat
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserRoleAsync(
-			User,
+			Users,
 			UserRole,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserRoleCacheAsync(UserRole, UserId, CancellationToken);

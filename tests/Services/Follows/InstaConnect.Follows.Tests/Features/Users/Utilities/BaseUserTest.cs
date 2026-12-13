@@ -9,6 +9,7 @@ public abstract class BaseUserTest : BaseTest
 	protected UserBuilderFactory UserBuilderFactory { get; }
 	protected UserBuilder UserBuilder { get; }
 	protected User User { get; }
+	protected ICollection<User> Users { get; }
 
 	protected UserIdBuilderFactory UserIdBuilderFactory { get; }
 	protected UserIdBuilder UserIdBuilder { get; }
@@ -46,6 +47,7 @@ public abstract class BaseUserTest : BaseTest
 		UserBuilderFactory = new();
 		UserBuilder = UserBuilderFactory.Create();
 		User = UserBuilder.Build();
+		Users = User.Generate();
 
 		UserIdBuilderFactory = new();
 		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
@@ -68,13 +70,13 @@ public abstract class BaseUserTest : BaseTest
 
 		UserFollowFollowers = [.. User.FollowFollowers];
 		UserFollowFollowerIdRangeBuilderFactory = new();
-		UserFollowFollowerIdRangeBuilder = UserFollowFollowerIdRangeBuilderFactory.Create([.. UserFollowFollowers.Select(f => f.Id)]);
+		UserFollowFollowerIdRangeBuilder = UserFollowFollowerIdRangeBuilderFactory.Create(UserFollowFollowers.Ids);
 		UserFollowFollowerIds = UserFollowFollowerIdRangeBuilder.Build();
 		UserFollowFollowerResponses = UserFollowFollowers.ToFullResponse(UserId);
 
 		UserFollowFollowings = [.. User.FollowFollowings];
 		UserFollowFollowingIdRangeBuilderFactory = new();
-		UserFollowFollowingIdRangeBuilder = UserFollowFollowingIdRangeBuilderFactory.Create([.. UserFollowFollowings.Select(f => f.Id)]);
+		UserFollowFollowingIdRangeBuilder = UserFollowFollowingIdRangeBuilderFactory.Create(UserFollowFollowings.Ids);
 		UserFollowFollowingIds = UserFollowFollowingIdRangeBuilder.Build();
 		UserFollowFollowingResponses = UserFollowFollowings.ToFullResponse(UserId);
 	}

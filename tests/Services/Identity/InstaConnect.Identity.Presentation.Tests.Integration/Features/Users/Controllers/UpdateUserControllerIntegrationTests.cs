@@ -24,7 +24,7 @@ public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandI
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(
-			User,
+			Users,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
@@ -144,9 +144,8 @@ public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandI
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await Controller.ShouldThrowUserEmailAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -158,9 +157,8 @@ public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await Controller.ShouldThrowUserEmailAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -170,9 +168,8 @@ public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandI
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await Controller.ShouldThrowUserNameAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -184,9 +181,8 @@ public class UpdateUserControllerIntegrationTests : BaseUserPresentationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await Controller.ShouldThrowUserNameAlreadyTakenExceptionAsync(request, CancellationToken);

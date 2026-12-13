@@ -74,7 +74,7 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 		EmailConfirmationTokenId = EmailConfirmationTokenIdBuilder.Build();
 
 		EmailConfirmationTokenIdRangeBuilderFactory = new();
-		EmailConfirmationTokenIdRangeBuilder = EmailConfirmationTokenIdRangeBuilderFactory.Create([.. EmailConfirmationTokens.Select(e => e.Id)]);
+		EmailConfirmationTokenIdRangeBuilder = EmailConfirmationTokenIdRangeBuilderFactory.Create(EmailConfirmationTokens.Ids);
 		EmailConfirmationTokenIds = EmailConfirmationTokenIdRangeBuilder.Build();
 
 		EmailConfirmationTokenExpiredDate = EmailConfirmationTokenDataFaker.GetExpired(EmailConfirmationToken.ExpiresAtUtc);
@@ -82,7 +82,7 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 
 		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
-		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create([.. UserUserRoles.Select(u => u.Id)]);
+		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();
 		UserUserRoleResponses = UserUserRoles.ToFullResponse();
 	}

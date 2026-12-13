@@ -6,6 +6,7 @@ using InstaConnect.Follows.Domain.Tests.Features.Users.Builders;
 using InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Utilities;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Name;
+using InstaConnect.Follows.Tests.Features.Users.Utilities;
 
 namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Services;
 
@@ -44,8 +45,8 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 		UserRepository.RemoveIsEmailUniqueAsync(command, User, CancellationToken);
 
 		// Assert
@@ -56,8 +57,8 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name).Build();
 		UserRepository.RemoveIsNameUniqueAsync(command, User, CancellationToken);
 
 		// Assert

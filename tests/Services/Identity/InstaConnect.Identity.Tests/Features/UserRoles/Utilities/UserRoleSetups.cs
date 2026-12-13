@@ -103,18 +103,18 @@ public static class UserRoleSetups
 		}
 
 		public async Task SetupAddUserRoleAsync(
-			User user,
+			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 		}
 
 		public async Task SetupDeleteUserRoleAsync(
-			User user,
+			ICollection<User> users,
 			UserRole userRole,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 			await serviceScope.AddAsync(userRole, cancellationToken);
 		}
 

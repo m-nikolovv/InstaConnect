@@ -103,7 +103,7 @@ public abstract class BasePostLikeTest : BaseTest
 		PostLikeId = PostLikeIdBuilder.Build();
 
 		PostLikeIdRangeBuilderFactory = new();
-		PostLikeIdRangeBuilder = PostLikeIdRangeBuilderFactory.Create([.. PostLikes.Select(p => p.Id)]);
+		PostLikeIdRangeBuilder = PostLikeIdRangeBuilderFactory.Create(PostLikes.Ids);
 		PostLikeIds = PostLikeIdRangeBuilder.Build();
 
 		PostImageBuilderFactory = new();
@@ -123,19 +123,19 @@ public abstract class BasePostLikeTest : BaseTest
 
 		PostPostLikes = [.. Post.PostLikes];
 		PostPostLikeIdRangeBuilderFactory = new();
-		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create([.. PostPostLikes.Select(p => p.Id)]);
+		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create(PostPostLikes.Ids);
 		PostPostLikeIds = PostPostLikeIdRangeBuilder.Build();
 		PostPostLikeResponses = PostPostLikes.ToFullResponse(UserId);
 
 		PostPostComments = [.. Post.PostComments];
 		PostPostCommentIdRangeBuilderFactory = new();
-		PostPostCommentIdRangeBuilder = PostPostCommentIdRangeBuilderFactory.Create([.. PostPostComments.Select(p => p.Id)]);
+		PostPostCommentIdRangeBuilder = PostPostCommentIdRangeBuilderFactory.Create(PostPostComments.Ids);
 		PostPostCommentIds = PostPostCommentIdRangeBuilder.Build();
 		PostPostCommentResponses = PostPostComments.ToFullResponse(UserId);
 
-		PostPostCommentsPostCommentLikes = [.. Post.PostComments.SelectMany(p => p.PostCommentLikes)];
+		PostPostCommentsPostCommentLikes = Post.PostComments.PostCommentLikes;
 		PostPostCommentsPostCommentLikeIdRangeBuilderFactory = new();
-		PostPostCommentsPostCommentLikeIdRangeBuilder = PostPostCommentsPostCommentLikeIdRangeBuilderFactory.Create([.. PostPostCommentsPostCommentLikes.Select(p => p.Id)]);
+		PostPostCommentsPostCommentLikeIdRangeBuilder = PostPostCommentsPostCommentLikeIdRangeBuilderFactory.Create(PostPostCommentsPostCommentLikes.Ids);
 		PostPostCommentsPostCommentLikeIds = PostPostCommentsPostCommentLikeIdRangeBuilder.Build();
 		PostPostCommentsPostCommentLikeResponses = PostPostCommentsPostCommentLikes.ToFullResponse(UserId);
 	}

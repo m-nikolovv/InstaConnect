@@ -7,6 +7,7 @@ using InstaConnect.Common.Domain.Features.Common.Extensions;
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
 using InstaConnect.Posts.Domain.Features.Users.Models.Entities;
+using InstaConnect.Posts.Domain.Features.Users.Models.ValueObjects;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
@@ -21,6 +22,13 @@ public class AccessTokenBuilder
 		_id = user.Id.Id;
 		_roles = [];
 		_baseAccessTokenGenerator = baseAccessTokenGenerator;
+	}
+
+	public AccessTokenBuilder WithId(UserId id)
+	{
+		_id = id.Id;
+
+		return this;
 	}
 
 	public AccessTokenBuilder WithId(IStringTransformer transformer)

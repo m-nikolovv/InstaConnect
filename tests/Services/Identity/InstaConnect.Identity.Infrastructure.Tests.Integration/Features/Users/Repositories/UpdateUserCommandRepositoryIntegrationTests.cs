@@ -12,7 +12,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(User, EmailConfirmationTokens, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(Users, EmailConfirmationTokens, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(User, UserRoles, CancellationToken);
 	}
 

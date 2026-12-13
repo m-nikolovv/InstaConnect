@@ -7,7 +7,6 @@ using InstaConnect.Posts.Infrastructure.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Infrastructure.Tests.Functional.Features.Users.Utilities;
 using InstaConnect.Posts.Tests.Features.Common.Utilities;
 using InstaConnect.Posts.Tests.Features.Users.Assertions;
-using InstaConnect.Posts.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.CreatedAtUtc;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.FirstName;
@@ -36,6 +35,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 
 	public override async Task InitializeAsync()
 	{
+		await ServiceScope.SetupAddUserAsync(Users.FirstNot(User), CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -187,9 +187,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id).Build();
+		var userId = Users.FirstNot(User).Id;
+		var request = _requestBuilder.WithId(userId).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -205,9 +204,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id, transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -221,9 +219,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -239,9 +236,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -255,9 +251,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -273,9 +268,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);

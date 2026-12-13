@@ -79,7 +79,7 @@ public abstract class BaseUserTest : BaseTest
 		UserId = UserIdBuilder.Build();
 
 		UserIdRangeBuilderFactory = new();
-		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(u => u.Id)]);
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
 
 		UserRoleBuilderFactory = new();
 		UserRoleBuilder = UserRoleBuilderFactory.Create(User);
@@ -103,23 +103,23 @@ public abstract class BaseUserTest : BaseTest
 
 		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
-		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create([.. UserUserRoles.Select(u => u.Id)]);
+		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();
 		UserUserRoleResponses = UserUserRoles.ToFullResponse();
 
 		UserRefreshTokens = [.. User.RefreshTokens];
 		UserRefreshTokenIdRangeBuilderFactory = new();
-		UserRefreshTokenIdRangeBuilder = UserRefreshTokenIdRangeBuilderFactory.Create([.. UserRefreshTokens.Select(r => r.Id)]);
+		UserRefreshTokenIdRangeBuilder = UserRefreshTokenIdRangeBuilderFactory.Create(UserRefreshTokens.Ids);
 		UserRefreshTokenIds = UserRefreshTokenIdRangeBuilder.Build();
 
 		UserForgotPasswordTokens = [.. User.ForgotPasswordTokens];
 		UserForgotPasswordTokenIdRangeBuilderFactory = new();
-		UserForgotPasswordTokenIdRangeBuilder = UserForgotPasswordTokenIdRangeBuilderFactory.Create([.. UserForgotPasswordTokens.Select(f => f.Id)]);
+		UserForgotPasswordTokenIdRangeBuilder = UserForgotPasswordTokenIdRangeBuilderFactory.Create(UserForgotPasswordTokens.Ids);
 		UserForgotPasswordTokenIds = UserForgotPasswordTokenIdRangeBuilder.Build();
 
 		UserEmailConfirmationTokens = [.. User.EmailConfirmationTokens];
 		UserEmailConfirmationTokenIdRangeBuilderFactory = new();
-		UserEmailConfirmationTokenIdRangeBuilder = UserEmailConfirmationTokenIdRangeBuilderFactory.Create([.. UserEmailConfirmationTokens.Select(e => e.Id)]);
+		UserEmailConfirmationTokenIdRangeBuilder = UserEmailConfirmationTokenIdRangeBuilderFactory.Create(UserEmailConfirmationTokens.Ids);
 		UserEmailConfirmationTokenIds = UserEmailConfirmationTokenIdRangeBuilder.Build();
 	}
 }

@@ -60,10 +60,9 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithCurrentId(user.Id).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var request = _requestBuilder.WithCurrentId(userId).Build();
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
@@ -366,10 +365,9 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithCurrentId(user.Id).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var request = _requestBuilder.WithCurrentId(userId).Build();
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
@@ -457,10 +455,9 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IRoleCollectionTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var request = _requestBuilder.WithCurrentId(user.Id).Build();
-		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
+		var userId = Users.FirstNot(User).Id;
+		var request = _requestBuilder.WithCurrentId(userId).Build();
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
 
 		// Act
 		var response = await RoleApiClient.GetAllAsync(request, accessToken, CancellationToken);

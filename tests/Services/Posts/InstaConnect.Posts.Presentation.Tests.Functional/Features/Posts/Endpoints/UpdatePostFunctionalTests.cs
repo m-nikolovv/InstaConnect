@@ -30,7 +30,7 @@ public class UpdatePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdatePostAsync(
-			User,
+			Users,
 			Post,
 			PostImages,
 			CancellationToken);
@@ -58,9 +58,8 @@ public class UpdatePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	public async Task UpdateAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).Build();
 
 		// Act
 		var response = await ApiClient.UpdateStatusCodeAsync(_request, accessToken, CancellationToken);

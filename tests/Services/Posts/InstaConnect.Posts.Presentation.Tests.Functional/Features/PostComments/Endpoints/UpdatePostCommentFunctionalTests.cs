@@ -2,7 +2,6 @@ using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.Content;
-using InstaConnect.Posts.Tests.Features.Users.Builders;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostComments.Endpoints;
 
@@ -31,7 +30,7 @@ public class UpdatePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdatePostCommentAsync(
-			User,
+			Users,
 			Post,
 			PostComment,
 			PostCommentImages,
@@ -58,9 +57,8 @@ public class UpdatePostCommentFunctionalTests : BasePostCommentPresentationComma
 	public async Task UpdateAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-		var accessToken = _accessTokenBuilderFactory.Create(user).Build();
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).Build();
 
 		// Act
 		var response = await CommentApiClient.UpdateStatusCodeAsync(_request, accessToken, CancellationToken);

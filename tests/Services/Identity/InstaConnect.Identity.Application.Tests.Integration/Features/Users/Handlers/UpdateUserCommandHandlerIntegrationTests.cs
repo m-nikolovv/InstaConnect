@@ -1,7 +1,6 @@
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFiles.Base;
 using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Extensions;
-using InstaConnect.Identity.Tests.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.FirstName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.LastName;
@@ -26,7 +25,7 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdateUserAsync(
-			User,
+			Users,
 			EmailConfirmationTokens,
 			CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
@@ -146,10 +145,8 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	public async Task SendAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var request = _requestBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserEmailAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -161,10 +158,8 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var request = _requestBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserEmailAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -174,10 +169,8 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	public async Task SendAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var request = _requestBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserNameAlreadyTakenExceptionAsync(request, CancellationToken);
@@ -189,10 +182,8 @@ public class UpdateUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var request = _requestBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserNameAlreadyTakenExceptionAsync(request, CancellationToken);

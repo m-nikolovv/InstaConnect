@@ -20,7 +20,7 @@ public class UpdatePostCommentCommandServiceIntegrationTests : BasePostCommentDo
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdatePostCommentAsync(
-			User,
+			Users,
 			Post,
 			PostComment,
 			PostCommentImages,

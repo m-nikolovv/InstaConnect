@@ -115,12 +115,12 @@ public abstract class BasePostCommentLikeTest : BaseTest
 		PostCommentLikeId = PostCommentLikeIdBuilder.Build();
 
 		PostCommentLikeIdRangeBuilderFactory = new();
-		PostCommentLikeIdRangeBuilder = PostCommentLikeIdRangeBuilderFactory.Create([.. PostCommentLikes.Select(p => p.Id)]);
+		PostCommentLikeIdRangeBuilder = PostCommentLikeIdRangeBuilderFactory.Create(PostCommentLikes.Ids);
 		PostCommentLikeIds = PostCommentLikeIdRangeBuilder.Build();
 
 		PostCommentPostCommentLikes = [.. PostComment.PostCommentLikes];
 		PostCommentPostCommentLikeIdRangeBuilderFactory = new();
-		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create([.. PostCommentPostCommentLikes.Select(p => p.Id)]);
+		PostCommentPostCommentLikeIdRangeBuilder = PostCommentPostCommentLikeIdRangeBuilderFactory.Create(PostCommentPostCommentLikes.Ids);
 		PostCommentPostCommentLikeIds = PostCommentPostCommentLikeIdRangeBuilder.Build();
 		PostCommentPostCommentLikeResponses = PostCommentPostCommentLikes.ToFullResponse(UserId);
 	}

@@ -53,7 +53,7 @@ public abstract class BaseUserRoleTest : BaseTest
 		UserRoleId = UserRoleIdBuilder.Build();
 
 		UserRoleIdRangeBuilderFactory = new();
-		UserRoleIdRangeBuilder = UserRoleIdRangeBuilderFactory.Create([.. UserRoles.Select(u => u.Id)]);
+		UserRoleIdRangeBuilder = UserRoleIdRangeBuilderFactory.Create(UserRoles.Ids);
 		UserRoleIds = UserRoleIdRangeBuilder.Build();
 	}
 }

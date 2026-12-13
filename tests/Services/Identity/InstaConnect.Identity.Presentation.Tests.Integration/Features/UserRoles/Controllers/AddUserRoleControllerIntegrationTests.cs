@@ -22,7 +22,7 @@ public class AddUserRoleControllerIntegrationTests : BaseUserRolePresentationCom
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserRoleAsync(User, CancellationToken);
+		await ServiceScope.SetupAddUserRoleAsync(Users, CancellationToken);
 		await base.InitializeAsync();
 	}
 

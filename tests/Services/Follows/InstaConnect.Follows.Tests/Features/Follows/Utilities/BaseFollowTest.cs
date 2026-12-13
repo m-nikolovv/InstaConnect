@@ -66,7 +66,7 @@ public abstract class BaseFollowTest : BaseTest
 		FollowId = FollowIdBuilder.Build();
 
 		FollowIdRangeBuilderFactory = new();
-		FollowIdRangeBuilder = FollowIdRangeBuilderFactory.Create([.. Follows.Select(p => p.Id)]);
+		FollowIdRangeBuilder = FollowIdRangeBuilderFactory.Create(Follows.Ids);
 		FollowIds = FollowIdRangeBuilder.Build();
 	}
 }

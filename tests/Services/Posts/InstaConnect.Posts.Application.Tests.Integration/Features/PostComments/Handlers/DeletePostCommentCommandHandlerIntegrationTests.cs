@@ -22,7 +22,7 @@ public class DeletePostCommentCommandHandlerIntegrationTests : BasePostCommentAp
 		await ServiceScope.SetupDeletePostCommentAsync(
 			Users,
 			Post,
-			PostComment,
+			PostComments,
 			PostCommentLikes,
 			PostCommentImages,
 			CancellationToken);
