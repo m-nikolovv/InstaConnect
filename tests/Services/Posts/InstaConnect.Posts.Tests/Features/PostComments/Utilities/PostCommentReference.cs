@@ -28,14 +28,14 @@ public static class PostCommentReference
 
 		public ICollection<PostCommentImage> PostCommentImages => [.. postComments.SelectMany(p => p.PostCommentImages)];
 
-		public PostComment FirstByPostAndNotUser(Post post, User user)
-		{
-			return postComments.First(p => p.Id.Id == post.Id && p.UserId != user.Id);
-		}
-
 		public PostComment FirstNot(PostComment postComment)
 		{
 			return postComments.First(p => p.Id != postComment.Id);
+		}
+
+		public PostComment FirstByPostAndNotUser(Post post, User user)
+		{
+			return postComments.First(p => p.Id.Id == post.Id && p.UserId != user.Id);
 		}
 
 		public PostComment FirstByUserAndNotPost(User user, Post post)
