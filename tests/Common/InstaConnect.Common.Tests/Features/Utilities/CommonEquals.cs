@@ -1,3 +1,4 @@
+using InstaConnect.Common.Domain.Features.Exceptions.Exceptions;
 using InstaConnect.Common.Domain.Features.Requests.Abstractions;
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Tests.Features.DataAttributes.Enums.Sort;
@@ -56,6 +57,15 @@ public static class CommonEquals
 		public bool Matches(Url? url)
 		{
 			return p.Matches(url?.Value);
+		}
+	}
+
+	extension(InvalidValidationException e)
+	{
+		public bool Matches(string message, string errorMessage)
+		{
+			return message.EqualsOrdinalIgnoreCase(e.Message) &&
+				   e.Errors.Contains(errorMessage);
 		}
 	}
 

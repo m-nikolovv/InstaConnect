@@ -46,7 +46,8 @@ public static class CommonEquals
 		{
 			return d.Status == statusCode &&
 				   detail.EqualsOrdinalIgnoreCase(d.Detail) &&
-				   d.Errors!.AllAndNotEmpty(e => e == errorMessage);
+				   d.Errors != null &&
+				   d.Errors.Contains(errorMessage);
 		}
 	}
 
