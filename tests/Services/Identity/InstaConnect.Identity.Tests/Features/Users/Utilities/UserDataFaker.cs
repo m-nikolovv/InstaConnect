@@ -44,11 +44,6 @@ public static class UserDataFaker
 		return DataFaker.GetEmail(UserConfigurations.EmailMaxLength, UserConfigurations.EmailMinLength);
 	}
 
-	public static string GetEmailWithPrefix(string email)
-	{
-		return DataFaker.GetAverageWithPrefixString(email, UserConfigurations.NameMaxLength, UserConfigurations.NameMinLength);
-	}
-
 	public static string GetPassword()
 	{
 		return DataFaker.GetAverageString(UserConfigurations.PasswordMinLength, UserConfigurations.PasswordMaxLength);
