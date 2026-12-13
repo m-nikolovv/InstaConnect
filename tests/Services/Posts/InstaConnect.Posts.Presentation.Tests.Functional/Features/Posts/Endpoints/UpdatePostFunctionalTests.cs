@@ -1,7 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Content;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Title;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Endpoints;
 

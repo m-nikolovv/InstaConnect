@@ -1,8 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
-
 using InstaConnect.Follows.Domain.Features.Follows.Models.Entities;
 using InstaConnect.Follows.Domain.Features.Follows.Models.Requests;
+using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.Page;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.PageSize;
 using InstaConnect.Follows.Tests.Features.Follows.DataAttributes.SortOrder;

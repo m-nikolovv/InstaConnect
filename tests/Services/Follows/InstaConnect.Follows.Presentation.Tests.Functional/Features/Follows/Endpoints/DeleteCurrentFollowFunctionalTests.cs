@@ -1,7 +1,6 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
-
 using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
+using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
 
 namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Endpoints;
 

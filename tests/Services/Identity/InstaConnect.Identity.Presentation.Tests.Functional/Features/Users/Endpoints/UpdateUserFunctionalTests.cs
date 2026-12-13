@@ -1,8 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
-
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFiles.Base;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Extensions;
+using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.FirstName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.LastName;
