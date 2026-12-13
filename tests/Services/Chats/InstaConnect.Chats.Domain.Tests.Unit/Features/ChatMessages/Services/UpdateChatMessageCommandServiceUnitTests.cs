@@ -46,7 +46,7 @@ public class UpdateChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		// Assert
 		await _service.ShouldThrowChatMessageNotFoundExceptionAsync(_command, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{

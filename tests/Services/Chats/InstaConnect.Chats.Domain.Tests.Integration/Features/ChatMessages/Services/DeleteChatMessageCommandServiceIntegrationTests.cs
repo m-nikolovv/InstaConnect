@@ -61,7 +61,7 @@ public class DeleteChatMessageCommandServiceIntegrationTests : BaseChatMessageDo
 		// Assert
 		await Service.ShouldThrowChatMessageNotFoundExceptionAsync(_command, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task DeleteAsync_ShouldDeleteChatMessage_WhenCommandIsValid()
 	{

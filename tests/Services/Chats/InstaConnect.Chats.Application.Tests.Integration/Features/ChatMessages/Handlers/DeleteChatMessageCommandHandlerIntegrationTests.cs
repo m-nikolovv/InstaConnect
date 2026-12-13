@@ -108,7 +108,7 @@ public class DeleteChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 		// Assert
 		await Sender.ShouldThrowChatMessageNotFoundExceptionAsync(_request, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task SendAsync_ShouldDeleteChatMessage_WhenRequestIsValid()
 	{

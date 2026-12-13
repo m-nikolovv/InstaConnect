@@ -45,7 +45,7 @@ public class DeleteChatMessageCommandServiceUnitTests : BaseChatMessageDomainCom
 		// Assert
 		await _service.ShouldThrowChatMessageNotFoundExceptionAsync(_command, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task DeleteAsync_ShouldCallTheRepositoryExistsByIdAsync_WhenCommandIsValid()
 	{

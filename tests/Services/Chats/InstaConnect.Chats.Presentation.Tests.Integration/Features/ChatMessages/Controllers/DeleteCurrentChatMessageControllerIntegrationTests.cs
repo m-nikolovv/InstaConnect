@@ -107,7 +107,7 @@ public class DeleteCurrentChatMessageControllerIntegrationTests : BaseChatMessag
 		// Assert
 		await Controller.ShouldThrowChatMessageNotFoundExceptionAsync(_request, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task DeleteCurrentAsync_ShouldReturnNoContentStatusCode_WhenRequestIsValid()
 	{

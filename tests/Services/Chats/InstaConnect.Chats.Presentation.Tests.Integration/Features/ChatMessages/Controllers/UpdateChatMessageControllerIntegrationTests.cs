@@ -119,7 +119,7 @@ public class UpdateChatMessageControllerIntegrationTests : BaseChatMessagePresen
 		// Assert
 		await Controller.ShouldThrowChatMessageNotFoundExceptionAsync(_request, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task UpdateAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
 	{

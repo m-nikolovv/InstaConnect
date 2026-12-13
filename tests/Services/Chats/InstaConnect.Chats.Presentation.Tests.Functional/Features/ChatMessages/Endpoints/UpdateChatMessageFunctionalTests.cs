@@ -256,7 +256,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 		// Assert
 		response.ShouldSatisfyChatMessageNotFound(_request);
 	}
-
+
 	[Fact]
 	public async Task UpdateAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{

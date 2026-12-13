@@ -120,7 +120,7 @@ public class UpdateChatMessageCommandHandlerIntegrationTests : BaseChatMessageAp
 		// Assert
 		await Sender.ShouldThrowChatMessageNotFoundExceptionAsync(_request, CancellationToken);
 	}
-
+
 	[Fact]
 	public async Task SendAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
