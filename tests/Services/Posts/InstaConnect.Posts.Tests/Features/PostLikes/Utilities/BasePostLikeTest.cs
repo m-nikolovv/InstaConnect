@@ -18,6 +18,10 @@ public abstract class BasePostLikeTest : BaseTest
 	protected UserIdBuilder UserIdBuilder { get; }
 	protected UserId UserId { get; }
 
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+	protected ICollection<UserId> UserIds { get; }
+
 	protected PostBuilderFactory PostBuilderFactory { get; }
 	protected PostBuilder PostBuilder { get; }
 	protected Post Post { get; }
@@ -26,6 +30,10 @@ public abstract class BasePostLikeTest : BaseTest
 	protected PostIdBuilderFactory PostIdBuilderFactory { get; }
 	protected PostIdBuilder PostIdBuilder { get; }
 	protected PostId PostId { get; }
+
+	protected PostIdRangeBuilderFactory PostIdRangeBuilderFactory { get; }
+	protected PostIdRangeBuilder PostIdRangeBuilder { get; }
+	protected ICollection<PostId> PostIds { get; }
 
 	protected PostLikeBuilderFactory PostLikeBuilderFactory { get; }
 	protected PostLikeBuilder PostLikeBuilder { get; }
@@ -45,17 +53,41 @@ public abstract class BasePostLikeTest : BaseTest
 	protected PostImage PostImage { get; }
 	protected ICollection<PostImage> PostImages { get; }
 
+	protected PostImageIdBuilderFactory PostImageIdBuilderFactory { get; }
+	protected PostImageIdBuilder PostImageIdBuilder { get; }
+	protected PostImageId PostImageId { get; }
+
+	protected PostImageIdRangeBuilderFactory PostImageIdRangeBuilderFactory { get; }
+	protected PostImageIdRangeBuilder PostImageIdRangeBuilder { get; }
+	protected ICollection<PostImageId> PostImageIds { get; }
+
 	protected PostCommentBuilderFactory PostCommentBuilderFactory { get; }
 	protected PostCommentBuilder PostCommentBuilder { get; }
 	protected PostComment PostComment { get; }
 	protected ICollection<PostComment> PostComments { get; }
+
+	protected PostCommentIdBuilderFactory PostCommentIdBuilderFactory { get; }
+	protected PostCommentIdBuilder PostCommentIdBuilder { get; }
+	protected PostCommentId PostCommentId { get; }
+
+	protected PostCommentIdRangeBuilderFactory PostCommentIdRangeBuilderFactory { get; }
+	protected PostCommentIdRangeBuilder PostCommentIdRangeBuilder { get; }
+	protected ICollection<PostCommentId> PostCommentIds { get; }
 
 	protected PostCommentLikeBuilderFactory PostCommentLikeBuilderFactory { get; }
 	protected PostCommentLikeBuilder PostCommentLikeBuilder { get; }
 	protected PostCommentLike PostCommentLike { get; }
 	protected ICollection<PostCommentLike> PostCommentLikes { get; }
 
-	protected ICollection<PostLike> PostPostLikes { get; }
+	protected PostCommentLikeIdBuilderFactory PostCommentLikeIdBuilderFactory { get; }
+	protected PostCommentLikeIdBuilder PostCommentLikeIdBuilder { get; }
+	protected PostCommentLikeId PostCommentLikeId { get; }
+
+	protected PostCommentLikeIdRangeBuilderFactory PostCommentLikeIdRangeBuilderFactory { get; }
+	protected PostCommentLikeIdRangeBuilder PostCommentLikeIdRangeBuilder { get; }
+	protected ICollection<PostCommentLikeId> PostCommentLikeIds { get; }
+
+protected ICollection<PostLike> PostPostLikes { get; }
 	protected PostLikeIdRangeBuilderFactory PostPostLikeIdRangeBuilderFactory { get; }
 	protected PostLikeIdRangeBuilder PostPostLikeIdRangeBuilder { get; }
 	protected ICollection<PostLikeId> PostPostLikeIds { get; }
@@ -84,6 +116,10 @@ public abstract class BasePostLikeTest : BaseTest
 		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
 		UserId = UserIdBuilder.Build();
 
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
+		UserIds = UserIdRangeBuilder.Build();
+
 		PostBuilderFactory = new();
 		PostBuilder = PostBuilderFactory.Create(User);
 		Post = PostBuilder.BuildAttached();
@@ -92,6 +128,10 @@ public abstract class BasePostLikeTest : BaseTest
 		PostIdBuilderFactory = new();
 		PostIdBuilder = PostIdBuilderFactory.Create(Post.Id);
 		PostId = PostIdBuilder.Build();
+
+		PostIdRangeBuilderFactory = new();
+		PostIdRangeBuilder = PostIdRangeBuilderFactory.Create(Posts.Ids);
+		PostIds = PostIdRangeBuilder.Build();
 
 		PostLikeBuilderFactory = new();
 		PostLikeBuilder = PostLikeBuilderFactory.Create(Post, User);
@@ -111,17 +151,41 @@ public abstract class BasePostLikeTest : BaseTest
 		PostImage = PostImageBuilder.BuildAttached();
 		PostImages = PostImage.GenerateAttached(Posts);
 
+		PostImageIdBuilderFactory = new();
+		PostImageIdBuilder = PostImageIdBuilderFactory.Create(PostImage.Id);
+		PostImageId = PostImageIdBuilder.Build();
+
+		PostImageIdRangeBuilderFactory = new();
+		PostImageIdRangeBuilder = PostImageIdRangeBuilderFactory.Create(PostImages.Ids);
+		PostImageIds = PostImageIdRangeBuilder.Build();
+
 		PostCommentBuilderFactory = new();
 		PostCommentBuilder = PostCommentBuilderFactory.Create(Post, User);
 		PostComment = PostCommentBuilder.BuildAttached();
 		PostComments = PostComment.GenerateAttached(Posts, Users);
+
+		PostCommentIdBuilderFactory = new();
+		PostCommentIdBuilder = PostCommentIdBuilderFactory.Create(PostComment.Id);
+		PostCommentId = PostCommentIdBuilder.Build();
+
+		PostCommentIdRangeBuilderFactory = new();
+		PostCommentIdRangeBuilder = PostCommentIdRangeBuilderFactory.Create(PostComments.Ids);
+		PostCommentIds = PostCommentIdRangeBuilder.Build();
 
 		PostCommentLikeBuilderFactory = new();
 		PostCommentLikeBuilder = PostCommentLikeBuilderFactory.Create(PostComment, User);
 		PostCommentLike = PostCommentLikeBuilder.BuildAttached();
 		PostCommentLikes = PostCommentLike.GenerateAttached(PostComments, Users);
 
-		PostPostLikes = [.. Post.PostLikes];
+		PostCommentLikeIdBuilderFactory = new();
+		PostCommentLikeIdBuilder = PostCommentLikeIdBuilderFactory.Create(PostCommentLike.Id);
+		PostCommentLikeId = PostCommentLikeIdBuilder.Build();
+
+		PostCommentLikeIdRangeBuilderFactory = new();
+		PostCommentLikeIdRangeBuilder = PostCommentLikeIdRangeBuilderFactory.Create(PostCommentLikes.Ids);
+		PostCommentLikeIds = PostCommentLikeIdRangeBuilder.Build();
+
+PostPostLikes = [.. Post.PostLikes];
 		PostPostLikeIdRangeBuilderFactory = new();
 		PostPostLikeIdRangeBuilder = PostPostLikeIdRangeBuilderFactory.Create(PostPostLikes.Ids);
 		PostPostLikeIds = PostPostLikeIdRangeBuilder.Build();

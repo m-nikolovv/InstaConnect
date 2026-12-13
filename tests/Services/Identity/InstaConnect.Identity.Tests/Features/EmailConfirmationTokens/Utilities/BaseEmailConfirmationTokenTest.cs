@@ -21,10 +21,22 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 	protected UserIdBuilder UserIdBuilder { get; }
 	protected UserId UserId { get; }
 
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+	protected ICollection<UserId> UserIds { get; }
+
 	protected UserRoleBuilderFactory UserRoleBuilderFactory { get; }
 	protected UserRoleBuilder UserRoleBuilder { get; }
 	protected UserRole UserRole { get; }
 	protected ICollection<UserRole> UserRoles { get; }
+
+	protected UserRoleIdBuilderFactory UserRoleIdBuilderFactory { get; }
+	protected UserRoleIdBuilder UserRoleIdBuilder { get; }
+	protected UserRoleId UserRoleId { get; }
+
+	protected UserRoleIdRangeBuilderFactory UserRoleIdRangeBuilderFactory { get; }
+	protected UserRoleIdRangeBuilder UserRoleIdRangeBuilder { get; }
+	protected ICollection<UserRoleId> UserRoleIds { get; }
 
 	protected EmailConfirmationTokenBuilderFactory EmailConfirmationTokenBuilderFactory { get; }
 	protected EmailConfirmationTokenBuilder EmailConfirmationTokenBuilder { get; }
@@ -39,7 +51,7 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 	protected EmailConfirmationTokenIdRangeBuilder EmailConfirmationTokenIdRangeBuilder { get; }
 	protected ICollection<EmailConfirmationTokenId> EmailConfirmationTokenIds { get; }
 
-	protected ICollection<UserRole> UserUserRoles { get; }
+protected ICollection<UserRole> UserUserRoles { get; }
 	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
 	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
 	protected ICollection<UserRoleId> UserUserRoleIds { get; }
@@ -59,10 +71,22 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
 		UserId = UserIdBuilder.Build();
 
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
+		UserIds = UserIdRangeBuilder.Build();
+
 		UserRoleBuilderFactory = new();
 		UserRoleBuilder = UserRoleBuilderFactory.Create(User);
 		UserRole = UserRoleBuilder.BuildAttached();
 		UserRoles = UserRole.GenerateAttached(Users);
+
+		UserRoleIdBuilderFactory = new();
+		UserRoleIdBuilder = UserRoleIdBuilderFactory.Create(UserRole.Id);
+		UserRoleId = UserRoleIdBuilder.Build();
+
+		UserRoleIdRangeBuilderFactory = new();
+		UserRoleIdRangeBuilder = UserRoleIdRangeBuilderFactory.Create(UserRoles.Ids);
+		UserRoleIds = UserRoleIdRangeBuilder.Build();
 
 		EmailConfirmationTokenBuilderFactory = new();
 		EmailConfirmationTokenBuilder = EmailConfirmationTokenBuilderFactory.Create(User);
@@ -80,7 +104,7 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 		EmailConfirmationTokenExpiredDate = EmailConfirmationTokenDataFaker.GetExpired(EmailConfirmationToken.ExpiresAtUtc);
 		EmailConfirmationTokenUnexpiredDate = EmailConfirmationTokenDataFaker.GetUnexpired(EmailConfirmationToken.ExpiresAtUtc);
 
-		UserUserRoles = [.. User.UserRoles];
+UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
 		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();

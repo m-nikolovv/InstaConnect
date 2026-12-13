@@ -14,6 +14,10 @@ public abstract class BaseFollowTest : BaseTest
 	protected UserIdBuilder FollowerIdBuilder { get; }
 	protected UserId FollowerId { get; }
 
+	protected UserIdRangeBuilderFactory FollowerIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder FollowerIdRangeBuilder { get; }
+	protected ICollection<UserId> FollowerIds { get; }
+
 	protected UserBuilderFactory FollowingBuilderFactory { get; }
 	protected UserBuilder FollowingBuilder { get; }
 	protected User Following { get; }
@@ -22,6 +26,10 @@ public abstract class BaseFollowTest : BaseTest
 	protected UserIdBuilderFactory FollowingIdBuilderFactory { get; }
 	protected UserIdBuilder FollowingIdBuilder { get; }
 	protected UserId FollowingId { get; }
+
+	protected UserIdRangeBuilderFactory FollowingIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder FollowingIdRangeBuilder { get; }
+	protected ICollection<UserId> FollowingIds { get; }
 
 	protected FollowBuilderFactory FollowBuilderFactory { get; }
 	protected FollowBuilder FollowBuilder { get; }
@@ -47,6 +55,10 @@ public abstract class BaseFollowTest : BaseTest
 		FollowerIdBuilder = FollowerIdBuilderFactory.Create(Follower.Id);
 		FollowerId = FollowerIdBuilder.Build();
 
+		FollowerIdRangeBuilderFactory = new();
+		FollowerIdRangeBuilder = FollowerIdRangeBuilderFactory.Create(Followers.Ids);
+		FollowerIds = FollowerIdRangeBuilder.Build();
+
 		FollowingBuilderFactory = new();
 		FollowingBuilder = FollowingBuilderFactory.Create();
 		Following = FollowingBuilder.Build();
@@ -55,6 +67,10 @@ public abstract class BaseFollowTest : BaseTest
 		FollowingIdBuilderFactory = new();
 		FollowingIdBuilder = FollowingIdBuilderFactory.Create(Following.Id);
 		FollowingId = FollowingIdBuilder.Build();
+
+		FollowingIdRangeBuilderFactory = new();
+		FollowingIdRangeBuilder = FollowingIdRangeBuilderFactory.Create(Followings.Ids);
+		FollowingIds = FollowingIdRangeBuilder.Build();
 
 		FollowBuilderFactory = new();
 		FollowBuilder = FollowBuilderFactory.Create(Follower, Following);

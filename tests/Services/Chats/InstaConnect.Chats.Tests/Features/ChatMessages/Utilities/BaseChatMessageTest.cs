@@ -19,6 +19,10 @@ public abstract class BaseChatMessageTest : BaseTest
 	protected UserIdBuilder ParticipantOneIdBuilder { get; }
 	protected UserId ParticipantOneId { get; }
 
+	protected UserIdRangeBuilderFactory ParticipantOneIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder ParticipantOneIdRangeBuilder { get; }
+	protected ICollection<UserId> ParticipantOneIds { get; }
+
 	protected UserBuilderFactory ParticipantTwoBuilderFactory { get; }
 	protected UserBuilder ParticipantTwoBuilder { get; }
 	protected User ParticipantTwo { get; }
@@ -28,14 +32,29 @@ public abstract class BaseChatMessageTest : BaseTest
 	protected UserIdBuilder ParticipantTwoIdBuilder { get; }
 	protected UserId ParticipantTwoId { get; }
 
+	protected UserIdRangeBuilderFactory ParticipantTwoIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder ParticipantTwoIdRangeBuilder { get; }
+	protected ICollection<UserId> ParticipantTwoIds { get; }
+
 	protected ChatBuilderFactory ChatBuilderFactory { get; }
 	protected ChatBuilder ChatBuilder { get; }
 	protected Chat Chat { get; }
 	protected ICollection<Chat> Chats { get; }
+	protected ChatBuilder InvertedChatBuilder { get; }
+	protected Chat InvertedChat { get; }
+	protected ICollection<Chat> InvertedChats { get; }
 
 	protected ChatIdBuilderFactory ChatIdBuilderFactory { get; }
 	protected ChatIdBuilder ChatIdBuilder { get; }
 	protected ChatId ChatId { get; }
+	protected ChatIdBuilder InvertedChatIdBuilder { get; }
+	protected ChatId InvertedChatId { get; }
+
+	protected ChatIdRangeBuilderFactory ChatIdRangeBuilderFactory { get; }
+	protected ChatIdRangeBuilder ChatIdRangeBuilder { get; }
+	protected ICollection<ChatId> ChatIds { get; }
+	protected ChatIdRangeBuilder InvertedChatIdRangeBuilder { get; }
+	protected ICollection<ChatId> InvertedChatIds { get; }
 
 	protected ChatMessageBuilderFactory ChatMessageBuilderFactory { get; }
 	protected ChatMessageBuilder ChatMessageBuilder { get; }
@@ -52,13 +71,23 @@ public abstract class BaseChatMessageTest : BaseTest
 	protected ChatMessageIdRangeBuilderFactory ChatMessageIdRangeBuilderFactory { get; }
 	protected ChatMessageIdRangeBuilder ChatMessageIdRangeBuilder { get; }
 	protected ICollection<ChatMessageId> ChatMessageIds { get; }
+	protected ChatMessageIdRangeBuilder InvertedChatMessageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageId> InvertedChatMessageIds { get; }
 
 	protected ChatMessageImageBuilderFactory ChatMessageImageBuilderFactory { get; }
 	protected ChatMessageImageBuilder ChatMessageImageBuilder { get; }
 	protected ChatMessageImage ChatMessageImage { get; }
 	protected ICollection<ChatMessageImage> ChatMessageImages { get; }
 
-	protected ICollection<ChatMessageImage> ChatMessageChatMessageImages { get; }
+	protected ChatMessageImageIdBuilderFactory ChatMessageImageIdBuilderFactory { get; }
+	protected ChatMessageImageIdBuilder ChatMessageImageIdBuilder { get; }
+	protected ChatMessageImageId ChatMessageImageId { get; }
+
+	protected ChatMessageImageIdRangeBuilderFactory ChatMessageImageIdRangeBuilderFactory { get; }
+	protected ChatMessageImageIdRangeBuilder ChatMessageImageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageImageId> ChatMessageImageIds { get; }
+
+protected ICollection<ChatMessageImage> ChatMessageChatMessageImages { get; }
 	protected ChatMessageImageIdRangeBuilderFactory ChatMessageChatMessageImageIdRangeBuilderFactory { get; }
 	protected ChatMessageImageIdRangeBuilder ChatMessageChatMessageImageIdRangeBuilder { get; }
 	protected ICollection<ChatMessageImageId> ChatMessageChatMessageImageIds { get; }
@@ -81,6 +110,10 @@ public abstract class BaseChatMessageTest : BaseTest
 		ParticipantOneIdBuilder = ParticipantOneIdBuilderFactory.Create(ParticipantOne.Id);
 		ParticipantOneId = ParticipantOneIdBuilder.Build();
 
+		ParticipantOneIdRangeBuilderFactory = new();
+		ParticipantOneIdRangeBuilder = ParticipantOneIdRangeBuilderFactory.Create(ParticipantOnes.Ids);
+		ParticipantOneIds = ParticipantOneIdRangeBuilder.Build();
+
 		ParticipantTwoBuilderFactory = new();
 		ParticipantTwoBuilder = ParticipantTwoBuilderFactory.Create();
 		ParticipantTwo = ParticipantTwoBuilder.Build();
@@ -90,14 +123,29 @@ public abstract class BaseChatMessageTest : BaseTest
 		ParticipantTwoIdBuilder = ParticipantTwoIdBuilderFactory.Create(ParticipantTwo.Id);
 		ParticipantTwoId = ParticipantTwoIdBuilder.Build();
 
+		ParticipantTwoIdRangeBuilderFactory = new();
+		ParticipantTwoIdRangeBuilder = ParticipantTwoIdRangeBuilderFactory.Create(ParticipantTwos.Ids);
+		ParticipantTwoIds = ParticipantTwoIdRangeBuilder.Build();
+
 		ChatBuilderFactory = new();
 		ChatBuilder = ChatBuilderFactory.Create(ParticipantOne, ParticipantTwo);
 		Chat = ChatBuilder.BuildAttached();
 		Chats = Chat.GenerateAttached(ParticipantOnes, ParticipantTwos);
+		InvertedChatBuilder = ChatBuilderFactory.Create(ParticipantTwo, ParticipantOne);
+		InvertedChat = InvertedChatBuilder.BuildAttached();
+		InvertedChats = InvertedChat.GenerateAttached(ParticipantTwos, ParticipantOnes);
 
 		ChatIdBuilderFactory = new();
 		ChatIdBuilder = ChatIdBuilderFactory.Create(Chat.Id);
 		ChatId = ChatIdBuilder.Build();
+		InvertedChatIdBuilder = ChatIdBuilderFactory.Create(InvertedChat.Id);
+		InvertedChatId = InvertedChatIdBuilder.Build();
+
+		ChatIdRangeBuilderFactory = new();
+		ChatIdRangeBuilder = ChatIdRangeBuilderFactory.Create(Chats.Ids);
+		ChatIds = ChatIdRangeBuilder.Build();
+		InvertedChatIdRangeBuilder = ChatIdRangeBuilderFactory.Create(InvertedChats.Ids);
+		InvertedChatIds = InvertedChatIdRangeBuilder.Build();
 
 		ChatMessageBuilderFactory = new();
 		ChatMessageBuilder = ChatMessageBuilderFactory.Create(Chat);
@@ -113,6 +161,8 @@ public abstract class BaseChatMessageTest : BaseTest
 		ChatMessageIdRangeBuilderFactory = new();
 		ChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create(ChatMessages.Ids);
 		ChatMessageIds = ChatMessageIdRangeBuilder.Build();
+		InvertedChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create([.. ChatMessageIds.Select(id => ChatMessageIdBuilderFactory.Create(id).WithParticipantOneId(id.Id.ParticipantTwoId).WithParticipantTwoId(id.Id.ParticipantOneId).Build())]);
+		InvertedChatMessageIds = InvertedChatMessageIdRangeBuilder.Build();
 
 		ChatMessageImageBuilderFactory = new();
 		ChatMessageImageBuilder = ChatMessageImageBuilderFactory.Create(ChatMessage);
@@ -120,7 +170,15 @@ public abstract class BaseChatMessageTest : BaseTest
 		ChatMessageImages = ChatMessageImage.GenerateAttached(ChatMessages);
 		InvertedChatMessage = ChatMessageBuilderFactory.Create(ChatMessage).WithSender(ParticipantTwo).Build();
 
-		ChatMessageChatMessageImages = [.. ChatMessage.ChatMessageImages];
+		ChatMessageImageIdBuilderFactory = new();
+		ChatMessageImageIdBuilder = ChatMessageImageIdBuilderFactory.Create(ChatMessageImage.Id);
+		ChatMessageImageId = ChatMessageImageIdBuilder.Build();
+
+		ChatMessageImageIdRangeBuilderFactory = new();
+		ChatMessageImageIdRangeBuilder = ChatMessageImageIdRangeBuilderFactory.Create(ChatMessageImages.Ids);
+		ChatMessageImageIds = ChatMessageImageIdRangeBuilder.Build();
+
+ChatMessageChatMessageImages = [.. ChatMessage.ChatMessageImages];
 		ChatMessageChatMessageImageIdRangeBuilderFactory = new();
 		ChatMessageChatMessageImageIdRangeBuilder = ChatMessageChatMessageImageIdRangeBuilderFactory.Create(ChatMessageChatMessageImages.Ids);
 		ChatMessageChatMessageImageIds = ChatMessageChatMessageImageIdRangeBuilder.Build();

@@ -16,6 +16,10 @@ public abstract class BaseUserRoleTest : BaseTest
 	protected UserIdBuilder UserIdBuilder { get; }
 	protected UserId UserId { get; }
 
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+	protected ICollection<UserId> UserIds { get; }
+
 	protected UserRoleBuilderFactory UserRoleBuilderFactory { get; }
 	protected UserRoleBuilder UserRoleBuilder { get; }
 	protected UserRole UserRole { get; }
@@ -42,6 +46,10 @@ public abstract class BaseUserRoleTest : BaseTest
 		UserIdBuilderFactory = new();
 		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
 		UserId = UserIdBuilder.Build();
+
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
+		UserIds = UserIdRangeBuilder.Build();
 
 		UserRoleBuilderFactory = new();
 		UserRoleBuilder = UserRoleBuilderFactory.Create(User);

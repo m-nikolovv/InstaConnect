@@ -20,6 +20,10 @@ public abstract class BaseRefreshTokenTest : BaseTest
 	protected UserIdBuilder UserIdBuilder { get; }
 	protected UserId UserId { get; }
 
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+	protected ICollection<UserId> UserIds { get; }
+
 	protected RefreshTokenBuilderFactory RefreshTokenBuilderFactory { get; }
 	protected RefreshTokenBuilder RefreshTokenBuilder { get; }
 	protected RefreshToken RefreshToken { get; }
@@ -47,6 +51,10 @@ public abstract class BaseRefreshTokenTest : BaseTest
 		UserIdBuilderFactory = new();
 		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
 		UserId = UserIdBuilder.Build();
+
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create(Users.Ids);
+		UserIds = UserIdRangeBuilder.Build();
 
 		RefreshTokenBuilderFactory = new();
 		RefreshTokenBuilder = RefreshTokenBuilderFactory.Create(User);
