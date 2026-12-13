@@ -89,11 +89,7 @@ jobs:
         run: |
           TESTS=$(
             for SERVICE in $(echo "$SERVICES" | jq -r '.[]'); do
-              UNIT=$(git ls-files "tests/Services/$SERVICE/*.Tests.Unit.csproj" | tr '\n' ' ' | sed 's/ $//')
-              if [[ -n "$UNIT" ]]; then
-                jq -nc --arg service "$SERVICE" --arg projects "$UNIT" '{service: $service, layer: "All", suite: "Unit", projects: $projects}'
-              fi
-              git ls-files "tests/Services/$SERVICE/*.Tests.Integration.csproj" "tests/Services/$SERVICE/*.Tests.Functional.csproj" | while read -r PROJECT; do
+              git ls-files "tests/Services/$SERVICE/*.Tests.Unit.csproj" "tests/Services/$SERVICE/*.Tests.Integration.csproj" "tests/Services/$SERVICE/*.Tests.Functional.csproj" | while read -r PROJECT; do
                 NAME=$(basename "$PROJECT" .csproj)
                 LAYER=$(echo "$NAME" | sed -E "s/^InstaConnect\.$SERVICE\.([A-Za-z]+)\.Tests\..*$/\1/")
                 SUITE=${NAME##*.}
@@ -135,7 +131,7 @@ jobs:
           fi
 
   build-test:
-    name: Build & Test (${{ matrix.service }} - ${{ matrix.layer == 'All' && matrix.suite || format('{0} {1}', matrix.layer, matrix.suite) }})
+    name: Build & Test (${{ matrix.service }} - ${{ matrix.layer }} ${{ matrix.suite }})
     needs: changes
     if: needs.changes.outputs.tests != '[]'
     runs-on: ubuntu-24.04
