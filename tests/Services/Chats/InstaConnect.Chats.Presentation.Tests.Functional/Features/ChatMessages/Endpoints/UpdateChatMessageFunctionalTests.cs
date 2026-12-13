@@ -65,7 +65,7 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 		var accessToken = _accessTokenBuilder.WithId(ParticipantTwoId).Build();
 
 		// Act
-		var response = await ApiClient.UpdateStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();

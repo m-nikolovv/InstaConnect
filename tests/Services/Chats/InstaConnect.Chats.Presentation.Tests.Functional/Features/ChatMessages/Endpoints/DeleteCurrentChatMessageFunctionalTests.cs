@@ -69,7 +69,7 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		var accessToken = _accessTokenBuilder.WithId(ParticipantTwoId).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
