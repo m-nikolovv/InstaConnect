@@ -19,16 +19,16 @@ public class CreateUserFactoryUnitTests : BaseUserDomainCommandUnitTest
 	{
 		// Act
 		var response = _factory.Create(
-			UserId,
-			User.FirstName,
-			User.LastName,
-			User.Name,
-			User.Email,
-			User.ProfileImageUrl,
-			User.CreatedAtUtc,
-			User.UpdatedAtUtc);
+			FollowerId,
+			Follower.FirstName,
+			Follower.LastName,
+			Follower.Name,
+			Follower.Email,
+			Follower.ProfileImageUrl,
+			Follower.CreatedAtUtc,
+			Follower.UpdatedAtUtc);
 
 		// Assert
-		response.ShouldSatisfy(User);
+		response.ShouldSatisfy(Follower);
 	}
 }

@@ -12,59 +12,59 @@ public class GetUserByIdCommandRepositoryUnitTests : BaseUserInfrastructureComma
 
 		_repository = new(Collection, IncludeBuilderFactory);
 
-		Collection.SetupAggregateFluent(UserId, Fluent);
-		Fluent.SetupInclude(UserId, _include);
-		Fluent.SetupMatch(UserId);
-		Fluent.SetupFirstOrDefaultAsync(UserId, User, CancellationToken);
+		Collection.SetupAggregateFluent(ParticipantOneId, Fluent);
+		Fluent.SetupInclude(ParticipantOneId, _include);
+		Fluent.SetupMatch(ParticipantOneId);
+		Fluent.SetupFirstOrDefaultAsync(ParticipantOneId, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act
-		var response = await _repository.GetByIdAsync(UserId, _include, CancellationToken);
+		var response = await _repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, User);
+		response.ShouldSatisfy(ParticipantOneId, ParticipantOne);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _include, CancellationToken);
+		await _repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		Collection.ShouldHaveReceivedOneAggregateFluent(UserId);
+		Collection.ShouldHaveReceivedOneAggregateFluent(ParticipantOneId);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentInclude_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _include, CancellationToken);
+		await _repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneInclude(UserId, _include);
+		Fluent.ShouldHaveReceivedOneInclude(ParticipantOneId, _include);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentMatch_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _include, CancellationToken);
+		await _repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneMatch(UserId);
+		Fluent.ShouldHaveReceivedOneMatch(ParticipantOneId);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentFirstOrDefaultAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _include, CancellationToken);
+		await _repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		await Fluent.ShouldHaveReceivedOneFirstOrDefaultAsync(UserId, CancellationToken);
+		await Fluent.ShouldHaveReceivedOneFirstOrDefaultAsync(ParticipantOneId, CancellationToken);
 	}
 }

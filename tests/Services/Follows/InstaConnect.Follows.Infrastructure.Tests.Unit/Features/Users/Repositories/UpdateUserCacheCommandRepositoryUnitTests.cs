@@ -13,19 +13,19 @@ public class UpdateUserCacheCommandRepositoryUnitTests : BaseUserInfrastructureC
 	public async Task UpdateAsync_ShouldCallTheCollectionUpdateAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.UpdateAsync(User, CancellationToken);
+		await _repository.UpdateAsync(Follower, CancellationToken);
 
 		// Assert
-		await Collection.ShouldHaveReceivedOneUpdateAsync(User, CancellationToken);
+		await Collection.ShouldHaveReceivedOneUpdateAsync(Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task UpdateAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.UpdateAsync(User, CancellationToken);
+		await _repository.UpdateAsync(Follower, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(User, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(Follower, CancellationToken);
 	}
 }

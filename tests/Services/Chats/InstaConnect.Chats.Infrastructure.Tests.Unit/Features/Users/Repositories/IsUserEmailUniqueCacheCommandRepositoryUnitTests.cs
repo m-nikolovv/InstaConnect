@@ -1,4 +1,3 @@
-using InstaConnect.Chats.Domain.Features.Users.Models.Entities;
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
 
@@ -15,14 +14,14 @@ public class IsUserEmailUniqueCacheCommandRepositoryUnitTests : BaseUserInfrastr
 	public IsUserEmailUniqueCacheCommandRepositoryUnitTests()
 	{
 		_emailBuilderFactory = new();
-		_emailBuilder = _emailBuilderFactory.Create(User.Email);
+		_emailBuilder = _emailBuilderFactory.Create(ParticipantOne.Email);
 		_email = _emailBuilder.Build();
 
 		_repository = new(CacheHandler, new UserCommandRepository(Collection, IncludeBuilderFactory));
 
 		Collection.SetupAggregateFluent(_email, Fluent);
 		Fluent.SetupMatch(_email);
-		Fluent.SetupAnyAsync(_email, User, CancellationToken);
+		Fluent.SetupAnyAsync(_email, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
@@ -32,7 +31,7 @@ public class IsUserEmailUniqueCacheCommandRepositoryUnitTests : BaseUserInfrastr
 		var response = await _repository.IsEmailUniqueAsync(_email, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_email, User);
+		response.ShouldSatisfy(_email, ParticipantOne);
 	}
 
 	[Fact]

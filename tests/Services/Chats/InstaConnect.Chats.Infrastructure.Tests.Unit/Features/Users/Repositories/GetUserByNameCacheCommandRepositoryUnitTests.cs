@@ -1,4 +1,3 @@
-using InstaConnect.Chats.Domain.Features.Users.Models.Entities;
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
 
@@ -17,7 +16,7 @@ public class GetUserByNameCacheCommandRepositoryUnitTests : BaseUserInfrastructu
 	public GetUserByNameCacheCommandRepositoryUnitTests()
 	{
 		_nameBuilderFactory = new();
-		_nameBuilder = _nameBuilderFactory.Create(User.Name);
+		_nameBuilder = _nameBuilderFactory.Create(ParticipantOne.Name);
 		_name = _nameBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithChats().WithChatMessages().Build();
@@ -27,7 +26,7 @@ public class GetUserByNameCacheCommandRepositoryUnitTests : BaseUserInfrastructu
 		Collection.SetupAggregateFluent(_name, Fluent);
 		Fluent.SetupInclude(_name, _include);
 		Fluent.SetupMatch(_name);
-		Fluent.SetupFirstOrDefaultAsync(_name, User, CancellationToken);
+		Fluent.SetupFirstOrDefaultAsync(_name, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
@@ -37,7 +36,7 @@ public class GetUserByNameCacheCommandRepositoryUnitTests : BaseUserInfrastructu
 		var response = await _repository.GetByNameAsync(_name, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_name, User);
+		response.ShouldSatisfy(_name, ParticipantOne);
 	}
 
 	[Fact]

@@ -12,9 +12,9 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(ParticipantOnes, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			CancellationToken);
@@ -24,11 +24,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldUpdateUser_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = ParticipantOneBuilderFactory.Create().WithId(ParticipantOneId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(updatedUser);
@@ -38,7 +38,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = ParticipantOneBuilderFactory.Create().WithId(ParticipantOneId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
@@ -52,11 +52,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUserChats_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = ParticipantOneBuilderFactory.Create().WithId(ParticipantOneId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -66,11 +66,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUserChatsChatMessages_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = ParticipantOneBuilderFactory.Create().WithId(ParticipantOneId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();

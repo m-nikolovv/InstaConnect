@@ -13,75 +13,75 @@ public class GetUserByIdQueryRepositoryUnitTests : BaseUserInfrastructureQueryUn
 	public GetUserByIdQueryRepositoryUnitTests()
 	{
 		_currentUserQueryBuilderFactory = new();
-		_currentUserQueryBuilder = _currentUserQueryBuilderFactory.Create(User);
+		_currentUserQueryBuilder = _currentUserQueryBuilderFactory.Create(Follower);
 		_currentUserQuery = _currentUserQueryBuilder.Build();
 
 		_repository = new(Collection);
 
-		Collection.SetupAggregateFluent(UserId, _currentUserQuery, Fluent);
-		Fluent.SetupMatch(UserId, _currentUserQuery);
-		Fluent.SetupProjectToFullResponse(UserId, _currentUserQuery, ResponseFluent);
-		ResponseFluent.SetupFirstOrDefaultAsync(UserId, _currentUserQuery, User, CancellationToken);
+		Collection.SetupAggregateFluent(FollowerId, _currentUserQuery, Fluent);
+		Fluent.SetupMatch(FollowerId, _currentUserQuery);
+		Fluent.SetupProjectToFullResponse(FollowerId, _currentUserQuery, ResponseFluent);
+		ResponseFluent.SetupFirstOrDefaultAsync(FollowerId, _currentUserQuery, Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenResponseIsNotCached()
 	{
 		// Act
-		var response = await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		var response = await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, _currentUserQuery, User);
+		response.ShouldSatisfy(FollowerId, _currentUserQuery, Follower);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenResponseIsNotCached()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Collection.ShouldHaveReceivedOneAggregateFluent(UserId, _currentUserQuery);
+		Collection.ShouldHaveReceivedOneAggregateFluent(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentMatch_WhenResponseIsNotCached()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneMatch(UserId, _currentUserQuery);
+		Fluent.ShouldHaveReceivedOneMatch(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentProjectToFullResponse_WhenResponseIsNotCached()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneProjectToFullResponse(UserId, _currentUserQuery);
+		Fluent.ShouldHaveReceivedOneProjectToFullResponse(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheResponseFluentFirstOrDefaultAsync_WhenResponseIsNotCached()
 	{
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenUserIsNotFound()
 	{
 		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		ResponseFluent.RemoveFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Act
-		var response = await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		var response = await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		response.ShouldBeNull();
@@ -91,51 +91,51 @@ public class GetUserByIdQueryRepositoryUnitTests : BaseUserInfrastructureQueryUn
 	public async Task GetByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenUserIsNotFound()
 	{
 		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		ResponseFluent.RemoveFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Collection.ShouldHaveReceivedOneAggregateFluent(UserId, _currentUserQuery);
+		Collection.ShouldHaveReceivedOneAggregateFluent(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentMatch_WhenUserIsNotFound()
 	{
 		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		ResponseFluent.RemoveFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneMatch(UserId, _currentUserQuery);
+		Fluent.ShouldHaveReceivedOneMatch(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheFluentProjectToFullResponse_WhenUserIsNotFound()
 	{
 		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		ResponseFluent.RemoveFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneProjectToFullResponse(UserId, _currentUserQuery);
+		Fluent.ShouldHaveReceivedOneProjectToFullResponse(FollowerId, _currentUserQuery);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCallTheResponseFluentFirstOrDefaultAsync_WhenUserIsNotFound()
 	{
 		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		ResponseFluent.RemoveFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Act
-		await _repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await _repository.GetByIdAsync(FollowerId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(UserId, _currentUserQuery, CancellationToken);
+		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(FollowerId, _currentUserQuery, CancellationToken);
 	}
 }

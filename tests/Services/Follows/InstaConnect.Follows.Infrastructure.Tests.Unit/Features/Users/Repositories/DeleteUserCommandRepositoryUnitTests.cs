@@ -13,9 +13,9 @@ public class DeleteUserCommandRepositoryUnitTests : BaseUserInfrastructureComman
 	public async Task DeleteAsync_ShouldCallTheCollectionDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.DeleteAsync(User, CancellationToken);
+		await _repository.DeleteAsync(Follower, CancellationToken);
 
 		// Assert
-		await Collection.ShouldHaveReceivedOneDeleteAsync(User, CancellationToken);
+		await Collection.ShouldHaveReceivedOneDeleteAsync(Follower, CancellationToken);
 	}
 }

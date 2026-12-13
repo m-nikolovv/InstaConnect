@@ -144,13 +144,11 @@ public static class UserSetups
 
 		public async Task SetupDeleteUserAsync(
 			User user,
-			User follower,
 			User following,
 			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
-			await serviceScope.AddAsync(follower, cancellationToken);
 			await serviceScope.AddAsync(following, cancellationToken);
 			await serviceScope.AddRangeAsync(follows, cancellationToken);
 		}

@@ -25,7 +25,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_handler = ServiceScope.GetUserAddedEventHandler();
@@ -33,7 +33,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserAsync(Users.FirstNot(User), CancellationToken);
+		await ServiceScope.SetupAddUserAsync(ParticipantOnes.FirstNot(ParticipantOne), CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -153,7 +153,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
 		var request = _requestBuilder.WithId(userId).Build();
 
 		// Assert
@@ -166,7 +166,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
 		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Assert
@@ -177,7 +177,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
@@ -190,7 +190,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
@@ -201,7 +201,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
@@ -214,7 +214,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
@@ -226,7 +226,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -243,7 +243,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);

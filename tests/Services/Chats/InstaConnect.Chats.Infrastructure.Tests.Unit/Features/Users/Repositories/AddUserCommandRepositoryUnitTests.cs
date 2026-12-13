@@ -13,9 +13,9 @@ public class AddUserCommandRepositoryUnitTests : BaseUserInfrastructureCommandUn
 	public async Task AddAsync_ShouldCallTheCollectionAddAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.AddAsync(User, CancellationToken);
+		await _repository.AddAsync(ParticipantOne, CancellationToken);
 
 		// Assert
-		await Collection.ShouldHaveReceivedOneAddAsync(User, CancellationToken);
+		await Collection.ShouldHaveReceivedOneAddAsync(ParticipantOne, CancellationToken);
 	}
 }

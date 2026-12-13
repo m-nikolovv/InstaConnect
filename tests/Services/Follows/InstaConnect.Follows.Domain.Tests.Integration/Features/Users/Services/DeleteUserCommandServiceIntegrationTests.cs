@@ -15,22 +15,21 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		: base(webApplicationFactory)
 	{
 		_commandBuilderFactory = new();
-		_commandBuilder = _commandBuilderFactory.Create(User);
+		_commandBuilder = _commandBuilderFactory.Create(Follower);
 		_command = _commandBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
 			Follower,
 			Following,
 			Follows,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			Follower,
 			Follows,
-			UserId,
+			FollowerId,
 			CancellationToken);
 	}
 
@@ -38,7 +37,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task DeleteAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
 
 		// Assert
 		await UserService.ShouldThrowUserNotFoundExceptionAsync(_command, CancellationToken);
@@ -49,7 +48,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -65,7 +64,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -76,7 +75,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(FollowerId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -92,7 +91,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(FollowerId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -103,7 +102,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(FollowerFollowFollowerIds, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -119,7 +118,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowerIds, UserId, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(FollowerFollowFollowerIds, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -130,7 +129,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(FollowerFollowFollowingIds, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -146,7 +145,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(UserFollowFollowingIds, UserId, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(FollowerFollowFollowingIds, FollowerId, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -157,7 +156,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(UserFollowFollowerIds, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		userFollowFollowers.ShouldBeEmpty();
@@ -173,7 +172,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(UserFollowFollowerIds, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		userFollowFollowers.ShouldBeEmpty();
@@ -184,7 +183,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.DeleteAsync(_command, CancellationToken);
-		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(UserFollowFollowingIds, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		userFollowFollowings.ShouldBeEmpty();
@@ -200,7 +199,7 @@ public class DeleteUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 		// Act
 		await UserService.DeleteAsync(command, CancellationToken);
-		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(UserFollowFollowingIds, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		userFollowFollowings.ShouldBeEmpty();

@@ -14,23 +14,23 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
-			UserId,
+			ParticipantOneId,
 			CancellationToken);
 	}
 
@@ -53,7 +53,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	public async Task SendAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		await Sender.ShouldThrowUserNotFoundExceptionAsync(_request, CancellationToken);
@@ -64,7 +64,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -80,7 +80,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -91,7 +91,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOneId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -107,7 +107,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOneId, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -118,7 +118,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(UserChatIds, UserId, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOneChatIds, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -134,7 +134,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(UserChatIds, UserId, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOneChatIds, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -145,7 +145,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(UserChatsChatMessageIds, UserId, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOneChatsChatMessageIds, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -161,7 +161,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(UserChatsChatMessageIds, UserId, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOneChatsChatMessageIds, ParticipantOneId, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -172,7 +172,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var userChats = await ServiceScope.GetByIdRangeAsync(UserChatIds, CancellationToken);
+		var userChats = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		userChats.ShouldBeEmpty();
@@ -188,7 +188,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var userChats = await ServiceScope.GetByIdRangeAsync(UserChatIds, CancellationToken);
+		var userChats = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		userChats.ShouldBeEmpty();
@@ -199,7 +199,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessageIds, CancellationToken);
+		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessages.ShouldBeEmpty();
@@ -215,7 +215,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessageIds, CancellationToken);
+		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessages.ShouldBeEmpty();
@@ -226,7 +226,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -242,7 +242,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -253,7 +253,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var userChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatMessageIds, CancellationToken);
+		var userChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatMessages.ShouldBeEmpty();
@@ -269,7 +269,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var userChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatMessageIds, CancellationToken);
+		var userChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatMessages.ShouldBeEmpty();
@@ -280,7 +280,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -296,7 +296,7 @@ public class DeleteUserCommandHandlerIntegrationTests : BaseUserApplicationComma
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatMessagesChatMessageImages.ShouldBeEmpty();

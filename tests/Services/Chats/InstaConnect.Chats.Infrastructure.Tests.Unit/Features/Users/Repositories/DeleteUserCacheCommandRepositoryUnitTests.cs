@@ -13,19 +13,19 @@ public class DeleteUserCacheCommandRepositoryUnitTests : BaseUserInfrastructureC
 	public async Task DeleteAsync_ShouldCallTheCollectionDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.DeleteAsync(User, CancellationToken);
+		await _repository.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Assert
-		await Collection.ShouldHaveReceivedOneDeleteAsync(User, CancellationToken);
+		await Collection.ShouldHaveReceivedOneDeleteAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task DeleteAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.DeleteAsync(User, CancellationToken);
+		await _repository.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(User, CancellationToken);
+		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(ParticipantOne, CancellationToken);
 	}
 }

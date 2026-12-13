@@ -22,17 +22,17 @@ public class AddUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 
 		_service = new(UserFactory, UserRepository);
 
-		UserFactory.SetupCreate(_command, User);
-		UserRepository.SetupIsNameUniqueAsync(_command, User, CancellationToken);
-		UserRepository.SetupIsEmailUniqueAsync(_command, User, CancellationToken);
+		UserFactory.SetupCreate(_command, Follower);
+		UserRepository.SetupIsNameUniqueAsync(_command, Follower, CancellationToken);
+		UserRepository.SetupIsEmailUniqueAsync(_command, Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var command = _commandBuilder.WithId(UserId).Build();
-		UserRepository.SetupExistsByIdAsync(command, User, CancellationToken);
+		var command = _commandBuilder.WithId(FollowerId).Build();
+		UserRepository.SetupExistsByIdAsync(command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -42,8 +42,8 @@ public class AddUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task AddAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
-		UserRepository.RemoveIsEmailUniqueAsync(command, User, CancellationToken);
+		var command = _commandBuilder.WithEmail(Follower.Email).Build();
+		UserRepository.RemoveIsEmailUniqueAsync(command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -53,8 +53,8 @@ public class AddUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task AddAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
-		UserRepository.RemoveIsNameUniqueAsync(command, User, CancellationToken);
+		var command = _commandBuilder.WithName(Follower.Name).Build();
+		UserRepository.RemoveIsNameUniqueAsync(command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -67,7 +67,7 @@ public class AddUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		var response = await _service.AddAsync(_command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_command, User);
+		response.ShouldSatisfy(_command, Follower);
 	}
 
 	[Fact]

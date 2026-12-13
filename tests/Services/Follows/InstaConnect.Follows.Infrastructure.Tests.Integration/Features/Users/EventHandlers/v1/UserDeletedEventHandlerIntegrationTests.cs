@@ -18,7 +18,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(Follower);
 		_request = _requestBuilder.Build();
 
 		_handler = ServiceScope.GetUserDeletedEventHandler();
@@ -27,13 +27,12 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
 			Follower,
 			Following,
 			Follows,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			Follower,
 			Follows,
 			CancellationToken);
 	}
@@ -57,7 +56,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
 
 		// Assert
 		await _handler.ShouldThrowUserNotFoundExceptionAsync(_request, CancellationToken);
@@ -68,7 +67,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -84,7 +83,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -95,7 +94,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(Follower, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -111,7 +110,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(Follower, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -122,7 +121,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -138,7 +137,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -149,7 +148,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -165,7 +164,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -176,7 +175,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(UserFollowFollowerIds, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		userFollowFollowers.ShouldBeEmpty();
@@ -192,7 +191,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(UserFollowFollowerIds, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		userFollowFollowers.ShouldBeEmpty();
@@ -203,7 +202,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(UserFollowFollowingIds, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		userFollowFollowings.ShouldBeEmpty();
@@ -219,7 +218,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(UserFollowFollowingIds, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		userFollowFollowings.ShouldBeEmpty();

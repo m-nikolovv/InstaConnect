@@ -27,7 +27,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserAsync(Users.FirstNot(User), CancellationToken);
+		await ServiceScope.SetupAddUserAsync(ParticipantOnes.FirstNot(ParticipantOne), CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -149,7 +149,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
 		var request = _requestBuilder.WithId(userId).Build();
 
 		// Assert
@@ -162,7 +162,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
 		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Assert
@@ -173,7 +173,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
@@ -186,7 +186,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
@@ -197,7 +197,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
@@ -210,7 +210,7 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert

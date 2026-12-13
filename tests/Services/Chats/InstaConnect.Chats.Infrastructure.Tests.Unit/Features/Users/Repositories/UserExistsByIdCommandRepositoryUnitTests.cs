@@ -8,48 +8,48 @@ public class UserExistsByIdCommandRepositoryUnitTests : BaseUserInfrastructureCo
 	{
 		_repository = new(Collection, IncludeBuilderFactory);
 
-		Collection.SetupAggregateFluent(UserId, Fluent);
-		Fluent.SetupMatch(UserId);
-		Fluent.SetupAnyAsync(UserId, User, CancellationToken);
+		Collection.SetupAggregateFluent(ParticipantOneId, Fluent);
+		Fluent.SetupMatch(ParticipantOneId);
+		Fluent.SetupAnyAsync(ParticipantOneId, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act
-		var response = await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		var response = await _repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, User);
+		response.ShouldSatisfy(ParticipantOneId, ParticipantOne);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		Collection.ShouldHaveReceivedOneAggregateFluent(UserId);
+		Collection.ShouldHaveReceivedOneAggregateFluent(ParticipantOneId);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheFluentMatch_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneMatch(UserId);
+		Fluent.ShouldHaveReceivedOneMatch(ParticipantOneId);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheFluentAnyAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		await Fluent.ShouldHaveReceivedOneAnyAsync(UserId, CancellationToken);
+		await Fluent.ShouldHaveReceivedOneAnyAsync(ParticipantOneId, CancellationToken);
 	}
 }

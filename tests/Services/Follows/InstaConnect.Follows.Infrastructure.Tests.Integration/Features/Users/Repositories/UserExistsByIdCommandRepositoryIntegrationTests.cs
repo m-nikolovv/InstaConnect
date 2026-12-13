@@ -11,32 +11,32 @@ public class UserExistsByIdCommandRepositoryIntegrationTests : BaseUserInfrastru
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnNull_WhenIdIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
 
 		// Act
-		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var response = await Repository.ExistsByIdAsync(FollowerId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, user);
+		response.ShouldSatisfy(FollowerId, user);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act
-		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var response = await Repository.ExistsByIdAsync(FollowerId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, user);
+		response.ShouldSatisfy(FollowerId, user);
 	}
 
 	[Theory]
@@ -45,11 +45,11 @@ public class UserExistsByIdCommandRepositoryIntegrationTests : BaseUserInfrastru
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var id = UserIdBuilder.WithId(transformer).Build();
+		var id = FollowerIdBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(id, user);

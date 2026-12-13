@@ -1,4 +1,3 @@
-using InstaConnect.Chats.Domain.Features.Users.Models.Entities;
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
 
@@ -17,7 +16,7 @@ public class GetUserByEmailCacheCommandRepositoryUnitTests : BaseUserInfrastruct
 	public GetUserByEmailCacheCommandRepositoryUnitTests()
 	{
 		_emailBuilderFactory = new();
-		_emailBuilder = _emailBuilderFactory.Create(User.Email);
+		_emailBuilder = _emailBuilderFactory.Create(ParticipantOne.Email);
 		_email = _emailBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithChats().WithChatMessages().Build();
@@ -27,7 +26,7 @@ public class GetUserByEmailCacheCommandRepositoryUnitTests : BaseUserInfrastruct
 		Collection.SetupAggregateFluent(_email, Fluent);
 		Fluent.SetupInclude(_email, _include);
 		Fluent.SetupMatch(_email);
-		Fluent.SetupFirstOrDefaultAsync(_email, User, CancellationToken);
+		Fluent.SetupFirstOrDefaultAsync(_email, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
@@ -37,7 +36,7 @@ public class GetUserByEmailCacheCommandRepositoryUnitTests : BaseUserInfrastruct
 		var response = await _repository.GetByEmailAsync(_email, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_email, User);
+		response.ShouldSatisfy(_email, ParticipantOne);
 	}
 
 	[Fact]

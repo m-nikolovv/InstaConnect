@@ -16,7 +16,7 @@ public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastru
 		: base(webApplicationFactory)
 	{
 		_emailBuilderFactory = new();
-		_emailBuilder = _emailBuilderFactory.Create(User.Email);
+		_emailBuilder = _emailBuilderFactory.Create(Follower.Email);
 		_email = _emailBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithFollowers().WithFollowings().Build();
@@ -24,14 +24,14 @@ public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastru
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByEmailAsync_ShouldReturnNull_WhenEmailIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
 
 		// Act
 		var response = await Repository.GetByEmailAsync(_email, _include, CancellationToken);
@@ -47,7 +47,7 @@ public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastru
 		var response = await Repository.GetByEmailAsync(_email, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_email, User);
+		response.ShouldSatisfy(_email, Follower);
 	}
 
 	[Theory]
@@ -62,6 +62,6 @@ public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastru
 		var response = await Repository.GetByEmailAsync(email, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(email, User);
+		response.ShouldSatisfy(email, Follower);
 	}
 }

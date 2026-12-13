@@ -13,20 +13,20 @@ public class IsUserNameUniqueCommandRepositoryIntegrationTests : BaseUserInfrast
 		: base(webApplicationFactory)
 	{
 		_nameBuilderFactory = new();
-		_nameBuilder = _nameBuilderFactory.Create(User.Name);
+		_nameBuilder = _nameBuilderFactory.Create(ParticipantOne.Name);
 		_name = _nameBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task IsNameUniqueAsync_ShouldReturnNull_WhenNameIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
 		var response = await Repository.IsNameUniqueAsync(_name, CancellationToken);

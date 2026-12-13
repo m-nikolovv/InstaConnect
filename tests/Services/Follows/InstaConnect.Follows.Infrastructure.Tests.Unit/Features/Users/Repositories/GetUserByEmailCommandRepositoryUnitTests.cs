@@ -1,6 +1,5 @@
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
-using InstaConnect.Follows.Domain.Features.Users.Models.Entities;
 
 namespace InstaConnect.Follows.Infrastructure.Tests.Unit.Features.Users.Repositories;
 
@@ -17,7 +16,7 @@ public class GetUserByEmailCommandRepositoryUnitTests : BaseUserInfrastructureCo
 	public GetUserByEmailCommandRepositoryUnitTests()
 	{
 		_emailBuilderFactory = new();
-		_emailBuilder = _emailBuilderFactory.Create(User.Email);
+		_emailBuilder = _emailBuilderFactory.Create(Follower.Email);
 		_email = _emailBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithFollowers().WithFollowings().Build();
@@ -27,7 +26,7 @@ public class GetUserByEmailCommandRepositoryUnitTests : BaseUserInfrastructureCo
 		Collection.SetupAggregateFluent(_email, Fluent);
 		Fluent.SetupInclude(_email, _include);
 		Fluent.SetupMatch(_email);
-		Fluent.SetupFirstOrDefaultAsync(_email, User, CancellationToken);
+		Fluent.SetupFirstOrDefaultAsync(_email, Follower, CancellationToken);
 	}
 
 	[Fact]
@@ -37,7 +36,7 @@ public class GetUserByEmailCommandRepositoryUnitTests : BaseUserInfrastructureCo
 		var response = await _repository.GetByEmailAsync(_email, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_email, User);
+		response.ShouldSatisfy(_email, Follower);
 	}
 
 	[Fact]

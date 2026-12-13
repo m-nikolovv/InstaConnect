@@ -6,19 +6,14 @@ namespace InstaConnect.Follows.Tests.Features.Users.Utilities;
 
 public abstract class BaseUserTest : BaseTest
 {
-	protected UserBuilderFactory UserBuilderFactory { get; }
-	protected UserBuilder UserBuilder { get; }
-	protected User User { get; }
-	protected ICollection<User> Users { get; }
-
-	protected UserIdBuilderFactory UserIdBuilderFactory { get; }
-	protected UserIdBuilder UserIdBuilder { get; }
-	protected UserId UserId { get; }
-
 	protected UserBuilderFactory FollowerBuilderFactory { get; }
 	protected UserBuilder FollowerBuilder { get; }
 	protected User Follower { get; }
 	protected ICollection<User> Followers { get; }
+
+	protected UserIdBuilderFactory FollowerIdBuilderFactory { get; }
+	protected UserIdBuilder FollowerIdBuilder { get; }
+	protected UserId FollowerId { get; }
 
 	protected UserBuilderFactory FollowingBuilderFactory { get; }
 	protected UserBuilder FollowingBuilder { get; }
@@ -30,33 +25,28 @@ public abstract class BaseUserTest : BaseTest
 	protected Follow Follow { get; }
 	protected ICollection<Follow> Follows { get; }
 
-	protected ICollection<Follow> UserFollowFollowers { get; }
-	protected FollowIdRangeBuilderFactory UserFollowFollowerIdRangeBuilderFactory { get; }
-	protected FollowIdRangeBuilder UserFollowFollowerIdRangeBuilder { get; }
-	protected ICollection<FollowId> UserFollowFollowerIds { get; }
-	protected ICollection<FollowResponse> UserFollowFollowerResponses { get; }
+	protected ICollection<Follow> FollowerFollowFollowers { get; }
+	protected FollowIdRangeBuilderFactory FollowerFollowFollowerIdRangeBuilderFactory { get; }
+	protected FollowIdRangeBuilder FollowerFollowFollowerIdRangeBuilder { get; }
+	protected ICollection<FollowId> FollowerFollowFollowerIds { get; }
+	protected ICollection<FollowResponse> FollowerFollowFollowerResponses { get; }
 
-	protected ICollection<Follow> UserFollowFollowings { get; }
-	protected FollowIdRangeBuilderFactory UserFollowFollowingIdRangeBuilderFactory { get; }
-	protected FollowIdRangeBuilder UserFollowFollowingIdRangeBuilder { get; }
-	protected ICollection<FollowId> UserFollowFollowingIds { get; }
-	protected ICollection<FollowResponse> UserFollowFollowingResponses { get; }
+	protected ICollection<Follow> FollowerFollowFollowings { get; }
+	protected FollowIdRangeBuilderFactory FollowerFollowFollowingIdRangeBuilderFactory { get; }
+	protected FollowIdRangeBuilder FollowerFollowFollowingIdRangeBuilder { get; }
+	protected ICollection<FollowId> FollowerFollowFollowingIds { get; }
+	protected ICollection<FollowResponse> FollowerFollowFollowingResponses { get; }
 
 	protected BaseUserTest()
 	{
-		UserBuilderFactory = new();
-		UserBuilder = UserBuilderFactory.Create();
-		User = UserBuilder.Build();
-		Users = User.Generate();
-
-		UserIdBuilderFactory = new();
-		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
-		UserId = UserIdBuilder.Build();
-
 		FollowerBuilderFactory = new();
 		FollowerBuilder = FollowerBuilderFactory.Create();
 		Follower = FollowerBuilder.Build();
 		Followers = Follower.Generate();
+
+		FollowerIdBuilderFactory = new();
+		FollowerIdBuilder = FollowerIdBuilderFactory.Create(Follower.Id);
+		FollowerId = FollowerIdBuilder.Build();
 
 		FollowingBuilderFactory = new();
 		FollowingBuilder = FollowingBuilderFactory.Create();
@@ -68,16 +58,16 @@ public abstract class BaseUserTest : BaseTest
 		Follow = FollowBuilder.BuildAttached();
 		Follows = Follow.GenerateAttached(Followers, Followings);
 
-		UserFollowFollowers = [.. User.FollowFollowers];
-		UserFollowFollowerIdRangeBuilderFactory = new();
-		UserFollowFollowerIdRangeBuilder = UserFollowFollowerIdRangeBuilderFactory.Create(UserFollowFollowers.Ids);
-		UserFollowFollowerIds = UserFollowFollowerIdRangeBuilder.Build();
-		UserFollowFollowerResponses = UserFollowFollowers.ToFullResponse(UserId);
+		FollowerFollowFollowers = [.. Follower.FollowFollowers];
+		FollowerFollowFollowerIdRangeBuilderFactory = new();
+		FollowerFollowFollowerIdRangeBuilder = FollowerFollowFollowerIdRangeBuilderFactory.Create(FollowerFollowFollowers.Ids);
+		FollowerFollowFollowerIds = FollowerFollowFollowerIdRangeBuilder.Build();
+		FollowerFollowFollowerResponses = FollowerFollowFollowers.ToFullResponse(FollowerId);
 
-		UserFollowFollowings = [.. User.FollowFollowings];
-		UserFollowFollowingIdRangeBuilderFactory = new();
-		UserFollowFollowingIdRangeBuilder = UserFollowFollowingIdRangeBuilderFactory.Create(UserFollowFollowings.Ids);
-		UserFollowFollowingIds = UserFollowFollowingIdRangeBuilder.Build();
-		UserFollowFollowingResponses = UserFollowFollowings.ToFullResponse(UserId);
+		FollowerFollowFollowings = [.. Follower.FollowFollowings];
+		FollowerFollowFollowingIdRangeBuilderFactory = new();
+		FollowerFollowFollowingIdRangeBuilder = FollowerFollowFollowingIdRangeBuilderFactory.Create(FollowerFollowFollowings.Ids);
+		FollowerFollowFollowingIds = FollowerFollowFollowingIdRangeBuilder.Build();
+		FollowerFollowFollowingResponses = FollowerFollowFollowings.ToFullResponse(FollowerId);
 	}
 }

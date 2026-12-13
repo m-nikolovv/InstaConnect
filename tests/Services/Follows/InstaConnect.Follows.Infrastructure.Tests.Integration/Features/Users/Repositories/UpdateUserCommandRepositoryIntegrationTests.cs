@@ -12,9 +12,9 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(Followers, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
-			User,
+			Follower,
 			Follows,
 			CancellationToken);
 	}
@@ -23,11 +23,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldUpdateUser_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = FollowerBuilderFactory.Create().WithId(FollowerId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(updatedUser);
@@ -37,7 +37,7 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUser_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = FollowerBuilderFactory.Create().WithId(FollowerId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
@@ -51,11 +51,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUserFollowFollowers_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = FollowerBuilderFactory.Create().WithId(FollowerId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserFollowFollowerIds, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -65,11 +65,11 @@ public class UpdateUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task UpdateAsync_ShouldDeleteCachedUserFollowFollowings_WhenCommandIsValid()
 	{
 		// Arrange
-		var updatedUser = UserBuilderFactory.Create().WithId(UserId).Build();
+		var updatedUser = FollowerBuilderFactory.Create().WithId(FollowerId).Build();
 
 		// Act
 		await Repository.UpdateAsync(updatedUser, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, UserFollowFollowingIds, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(updatedUser, FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();

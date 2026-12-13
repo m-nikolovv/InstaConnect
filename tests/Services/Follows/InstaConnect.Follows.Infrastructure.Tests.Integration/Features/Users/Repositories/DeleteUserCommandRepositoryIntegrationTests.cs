@@ -12,13 +12,12 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
 			Follower,
 			Following,
 			Follows,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			Follower,
 			Follows,
 			CancellationToken);
 	}
@@ -27,8 +26,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUser_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -38,8 +37,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUser_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(Follower, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -49,8 +48,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowers_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowerIds, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var cachedUserFollowFollowers = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowers.ShouldBeEmpty();
@@ -60,8 +59,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUserFollowFollowings_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(User, UserFollowFollowingIds, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var cachedUserFollowFollowings = await ServiceScope.GetCacheByIdRangeAsync(Follower, FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		cachedUserFollowFollowings.ShouldBeEmpty();
@@ -71,8 +70,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserFollowFollowers_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(UserFollowFollowerIds, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var userFollowFollowers = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowerIds, CancellationToken);
 
 		// Assert
 		userFollowFollowers.ShouldBeEmpty();
@@ -82,8 +81,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserFollowFollowings_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(UserFollowFollowingIds, CancellationToken);
+		await Repository.DeleteAsync(Follower, CancellationToken);
+		var userFollowFollowings = await ServiceScope.GetByIdRangeAsync(FollowerFollowFollowingIds, CancellationToken);
 
 		// Assert
 		userFollowFollowings.ShouldBeEmpty();

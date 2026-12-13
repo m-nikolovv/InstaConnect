@@ -28,13 +28,13 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(ParticipantOnes, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -170,7 +170,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldFaultUserUpdatedEvent_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
 		await EventPublisher.PublishAsync(_request, CancellationToken);
@@ -184,7 +184,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldFaultUserUpdatedEvent_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
@@ -201,7 +201,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
 		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
@@ -216,7 +216,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldFaultUserUpdatedEvent_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
@@ -233,7 +233,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
 		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
@@ -291,7 +291,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldConsumeUserUpdatedEvent_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -307,7 +307,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -337,7 +337,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldConsumeUserUpdatedEvent_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -353,7 +353,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -385,7 +385,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	{
 		// Act
 		await EventPublisher.PublishAsync(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -401,7 +401,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -417,7 +417,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -427,11 +427,11 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldUpdateUser_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -443,11 +443,11 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -463,7 +463,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -473,11 +473,11 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 	public async Task PublishAsync_ShouldUpdateUser_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -489,11 +489,11 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -510,7 +510,7 @@ public class UpdateUserInfrastructureFunctionalTests : BaseUserInfrastructureCom
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);

@@ -29,13 +29,13 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(Follower);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddUserAsync(Users.FirstNot(User), CancellationToken);
+		await ServiceScope.SetupAddUserAsync(Followers.FirstNot(Follower), CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -187,7 +187,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = Followers.FirstNot(Follower).Id;
 		var request = _requestBuilder.WithId(userId).Build();
 
 		// Act
@@ -204,7 +204,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var userId = Users.FirstNot(User).Id;
+		var userId = Followers.FirstNot(Follower).Id;
 		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Act
@@ -219,7 +219,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = Followers.FirstNot(Follower).Email;
 		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
@@ -236,7 +236,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var email = Users.FirstNot(User).Email;
+		var email = Followers.FirstNot(Follower).Email;
 		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
@@ -251,7 +251,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = Followers.FirstNot(Follower).Name;
 		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
@@ -268,7 +268,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var name = Users.FirstNot(User).Name;
+		var name = Followers.FirstNot(Follower).Name;
 		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
@@ -312,7 +312,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	{
 		// Act
 		await EventPublisher.PublishAsync(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -329,7 +329,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);

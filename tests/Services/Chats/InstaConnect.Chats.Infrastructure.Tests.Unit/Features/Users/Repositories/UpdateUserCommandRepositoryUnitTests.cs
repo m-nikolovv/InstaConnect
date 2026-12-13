@@ -13,9 +13,9 @@ public class UpdateUserCommandRepositoryUnitTests : BaseUserInfrastructureComman
 	public async Task UpdateAsync_ShouldCallTheCollectionUpdateAsync_WhenCommandIsValid()
 	{
 		// Act
-		await _repository.UpdateAsync(User, CancellationToken);
+		await _repository.UpdateAsync(ParticipantOne, CancellationToken);
 
 		// Assert
-		await Collection.ShouldHaveReceivedOneUpdateAsync(User, CancellationToken);
+		await Collection.ShouldHaveReceivedOneUpdateAsync(ParticipantOne, CancellationToken);
 	}
 }

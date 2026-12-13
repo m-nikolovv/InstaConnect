@@ -8,48 +8,48 @@ public class UserExistsByIdQueryRepositoryUnitTests : BaseUserInfrastructureQuer
 	{
 		_repository = new(Collection);
 
-		Collection.SetupAggregateFluent(UserId, Fluent);
-		Fluent.SetupMatch(UserId);
-		Fluent.SetupAnyAsync(UserId, User, CancellationToken);
+		Collection.SetupAggregateFluent(FollowerId, Fluent);
+		Fluent.SetupMatch(FollowerId);
+		Fluent.SetupAnyAsync(FollowerId, Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenQueryIsValid()
 	{
 		// Act
-		var response = await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		var response = await _repository.ExistsByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, User);
+		response.ShouldSatisfy(FollowerId, Follower);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheCollectionAggregateFluent_WhenQueryIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		Collection.ShouldHaveReceivedOneAggregateFluent(UserId);
+		Collection.ShouldHaveReceivedOneAggregateFluent(FollowerId);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheFluentMatch_WhenQueryIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		Fluent.ShouldHaveReceivedOneMatch(UserId);
+		Fluent.ShouldHaveReceivedOneMatch(FollowerId);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldCallTheFluentAnyAsync_WhenQueryIsValid()
 	{
 		// Act
-		await _repository.ExistsByIdAsync(UserId, CancellationToken);
+		await _repository.ExistsByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		await Fluent.ShouldHaveReceivedOneAnyAsync(UserId, CancellationToken);
+		await Fluent.ShouldHaveReceivedOneAnyAsync(FollowerId, CancellationToken);
 	}
 }

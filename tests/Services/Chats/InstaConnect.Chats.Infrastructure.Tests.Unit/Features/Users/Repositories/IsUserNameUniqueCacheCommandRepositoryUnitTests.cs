@@ -1,4 +1,3 @@
-using InstaConnect.Chats.Domain.Features.Users.Models.Entities;
 using InstaConnect.Common.Domain.Features.ValueObjects.Models;
 using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
 
@@ -15,14 +14,14 @@ public class IsUserNameUniqueCacheCommandRepositoryUnitTests : BaseUserInfrastru
 	public IsUserNameUniqueCacheCommandRepositoryUnitTests()
 	{
 		_nameBuilderFactory = new();
-		_nameBuilder = _nameBuilderFactory.Create(User.Name);
+		_nameBuilder = _nameBuilderFactory.Create(ParticipantOne.Name);
 		_name = _nameBuilder.Build();
 
 		_repository = new(CacheHandler, new UserCommandRepository(Collection, IncludeBuilderFactory));
 
 		Collection.SetupAggregateFluent(_name, Fluent);
 		Fluent.SetupMatch(_name);
-		Fluent.SetupAnyAsync(_name, User, CancellationToken);
+		Fluent.SetupAnyAsync(_name, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
@@ -32,7 +31,7 @@ public class IsUserNameUniqueCacheCommandRepositoryUnitTests : BaseUserInfrastru
 		var response = await _repository.IsNameUniqueAsync(_name, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_name, User);
+		response.ShouldSatisfy(_name, ParticipantOne);
 	}
 
 	[Fact]
