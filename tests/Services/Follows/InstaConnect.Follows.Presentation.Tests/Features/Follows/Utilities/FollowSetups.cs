@@ -1,3 +1,4 @@
+using InstaConnect.Follows.Domain.Features.Follows.Models.Responses;
 using InstaConnect.Follows.Domain.Features.Follows.Models.ValueObjects;
 using InstaConnect.Follows.Presentation.Features.Follows.Controllers.v1;
 
@@ -67,6 +68,13 @@ public static class FollowSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<FollowResponse?> GetCacheByIdAsync(
+			GetFollowByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new FollowId(new UserId(request.FollowerId), new UserId(request.FollowingId)), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }

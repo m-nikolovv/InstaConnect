@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.PostComments.Models.Responses;
 using InstaConnect.Posts.Presentation.Features.PostComments.Controllers.v1;
 
 namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Utilities;
@@ -84,6 +85,13 @@ public static class PostCommentSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<PostCommentResponse?> GetCacheByIdAsync(
+			GetPostCommentByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new PostCommentId(new PostId(request.Id), request.CommentId), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }

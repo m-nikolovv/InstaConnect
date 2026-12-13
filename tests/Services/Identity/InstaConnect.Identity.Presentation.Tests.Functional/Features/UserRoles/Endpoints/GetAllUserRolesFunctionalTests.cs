@@ -62,10 +62,11 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -110,10 +111,11 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -125,13 +127,14 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -316,10 +319,11 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -364,10 +368,11 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -405,13 +410,14 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User, UserRoles);
+		response.ShouldSatisfy(request, User, UserRoles);
 	}
 
 	[Theory]
@@ -453,12 +459,13 @@ public class GetAllUserRolesFunctionalTests : BaseUserRolePresentationQueryFunct
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await RoleApiClient.GetAllAsync(_request, accessToken, CancellationToken);
+		var response = await RoleApiClient.GetAllAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User, UserRoles);
+		response.ShouldSatisfy(request, User, UserRoles);
 	}
 }

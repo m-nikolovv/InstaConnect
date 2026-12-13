@@ -83,10 +83,11 @@ public class GetAllPostsForUserFunctionalTests : BasePostPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForUserStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -98,13 +99,14 @@ public class GetAllPostsForUserFunctionalTests : BasePostPresentationQueryFuncti
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForUserProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForUserProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -319,10 +321,11 @@ public class GetAllPostsForUserFunctionalTests : BasePostPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForUserStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -410,13 +413,14 @@ public class GetAllPostsForUserFunctionalTests : BasePostPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForUserAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForUserAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User, Posts);
+		response.ShouldSatisfy(request, User, Posts);
 	}
 
 	[Theory]

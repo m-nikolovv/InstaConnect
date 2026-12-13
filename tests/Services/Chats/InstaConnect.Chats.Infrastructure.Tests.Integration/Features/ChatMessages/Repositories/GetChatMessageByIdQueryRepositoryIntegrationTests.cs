@@ -193,7 +193,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 	{
 		// Act
 		await Repository.GetByIdAsync(ChatMessageId, _currentUserQuery, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(ChatMessageId, _currentUserQuery, ChatMessage);
@@ -209,7 +209,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(id, _currentUserQuery, ChatMessage);
@@ -225,7 +225,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(id, _currentUserQuery, ChatMessage);
@@ -241,7 +241,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(id, _currentUserQuery, ChatMessage);
@@ -257,7 +257,7 @@ public class GetChatMessageByIdQueryRepositoryIntegrationTests : BaseChatMessage
 
 		// Act
 		await Repository.GetByIdAsync(ChatMessageId, currentUserQuery, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(ChatMessageId, currentUserQuery, ChatMessage);

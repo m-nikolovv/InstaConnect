@@ -1,3 +1,4 @@
+using InstaConnect.Chats.Domain.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.DataAttributes.Id;
 
@@ -169,7 +170,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(_query, ChatMessage);
@@ -185,7 +186,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);
@@ -201,7 +202,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);
@@ -217,7 +218,7 @@ public class GetChatMessageByIdQueryServiceIntegrationTests : BaseChatMessageDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, UserId, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedChatMessage.ShouldSatisfy(query, ChatMessage);

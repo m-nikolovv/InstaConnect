@@ -55,10 +55,11 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -72,13 +73,14 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForFollowerId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForFollowerId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -155,10 +157,11 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -196,10 +199,11 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var follow = await ServiceScope.GetByIdAsync(FollowId, CancellationToken);
 
 		// Assert
@@ -239,10 +243,11 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
@@ -282,14 +287,15 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var eventRequest = await EventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, Follow);
+		eventRequest.ShouldSatisfy(request, Follow);
 	}
 
 	[Theory]
@@ -325,14 +331,15 @@ public class DeleteCurrentFollowFunctionalTests : BaseFollowPresentationCommandF
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithFollowerId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, Follow);
+		notificationRequest.ShouldSatisfy(request, Follow);
 	}
 
 	[Theory]

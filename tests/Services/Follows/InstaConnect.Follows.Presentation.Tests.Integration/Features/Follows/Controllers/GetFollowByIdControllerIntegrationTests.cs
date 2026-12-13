@@ -1,3 +1,4 @@
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 
 namespace InstaConnect.Follows.Presentation.Tests.Integration.Features.Follows.Controllers;
 
@@ -196,7 +197,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 	{
 		// Act
 		await Controller.GetByIdAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_request, Follow);
@@ -212,7 +213,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -228,7 +229,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -245,7 +246,7 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 
 		// Act
 		await Controller.GetByIdAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);

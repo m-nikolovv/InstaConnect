@@ -114,10 +114,11 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -129,13 +130,14 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -326,10 +328,11 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -416,13 +419,14 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(_request, accessToken, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, Post, PostComments);
+		response.ShouldSatisfy(request, Post, PostComments);
 	}
 
 	[Theory]

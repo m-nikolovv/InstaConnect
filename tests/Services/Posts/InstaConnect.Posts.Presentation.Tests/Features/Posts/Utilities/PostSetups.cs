@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.Posts.Models.Responses;
 using InstaConnect.Posts.Presentation.Features.Posts.Controllers.v1;
 
 namespace InstaConnect.Posts.Presentation.Tests.Features.Posts.Utilities;
@@ -82,6 +83,13 @@ public static class PostSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<PostResponse?> GetCacheByIdAsync(
+			GetPostByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new PostId(request.Id), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }

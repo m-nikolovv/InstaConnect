@@ -1,3 +1,4 @@
+using InstaConnect.Identity.Domain.Tests.Features.Users.Utilities;
 
 namespace InstaConnect.Identity.Domain.Tests.Integration.Features.Users.Services;
 
@@ -77,7 +78,7 @@ public class GetUserByIdQueryServiceIntegrationTests : BaseUserDomainQueryIntegr
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_query, User);
@@ -93,7 +94,7 @@ public class GetUserByIdQueryServiceIntegrationTests : BaseUserDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(query, User);
@@ -111,7 +112,7 @@ public class GetUserByIdQueryServiceIntegrationTests : BaseUserDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(query, User);

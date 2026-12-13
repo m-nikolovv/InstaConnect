@@ -1,3 +1,5 @@
+using InstaConnect.Posts.Domain.Tests.Features.Posts.Utilities;
+
 namespace InstaConnect.Posts.Domain.Tests.Integration.Features.Posts.Services;
 
 public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegrationTest
@@ -84,7 +86,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(_query, Post);
@@ -100,7 +102,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(query, Post);
@@ -118,7 +120,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
+		var cachedPost = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPost.ShouldSatisfy(query, Post);

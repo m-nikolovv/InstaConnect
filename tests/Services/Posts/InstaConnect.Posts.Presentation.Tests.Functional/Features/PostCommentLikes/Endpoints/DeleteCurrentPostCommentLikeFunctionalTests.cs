@@ -124,10 +124,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -141,13 +142,14 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.DeleteCurrentProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.DeleteCurrentProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -274,10 +276,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -332,10 +335,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(PostCommentLikeId, CancellationToken);
 
 		// Assert
@@ -391,10 +395,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
 
 		// Assert
@@ -450,10 +455,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -509,10 +515,11 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -571,15 +578,16 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, PostCommentLike);
+		eventRequest.ShouldSatisfy(request, PostCommentLike);
 	}
 
 	[Fact]
@@ -634,14 +642,15 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, PostCommentLike);
+		notificationRequest.ShouldSatisfy(request, PostCommentLike);
 	}
 }

@@ -99,10 +99,11 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -116,13 +117,14 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -339,10 +341,11 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -354,10 +357,11 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -493,13 +497,14 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, ParticipantOne, Chats);
+		response.ShouldSatisfy(request, ParticipantOne, Chats);
 	}
 
 	[Theory]
@@ -508,13 +513,14 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _invertedRequestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllCurrentAsync(_invertedRequest, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllCurrentAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInverted(_invertedRequest, ParticipantTwo, Chats);
+		response.ShouldSatisfyInverted(request, ParticipantTwo, Chats);
 	}
 
 	[Theory]

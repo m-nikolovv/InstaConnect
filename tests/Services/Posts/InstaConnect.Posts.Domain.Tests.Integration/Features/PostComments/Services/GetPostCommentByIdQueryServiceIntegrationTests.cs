@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Tests.Features.PostComments.Utilities;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 
 namespace InstaConnect.Posts.Domain.Tests.Integration.Features.PostComments.Services;
@@ -111,7 +112,7 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 	{
 		// Act
 		await Service.GetByIdAsync(_query, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_query, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(_query, PostComment);
@@ -127,7 +128,7 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(query, PostComment);
@@ -143,7 +144,7 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(query, PostComment);
@@ -161,7 +162,7 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 
 		// Act
 		await Service.GetByIdAsync(query, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(query, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldSatisfy(query, PostComment);

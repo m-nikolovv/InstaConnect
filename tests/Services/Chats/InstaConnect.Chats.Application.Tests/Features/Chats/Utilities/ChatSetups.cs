@@ -1,4 +1,5 @@
 using InstaConnect.Chats.Application.Features.Chats.Models;
+using InstaConnect.Chats.Domain.Features.Chats.Models.Responses;
 using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
 
 namespace InstaConnect.Chats.Application.Tests.Features.Chats.Utilities;
@@ -23,6 +24,13 @@ public static class ChatSetups
 			return await serviceScope.GetByIdAsync(
 				response.Response,
 				cancellationToken);
+		}
+
+		public async Task<ChatResponse?> GetCacheByIdAsync(
+			GetChatByIdQueryRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new ChatId(new UserId(request.CurrentUserId), new UserId(request.ParticipantTwoId)), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }

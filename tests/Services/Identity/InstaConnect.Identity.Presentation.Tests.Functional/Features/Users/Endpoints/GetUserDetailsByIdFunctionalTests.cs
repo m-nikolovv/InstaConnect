@@ -3,7 +3,6 @@ using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Roles;
 
-
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
 public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFunctionalTest
@@ -51,10 +50,11 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeForbidden();
@@ -98,10 +98,11 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -113,13 +114,14 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -180,10 +182,11 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -197,10 +200,11 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -238,13 +242,14 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User);
+		response.ShouldSatisfy(request, User);
 	}
 
 	[Theory]
@@ -255,13 +260,14 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetDetailsByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User);
+		response.ShouldSatisfy(request, User);
 	}
 
 	[Fact]
@@ -269,7 +275,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 	{
 		// Act
 		await ApiClient.GetDetailsByIdAsync(_request, _accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_request, User);
@@ -285,7 +291,7 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 
 		// Act
 		await ApiClient.GetDetailsByIdAsync(request, _accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(request, User);
@@ -298,14 +304,15 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		await ApiClient.GetDetailsByIdAsync(request, accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(_request, User);
+		cachedUser.ShouldSatisfy(request, User);
 	}
 
 	[Theory]
@@ -316,13 +323,14 @@ public class GetUserDetailsByIdFunctionalTests : BaseUserPresentationQueryFuncti
 		// Arrange
 		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
+		var request = _requestBuilder.WithCurrentId(user.Id).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(user).WithRoles(transformer).Build();
 
 		// Act
-		await ApiClient.GetDetailsByIdAsync(_request, accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		await ApiClient.GetDetailsByIdAsync(request, accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(_request, User);
+		cachedUser.ShouldSatisfy(request, User);
 	}
 }

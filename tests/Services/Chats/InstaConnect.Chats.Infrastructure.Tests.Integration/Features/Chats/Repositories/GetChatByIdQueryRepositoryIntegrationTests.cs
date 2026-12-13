@@ -161,7 +161,7 @@ public class GetChatByIdQueryRepositoryIntegrationTests : BaseChatInfrastructure
 	{
 		// Act
 		await Repository.GetByIdAsync(ChatId, _currentUserQuery, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, ParticipantOneId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(ChatId, _currentUserQuery, Chat);
@@ -177,7 +177,7 @@ public class GetChatByIdQueryRepositoryIntegrationTests : BaseChatInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, ParticipantOneId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(id, _currentUserQuery, Chat);
@@ -193,7 +193,7 @@ public class GetChatByIdQueryRepositoryIntegrationTests : BaseChatInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, ParticipantOneId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(id, _currentUserQuery, Chat);
@@ -209,7 +209,7 @@ public class GetChatByIdQueryRepositoryIntegrationTests : BaseChatInfrastructure
 
 		// Act
 		await Repository.GetByIdAsync(ChatId, currentUserQuery, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, ParticipantOneId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(ChatId, currentUserQuery, Chat);

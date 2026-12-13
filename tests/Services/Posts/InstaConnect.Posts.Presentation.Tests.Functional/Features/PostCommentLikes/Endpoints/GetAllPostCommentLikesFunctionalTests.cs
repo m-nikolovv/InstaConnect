@@ -145,10 +145,11 @@ public class GetAllPostCommentLikesFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -160,13 +161,14 @@ public class GetAllPostCommentLikesFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -411,10 +413,11 @@ public class GetAllPostCommentLikesFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -516,13 +519,14 @@ public class GetAllPostCommentLikesFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, PostComment, PostCommentLikes);
+		response.ShouldSatisfy(request, PostComment, PostCommentLikes);
 	}
 
 	[Theory]

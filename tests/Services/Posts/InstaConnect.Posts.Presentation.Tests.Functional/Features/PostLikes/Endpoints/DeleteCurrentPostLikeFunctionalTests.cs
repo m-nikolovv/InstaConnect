@@ -93,10 +93,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -110,13 +111,14 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.DeleteCurrentProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.DeleteCurrentProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -202,10 +204,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -244,10 +247,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var postLike = await ServiceScope.GetByIdAsync(PostLikeId, CancellationToken);
 
 		// Assert
@@ -287,10 +291,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostLike = await ServiceScope.GetCacheByIdAsync(PostLikeId, UserId, CancellationToken);
 
 		// Assert
@@ -330,10 +335,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPost = await ServiceScope.GetCacheByIdAsync(PostId, UserId, CancellationToken);
 
 		// Assert
@@ -373,10 +379,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostPostLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -416,10 +423,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostPostComments = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentIds, UserId, CancellationToken);
 
 		// Assert
@@ -459,10 +467,11 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedPostPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -504,15 +513,16 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 
 		var eventRequest = await LikeEventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, PostLike);
+		eventRequest.ShouldSatisfy(request, PostLike);
 	}
 
 	[Fact]
@@ -550,14 +560,15 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await LikeApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await LikeApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 
 		var notificationRequest = await LikeNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, PostLike);
+		notificationRequest.ShouldSatisfy(request, PostLike);
 	}
 }

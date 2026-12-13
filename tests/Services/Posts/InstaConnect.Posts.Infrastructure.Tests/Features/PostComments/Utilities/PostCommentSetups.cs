@@ -28,6 +28,14 @@ public static class PostCommentSetups
 			return await serviceScope.GetCacheByIdAsync(id, postComment.UserId, cancellationToken);
 		}
 
+		public async Task<PostCommentResponse?> GetCacheByIdAsync(
+			PostCommentId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task SetupAddPostCommentCacheAsync(
 			Post post,
 			ICollection<PostLike> postLikes,

@@ -28,6 +28,14 @@ public static class PostLikeSetups
 			return await serviceScope.GetCacheByIdAsync(id, postLike.Id.UserId, cancellationToken);
 		}
 
+		public async Task<PostLikeResponse?> GetCacheByIdAsync(
+			PostLikeId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task SetupAddPostLikeCacheAsync(
 			Post post,
 			ICollection<PostLike> postLikes,

@@ -26,5 +26,12 @@ public static class PostSetups
 		{
 			return serviceScope.ServiceProvider.GetPostQueryService();
 		}
+
+		public async Task<PostResponse?> GetCacheByIdAsync(
+			GetPostByIdQuery query,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
+		}
 	}
 }

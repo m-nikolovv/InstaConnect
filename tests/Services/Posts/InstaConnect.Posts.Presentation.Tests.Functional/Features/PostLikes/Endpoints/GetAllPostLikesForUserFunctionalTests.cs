@@ -80,10 +80,11 @@ public class GetAllPostLikesForUserFunctionalTests : BasePostLikePresentationQue
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllForUserStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -95,13 +96,14 @@ public class GetAllPostLikesForUserFunctionalTests : BasePostLikePresentationQue
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllForUserProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.GetAllForUserProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -286,10 +288,11 @@ public class GetAllPostLikesForUserFunctionalTests : BasePostLikePresentationQue
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllForUserStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -359,13 +362,14 @@ public class GetAllPostLikesForUserFunctionalTests : BasePostLikePresentationQue
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await LikeApiClient.GetAllForUserAsync(_request, accessToken, CancellationToken);
+		var response = await LikeApiClient.GetAllForUserAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User, PostLikes);
+		response.ShouldSatisfy(request, User, PostLikes);
 	}
 
 	[Theory]

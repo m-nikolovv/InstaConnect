@@ -82,10 +82,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -98,13 +99,14 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForParticipantOneId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForParticipantOneId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -255,10 +257,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -271,10 +274,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 	{
 		// Arrange
 		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.DeleteCurrentStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+		var response = await ApiClient.DeleteCurrentStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNoContent();
@@ -376,10 +380,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
 
 		// Assert
@@ -393,10 +398,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 	{
 		// Arrange
 		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_invertedRequest, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
 
 		// Assert
@@ -488,10 +494,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(ChatMessageId, ParticipantOneId, CancellationToken);
 
 		// Assert
@@ -547,10 +554,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, ParticipantOneId, CancellationToken);
 
 		// Assert
@@ -606,10 +614,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var cachedChatChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ChatChatMessageIds, ParticipantOneId, CancellationToken);
 
 		// Assert
@@ -680,10 +689,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var chatMessageChatMessageImages = await ServiceScope.GetByIdRangeAsync(ChatMessageChatMessageImageIds, CancellationToken);
 
 		// Assert
@@ -697,10 +707,11 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 	{
 		// Arrange
 		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_invertedRequest, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var chatMessageChatMessageImages = await ServiceScope.GetByIdRangeAsync(ChatMessageChatMessageImageIds, CancellationToken);
 
 		// Assert
@@ -792,14 +803,15 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var eventRequest = await MessageEventClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, ChatMessage);
+		eventRequest.ShouldSatisfy(request, ChatMessage);
 	}
 
 	[Theory]
@@ -866,14 +878,15 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_request, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var notificationRequest = await MessageNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, ChatMessage);
+		notificationRequest.ShouldSatisfy(request, ChatMessage);
 	}
 
 	[Theory]
@@ -883,14 +896,15 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 	{
 		// Arrange
 		await ServiceScope.UpdateAsync(InvertedChatMessage, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		await ApiClient.DeleteCurrentAsync(_invertedRequest, accessToken, CancellationToken);
+		await ApiClient.DeleteCurrentAsync(request, accessToken, CancellationToken);
 		var notificationRequest = await MessageNotificationClient.PublishedDeletedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfyInverted(_invertedRequest, InvertedChatMessage);
+		notificationRequest.ShouldSatisfyInverted(request, InvertedChatMessage);
 	}
 
 	[Theory]

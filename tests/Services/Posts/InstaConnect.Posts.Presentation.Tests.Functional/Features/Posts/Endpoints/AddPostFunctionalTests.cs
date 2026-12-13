@@ -53,10 +53,11 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -70,13 +71,14 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -227,10 +229,11 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeCreated();
@@ -274,14 +277,15 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, post);
+		response.ShouldSatisfy(request, post);
 	}
 
 	[Theory]
@@ -323,14 +327,15 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		post.ShouldSatisfy(_request);
+		post.ShouldSatisfy(request);
 	}
 
 	[Theory]
@@ -374,16 +379,17 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, post);
+		eventRequest.ShouldSatisfy(request, post);
 	}
 
 	[Theory]
@@ -429,16 +435,17 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, post);
+		notificationRequest.ShouldSatisfy(request, post);
 	}
 
 	[Theory]
@@ -482,14 +489,15 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		post.PostImages.ShouldSatisfy(_request);
+		post.PostImages.ShouldSatisfy(request);
 	}
 
 	[Theory]

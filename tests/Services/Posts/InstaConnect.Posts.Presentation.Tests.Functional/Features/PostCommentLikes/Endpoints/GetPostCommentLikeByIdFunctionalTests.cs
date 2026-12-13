@@ -1,7 +1,6 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
 
-
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostCommentLikes.Endpoints;
 
 public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresentationQueryFunctionalTest
@@ -141,10 +140,11 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -156,13 +156,14 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -305,10 +306,11 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -376,13 +378,14 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, PostCommentLike);
+		response.ShouldSatisfy(request, PostCommentLike);
 	}
 
 	[Fact]
@@ -390,7 +393,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 	{
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(_request, PostCommentLike);
@@ -406,7 +409,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -422,7 +425,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -438,7 +441,7 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 
 		// Act
 		await CommentLikeApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
@@ -451,13 +454,14 @@ public class GetPostCommentLikeByIdFunctionalTests : BasePostCommentLikePresenta
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
-		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(PostCommentLikeId, UserId, CancellationToken);
+		await CommentLikeApiClient.GetByIdAsync(request, accessToken, CancellationToken);
+		var cachedPostCommentLike = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
-		cachedPostCommentLike.ShouldSatisfy(_request, PostCommentLike);
+		cachedPostCommentLike.ShouldSatisfy(request, PostCommentLike);
 	}
 }

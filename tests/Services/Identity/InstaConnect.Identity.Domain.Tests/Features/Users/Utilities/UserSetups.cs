@@ -26,5 +26,12 @@ public static class UserSetups
 		{
 			return serviceScope.ServiceProvider.GetQueryService();
 		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			GetUserByIdQuery query,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.Current.Id, cancellationToken);
+		}
 	}
 }

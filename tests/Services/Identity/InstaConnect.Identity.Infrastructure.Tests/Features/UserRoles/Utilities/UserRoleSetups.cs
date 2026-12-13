@@ -15,6 +15,14 @@ public static class UserRoleSetups
 			return await serviceScope.GetCacheByIdAsync(userRole.Id, userRole.Id.Id, cancellationToken);
 		}
 
+		public async Task<UserRoleResponse?> GetCacheByIdAsync(
+			UserRoleId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task SetupDeleteUserRoleCacheAsync(
 			UserRole userRole,
 			CancellationToken cancellationToken)

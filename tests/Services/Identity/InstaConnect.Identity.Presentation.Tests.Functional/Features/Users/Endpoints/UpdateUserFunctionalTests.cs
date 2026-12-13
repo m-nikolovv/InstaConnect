@@ -63,10 +63,11 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -81,13 +82,14 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -442,10 +444,11 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -575,14 +578,15 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, user);
+		response.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -716,14 +720,15 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		user.ShouldSatisfy(_request);
+		user.ShouldSatisfy(request);
 	}
 
 	[Theory]
@@ -857,10 +862,11 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
@@ -998,10 +1004,11 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
@@ -1140,15 +1147,16 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedUpdatedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, user);
+		eventRequest.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -1290,15 +1298,16 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedUpdatedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, user);
+		notificationRequest.ShouldSatisfy(request, user);
 	}
 
 	[Theory]
@@ -1439,10 +1448,11 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -1581,15 +1591,16 @@ public class UpdateUserFunctionalTests : BaseUserPresentationCommandFunctionalTe
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.UpdateAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.UpdateAsync(request, accessToken, CancellationToken);
 		var user = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequests = await EmailConfirmationTokenEventClient.PublishedDeletedRangeAsync(CancellationToken);
 
 		// Assert
-		eventRequests.ShouldSatisfy(_request, UserEmailConfirmationTokens.AddUser(user));
+		eventRequests.ShouldSatisfy(request, UserEmailConfirmationTokens.AddUser(user));
 	}
 
 	[Theory]

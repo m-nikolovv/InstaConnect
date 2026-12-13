@@ -48,10 +48,11 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -64,13 +65,14 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -115,10 +117,11 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -140,13 +143,14 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User);
+		response.ShouldSatisfy(request, User);
 	}
 
 	[Fact]
@@ -154,7 +158,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	{
 		// Act
 		await ApiClient.GetCurrentDetailsByIdAsync(_request, _accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldSatisfy(_request, User);
@@ -166,13 +170,14 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetCurrentDetailsByIdAsync(_request, accessToken, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
+		await ApiClient.GetCurrentDetailsByIdAsync(request, accessToken, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(_request, User);
+		cachedUser.ShouldSatisfy(request, User);
 	}
 }

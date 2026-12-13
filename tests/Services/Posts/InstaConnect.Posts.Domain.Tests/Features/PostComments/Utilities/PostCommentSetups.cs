@@ -26,5 +26,12 @@ public static class PostCommentSetups
 		{
 			return serviceScope.ServiceProvider.GetPostCommentQueryService();
 		}
+
+		public async Task<PostCommentResponse?> GetCacheByIdAsync(
+			GetPostCommentByIdQuery query,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
+		}
 	}
 }

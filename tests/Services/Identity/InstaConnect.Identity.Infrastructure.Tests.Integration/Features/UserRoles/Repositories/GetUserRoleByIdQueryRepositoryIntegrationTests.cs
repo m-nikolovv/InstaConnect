@@ -83,7 +83,7 @@ public class GetUserRoleByIdQueryRepositoryIntegrationTests : BaseUserRoleInfras
 	{
 		// Act
 		await Repository.GetByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
-		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, UserId, CancellationToken);
+		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedUserRole.ShouldSatisfy(UserRoleId, _currentUserQuery, UserRole);
@@ -99,7 +99,7 @@ public class GetUserRoleByIdQueryRepositoryIntegrationTests : BaseUserRoleInfras
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
-		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, UserId, CancellationToken);
+		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedUserRole.ShouldSatisfy(id, _currentUserQuery, UserRole);
@@ -117,7 +117,7 @@ public class GetUserRoleByIdQueryRepositoryIntegrationTests : BaseUserRoleInfras
 
 		// Act
 		await Repository.GetByIdAsync(UserRoleId, currentUserQuery, CancellationToken);
-		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, UserId, CancellationToken);
+		var cachedUserRole = await ServiceScope.GetCacheByIdAsync(UserRoleId, currentUserQuery, CancellationToken);
 
 		// Assert
 		cachedUserRole.ShouldSatisfy(UserRoleId, currentUserQuery, UserRole);

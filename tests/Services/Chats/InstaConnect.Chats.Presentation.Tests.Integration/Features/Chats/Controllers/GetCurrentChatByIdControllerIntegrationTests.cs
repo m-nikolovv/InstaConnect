@@ -241,7 +241,7 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 	{
 		// Act
 		await Controller.GetCurrentByIdAsync(_request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(_request, Chat);
@@ -257,7 +257,7 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 		// Act
 		await Controller.GetCurrentByIdAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);
@@ -273,7 +273,7 @@ public class GetCurrentChatByIdControllerIntegrationTests : BaseChatPresentation
 
 		// Act
 		await Controller.GetCurrentByIdAsync(request, CancellationToken);
-		var cachedChat = await ServiceScope.GetCacheByIdAsync(ChatId, UserId, CancellationToken);
+		var cachedChat = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedChat.ShouldSatisfy(request, Chat);

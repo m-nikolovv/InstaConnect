@@ -20,6 +20,14 @@ public static class PostSetups
 			return await serviceScope.GetCacheByIdAsync(post.Id, post.UserId, cancellationToken);
 		}
 
+		public async Task<PostResponse?> GetCacheByIdAsync(
+			PostId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(
 			Post post,
 			IEnumerable<PostLikeId> ids,

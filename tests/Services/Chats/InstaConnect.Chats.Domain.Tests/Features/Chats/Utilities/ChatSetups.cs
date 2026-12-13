@@ -1,4 +1,3 @@
-
 namespace InstaConnect.Chats.Domain.Tests.Features.Chats.Utilities;
 
 public static class ChatDomainSetups
@@ -26,6 +25,13 @@ public static class ChatDomainSetups
 		public IChatQueryService GetChatQueryService()
 		{
 			return serviceScope.ServiceProvider.GetChatQueryService();
+		}
+
+		public async Task<ChatResponse?> GetCacheByIdAsync(
+			GetChatByIdQuery query,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(query.Id, query.CurrentUser.Id, cancellationToken);
 		}
 	}
 }

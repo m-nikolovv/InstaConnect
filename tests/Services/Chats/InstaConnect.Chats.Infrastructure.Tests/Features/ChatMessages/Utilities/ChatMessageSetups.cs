@@ -26,6 +26,14 @@ public static class ChatMessageSetups
 			return await serviceScope.GetCacheByIdAsync(id, chatMessage.Id.Id.ParticipantOneId, cancellationToken);
 		}
 
+		public async Task<ChatMessageResponse?> GetCacheByIdAsync(
+			ChatMessageId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task SetupAddChatMessageCacheAsync(
 			Chat chat,
 			ICollection<ChatMessage> chatMessages,

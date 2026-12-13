@@ -1,3 +1,5 @@
+using InstaConnect.Chats.Domain.Features.ChatMessages.Models.Responses;
+using InstaConnect.Chats.Domain.Features.Chats.Models.ValueObjects;
 using InstaConnect.Chats.Presentation.Features.ChatMessages.Controllers.v1;
 
 namespace InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
@@ -76,6 +78,13 @@ public static class ChatMessageSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<ChatMessageResponse?> GetCacheByIdAsync(
+			GetCurrentChatMessageByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new ChatMessageId(new ChatId(new UserId(request.CurrentUserId), new UserId(request.ParticipantTwoId)), request.MessageId), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }

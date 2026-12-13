@@ -109,10 +109,11 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -124,13 +125,14 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -306,10 +308,11 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -396,13 +399,14 @@ public class GetAllFollowsForFollowingFunctionalTests : BaseFollowPresentationQu
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetAllForFollowingAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetAllForFollowingAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, Following, Follows);
+		response.ShouldSatisfy(request, Following, Follows);
 	}
 
 	[Theory]

@@ -1,6 +1,6 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
-
 
 namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Endpoints;
 
@@ -105,10 +105,11 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -120,13 +121,14 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -202,10 +204,11 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -258,13 +261,14 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, Follow);
+		response.ShouldSatisfy(request, Follow);
 	}
 
 	[Fact]
@@ -272,7 +276,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Act
 		await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(_request, Follow);
@@ -288,7 +292,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 
 		// Act
 		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -304,7 +308,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 
 		// Act
 		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldSatisfy(request, Follow);
@@ -317,13 +321,14 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(_request, accessToken, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, UserId, CancellationToken);
+		await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
-		cachedFollow.ShouldSatisfy(_request, Follow);
+		cachedFollow.ShouldSatisfy(request, Follow);
 	}
 }

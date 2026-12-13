@@ -1,3 +1,4 @@
+using InstaConnect.Identity.Domain.Features.Users.Models.Responses;
 using InstaConnect.Identity.Presentation.Features.Users.Controllers.v1;
 
 namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Utilities;
@@ -72,6 +73,34 @@ public static class UserSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			GetUserByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.CurrentId), cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			GetUserDetailsByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.Id), new UserId(request.CurrentId), cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			GetCurrentUserByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			GetCurrentUserDetailsByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new UserId(request.CurrentId), new UserId(request.CurrentId), cancellationToken);
 		}
 	}
 }

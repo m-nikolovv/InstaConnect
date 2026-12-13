@@ -63,10 +63,11 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -80,13 +81,14 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForParticipantOneId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForParticipantOneId(request, messageTransformer);
 	}
 
 	[Theory]
@@ -238,10 +240,11 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -254,10 +257,11 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -270,13 +274,14 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyChatAlreadyExists(_request);
+		response.ShouldSatisfyChatAlreadyExists(request);
 	}
 
 	[Theory]
@@ -286,13 +291,14 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var request = _invertedRequestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilderFactory.Create(ParticipantTwo).WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyChatAlreadyExists(_invertedRequest);
+		response.ShouldSatisfyChatAlreadyExists(request);
 	}
 
 	[Theory]
@@ -377,10 +383,11 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeCreated();
@@ -418,14 +425,15 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, chat);
+		response.ShouldSatisfy(request, chat);
 	}
 
 	[Theory]
@@ -461,14 +469,15 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		chat.ShouldSatisfy(_request);
+		chat.ShouldSatisfy(request);
 	}
 
 	[Theory]
@@ -505,15 +514,16 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var eventRequest = await EventClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, chat);
+		eventRequest.ShouldSatisfy(request, chat);
 	}
 
 	[Theory]
@@ -551,15 +561,16 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithParticipantOneId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var chat = await ServiceScope.GetByIdAsync(response, CancellationToken);
 		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, chat);
+		notificationRequest.ShouldSatisfy(request, chat);
 	}
 
 	[Theory]

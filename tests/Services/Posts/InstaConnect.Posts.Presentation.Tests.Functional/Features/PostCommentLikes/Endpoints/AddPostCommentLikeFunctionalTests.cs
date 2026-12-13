@@ -122,10 +122,11 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -139,13 +140,14 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForUserId(_request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -278,10 +280,11 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostCommentLike, CancellationToken);
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -339,13 +342,14 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostCommentLike, CancellationToken);
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddProblemDetailsAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyPostCommentLikeAlreadyExists(_request);
+		response.ShouldSatisfyPostCommentLikeAlreadyExists(request);
 	}
 
 	[Fact]
@@ -394,10 +398,11 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddStatusCodeAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeCreated();
@@ -452,14 +457,15 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, postCommentLike);
+		response.ShouldSatisfy(request, postCommentLike);
 	}
 
 	[Fact]
@@ -511,14 +517,15 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
-		postCommentLike.ShouldSatisfy(_request);
+		postCommentLike.ShouldSatisfy(request);
 	}
 
 	[Fact]
@@ -570,10 +577,11 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
@@ -629,10 +637,11 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
@@ -694,16 +703,17 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await CommentLikeEventClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		eventRequest.ShouldSatisfy(_request, postCommentLike);
+		eventRequest.ShouldSatisfy(request, postCommentLike);
 	}
 
 	[Fact]
@@ -761,15 +771,16 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		IStringTransformer transformer)
 	{
 		// Arrange
+		var request = _requestBuilder.WithUserId(transformer).Build();
 		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.AddAsync(_request, accessToken, CancellationToken);
+		var response = await CommentLikeApiClient.AddAsync(request, accessToken, CancellationToken);
 		var postCommentLike = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await CommentLikeNotificationClient.PublishedAddedAsync(CancellationToken);
 
 		// Assert
-		notificationRequest.ShouldSatisfy(_request, postCommentLike);
+		notificationRequest.ShouldSatisfy(request, postCommentLike);
 	}
 }

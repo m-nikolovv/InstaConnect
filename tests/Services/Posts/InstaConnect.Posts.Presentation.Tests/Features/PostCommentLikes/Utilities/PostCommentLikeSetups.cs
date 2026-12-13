@@ -1,3 +1,4 @@
+using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Responses;
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.ValueObjects;
 using InstaConnect.Posts.Presentation.Features.PostCommentLikes.Controllers.v1;
 
@@ -69,6 +70,13 @@ public static class PostCommentLikeSetups
 			return await serviceScope.GetByIdAsync(
 				response.GetValue(),
 				cancellationToken);
+		}
+
+		public async Task<PostCommentLikeResponse?> GetCacheByIdAsync(
+			GetPostCommentLikeByIdApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(new PostCommentLikeId(new PostCommentId(new PostId(request.Id), request.CommentId), new UserId(request.UserId)), new UserId(request.CurrentUserId), cancellationToken);
 		}
 	}
 }
