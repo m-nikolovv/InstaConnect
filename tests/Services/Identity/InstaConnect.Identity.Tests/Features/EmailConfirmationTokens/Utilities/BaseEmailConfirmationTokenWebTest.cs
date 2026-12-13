@@ -4,7 +4,7 @@ public abstract class BaseEmailConfirmationTokenWebTest : BaseEmailConfirmationT
 {
 	protected IServiceScope ServiceScope { get; }
 
-	protected BaseEmailConfirmationTokenWebTest(IdentityWebApplicationFactory webApplicationFactory, bool isEmailConfirmed = true) : base(webApplicationFactory.Services.GetPasswordHasher(), isEmailConfirmed)
+	protected BaseEmailConfirmationTokenWebTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory.Services.GetPasswordHasher())
 	{
 		ServiceScope = webApplicationFactory.Services.CreateScope();
 	}

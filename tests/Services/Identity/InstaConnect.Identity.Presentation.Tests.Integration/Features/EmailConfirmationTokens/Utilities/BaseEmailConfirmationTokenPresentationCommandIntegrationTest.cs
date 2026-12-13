@@ -11,7 +11,7 @@ public abstract class BaseEmailConfirmationTokenPresentationCommandIntegrationTe
 
 	protected IEmailConfirmationTokenEventClient EventClient { get; }
 
-	protected BaseEmailConfirmationTokenPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory, isEmailConfirmed: false)
+	protected BaseEmailConfirmationTokenPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		Controller = ServiceScope.GetEmailConfirmationTokenCommandController();
 		EventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();

@@ -13,7 +13,7 @@ public abstract class BaseEmailConfirmationTokenInfrastructureCommandUnitTest : 
 
 	protected IEmailConfirmationTokenIncludeBuilderFactory IncludeBuilderFactory { get; }
 
-	protected BaseEmailConfirmationTokenInfrastructureCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher(), false)
+	protected BaseEmailConfirmationTokenInfrastructureCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
 	{
 		Fluent = EmailConfirmationTokenInfrastructureMockFactory.CreateFluent();
 		Collection = EmailConfirmationTokenInfrastructureMockFactory.CreateCollection();

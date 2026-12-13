@@ -4,7 +4,7 @@ public abstract class BaseForgotPasswordTokenWebTest : BaseForgotPasswordTokenTe
 {
 	protected IServiceScope ServiceScope { get; }
 
-	protected BaseForgotPasswordTokenWebTest(IdentityWebApplicationFactory webApplicationFactory, bool isEmailConfirmed = true) : base(webApplicationFactory.Services.GetPasswordHasher(), isEmailConfirmed)
+	protected BaseForgotPasswordTokenWebTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory.Services.GetPasswordHasher())
 	{
 		ServiceScope = webApplicationFactory.Services.CreateScope();
 	}

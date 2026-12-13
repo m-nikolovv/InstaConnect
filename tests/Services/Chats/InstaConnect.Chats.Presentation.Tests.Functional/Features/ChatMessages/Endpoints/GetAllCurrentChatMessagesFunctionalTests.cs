@@ -33,7 +33,7 @@ public class GetAllCurrentChatMessagesFunctionalTests : BaseChatMessagePresentat
 		_invertedRequest = _invertedRequestBuilder.Build();
 
 		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
-		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(ParticipantOne);
 		_accessToken = _accessTokenBuilder.Build();
 	}
 

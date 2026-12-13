@@ -5,11 +5,44 @@ using InstaConnect.Chats.Tests.Features.ChatMessageImages.Builders;
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Builders;
 using InstaConnect.Chats.Tests.Features.Chats.Builders;
+using InstaConnect.Chats.Tests.Features.Users.Builders;
 
 namespace InstaConnect.Chats.Tests.Features.Users.Utilities;
 
-public abstract class BaseUserTest : BaseChatsTest
+public abstract class BaseUserTest : BaseTest
 {
+	protected UserBuilderFactory UserBuilderFactory { get; }
+	protected UserBuilder UserBuilder { get; }
+	protected User User { get; }
+	protected ICollection<User> Users { get; }
+
+	protected UserIdBuilderFactory UserIdBuilderFactory { get; }
+	protected UserIdBuilder UserIdBuilder { get; }
+	protected UserId UserId { get; }
+
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+
+	protected UserBuilderFactory ParticipantTwoBuilderFactory { get; }
+	protected UserBuilder ParticipantTwoBuilder { get; }
+	protected User ParticipantTwo { get; }
+	protected ICollection<User> ParticipantTwos { get; }
+
+	protected ChatBuilderFactory ChatBuilderFactory { get; }
+	protected ChatBuilder ChatBuilder { get; }
+	protected Chat Chat { get; }
+	protected ICollection<Chat> Chats { get; }
+
+	protected ChatMessageBuilderFactory ChatMessageBuilderFactory { get; }
+	protected ChatMessageBuilder ChatMessageBuilder { get; }
+	protected ChatMessage ChatMessage { get; }
+	protected ICollection<ChatMessage> ChatMessages { get; }
+
+	protected ChatMessageImageBuilderFactory ChatMessageImageBuilderFactory { get; }
+	protected ChatMessageImageBuilder ChatMessageImageBuilder { get; }
+	protected ChatMessageImage ChatMessageImage { get; }
+	protected ICollection<ChatMessageImage> ChatMessageImages { get; }
+
 	protected ICollection<Chat> UserChats { get; }
 	protected ChatIdRangeBuilderFactory UserChatIdRangeBuilderFactory { get; }
 	protected ChatIdRangeBuilder UserChatIdRangeBuilder { get; }
@@ -42,6 +75,38 @@ public abstract class BaseUserTest : BaseChatsTest
 
 	protected BaseUserTest()
 	{
+		UserBuilderFactory = new();
+		UserBuilder = UserBuilderFactory.Create();
+		User = UserBuilder.Build();
+		Users = User.Generate();
+
+		UserIdBuilderFactory = new();
+		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
+		UserId = UserIdBuilder.Build();
+
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(p => p.Id)]);
+
+		ParticipantTwoBuilderFactory = new();
+		ParticipantTwoBuilder = ParticipantTwoBuilderFactory.Create();
+		ParticipantTwo = ParticipantTwoBuilder.Build();
+		ParticipantTwos = ParticipantTwo.Generate();
+
+		ChatBuilderFactory = new();
+		ChatBuilder = ChatBuilderFactory.Create(User, ParticipantTwo);
+		Chat = ChatBuilder.BuildAttached();
+		Chats = Chat.GenerateAttached(Users, ParticipantTwos);
+
+		ChatMessageBuilderFactory = new();
+		ChatMessageBuilder = ChatMessageBuilderFactory.Create(Chat);
+		ChatMessage = ChatMessageBuilder.BuildAttached();
+		ChatMessages = ChatMessage.GenerateAttached(Chats);
+
+		ChatMessageImageBuilderFactory = new();
+		ChatMessageImageBuilder = ChatMessageImageBuilderFactory.Create(ChatMessage);
+		ChatMessageImage = ChatMessageImageBuilder.BuildAttached();
+		ChatMessageImages = ChatMessageImage.GenerateAttached(ChatMessages);
+
 		UserChats = [.. User.Chats];
 		UserChatIdRangeBuilderFactory = new();
 		UserChatIdRangeBuilder = UserChatIdRangeBuilderFactory.Create([.. UserChats.Select(c => c.Id)]);

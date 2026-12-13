@@ -253,7 +253,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -273,7 +277,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -351,7 +359,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -372,7 +384,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -452,7 +468,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -473,7 +493,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -553,7 +577,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -574,7 +602,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -654,7 +686,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -675,7 +711,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -755,7 +795,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -776,7 +820,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -856,7 +904,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -877,7 +929,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -957,7 +1013,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -978,7 +1038,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -1058,7 +1122,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -1079,7 +1147,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -1159,7 +1231,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -1180,7 +1256,11 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		var user = UserBuilderFactory.Create().Build();
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
+		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
+		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -1264,8 +1344,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
 		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
 		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -1288,8 +1370,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
 		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
 		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 
@@ -1375,8 +1459,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
 		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
 		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithCommentId(postComment.Id).Build();
 
@@ -1399,8 +1485,10 @@ public class DeletePostCommentFunctionalTests : BasePostCommentPresentationComma
 		await ServiceScope.AddAsync(user, CancellationToken);
 		var postComment = PostCommentBuilderFactory.Create(Post, user).Build();
 		var postCommentImage = PostCommentImageBuilderFactory.Create(postComment).BuildAttached();
+		var postCommentLike = PostCommentLikeBuilderFactory.Create(postComment, user).BuildAttached();
 		await ServiceScope.AddAsync(postComment, CancellationToken);
 		await ServiceScope.AddAsync(postCommentImage, CancellationToken);
+		await ServiceScope.AddAsync(postCommentLike, CancellationToken);
 		await ServiceScope.AddPostCommentCacheAsync(postComment, user.Id, CancellationToken);
 		var request = _requestBuilder.WithId(transformer).WithCommentId(postComment.Id).Build();
 

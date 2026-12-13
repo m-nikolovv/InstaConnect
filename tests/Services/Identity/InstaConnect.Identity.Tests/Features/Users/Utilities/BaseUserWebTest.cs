@@ -4,7 +4,7 @@ public abstract class BaseUserWebTest : BaseUserTest, IClassFixture<IdentityWebA
 {
 	protected IServiceScope ServiceScope { get; }
 
-	protected BaseUserWebTest(IdentityWebApplicationFactory webApplicationFactory, bool isEmailConfirmed = true) : base(webApplicationFactory.Services.GetPasswordHasher(), isEmailConfirmed)
+	protected BaseUserWebTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory.Services.GetPasswordHasher())
 	{
 		ServiceScope = webApplicationFactory.Services.CreateScope();
 	}

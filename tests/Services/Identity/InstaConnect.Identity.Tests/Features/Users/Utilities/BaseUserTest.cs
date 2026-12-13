@@ -6,8 +6,43 @@ using InstaConnect.Identity.Tests.Features.UserRoles.Builders;
 
 namespace InstaConnect.Identity.Tests.Features.Users.Utilities;
 
-public abstract class BaseUserTest : BaseIdentityTest
+public abstract class BaseUserTest : BaseTest
 {
+	protected IPasswordHasher PasswordHasher { get; }
+	protected string Password { get; }
+
+	protected UserBuilderFactory UserBuilderFactory { get; }
+	protected UserBuilder UserBuilder { get; }
+	protected User User { get; }
+	protected ICollection<User> Users { get; }
+
+	protected UserIdBuilderFactory UserIdBuilderFactory { get; }
+	protected UserIdBuilder UserIdBuilder { get; }
+	protected UserId UserId { get; }
+
+	protected UserIdRangeBuilderFactory UserIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder UserIdRangeBuilder { get; }
+
+	protected UserRoleBuilderFactory UserRoleBuilderFactory { get; }
+	protected UserRoleBuilder UserRoleBuilder { get; }
+	protected UserRole UserRole { get; }
+	protected ICollection<UserRole> UserRoles { get; }
+
+	protected RefreshTokenBuilderFactory RefreshTokenBuilderFactory { get; }
+	protected RefreshTokenBuilder RefreshTokenBuilder { get; }
+	protected RefreshToken RefreshToken { get; }
+	protected ICollection<RefreshToken> RefreshTokens { get; }
+
+	protected ForgotPasswordTokenBuilderFactory ForgotPasswordTokenBuilderFactory { get; }
+	protected ForgotPasswordTokenBuilder ForgotPasswordTokenBuilder { get; }
+	protected ForgotPasswordToken ForgotPasswordToken { get; }
+	protected ICollection<ForgotPasswordToken> ForgotPasswordTokens { get; }
+
+	protected EmailConfirmationTokenBuilderFactory EmailConfirmationTokenBuilderFactory { get; }
+	protected EmailConfirmationTokenBuilder EmailConfirmationTokenBuilder { get; }
+	protected EmailConfirmationToken EmailConfirmationToken { get; }
+	protected ICollection<EmailConfirmationToken> EmailConfirmationTokens { get; }
+
 	protected ICollection<UserRole> UserUserRoles { get; }
 	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
 	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
@@ -29,8 +64,43 @@ public abstract class BaseUserTest : BaseIdentityTest
 	protected EmailConfirmationTokenIdRangeBuilder UserEmailConfirmationTokenIdRangeBuilder { get; }
 	protected ICollection<EmailConfirmationTokenId> UserEmailConfirmationTokenIds { get; }
 
-	protected BaseUserTest(IPasswordHasher passwordHasher, bool isEmailConfirmed = true) : base(passwordHasher, isEmailConfirmed)
+	protected BaseUserTest(IPasswordHasher passwordHasher)
 	{
+		PasswordHasher = passwordHasher;
+		Password = UserDataFaker.GetPassword();
+
+		UserBuilderFactory = new();
+		UserBuilder = UserBuilderFactory.Create(PasswordHasher.Hash(Password));
+		User = UserBuilder.Build();
+		Users = User.Generate();
+
+		UserIdBuilderFactory = new();
+		UserIdBuilder = UserIdBuilderFactory.Create(User.Id);
+		UserId = UserIdBuilder.Build();
+
+		UserIdRangeBuilderFactory = new();
+		UserIdRangeBuilder = UserIdRangeBuilderFactory.Create([.. Users.Select(u => u.Id)]);
+
+		UserRoleBuilderFactory = new();
+		UserRoleBuilder = UserRoleBuilderFactory.Create(User);
+		UserRole = UserRoleBuilder.BuildAttached();
+		UserRoles = UserRole.GenerateAttached(Users);
+
+		RefreshTokenBuilderFactory = new();
+		RefreshTokenBuilder = RefreshTokenBuilderFactory.Create(User);
+		RefreshToken = RefreshTokenBuilder.BuildAttached();
+		RefreshTokens = RefreshToken.GenerateAttached(Users);
+
+		ForgotPasswordTokenBuilderFactory = new();
+		ForgotPasswordTokenBuilder = ForgotPasswordTokenBuilderFactory.Create(User);
+		ForgotPasswordToken = ForgotPasswordTokenBuilder.BuildAttached();
+		ForgotPasswordTokens = ForgotPasswordToken.GenerateAttached(Users);
+
+		EmailConfirmationTokenBuilderFactory = new();
+		EmailConfirmationTokenBuilder = EmailConfirmationTokenBuilderFactory.Create(User);
+		EmailConfirmationToken = EmailConfirmationTokenBuilder.BuildAttached();
+		EmailConfirmationTokens = EmailConfirmationToken.GenerateAttached(Users);
+
 		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
 		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create([.. UserUserRoles.Select(u => u.Id)]);
