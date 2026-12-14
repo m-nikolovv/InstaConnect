@@ -14,20 +14,20 @@ public class IsUserEmailUniqueCommandRepositoryIntegrationTests : BaseUserInfras
 		: base(webApplicationFactory)
 	{
 		_emailBuilderFactory = new();
-		_emailBuilder = _emailBuilderFactory.Create(User.Email);
+		_emailBuilder = _emailBuilderFactory.Create(ParticipantOne.Email);
 		_email = _emailBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task IsEmailUniqueAsync_ShouldReturnNull_WhenEmailIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
 		var response = await Repository.IsEmailUniqueAsync(_email, CancellationToken);

@@ -24,7 +24,7 @@ public static class PostLikeEquals
 
 	extension(PostLikeDeletedEventRequest r)
 	{
-		public bool Matches(DeletePostLikeApiRequest request, PostLike entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, PostLike entity)
 		{
 			return r.PostLike.Matches(request, entity);
 		}
@@ -42,7 +42,7 @@ public static class PostLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, PostLike? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, PostLike? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -68,7 +68,7 @@ public static class PostLikeEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, Post? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, Post? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -97,7 +97,7 @@ public static class PostLikeEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, User? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.UserId) &&
@@ -165,7 +165,7 @@ public static class PostLikeEquals
 
 	extension(DeletePostLikeCommandRequest command)
 	{
-		public bool Matches(DeletePostLikeApiRequest request)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request)
 		{
 			return command.Id == request.Id &&
 				   command.UserId == request.UserId;
@@ -422,7 +422,7 @@ public static class PostLikeEquals
 
 	extension(PostLikeDeletedNotificationRequest r)
 	{
-		public bool Matches(DeletePostLikeApiRequest request, PostLike entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, PostLike entity)
 		{
 			return r.PostLike.Matches(request, entity);
 		}
@@ -440,7 +440,7 @@ public static class PostLikeEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, PostLike? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, PostLike? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -466,7 +466,7 @@ public static class PostLikeEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, Post? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, Post? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -495,7 +495,7 @@ public static class PostLikeEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(DeletePostLikeApiRequest request, User? entity)
+		public bool Matches(DeleteCurrentPostLikeApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.UserId) &&

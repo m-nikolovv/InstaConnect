@@ -18,13 +18,13 @@ public class GetAllUsersControllerIntegrationTests : BaseUserPresentationQueryIn
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(_request, Users, CancellationToken);
+		await ServiceScope.SetupGetAllUsersAsync(Users, CancellationToken);
 	}
 
 	[Theory]

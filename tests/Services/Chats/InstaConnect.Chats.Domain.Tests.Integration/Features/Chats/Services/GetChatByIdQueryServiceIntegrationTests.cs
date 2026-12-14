@@ -19,17 +19,16 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(Chat, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(Chat);
 		_query = _queryBuilder.Build();
 
-		_invertedQueryBuilder = _queryBuilderFactory.Create(Chat, UserId).WithCurrentUserId(ParticipantTwoId).WithParticipantTwoId(ParticipantOneId);
+		_invertedQueryBuilder = _queryBuilderFactory.Create(Chat).WithCurrentUserId(ParticipantTwoId).WithParticipantTwoId(ParticipantOneId);
 		_invertedQuery = _invertedQueryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetChatByIdAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			Chat,
@@ -57,6 +56,16 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 		response.ShouldSatisfy(_query, Chat);
 	}
 
+	[Fact]
+	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
+	{
+		// Act
+		var response = await Service.GetByIdAsync(_invertedQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedQuery, Chat);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
@@ -74,6 +83,21 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedQuery = _invertedQueryBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Service.GetByIdAsync(invertedQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedQuery, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenQueryAndCurrentUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -85,6 +109,21 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Assert
 		response.ShouldSatisfy(query, Chat);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var invertedQuery = _invertedQueryBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Service.GetByIdAsync(invertedQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(invertedQuery, Chat);
 	}
 
 	[Fact]
@@ -128,45 +167,5 @@ public class GetChatByIdQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Assert
 		cachedChat.ShouldSatisfy(query, Chat);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
-	{
-		// Act
-		var response = await Service.GetByIdAsync(_invertedQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedQuery, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedQuery = _invertedQueryBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Service.GetByIdAsync(invertedQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedQuery, Chat);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetByIdAsync_ShouldReturnInvertedResponse_WhenQueryAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var invertedQuery = _invertedQueryBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Service.GetByIdAsync(invertedQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(invertedQuery, Chat);
 	}
 }

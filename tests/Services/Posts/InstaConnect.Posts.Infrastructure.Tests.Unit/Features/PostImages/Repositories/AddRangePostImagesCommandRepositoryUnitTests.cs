@@ -8,7 +8,7 @@ public class AddRangePostImagesCommandRepositoryUnitTests : BasePostImageInfrast
 
 	public AddRangePostImagesCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection);
+		_repository = new(Collection);
 	}
 
 	[Fact]
@@ -19,15 +19,5 @@ public class AddRangePostImagesCommandRepositoryUnitTests : BasePostImageInfrast
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddRangeAsync(PostImages, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddRangeAsync(PostImages, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(PostImages, CancellationToken);
 	}
 }

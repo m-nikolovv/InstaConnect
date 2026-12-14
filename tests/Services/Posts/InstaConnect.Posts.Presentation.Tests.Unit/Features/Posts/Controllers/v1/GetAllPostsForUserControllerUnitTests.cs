@@ -6,7 +6,7 @@ public class GetAllPostsForUserControllerUnitTests : BasePostPresentationQueryUn
 	private readonly GetAllPostsForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostsForUserApiRequest _request;
 
-	private readonly UserPostController _controller;
+	private readonly UserPostQueryController _controller;
 
 	public GetAllPostsForUserControllerUnitTests()
 	{

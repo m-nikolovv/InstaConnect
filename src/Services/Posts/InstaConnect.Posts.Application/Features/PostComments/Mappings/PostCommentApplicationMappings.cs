@@ -98,7 +98,6 @@ internal class PostCommentApplicationMappings : IRegister
 				new(
 					new(src.Id),
 					src.CommentId),
-				new(src.UserId),
 				src.Content));
 
 		config.NewConfig<PostCommentId, UpdatePostCommentCommandResponse>()
@@ -108,8 +107,7 @@ internal class PostCommentApplicationMappings : IRegister
 			 .ConstructUsing(src => new(
 				new(
 					new(src.Id),
-					src.CommentId),
-				new(src.UserId)));
+					src.CommentId)));
 
 		config.NewConfig<PostCommentId, PostCommentIdCommandResponse>()
 			.ConstructUsing(src => new(

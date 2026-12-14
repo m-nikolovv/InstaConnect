@@ -77,7 +77,7 @@ public static class ChatMessageMapper
 		}
 
 		public GetChatMessageByIdQueryResponse ToResponse(
-			GetChatMessageByIdApiRequest request)
+			GetCurrentChatMessageByIdApiRequest request)
 		{
 			return new(chatMessage.ToFullQueryResponse());
 		}
@@ -126,7 +126,7 @@ public static class ChatMessageMapper
 		}
 
 		public GetAllChatMessagesQueryResponse ToResponse(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			Chat chat)
 		{
 			return new(chatMessages.ToQueryResponseWithoutSender(

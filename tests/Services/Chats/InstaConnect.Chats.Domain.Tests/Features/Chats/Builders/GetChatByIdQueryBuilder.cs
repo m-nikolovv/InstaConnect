@@ -5,10 +5,10 @@ public class GetChatByIdQueryBuilder
 	private string _participantTwoId;
 	private string _currentUserId;
 
-	public GetChatByIdQueryBuilder(Chat chat, UserId currentUserId)
+	public GetChatByIdQueryBuilder(Chat chat)
 	{
 		_participantTwoId = chat.Id.ParticipantTwoId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = chat.Id.ParticipantOneId.Id;
 	}
 
 	public GetChatByIdQueryBuilder WithParticipantTwoId(UserId participantTwoId, IStringTransformer? transformer = null)

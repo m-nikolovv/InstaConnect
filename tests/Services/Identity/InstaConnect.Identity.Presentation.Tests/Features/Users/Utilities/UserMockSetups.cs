@@ -35,7 +35,7 @@ public static class UserMockSetups
 			User user,
 			CancellationToken cancellationToken)
 		{
-			sender.SetupSendAsync(request.IsGetCurrentUserByIdQueryRequest(), user.ToResponse(request), cancellationToken);
+			sender.SetupSendAsync(request.IsGetUserByIdQueryRequest(), user.ToResponse(request), cancellationToken);
 		}
 
 		public void SetupSendAsync(
@@ -43,7 +43,7 @@ public static class UserMockSetups
 			User user,
 			CancellationToken cancellationToken)
 		{
-			sender.SetupSendAsync(request.IsGetCurrentUserDetailsByIdQueryRequest(), user.ToResponse(request), cancellationToken);
+			sender.SetupSendAsync(request.IsGetUserDetailsByIdQueryRequest(), user.ToResponse(request), cancellationToken);
 		}
 
 		public void SetupSendAsync(
@@ -55,11 +55,11 @@ public static class UserMockSetups
 		}
 
 		public void SetupSendAsync(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			User user,
 			CancellationToken cancellationToken)
 		{
-			sender.SetupSendAsync(request.IsUpdateCurrentUserCommandRequest(), user.ToResponse(request), cancellationToken);
+			sender.SetupSendAsync(request.IsUpdateUserCommandRequest(), user.ToResponse(request), cancellationToken);
 		}
 	}
 }

@@ -6,7 +6,7 @@ public class AddPostControllerUnitTests : BasePostPresentationCommandUnitTest
 	private readonly AddPostApiRequestBuilder _requestBuilder;
 	private readonly AddPostApiRequest _request;
 
-	private readonly PostController _controller;
+	private readonly PostCommandController _controller;
 
 	public AddPostControllerUnitTests()
 	{
@@ -20,13 +20,13 @@ public class AddPostControllerUnitTests : BasePostPresentationCommandUnitTest
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await _controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

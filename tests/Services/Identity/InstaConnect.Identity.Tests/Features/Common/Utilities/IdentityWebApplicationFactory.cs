@@ -44,8 +44,6 @@ public class IdentityWebApplicationFactory : WebApplicationFactory<Program>, IAs
 		builder.UpdateMainConfiguration();
 		builder.UpdateSendGridConfiguration();
 		builder.UpdateAdminConfiguration();
-		builder.UpdateUserConfiguration();
-		builder.UpdateUserClaimConfiguration();
 	}
 
 	public async Task InitializeAsync()

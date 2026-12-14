@@ -126,33 +126,5 @@ public static class PostCommentExceptionAssertions
 				r => r.CommentId,
 				cancellationToken);
 		}
-
-		public async Task ShouldThrowPostCommentForbiddenExceptionAsync(
-			DeletePostCommentCommandRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				r => r.UserId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowPostCommentForbiddenExceptionAsync(
-			UpdatePostCommentCommandRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowPostCommentForbiddenExceptionAsync(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				r => r.UserId,
-				cancellationToken);
-		}
 	}
 }

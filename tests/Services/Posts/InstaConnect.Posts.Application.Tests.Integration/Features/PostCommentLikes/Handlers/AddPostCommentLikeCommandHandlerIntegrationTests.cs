@@ -18,16 +18,15 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddPostCommentLikeAsync(
 			User,
 			Post,
 			PostComment,
 			CancellationToken);
-		await ServiceScope.SetupAddCacheAsync(
-			_request,
+		await ServiceScope.SetupAddPostCommentLikeCacheAsync(
 			PostComment,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -282,7 +281,7 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(_request, PostComment.Id, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -295,11 +294,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -312,11 +310,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -329,11 +326,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheAsync(request, PostComment, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(request, PostComment.Id, CancellationToken);
+		var cachedPostComment = await ServiceScope.GetCacheByIdAsync(PostCommentId, UserId, CancellationToken);
 
 		// Assert
 		cachedPostComment.ShouldBeNull();
@@ -344,7 +340,7 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -357,11 +353,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -374,11 +369,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithCommentId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();
@@ -391,11 +385,10 @@ public class AddPostCommentLikeCommandHandlerIntegrationTests : BasePostCommentL
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(request, PostCommentPostCommentLikes, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(request, PostCommentPostCommentLikeIds, CancellationToken);
+		var cachedPostCommentPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(PostCommentPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedPostCommentPostCommentLikes.ShouldBeEmpty();

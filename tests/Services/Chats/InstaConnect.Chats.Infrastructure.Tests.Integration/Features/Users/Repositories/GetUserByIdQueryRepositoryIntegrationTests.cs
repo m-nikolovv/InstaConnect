@@ -12,23 +12,23 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 		: base(webApplicationFactory)
 	{
 		_currentUserQueryBuilderFactory = new();
-		_currentUserQueryBuilder = _currentUserQueryBuilderFactory.Create(User);
+		_currentUserQueryBuilder = _currentUserQueryBuilderFactory.Create(ParticipantOne);
 		_currentUserQuery = _currentUserQueryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenIdIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
-		var response = await Repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		var response = await Repository.GetByIdAsync(ParticipantOneId, _currentUserQuery, CancellationToken);
 
 		// Assert
 		response.ShouldBeNull();
@@ -38,10 +38,10 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenQueryIsValid()
 	{
 		// Act
-		var response = await Repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		var response = await Repository.GetByIdAsync(ParticipantOneId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, _currentUserQuery, User);
+		response.ShouldSatisfy(ParticipantOneId, _currentUserQuery, ParticipantOne);
 	}
 
 	[Theory]
@@ -50,13 +50,13 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var id = UserIdBuilder.WithId(transformer).Build();
+		var id = ParticipantOneIdBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(id, _currentUserQuery, User);
+		response.ShouldSatisfy(id, _currentUserQuery, ParticipantOne);
 	}
 
 	[Theory]
@@ -68,21 +68,21 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 		var currentUserQuery = _currentUserQueryBuilder.WithCurrentUserId(transformer).Build();
 
 		// Act
-		var response = await Repository.GetByIdAsync(UserId, currentUserQuery, CancellationToken);
+		var response = await Repository.GetByIdAsync(ParticipantOneId, currentUserQuery, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, currentUserQuery, User);
+		response.ShouldSatisfy(ParticipantOneId, currentUserQuery, ParticipantOne);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldCacheUser_WhenQueryIsValid()
 	{
 		// Act
-		await Repository.GetByIdAsync(UserId, _currentUserQuery, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, _currentUserQuery, CancellationToken);
+		await Repository.GetByIdAsync(ParticipantOneId, _currentUserQuery, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOneId, _currentUserQuery, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(UserId, _currentUserQuery, User);
+		cachedUser.ShouldSatisfy(ParticipantOneId, _currentUserQuery, ParticipantOne);
 	}
 
 	[Theory]
@@ -91,14 +91,14 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var id = UserIdBuilder.WithId(transformer).Build();
+		var id = ParticipantOneIdBuilder.WithId(transformer).Build();
 
 		// Act
 		await Repository.GetByIdAsync(id, _currentUserQuery, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(id, _currentUserQuery, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(id, _currentUserQuery, User);
+		cachedUser.ShouldSatisfy(id, _currentUserQuery, ParticipantOne);
 	}
 
 	[Theory]
@@ -110,10 +110,10 @@ public class GetUserByIdQueryRepositoryIntegrationTests : BaseUserInfrastructure
 		var currentUserQuery = _currentUserQueryBuilder.WithCurrentUserId(transformer).Build();
 
 		// Act
-		await Repository.GetByIdAsync(UserId, currentUserQuery, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, currentUserQuery, CancellationToken);
+		await Repository.GetByIdAsync(ParticipantOneId, currentUserQuery, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOneId, currentUserQuery, CancellationToken);
 
 		// Assert
-		cachedUser.ShouldSatisfy(UserId, currentUserQuery, User);
+		cachedUser.ShouldSatisfy(ParticipantOneId, currentUserQuery, ParticipantOne);
 	}
 }

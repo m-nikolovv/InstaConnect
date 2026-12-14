@@ -6,6 +6,7 @@ using InstaConnect.Follows.Domain.Tests.Features.Users.Builders;
 using InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Utilities;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Name;
+using InstaConnect.Follows.Tests.Features.Users.Utilities;
 
 namespace InstaConnect.Follows.Domain.Tests.Unit.Features.Users.Services;
 
@@ -20,21 +21,21 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public UpdateUserCommandServiceUnitTests()
 	{
 		_commandBuilderFactory = new();
-		_commandBuilder = _commandBuilderFactory.Create(User);
+		_commandBuilder = _commandBuilderFactory.Create(Follower);
 		_command = _commandBuilder.Build();
 
 		_service = new(UserFactory, UserRepository);
 
-		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
-		UserRepository.SetupIsNameUniqueAsync(_command, User, CancellationToken);
-		UserRepository.SetupIsEmailUniqueAsync(_command, User, CancellationToken);
+		UserRepository.SetupGetByIdAsync(_command, Follower, CancellationToken);
+		UserRepository.SetupIsNameUniqueAsync(_command, Follower, CancellationToken);
+		UserRepository.SetupIsEmailUniqueAsync(_command, Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task UpdateAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		UserRepository.RemoveGetByIdAsync(_command, User, CancellationToken);
+		UserRepository.RemoveGetByIdAsync(_command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserNotFoundExceptionAsync(_command, CancellationToken);
@@ -44,9 +45,9 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithEmail(user.Email).Build();
-		UserRepository.RemoveIsEmailUniqueAsync(command, User, CancellationToken);
+		var email = Followers.FirstNot(Follower).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
+		UserRepository.RemoveIsEmailUniqueAsync(command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -56,9 +57,9 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithName(user.Name).Build();
-		UserRepository.RemoveIsNameUniqueAsync(command, User, CancellationToken);
+		var name = Followers.FirstNot(Follower).Name;
+		var command = _commandBuilder.WithName(name).Build();
+		UserRepository.RemoveIsNameUniqueAsync(command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -71,20 +72,20 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		var response = await _service.UpdateAsync(_command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_command, User);
+		response.ShouldSatisfy(_command, Follower);
 	}
 
 	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
+		var command = _commandBuilder.WithName(Follower.Name).Build();
 
 		// Act
 		var response = await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(command, User);
+		response.ShouldSatisfy(command, Follower);
 	}
 
 	[Theory]
@@ -93,26 +94,26 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		var command = _commandBuilder.WithName(Follower.Name, transformer).Build();
 
 		// Act
 		var response = await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(command, User);
+		response.ShouldSatisfy(command, Follower);
 	}
 
 	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email).Build();
 
 		// Act
 		var response = await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(command, User);
+		response.ShouldSatisfy(command, Follower);
 	}
 
 	[Theory]
@@ -121,13 +122,13 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email, transformer).Build();
 
 		// Act
 		var response = await _service.UpdateAsync(command, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(command, User);
+		response.ShouldSatisfy(command, Follower);
 	}
 
 	[Fact]
@@ -144,7 +145,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryGetByIdAsync_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
+		var command = _commandBuilder.WithName(Follower.Name).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -159,7 +160,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		var command = _commandBuilder.WithName(Follower.Name, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -172,7 +173,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryGetByIdAsync_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -187,7 +188,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -210,7 +211,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryIsNameUniqueAsync_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
+		var command = _commandBuilder.WithName(Follower.Name).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -225,7 +226,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		var command = _commandBuilder.WithName(Follower.Name, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -238,7 +239,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryIsNameUniqueAsync_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -253,7 +254,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -276,7 +277,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryIsEmailUniqueAsync_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name).Build();
+		var command = _commandBuilder.WithName(Follower.Name).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -291,7 +292,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		var command = _commandBuilder.WithName(Follower.Name, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -304,7 +305,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public async Task UpdateAsync_ShouldCallTheUserRepositoryIsEmailUniqueAsync_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);
@@ -319,7 +320,7 @@ public class UpdateUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		var command = _commandBuilder.WithEmail(Follower.Email, transformer).Build();
 
 		// Act
 		await _service.UpdateAsync(command, CancellationToken);

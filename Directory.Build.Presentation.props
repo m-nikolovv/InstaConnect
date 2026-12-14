@@ -5,6 +5,7 @@
     <Using Include="InstaConnect.Common.Domain.Features.Common.Extensions" />
     <Using Include="InstaConnect.Common.Domain.Features.Mappers.Abstractions" />
     <Using Include="InstaConnect.Common.Domain.Features.Requests.Models" />
+    <Using Include="InstaConnect.Common.Presentation.Features.Controllers.Helpers" />
     <Using Include="InstaConnect.Common.Presentation.Features.Controllers.Helpers.FromClaim" />
     <Using Include="InstaConnect.Common.Presentation.Features.Controllers.Utilities" />
     <Using Include="InstaConnect.Common.Presentation.Features.Requests.Abstractions" />

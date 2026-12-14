@@ -90,26 +90,6 @@ public static class PostCommentProblemDetailsAssertions
 				r => r.CommentId);
 		}
 
-		public void ShouldSatisfyPostCommentForbidden(
-			DeletePostCommentApiRequest request)
-		{
-			problemDetails.ShouldSatisfyPostCommentForbidden(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				r => r.UserId);
-		}
-
-		public void ShouldSatisfyPostCommentForbidden(
-			UpdatePostCommentApiRequest request)
-		{
-			problemDetails.ShouldSatisfyPostCommentForbidden(
-				request,
-				r => r.Id,
-				r => r.CommentId,
-				r => r.UserId);
-		}
-
 		internal void ShouldSatisfyPostCommentNotFound<TRequest>(
 			TRequest request,
 			Func<TRequest, string> idPropertyExpression,
@@ -120,20 +100,6 @@ public static class PostCommentProblemDetailsAssertions
 					new(
 						new(idPropertyExpression(request)),
 						new(commentIdPropertyExpression(request)))));
-		}
-
-		internal void ShouldSatisfyPostCommentForbidden<TRequest>(
-			TRequest request,
-			Func<TRequest, string> idPropertyExpression,
-			Func<TRequest, string> commentIdPropertyExpression,
-			Func<TRequest, string> userIdPropertyExpression)
-		{
-			problemDetails.ShouldSatisfyForbidden(
-				PostCommentExceptionErrorMessages.GetForbiddenMessage(
-					new(
-						new(idPropertyExpression(request)),
-						new(commentIdPropertyExpression(request))),
-					new(userIdPropertyExpression(request))));
 		}
 	}
 }

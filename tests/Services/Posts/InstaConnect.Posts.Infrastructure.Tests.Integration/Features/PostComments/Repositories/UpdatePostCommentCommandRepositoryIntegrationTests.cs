@@ -13,12 +13,12 @@ public class UpdatePostCommentCommandRepositoryIntegrationTests : BasePostCommen
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupUpdatePostCommentAsync(
-			User,
+			Users,
 			Post,
 			PostComment,
 			PostCommentImages,
 			CancellationToken);
-		await ServiceScope.SetupUpdatePostCommentCacheAsync(PostComment, PostCommentLikes, CancellationToken);
+		await ServiceScope.SetupUpdatePostCommentCacheAsync(PostComment, PostCommentLikes, UserId, CancellationToken);
 	}
 
 	[Fact]

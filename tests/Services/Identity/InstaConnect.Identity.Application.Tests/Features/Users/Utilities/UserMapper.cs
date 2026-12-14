@@ -15,7 +15,7 @@ public static class UserMapper
 		}
 
 		public UserId ToResponse(
-			UpdateCurrentUserCommandRequest request)
+			UpdateUserCommandRequest request)
 		{
 			return user.ToId();
 		}
@@ -27,19 +27,7 @@ public static class UserMapper
 		}
 
 		public UserResponse ToResponse(
-			GetCurrentUserByIdQueryRequest request)
-		{
-			return user.ToFullResponse();
-		}
-
-		public UserResponse ToResponse(
 			GetUserDetailsByIdQueryRequest request)
-		{
-			return user.ToFullResponse();
-		}
-
-		public UserResponse ToResponse(
-			GetCurrentUserDetailsByIdQueryRequest request)
 		{
 			return user.ToFullResponse();
 		}

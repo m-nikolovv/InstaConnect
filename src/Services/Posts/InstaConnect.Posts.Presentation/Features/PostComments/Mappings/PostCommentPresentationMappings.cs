@@ -61,7 +61,6 @@ internal class PostCommentPresentationMappings : IRegister
 			.ConstructUsing(src => new(
 									   src.Id,
 									   src.CommentId,
-									   src.UserId,
 									   src.Body.Content));
 
 		config.NewConfig<UpdatePostCommentCommandResponse, UpdatePostCommentApiResponse>()
@@ -69,8 +68,7 @@ internal class PostCommentPresentationMappings : IRegister
 
 		config.NewConfig<DeletePostCommentApiRequest, DeletePostCommentCommandRequest>()
 			.ConstructUsing(src => new(src.Id,
-									   src.CommentId,
-									   src.UserId));
+									   src.CommentId));
 
 		config.NewConfig<PostCommentQueryResponse, PostCommentApiResponse>()
 			.ConstructUsing(src => new(

@@ -4,7 +4,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens
 
 public static class ForgotPasswordTokenExceptionAssertions
 {
-	extension(ForgotPasswordTokenController controller)
+	extension(ForgotPasswordTokenCommandController controller)
 	{
 		public async Task ShouldThrowUserNameNotFoundExceptionAsync(
 			AddForgotPasswordTokenApiRequest request,

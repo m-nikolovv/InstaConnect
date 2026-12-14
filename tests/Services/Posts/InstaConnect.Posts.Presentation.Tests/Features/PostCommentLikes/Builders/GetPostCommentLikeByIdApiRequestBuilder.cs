@@ -7,12 +7,12 @@ public class GetPostCommentLikeByIdApiRequestBuilder
 	private string _userId;
 	private string _currentUserId;
 
-	public GetPostCommentLikeByIdApiRequestBuilder(PostCommentLike postCommentLike, UserId currentUserId)
+	public GetPostCommentLikeByIdApiRequestBuilder(PostCommentLike postCommentLike)
 	{
 		_id = postCommentLike.Id.CommentId.Id.Id;
 		_commentId = postCommentLike.Id.CommentId.CommentId;
 		_userId = postCommentLike.Id.UserId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = postCommentLike.Id.UserId.Id;
 	}
 
 	public GetPostCommentLikeByIdApiRequestBuilder WithId(PostId id, IStringTransformer? transformer = null)

@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Tests.Features.Posts.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Features.Posts.Helpers;
 using InstaConnect.Posts.Tests.Features.Common.Utilities;
@@ -10,7 +11,7 @@ public static class PostsWebApplicationFactoryExtensions
 	{
 		public IPostApiClient CreateApiClient()
 		{
-			return new PostApiClient(webApplicationFactory.CreateClient(), webApplicationFactory.Services.GetBaseAccessTokenGenerator());
+			return new PostApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Follows.Presentation.Tests.Features.Follows.Abstractions;
 using InstaConnect.Follows.Presentation.Tests.Features.Follows.Helpers;
 using InstaConnect.Follows.Tests.Features.Common.Utilities;
@@ -10,7 +11,7 @@ public static class FollowsWebApplicationFactoryExtensions
 	{
 		public IFollowApiClient CreateApiClient()
 		{
-			return new FollowApiClient(webApplicationFactory.CreateClient(), webApplicationFactory.Services.GetBaseAccessTokenGenerator());
+			return new FollowApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

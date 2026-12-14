@@ -4,13 +4,13 @@ namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.Posts.Utili
 
 public abstract class BasePostPresentationQueryIntegrationTest : BasePostWebQueryTest
 {
-	protected PostController Controller { get; }
+	protected PostQueryController Controller { get; }
 
-	protected UserPostController UserController { get; }
+	protected UserPostQueryController UserController { get; }
 
 	protected BasePostPresentationQueryIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetPostController();
-		UserController = ServiceScope.GetUserPostController();
+		Controller = ServiceScope.GetPostQueryController();
+		UserController = ServiceScope.GetUserPostQueryController();
 	}
 }

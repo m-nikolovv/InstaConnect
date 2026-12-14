@@ -1,6 +1,5 @@
 using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Builders;
-using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Utilities;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.ForgotPasswordTokens.Endpoints;
@@ -21,7 +20,7 @@ public class AddForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenPres
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddForgotPasswordTokenAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -84,7 +83,7 @@ public class AddForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenPres
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await ForgotPasswordTokenApiClient.AddStatusCodeAsync(_request, CancellationToken);
@@ -95,7 +94,7 @@ public class AddForgotPasswordTokenFunctionalTests : BaseForgotPasswordTokenPres
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndNameAreValid(IStringTransformer transformer)
+	public async Task AddAsync_ShouldHaveNoContentStatusCode_WhenRequestAndNameAreValid(IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();

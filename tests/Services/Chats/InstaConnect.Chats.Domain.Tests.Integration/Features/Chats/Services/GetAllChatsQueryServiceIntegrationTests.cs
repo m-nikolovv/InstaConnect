@@ -2,7 +2,6 @@ using InstaConnect.Chats.Domain.Features.Chats.Models.Entities;
 using InstaConnect.Chats.Domain.Features.Chats.Models.Requests;
 using InstaConnect.Chats.Domain.Tests.Features.Chats.Assertions;
 using InstaConnect.Chats.Domain.Tests.Features.Chats.Builders;
-using InstaConnect.Chats.Domain.Tests.Features.Chats.Utilities;
 using InstaConnect.Chats.Domain.Tests.Integration.Features.Chats.Utilities;
 using InstaConnect.Chats.Tests.Features.Chats.DataAttributes.SortOrder;
 using InstaConnect.Chats.Tests.Features.Chats.DataAttributes.SortTerm;
@@ -23,17 +22,16 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(Chat, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(Chat);
 		_query = _queryBuilder.Build();
 
-		_invertedQueryBuilder = _queryBuilderFactory.Create(Chat, UserId).WithCurrentUserId(ParticipantTwoId).WithParticipantTwoName(ParticipantOne.Name);
+		_invertedQueryBuilder = _queryBuilderFactory.Create(Chat).WithCurrentUserId(ParticipantTwoId).WithParticipantTwoName(ParticipantOne.Name);
 		_invertedQuery = _invertedQueryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_query,
+		await ServiceScope.SetupGetAllChatsAsync(
 			ParticipantOnes,
 			ParticipantTwos,
 			Chats,
@@ -61,6 +59,16 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 		response.ShouldSatisfy(_query, ParticipantOne, Chats);
 	}
 
+	[Fact]
+	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
+	{
+		// Act
+		var response = await Service.GetAllAsync(_invertedQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyInverted(_invertedQuery, ParticipantTwo, Chats);
+	}
+
 	[Theory]
 	[UserNameNullData]
 	[UserNameEmptyData]
@@ -76,63 +84,6 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Assert
 		response.ShouldSatisfy(query, ParticipantOne, Chats);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndCurrentUserIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var query = _queryBuilder.WithCurrentUserId(transformer).Build();
-
-		// Act
-		var response = await Service.GetAllAsync(query, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(query, ParticipantOne, Chats);
-	}
-
-	[Theory]
-	[ChatsSortOrderWithAscendingTermData]
-	[ChatsSortOrderWithDescendingTermData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortOrderAreValid(
-		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<Chat> termTransformer)
-	{
-		// Arrange
-		var query = _queryBuilder.WithSortOrder(transformer).Build();
-
-		// Act
-		var response = await Service.GetAllAsync(query, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(query, ParticipantOne, Chats, termTransformer);
-	}
-
-	[Theory]
-	[ChatsSortTermWithCreatedAtTermData]
-	[ChatsSortTermWithParticipantTwoNameTermData]
-	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortTermAreValid(
-		IEnumTransformer<ChatsSortTerm> transformer, ISortEnumTermTransformer<Chat> termTransformer)
-	{
-		// Arrange
-		var query = _queryBuilder.WithSortTerm(transformer).Build();
-
-		// Act
-		var response = await Service.GetAllAsync(query, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(query, ParticipantOne, Chats, termTransformer);
-	}
-
-	[Fact]
-	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryIsValid()
-	{
-		// Act
-		var response = await Service.GetAllAsync(_invertedQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfyInverted(_invertedQuery, ParticipantTwo, Chats);
 	}
 
 	[Theory]
@@ -154,6 +105,21 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndCurrentUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var query = _queryBuilder.WithCurrentUserId(transformer).Build();
+
+		// Act
+		var response = await Service.GetAllAsync(query, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(query, ParticipantOne, Chats);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryAndCurrentUserIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -170,6 +136,22 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 	[Theory]
 	[ChatsSortOrderWithAscendingTermData]
 	[ChatsSortOrderWithDescendingTermData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortOrderAreValid(
+		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<Chat> termTransformer)
+	{
+		// Arrange
+		var query = _queryBuilder.WithSortOrder(transformer).Build();
+
+		// Act
+		var response = await Service.GetAllAsync(query, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(query, ParticipantOne, Chats, termTransformer);
+	}
+
+	[Theory]
+	[ChatsSortOrderWithAscendingTermData]
+	[ChatsSortOrderWithDescendingTermData]
 	public async Task GetAllAsync_ShouldReturnInvertedResponse_WhenQueryAndSortOrderAreValid(
 		IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<Chat> termTransformer)
 	{
@@ -181,6 +163,22 @@ public class GetAllChatsQueryServiceIntegrationTests : BaseChatDomainQueryIntegr
 
 		// Assert
 		response.ShouldSatisfyInverted(invertedQuery, ParticipantTwo, Chats, termTransformer);
+	}
+
+	[Theory]
+	[ChatsSortTermWithCreatedAtTermData]
+	[ChatsSortTermWithParticipantTwoNameTermData]
+	public async Task GetAllAsync_ShouldReturnResponse_WhenQueryAndSortTermAreValid(
+		IEnumTransformer<ChatsSortTerm> transformer, ISortEnumTermTransformer<Chat> termTransformer)
+	{
+		// Arrange
+		var query = _queryBuilder.WithSortTerm(transformer).Build();
+
+		// Act
+		var response = await Service.GetAllAsync(query, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(query, ParticipantOne, Chats, termTransformer);
 	}
 
 	[Theory]

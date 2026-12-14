@@ -26,8 +26,7 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_request,
+		await ServiceScope.SetupAddChatAsync(
 			ParticipantOne,
 			ParticipantTwo,
 			CancellationToken);
@@ -96,6 +95,16 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(_request, CancellationToken);
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExists()
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+
+		// Assert
+		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(_invertedRequest, CancellationToken);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantOneIdIsInvalid(
@@ -107,29 +116,6 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 
 		// Assert
 		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(request, CancellationToken);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Assert
-		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(request, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExists()
-	{
-		// Arrange
-		await ServiceScope.AddAsync(Chat, CancellationToken);
-
-		// Assert
-		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(_invertedRequest, CancellationToken);
 	}
 
 	[Theory]
@@ -147,6 +133,19 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 
 	[Theory]
 	[UserIdDifferentCaseData]
+	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		await ServiceScope.AddAsync(Chat, CancellationToken);
+		var request = _requestBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Assert
+		await Controller.ShouldThrowChatAlreadyExistsExceptionAsync(request, CancellationToken);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
 	public async Task AddAsync_ShouldThrowChatAlreadyExistsException_WhenInvertedChatAlreadyExistsAndParticipantTwoIdIsInvalid(
 		IStringTransformer transformer)
 	{
@@ -159,18 +158,18 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await Controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantOneIdAreValid(
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -180,12 +179,12 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 		var response = await Controller.AddAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestAndParticipantTwoIdAreValid(
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestAndParticipantTwoIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -195,7 +194,7 @@ public class AddChatControllerIntegrationTests : BaseChatPresentationCommandInte
 		var response = await Controller.AddAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

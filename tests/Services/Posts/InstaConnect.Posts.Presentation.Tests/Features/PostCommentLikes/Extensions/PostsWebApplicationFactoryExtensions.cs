@@ -1,3 +1,4 @@
+using InstaConnect.Common.Presentation.Tests.Features.Helpers;
 using InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Abstractions;
 using InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Helpers;
 using InstaConnect.Posts.Tests.Features.Common.Utilities;
@@ -10,7 +11,7 @@ public static class PostsWebApplicationFactoryExtensions
 	{
 		public IPostCommentLikeApiClient CreateCommentLikeApiClient()
 		{
-			return new PostCommentLikeApiClient(webApplicationFactory.CreateClient(), webApplicationFactory.Services.GetBaseAccessTokenGenerator());
+			return new PostCommentLikeApiClient(new ApiClient(webApplicationFactory.CreateClient()));
 		}
 	}
 }

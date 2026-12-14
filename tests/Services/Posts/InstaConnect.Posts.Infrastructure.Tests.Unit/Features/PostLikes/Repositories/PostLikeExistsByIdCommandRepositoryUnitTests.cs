@@ -6,7 +6,7 @@ public class PostLikeExistsByIdCommandRepositoryUnitTests : BasePostLikeInfrastr
 
 	public PostLikeExistsByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostLikeId, Fluent);
 		Fluent.SetupMatch(PostLikeId);

@@ -3,16 +3,13 @@ namespace InstaConnect.Posts.Infrastructure.Features.Posts.Helpers.Repositories;
 internal class PostQueryRepository : IPostQueryRepository
 {
 	private readonly IPostCollection _collection;
-	private readonly IPostCacheHandler _cacheHandler;
 	private readonly IPostIncludeBuilderFactory _includeBuilderFactory;
 
 	public PostQueryRepository(
 		IPostCollection collection,
-		IPostCacheHandler cacheHandler,
 		IPostIncludeBuilderFactory includeBuilderFactory)
 	{
 		_collection = collection;
-		_cacheHandler = cacheHandler;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -82,27 +79,14 @@ internal class PostQueryRepository : IPostQueryRepository
 		CurrentUserQuery currentUser,
 		CancellationToken cancellationToken)
 	{
-		var cachedResponse = await _cacheHandler.GetByIdAsync(id, currentUser.Id, cancellationToken);
-
-		if (cachedResponse != null)
-		{
-			return cachedResponse;
-		}
-
 		var include = _includeBuilderFactory.Create().WithUser().WithPostLikes().WithPostComments().WithPostImages().Build();
-		var response = await _collection
+
+		return await _collection
 			.AggregateFluent()
 			.Match(id)
 			.Include(include)
 			.ProjectToFullResponse(currentUser)
 			.FirstOrDefaultAsync(cancellationToken);
-
-		if (response != null)
-		{
-			await _cacheHandler.AddAsync(response, currentUser.Id, cancellationToken);
-		}
-
-		return response;
 	}
 
 	public async Task<bool> ExistsByIdAsync(

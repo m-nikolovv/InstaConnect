@@ -20,7 +20,7 @@ public static class ChatMessageRouteFactory
 			messageId);
 	}
 
-	public static string GetRoute(GetAllChatMessagesApiRequest request)
+	public static string GetRoute(GetAllCurrentChatMessagesApiRequest request)
 	{
 		const string Format = "{0}?sortOrder={1}&sortTerm={2}&page={3}&pageSize={4}";
 
@@ -32,7 +32,7 @@ public static class ChatMessageRouteFactory
 			request.PageSize);
 	}
 
-	public static string GetRoute(GetChatMessageByIdApiRequest request)
+	public static string GetRoute(GetCurrentChatMessageByIdApiRequest request)
 	{
 		return GetId(request.ParticipantTwoId, request.MessageId);
 	}
@@ -47,7 +47,7 @@ public static class ChatMessageRouteFactory
 		return GetId(request.ParticipantTwoId, request.MessageId);
 	}
 
-	public static string GetRoute(DeleteChatMessageApiRequest request)
+	public static string GetRoute(DeleteCurrentChatMessageApiRequest request)
 	{
 		return GetId(request.ParticipantTwoId, request.MessageId);
 	}

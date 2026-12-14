@@ -7,7 +7,7 @@ public class DeletePostControllerUnitTests : BasePostPresentationCommandUnitTest
 	private readonly DeletePostApiRequestBuilder _requestBuilder;
 	private readonly DeletePostApiRequest _request;
 
-	private readonly PostController _controller;
+	private readonly PostCommandController _controller;
 
 	public DeletePostControllerUnitTests()
 	{

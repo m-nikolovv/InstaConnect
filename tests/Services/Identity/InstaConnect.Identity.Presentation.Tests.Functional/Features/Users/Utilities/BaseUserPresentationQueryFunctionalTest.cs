@@ -1,3 +1,5 @@
+using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using InstaConnect.Common.Tests.Features.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Features.Users.Abstractions;
 using InstaConnect.Identity.Presentation.Tests.Features.Users.Extensions;
 
@@ -7,8 +9,11 @@ public abstract class BaseUserPresentationQueryFunctionalTest : BaseUserWebQuery
 {
 	protected IUserApiClient ApiClient { get; }
 
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
 	protected BaseUserPresentationQueryFunctionalTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
 		ApiClient = webApplicationFactory.CreateApiClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
 	}
 }

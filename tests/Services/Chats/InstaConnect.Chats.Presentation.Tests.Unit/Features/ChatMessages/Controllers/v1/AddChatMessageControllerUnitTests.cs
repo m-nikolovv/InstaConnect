@@ -6,7 +6,7 @@ public class AddChatMessageControllerUnitTests : BaseChatMessagePresentationComm
 	private readonly AddChatMessageApiRequestBuilder _requestBuilder;
 	private readonly AddChatMessageApiRequest _request;
 
-	private readonly ChatMessageController _controller;
+	private readonly ChatMessageCommandController _controller;
 
 	public AddChatMessageControllerUnitTests()
 	{
@@ -20,13 +20,13 @@ public class AddChatMessageControllerUnitTests : BaseChatMessagePresentationComm
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await _controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

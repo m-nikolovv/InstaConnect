@@ -17,14 +17,13 @@ public class GetAllPostLikesForUserControllerIntegrationTests : BasePostLikePres
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostLikesForUserAsync(
 			Users,
 			Posts,
 			PostLikes,

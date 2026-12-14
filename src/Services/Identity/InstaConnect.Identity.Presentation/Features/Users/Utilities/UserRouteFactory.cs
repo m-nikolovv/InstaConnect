@@ -85,7 +85,7 @@ public static class UserRouteFactory
 		return GetDefault();
 	}
 
-	public static string GetRoute(UpdateCurrentUserApiRequest request)
+	public static string GetRoute(UpdateUserApiRequest request)
 	{
 		return GetCurrent();
 	}

@@ -115,6 +115,13 @@ public static class UserSetups
 			return await serviceScope.GetUserCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
+		public async Task SetupAddUserAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
 		public async Task SetupDeleteUserAsync(
 			User user,
 			ICollection<Chat> chats,
@@ -158,10 +165,10 @@ public static class UserSetups
 		}
 
 		public async Task SetupUpdateUserAsync(
-			User user,
+			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 		}
 
 		public async Task SetupUpdateUserCacheAsync(

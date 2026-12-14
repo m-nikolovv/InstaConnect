@@ -53,7 +53,7 @@ public static class RefreshTokenExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);
@@ -78,7 +78,7 @@ public static class RefreshTokenExceptionAssertions
 		}
 
 		public async Task ShouldThrowRefreshTokenNotFoundExceptionAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);
@@ -104,7 +104,7 @@ public static class RefreshTokenExceptionAssertions
 		}
 
 		public async Task ShouldThrowRefreshExpiredExceptionAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);

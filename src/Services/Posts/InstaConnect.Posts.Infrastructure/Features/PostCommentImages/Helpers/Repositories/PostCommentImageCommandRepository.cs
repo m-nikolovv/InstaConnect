@@ -7,14 +7,11 @@ namespace InstaConnect.Posts.Infrastructure.Features.PostCommentImages.Helpers.R
 internal class PostCommentImageCommandRepository : IPostCommentImageCommandRepository
 {
 	private readonly IPostCommentImageCollection _collection;
-	private readonly IPostCommentCacheHandler _commentCacheHandler;
 
 	public PostCommentImageCommandRepository(
-		IPostCommentImageCollection collection,
-		IPostCommentCacheHandler commentCacheHandler)
+		IPostCommentImageCollection collection)
 	{
 		_collection = collection;
-		_commentCacheHandler = commentCacheHandler;
 	}
 
 	public async Task<PostCommentImage?> GetByIdAsync(
@@ -40,24 +37,20 @@ internal class PostCommentImageCommandRepository : IPostCommentImageCommandRepos
 	public async Task AddAsync(PostCommentImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _commentCacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<PostCommentImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _commentCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task DeleteAsync(PostCommentImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _commentCacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task DeleteRangeAsync(IEnumerable<PostCommentImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteRangeAsync(entities, cancellationToken);
-		await _commentCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 }

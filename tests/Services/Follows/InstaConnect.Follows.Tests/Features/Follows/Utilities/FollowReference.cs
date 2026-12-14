@@ -23,6 +23,21 @@ public static class FollowReference
 
 			return follows;
 		}
+
+		public Follow FirstNot(Follow follow)
+		{
+			return follows.First(f => f.Id != follow.Id);
+		}
+
+		public Follow FirstByFollowerAndNotFollowing(User follower, User following)
+		{
+			return follows.First(f => f.Id.FollowerId == follower.Id && f.Id.FollowingId != following.Id);
+		}
+
+		public Follow FirstByFollowingAndNotFollower(User following, User follower)
+		{
+			return follows.First(f => f.Id.FollowingId == following.Id && f.Id.FollowerId != follower.Id);
+		}
 	}
 	extension(Follow? follow)
 	{

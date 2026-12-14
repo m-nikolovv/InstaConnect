@@ -6,7 +6,7 @@ public class UserExistsByIdCommandRepositoryUnitTests : BaseUserInfrastructureCo
 
 	public UserExistsByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserId, Fluent);
 		Fluent.SetupMatch(UserId);

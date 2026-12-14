@@ -12,7 +12,7 @@ public abstract class BaseEmailConfirmationTokenDomainCommandIntegrationTest : B
 	protected IEmailConfirmationTokenEventClient EmailConfirmationTokenEventClient { get; }
 
 	protected BaseEmailConfirmationTokenDomainCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory)
-		: base(webApplicationFactory, isEmailConfirmed: false)
+		: base(webApplicationFactory)
 	{
 		Service = ServiceScope.GetEmailConfirmationTokenCommandService();
 		EmailConfirmationTokenEventClient = webApplicationFactory.CreateEmailConfirmationTokenEventClient();

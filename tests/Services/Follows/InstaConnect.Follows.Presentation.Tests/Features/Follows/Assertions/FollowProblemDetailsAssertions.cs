@@ -32,7 +32,7 @@ public static class FollowProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyFollowerNotFound(
-			DeleteFollowApiRequest request)
+			DeleteCurrentFollowApiRequest request)
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
@@ -56,7 +56,7 @@ public static class FollowProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyFollowNotFound(
-			DeleteFollowApiRequest request)
+			DeleteCurrentFollowApiRequest request)
 		{
 			problemDetails.ShouldSatisfyFollowNotFound(
 				request,

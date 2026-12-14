@@ -12,14 +12,13 @@ public class GetPostCommentLikeByIdQueryServiceIntegrationTests : BasePostCommen
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(PostCommentLike, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(PostCommentLike);
 		_query = _queryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetPostCommentLikeByIdAsync(
 			Users,
 			Post,
 			PostLikes,

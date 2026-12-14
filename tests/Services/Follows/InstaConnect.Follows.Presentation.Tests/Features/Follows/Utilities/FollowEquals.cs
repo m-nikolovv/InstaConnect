@@ -26,7 +26,7 @@ public static class FollowEquals
 
 	extension(FollowDeletedEventRequest r)
 	{
-		public bool Matches(DeleteFollowApiRequest request, Follow entity)
+		public bool Matches(DeleteCurrentFollowApiRequest request, Follow entity)
 		{
 			return r.Follow.Matches(request, entity);
 		}
@@ -44,7 +44,7 @@ public static class FollowEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteFollowApiRequest request, Follow? entity)
+		public bool Matches(DeleteCurrentFollowApiRequest request, Follow? entity)
 		{
 			return entity != null &&
 				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
@@ -70,7 +70,7 @@ public static class FollowEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesFollower(DeleteFollowApiRequest request, User? entity)
+		public bool MatchesFollower(DeleteCurrentFollowApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.FollowerId) &&
@@ -96,7 +96,7 @@ public static class FollowEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesFollowing(DeleteFollowApiRequest request, User? entity)
+		public bool MatchesFollowing(DeleteCurrentFollowApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.FollowingId) &&
@@ -165,7 +165,7 @@ public static class FollowEquals
 
 	extension(DeleteFollowCommandRequest command)
 	{
-		public bool Matches(DeleteFollowApiRequest request)
+		public bool Matches(DeleteCurrentFollowApiRequest request)
 		{
 			return command.FollowerId == request.FollowerId &&
 				   command.FollowingId == request.FollowingId;
@@ -432,7 +432,7 @@ public static class FollowEquals
 
 	extension(FollowDeletedNotificationRequest r)
 	{
-		public bool Matches(DeleteFollowApiRequest request, Follow entity)
+		public bool Matches(DeleteCurrentFollowApiRequest request, Follow entity)
 		{
 			return r.Follow.Matches(request, entity);
 		}
@@ -450,7 +450,7 @@ public static class FollowEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(DeleteFollowApiRequest request, Follow? entity)
+		public bool Matches(DeleteCurrentFollowApiRequest request, Follow? entity)
 		{
 			return entity != null &&
 				   r.FollowerId.EqualsOrdinalIgnoreCase(request.FollowerId) &&
@@ -476,7 +476,7 @@ public static class FollowEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesFollower(DeleteFollowApiRequest request, User? entity)
+		public bool MatchesFollower(DeleteCurrentFollowApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.FollowerId) &&
@@ -502,7 +502,7 @@ public static class FollowEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool MatchesFollowing(DeleteFollowApiRequest request, User? entity)
+		public bool MatchesFollowing(DeleteCurrentFollowApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.FollowingId) &&

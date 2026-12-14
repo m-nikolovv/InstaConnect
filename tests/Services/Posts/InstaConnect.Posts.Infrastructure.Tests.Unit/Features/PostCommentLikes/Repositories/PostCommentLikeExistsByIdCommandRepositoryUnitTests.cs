@@ -6,7 +6,7 @@ public class PostCommentLikeExistsByIdCommandRepositoryUnitTests : BasePostComme
 
 	public PostCommentLikeExistsByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CommentCacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostCommentLikeId, Fluent);
 		Fluent.SetupMatch(PostCommentLikeId);

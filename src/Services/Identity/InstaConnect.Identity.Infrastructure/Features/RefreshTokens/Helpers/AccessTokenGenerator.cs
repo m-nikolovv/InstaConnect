@@ -1,4 +1,5 @@
-using System.Security.Claims;
+using System.IdentityModel.Tokens.Jwt;
+using System.Text.Json;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
@@ -18,12 +19,14 @@ internal class AccessTokenGenerator : IAccessTokenGenerator
 
 	public AccessToken Generate(User user)
 	{
+		var roles = JsonSerializer.Serialize(user.UserRoles.Select(ur => ur.Id.Role.GetName()));
+
 		return _baseAccessTokenGenerator.Generate(
 			[new(DefaultClaims.Id, user.Id.Id),
 			 new(DefaultClaims.Email, user.Email.Value),
 			 new(DefaultClaims.FirstName, user.FirstName),
 			 new(DefaultClaims.LastName, user.LastName),
 			 new(DefaultClaims.Name, user.Name.Value),
-			 ..user.UserClaims.Select(uc => new Claim(uc.Id.Claim.GetName(), uc.Id.Claim.GetName()))]);
+			 new(DefaultClaims.Roles, roles, JsonClaimValueTypes.JsonArray)]);
 	}
 }

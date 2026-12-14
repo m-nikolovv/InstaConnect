@@ -1,17 +1,25 @@
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Domain.Features.ForgotPasswordTokens.Extensions;
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Extensions;
-using InstaConnect.Identity.Domain.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Domain.Features.UserRoles.Extensions;
 
 namespace InstaConnect.Identity.Tests.Features.Users.Utilities;
 
 public static class UserReference
 {
+	extension(ICollection<User> users)
+	{
+		public User FirstNot(User user)
+		{
+			return users.First(u => u.Id != user.Id);
+		}
+	}
+
 	extension(User? user)
 	{
-		public User? SetUserClaims()
+		public User? SetUserRoles()
 		{
-			user?.UserClaims.AddUser(user);
+			user?.UserRoles.AddUser(user);
 
 			return user;
 		}

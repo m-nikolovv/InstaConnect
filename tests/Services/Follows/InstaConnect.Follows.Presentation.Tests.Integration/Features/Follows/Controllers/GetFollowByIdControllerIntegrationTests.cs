@@ -12,14 +12,13 @@ public class GetFollowByIdControllerIntegrationTests : BaseFollowPresentationQue
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Follow);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetFollowByIdAsync(
 			Follower,
 			Following,
 			Follow,

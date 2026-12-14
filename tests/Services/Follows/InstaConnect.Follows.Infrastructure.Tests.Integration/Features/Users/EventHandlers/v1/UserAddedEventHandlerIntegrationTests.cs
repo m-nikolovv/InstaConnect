@@ -25,10 +25,16 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(Follower);
 		_request = _requestBuilder.Build();
 
 		_handler = ServiceScope.GetUserAddedEventHandler();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddUserAsync(Followers.FirstNot(Follower), CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -147,9 +153,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id).Build();
+		var userId = Followers.FirstNot(Follower).Id;
+		var request = _requestBuilder.WithId(userId).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -161,9 +166,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id, transformer).Build();
+		var userId = Followers.FirstNot(Follower).Id;
+		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -173,9 +177,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = Followers.FirstNot(Follower).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -187,9 +190,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = Followers.FirstNot(Follower).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -199,9 +201,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	public async Task Consume_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = Followers.FirstNot(Follower).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -213,9 +214,8 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = Followers.FirstNot(Follower).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -226,7 +226,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -243,7 +243,7 @@ public class UserAddedEventHandlerIntegrationTests : BaseUserInfrastructureEvent
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);

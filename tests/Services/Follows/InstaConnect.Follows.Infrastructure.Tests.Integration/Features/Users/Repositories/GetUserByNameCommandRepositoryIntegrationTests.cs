@@ -15,7 +15,7 @@ public class GetUserByNameCommandRepositoryIntegrationTests : BaseUserInfrastruc
 		: base(webApplicationFactory)
 	{
 		_nameBuilderFactory = new();
-		_nameBuilder = _nameBuilderFactory.Create(User.Name);
+		_nameBuilder = _nameBuilderFactory.Create(Follower.Name);
 		_name = _nameBuilder.Build();
 
 		_include = IncludeBuilderFactory.Create().WithFollowers().WithFollowings().Build();
@@ -23,14 +23,14 @@ public class GetUserByNameCommandRepositoryIntegrationTests : BaseUserInfrastruc
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByNameAsync_ShouldReturnNull_WhenNameIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(Follower, CancellationToken);
 
 		// Act
 		var response = await Repository.GetByNameAsync(_name, _include, CancellationToken);
@@ -46,7 +46,7 @@ public class GetUserByNameCommandRepositoryIntegrationTests : BaseUserInfrastruc
 		var response = await Repository.GetByNameAsync(_name, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_name, User);
+		response.ShouldSatisfy(_name, Follower);
 	}
 
 	[Theory]
@@ -61,6 +61,6 @@ public class GetUserByNameCommandRepositoryIntegrationTests : BaseUserInfrastruc
 		var response = await Repository.GetByNameAsync(name, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(name, User);
+		response.ShouldSatisfy(name, Follower);
 	}
 }

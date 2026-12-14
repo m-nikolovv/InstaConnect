@@ -1,5 +1,4 @@
 using InstaConnect.Posts.Domain.Features.PostLikes.Models.Entities;
-using InstaConnect.Posts.Domain.Tests.Features.PostLikes.Utilities;
 using InstaConnect.Posts.Tests.Features.PostLikes.DataAttributes.SortOrder;
 using InstaConnect.Posts.Tests.Features.PostLikes.DataAttributes.SortTerm;
 
@@ -15,14 +14,13 @@ public class GetAllPostLikesQueryServiceIntegrationTests : BasePostLikeDomainQue
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(PostLike, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(PostLike);
 		_query = _queryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_query,
+		await ServiceScope.SetupGetAllPostLikesAsync(
 			Users,
 			Posts,
 			PostLikes,

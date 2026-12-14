@@ -4,7 +4,94 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Assertions;
 
 public static class UserExceptionAssertions
 {
-	extension(UserController controller)
+	extension(UserCommandController controller)
+	{
+		public async Task ShouldThrowUserNotFoundExceptionAsync(
+			DeleteUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserNotFoundExceptionAsync(
+			DeleteCurrentUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserNotFoundExceptionAsync(
+			UpdateUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.UpdateAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNotFoundExceptionAsync(
+				request,
+				r => r.Id,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
+			AddUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserEmailAlreadyTakenExceptionAsync(
+				request,
+				r => r.Form.Email,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
+			UpdateUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.UpdateAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserEmailAlreadyTakenExceptionAsync(
+				request,
+				r => r.Form.Email,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
+			AddUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNameAlreadyTakenExceptionAsync(
+				request,
+				r => r.Form.Name,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
+			UpdateUserApiRequest request,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.UpdateAsync(request, cancellationToken);
+
+			await func.ShouldThrowUserNameAlreadyTakenExceptionAsync(
+				request,
+				r => r.Form.Name,
+				cancellationToken);
+		}
+	}
+
+	extension(UserQueryController controller)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			GetUserByIdApiRequest request,
@@ -38,7 +125,7 @@ public static class UserExceptionAssertions
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
-				r => r.CurrentId,
+				r => r.Id,
 				cancellationToken);
 		}
 
@@ -50,91 +137,7 @@ public static class UserExceptionAssertions
 
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
-				r => r.CurrentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			DeleteUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
 				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			DeleteCurrentUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.CurrentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			UpdateCurrentUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-			AddUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-				request,
-				r => r.Form.Email,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-			UpdateCurrentUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-				request,
-				r => r.Form.Email,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
-			AddUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNameAlreadyTakenExceptionAsync(
-				request,
-				r => r.Form.Name,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
-			UpdateCurrentUserApiRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.UpdateCurrentAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNameAlreadyTakenExceptionAsync(
-				request,
-				r => r.Form.Name,
 				cancellationToken);
 		}
 	}

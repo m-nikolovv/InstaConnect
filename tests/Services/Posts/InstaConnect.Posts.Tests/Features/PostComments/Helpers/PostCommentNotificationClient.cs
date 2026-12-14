@@ -1,58 +1,44 @@
-using System.Threading.Channels;
-
+using InstaConnect.Common.Tests.Features.Abstractions;
 using InstaConnect.Posts.Presentation.Features.PostComments.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostComments.Abstractions;
-
-using Microsoft.AspNetCore.SignalR.Client;
 
 namespace InstaConnect.Posts.Tests.Features.PostComments.Helpers;
 
 public class PostCommentNotificationClient : IPostCommentNotificationClient
 {
-	private readonly HubConnection _connection;
-	private readonly Channel<PostCommentAddedNotificationRequest> _addedChannel = Channel.CreateUnbounded<PostCommentAddedNotificationRequest>();
-	private readonly Channel<PostCommentUpdatedNotificationRequest> _updatedChannel = Channel.CreateUnbounded<PostCommentUpdatedNotificationRequest>();
-	private readonly Channel<PostCommentDeletedNotificationRequest> _deletedChannel = Channel.CreateUnbounded<PostCommentDeletedNotificationRequest>();
+	private readonly INotificationClient _notificationClient;
 
-	public PostCommentNotificationClient(HubConnection connection)
+	public PostCommentNotificationClient(INotificationClient notificationClient)
 	{
-		_connection = connection;
-		_connection.On<PostCommentAddedNotificationRequest>(nameof(IPostCommentHubClient.Added), request =>
-			_addedChannel.Writer.TryWrite(request));
-		_connection.On<PostCommentUpdatedNotificationRequest>(nameof(IPostCommentHubClient.Updated), request =>
-			_updatedChannel.Writer.TryWrite(request));
-		_connection.On<PostCommentDeletedNotificationRequest>(nameof(IPostCommentHubClient.Deleted), request =>
-			_deletedChannel.Writer.TryWrite(request));
+		_notificationClient = notificationClient;
+		_notificationClient
+			.On<PostCommentAddedNotificationRequest>(nameof(IPostCommentHubClient.Added))
+			.On<PostCommentUpdatedNotificationRequest>(nameof(IPostCommentHubClient.Updated))
+			.On<PostCommentDeletedNotificationRequest>(nameof(IPostCommentHubClient.Deleted));
 	}
 
 	public async Task StartAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StartAsync(cancellationToken);
+		await _notificationClient.StartAsync(cancellationToken);
 	}
 
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StopAsync(cancellationToken);
+		await _notificationClient.StopAsync(cancellationToken);
 	}
 
 	public async Task<PostCommentAddedNotificationRequest> PublishedAddedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _addedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<PostCommentAddedNotificationRequest>(cancellationToken);
 	}
 
 	public async Task<PostCommentUpdatedNotificationRequest> PublishedUpdatedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _updatedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<PostCommentUpdatedNotificationRequest>(cancellationToken);
 	}
 
 	public async Task<PostCommentDeletedNotificationRequest> PublishedDeletedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _deletedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<PostCommentDeletedNotificationRequest>(cancellationToken);
 	}
 }

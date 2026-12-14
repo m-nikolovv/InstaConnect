@@ -34,17 +34,6 @@ public class DeletePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 	}
 
 	[Fact]
-	public async Task DeleteAsync_ShouldThrowPostForbiddenException_WhenPostForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await _service.ShouldThrowPostForbiddenExceptionAsync(command, CancellationToken);
-	}
-
-	[Fact]
 	public async Task DeleteAsync_ShouldCallTheRepositoryGetByIdAsync_WhenCommandIsValid()
 	{
 		// Act

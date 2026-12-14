@@ -32,7 +32,7 @@ public static class PostLikeProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyPostNotFound(
-			DeletePostLikeApiRequest request)
+			DeleteCurrentPostLikeApiRequest request)
 		{
 			problemDetails.ShouldSatisfyPostNotFound(
 				request,
@@ -56,7 +56,7 @@ public static class PostLikeProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyPostLikeNotFound(
-			DeletePostLikeApiRequest request)
+			DeleteCurrentPostLikeApiRequest request)
 		{
 			problemDetails.ShouldSatisfyPostLikeNotFound(
 				request,

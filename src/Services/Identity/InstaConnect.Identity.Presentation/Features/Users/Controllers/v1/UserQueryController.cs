@@ -1,0 +1,100 @@
+using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
+using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
+using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
+using InstaConnect.Identity.Presentation.Features.Users.Models.Requests;
+using InstaConnect.Identity.Presentation.Features.Users.Utilities;
+
+using Microsoft.AspNetCore.Authorization;
+
+namespace InstaConnect.Identity.Presentation.Features.Users.Controllers.v1;
+
+[ApiController]
+[ApiVersion(UserRoutes.Version1)]
+[Route(UserRoutes.Resource)]
+[EnableRateLimiting(RateLimiterPolicies.Default)]
+public class UserQueryController : ApiController
+{
+	private readonly IApplicationMapper _mapper;
+	private readonly IApplicationSender _sender;
+
+	public UserQueryController(
+		IApplicationMapper mapper,
+		IApplicationSender sender)
+	{
+		_mapper = mapper;
+		_sender = sender;
+	}
+
+	// GET: api/users
+	[HttpGet]
+	public async Task<ActionResult<GetAllUsersApiResponse>> GetAllAsync(
+		GetAllUsersApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var queryRequest = _mapper.Map<GetAllUsersQueryRequest>(request);
+		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
+
+		var response = _mapper.Map<GetAllUsersApiResponse>(queryResponse);
+
+		return Ok(response);
+	}
+
+	// GET: api/users/current/details
+	[HttpGet(UserRoutes.CurrentDetails)]
+	[Authorize]
+	public async Task<ActionResult<GetCurrentUserDetailsByIdApiResponse>> GetCurrentDetailsByIdAsync(
+		GetCurrentUserDetailsByIdApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var queryRequest = _mapper.Map<GetUserDetailsByIdQueryRequest>(request);
+		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
+
+		var response = _mapper.Map<GetCurrentUserDetailsByIdApiResponse>(queryResponse);
+
+		return Ok(response);
+	}
+
+	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/details
+	[HttpGet(UserRoutes.IdDetails)]
+	[Authorize(UserAuthorizationPolicies.GetDetailsById)]
+	public async Task<ActionResult<GetUserDetailsByIdApiResponse>> GetDetailsByIdAsync(
+		GetUserDetailsByIdApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var queryRequest = _mapper.Map<GetUserDetailsByIdQueryRequest>(request);
+		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
+
+		var response = _mapper.Map<GetUserDetailsByIdApiResponse>(queryResponse);
+
+		return Ok(response);
+	}
+
+	// GET: api/users/current
+	[HttpGet(UserRoutes.Current)]
+	[Authorize]
+	public async Task<ActionResult<GetCurrentUserByIdApiResponse>> GetCurrentByIdAsync(
+		GetCurrentUserByIdApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var queryRequest = _mapper.Map<GetUserByIdQueryRequest>(request);
+		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
+
+		var response = _mapper.Map<GetCurrentUserByIdApiResponse>(queryResponse);
+
+		return Ok(response);
+	}
+
+	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95
+	[HttpGet(UserRoutes.Id)]
+	public async Task<ActionResult<GetUserByIdApiResponse>> GetByIdAsync(
+		GetUserByIdApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var queryRequest = _mapper.Map<GetUserByIdQueryRequest>(request);
+		var queryResponse = await _sender.SendAsync(queryRequest, cancellationToken);
+
+		var response = _mapper.Map<GetUserByIdApiResponse>(queryResponse);
+
+		return Ok(response);
+	}
+}

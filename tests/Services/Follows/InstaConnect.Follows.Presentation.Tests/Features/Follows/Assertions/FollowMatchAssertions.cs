@@ -146,7 +146,7 @@ public static class FollowMatchAssertions
 
 	extension(FollowDeletedEventRequest r)
 	{
-		public void ShouldSatisfy(DeleteFollowApiRequest request, Follow entity)
+		public void ShouldSatisfy(DeleteCurrentFollowApiRequest request, Follow entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -174,7 +174,7 @@ public static class FollowMatchAssertions
 
 	extension(FollowDeletedNotificationRequest r)
 	{
-		public void ShouldSatisfy(DeleteFollowApiRequest request, Follow entity)
+		public void ShouldSatisfy(DeleteCurrentFollowApiRequest request, Follow entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}

@@ -20,7 +20,7 @@ public class GetAllUsersQueryRequestValidatorUnitTests : BaseUserApplicationQuer
 	public GetAllUsersQueryRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

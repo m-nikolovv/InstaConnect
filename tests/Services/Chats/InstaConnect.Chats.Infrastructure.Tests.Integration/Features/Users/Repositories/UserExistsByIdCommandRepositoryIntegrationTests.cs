@@ -11,32 +11,32 @@ public class UserExistsByIdCommandRepositoryIntegrationTests : BaseUserInfrastru
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnNull_WhenIdIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
-		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var response = await Repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, user);
+		response.ShouldSatisfy(ParticipantOneId, user);
 	}
 
 	[Fact]
 	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act
-		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var response = await Repository.ExistsByIdAsync(ParticipantOneId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, user);
+		response.ShouldSatisfy(ParticipantOneId, user);
 	}
 
 	[Theory]
@@ -45,11 +45,11 @@ public class UserExistsByIdCommandRepositoryIntegrationTests : BaseUserInfrastru
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var id = UserIdBuilder.WithId(transformer).Build();
+		var id = ParticipantOneIdBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(id, user);

@@ -23,6 +23,21 @@ public static class PostLikeReference
 
 			return postLikes;
 		}
+
+		public PostLike FirstNot(PostLike postLike)
+		{
+			return postLikes.First(p => p.Id != postLike.Id);
+		}
+
+		public PostLike FirstByPostAndNotUser(Post post, User user)
+		{
+			return postLikes.First(p => p.Id.Id == post.Id && p.Id.UserId != user.Id);
+		}
+
+		public PostLike FirstByUserAndNotPost(User user, Post post)
+		{
+			return postLikes.First(p => p.Id.UserId == user.Id && p.Id.Id != post.Id);
+		}
 	}
 
 	extension(PostLike? postLike)

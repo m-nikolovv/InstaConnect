@@ -6,12 +6,12 @@ public class GetAllPostCommentLikesForUserControllerUnitTests : BasePostCommentL
 	private readonly GetAllPostCommentLikesForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentLikesForUserApiRequest _request;
 
-	private readonly UserPostCommentLikeController _controller;
+	private readonly UserPostCommentLikeQueryController _controller;
 
 	public GetAllPostCommentLikesForUserControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

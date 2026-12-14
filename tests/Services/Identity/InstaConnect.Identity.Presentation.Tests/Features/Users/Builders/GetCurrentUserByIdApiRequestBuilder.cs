@@ -2,29 +2,29 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.Users.Builders;
 
 public class GetCurrentUserByIdApiRequestBuilder
 {
-	private string _currentId;
+	private string _id;
 
-	public GetCurrentUserByIdApiRequestBuilder(User user, UserId currentId)
+	public GetCurrentUserByIdApiRequestBuilder(User user)
 	{
-		_currentId = currentId.Id;
+		_id = user.Id.Id;
 	}
 
-	public GetCurrentUserByIdApiRequestBuilder WithCurrentId(UserId currentId, IStringTransformer? transformer = null)
+	public GetCurrentUserByIdApiRequestBuilder WithId(UserId id, IStringTransformer? transformer = null)
 	{
-		_currentId = transformer.TryTransform(currentId.Id);
+		_id = transformer.TryTransform(id.Id);
 
 		return this;
 	}
 
-	public GetCurrentUserByIdApiRequestBuilder WithCurrentId(IStringTransformer transformer)
+	public GetCurrentUserByIdApiRequestBuilder WithId(IStringTransformer transformer)
 	{
-		_currentId = transformer.Transform(_currentId);
+		_id = transformer.Transform(_id);
 
 		return this;
 	}
 
 	public GetCurrentUserByIdApiRequest Build()
 	{
-		return new(_currentId);
+		return new(_id);
 	}
 }

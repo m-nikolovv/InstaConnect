@@ -13,7 +13,7 @@ public class DeleteUserCommandRequestValidatorUnitTests : BaseUserApplicationCom
 	public DeleteUserCommandRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

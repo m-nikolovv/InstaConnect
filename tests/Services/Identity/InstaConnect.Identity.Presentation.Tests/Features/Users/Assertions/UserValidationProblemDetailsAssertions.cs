@@ -18,7 +18,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForId(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -33,7 +33,7 @@ public static class UserValidationProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
 				request,
-				p => p.CurrentId,
+				p => p.Id,
 				messageTransformer);
 		}
 
@@ -57,28 +57,28 @@ public static class UserValidationProblemDetailsAssertions
 				messageTransformer);
 		}
 
-		public void ShouldSatisfyInvalidValidationForCurrentId(
-			GetUserByIdApiRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			problemDetails.ShouldSatisfyInvalidValidation(
-				request,
-				p => p.CurrentId,
-				messageTransformer);
-		}
-
-		public void ShouldSatisfyInvalidValidationForCurrentId(
+		public void ShouldSatisfyInvalidValidationForId(
 			GetCurrentUserByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
 				request,
-				p => p.CurrentId,
+				p => p.Id,
+				messageTransformer);
+		}
+
+		public void ShouldSatisfyInvalidValidationForId(
+			GetCurrentUserDetailsByIdApiRequest request,
+			IStringMessageTransformer messageTransformer)
+		{
+			problemDetails.ShouldSatisfyInvalidValidation(
+				request,
+				p => p.Id,
 				messageTransformer);
 		}
 
 		public void ShouldSatisfyInvalidValidationForCurrentId(
-			GetUserDetailsByIdApiRequest request,
+			GetUserByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -88,7 +88,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForCurrentId(
-			GetCurrentUserDetailsByIdApiRequest request,
+			GetUserDetailsByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -118,7 +118,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForFirstName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -148,7 +148,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForLastName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -178,7 +178,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForName(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -208,7 +208,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForEmail(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -288,7 +288,7 @@ public static class UserValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForProfileImage(
-			UpdateCurrentUserApiRequest request,
+			UpdateUserApiRequest request,
 			IFormFileMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

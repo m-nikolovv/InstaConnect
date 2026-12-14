@@ -16,7 +16,7 @@ public class UserAddedEventHandlerUnitTests : BaseUserInfrastructureEventHandler
 	public UserAddedEventHandlerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_handler = new(Mapper, Sender);

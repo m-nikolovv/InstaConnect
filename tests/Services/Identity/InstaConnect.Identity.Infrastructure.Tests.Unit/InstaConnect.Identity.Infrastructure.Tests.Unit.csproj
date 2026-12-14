@@ -21,11 +21,11 @@
     <Using Include="InstaConnect.Identity.Infrastructure.Tests.Unit.Features.ForgotPasswordTokens.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Infrastructure.Features.UserClaims.Helpers.Repositories" />
-    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserClaims.Utilities" />
-    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Unit.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Infrastructure.Features.UserRoles.Helpers.Repositories" />
+    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Features.UserRoles.Utilities" />
+    <Using Include="InstaConnect.Identity.Infrastructure.Tests.Unit.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

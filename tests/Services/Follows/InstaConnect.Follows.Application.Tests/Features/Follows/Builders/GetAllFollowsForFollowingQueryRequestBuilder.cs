@@ -10,11 +10,11 @@ public class GetAllFollowsForFollowingQueryRequestBuilder
 	private CommonSortOrder _sortOrder;
 	private FollowsForFollowingSortTerm _sortTerm;
 
-	public GetAllFollowsForFollowingQueryRequestBuilder(Follow follow, UserId currentUserId)
+	public GetAllFollowsForFollowingQueryRequestBuilder(Follow follow)
 	{
 		_followingId = follow.Id.FollowingId.Id;
 		_followerName = DataFaker.GetPrefixString(follow.Follower!.Name.Value);
-		_currentUserId = currentUserId.Id;
+		_currentUserId = follow.Id.FollowingId.Id;
 		_page = FollowDataFaker.GetPage();
 		_pageSize = FollowDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

@@ -13,10 +13,10 @@ public class AddUserCommandRepositoryIntegrationTests : BaseUserInfrastructureCo
 	public async Task AddAsync_ShouldAddUser_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.AddAsync(User, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		await Repository.AddAsync(Follower, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(FollowerId, CancellationToken);
 
 		// Assert
-		user.ShouldSatisfy(User);
+		user.ShouldSatisfy(Follower);
 	}
 }

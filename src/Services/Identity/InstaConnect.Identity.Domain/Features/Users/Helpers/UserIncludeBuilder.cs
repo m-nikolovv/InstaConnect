@@ -12,16 +12,16 @@ public class UserIncludeBuilder
 		_descriptors = descriptors;
 		_descriptorsFactory = descriptorsFactory;
 	}
-	public UserIncludeBuilder WithUserClaims()
+	public UserIncludeBuilder WithUserRoles()
 	{
-		_descriptors.Add(_descriptorsFactory.CreateUserClaims());
+		_descriptors.Add(_descriptorsFactory.CreateUserRoles());
 
 		return this;
 	}
 
-	public UserIncludeBuilder WithUserClaims(UserClaimInclude include)
+	public UserIncludeBuilder WithUserRoles(UserRoleInclude include)
 	{
-		_descriptors.Add(_descriptorsFactory.CreateUserClaims());
+		_descriptors.Add(_descriptorsFactory.CreateUserRoles());
 		_descriptors.AddRange(include.Descriptors);
 
 		return this;

@@ -5,16 +5,13 @@ namespace InstaConnect.Posts.Infrastructure.Features.PostCommentLikes.Helpers.Re
 internal class PostCommentLikeCommandRepository : IPostCommentLikeCommandRepository
 {
 	private readonly IPostCommentLikeCollection _collection;
-	private readonly IPostCommentCacheHandler _commentCacheHandler;
 	private readonly IPostCommentLikeIncludeBuilderFactory _includeBuilderFactory;
 
 	public PostCommentLikeCommandRepository(
 		IPostCommentLikeCollection collection,
-		IPostCommentCacheHandler commentCacheHandler,
 		IPostCommentLikeIncludeBuilderFactory includeBuilderFactory)
 	{
 		_collection = collection;
-		_commentCacheHandler = commentCacheHandler;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -73,18 +70,15 @@ internal class PostCommentLikeCommandRepository : IPostCommentLikeCommandReposit
 	public async Task AddAsync(PostCommentLike entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _commentCacheHandler.DeleteAsync(entity.Id.CommentId, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<PostCommentLike> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _commentCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.CommentId), cancellationToken);
 	}
 
 	public async Task DeleteAsync(PostCommentLike entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _commentCacheHandler.DeleteAsync(entity.Id.CommentId, cancellationToken);
 	}
 }

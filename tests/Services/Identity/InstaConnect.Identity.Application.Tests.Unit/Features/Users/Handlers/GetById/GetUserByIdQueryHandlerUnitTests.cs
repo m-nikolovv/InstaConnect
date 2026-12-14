@@ -13,7 +13,7 @@ public class GetUserByIdQueryHandlerUnitTests : BaseUserApplicationQueryUnitTest
 	public GetUserByIdQueryHandlerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 
 		_handler = new(Mapper, Service);

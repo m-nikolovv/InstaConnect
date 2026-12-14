@@ -12,17 +12,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "post_comments";
 
-			serviceCollection.AddImplementationsOf<IPostCommentsSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostCommentsForUserSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostCommentIncluder>(PostsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IPostCommentIncluder>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostCommentsSortTermer>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostCommentsForUserSortTermer>(PostsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<PostCommentCacheOptions>(PostCommentCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<PostComment, PostCommentId>(CollectionName);
 
-			serviceCollection.AddScoped<IPostCommentCommandRepository, PostCommentCommandRepository>();
-
-			serviceCollection.AddScoped<IPostCommentQueryRepository, PostCommentQueryRepository>();
+			serviceCollection
+				.Decorate<IPostCommentQueryRepository, PostCommentCacheQueryRepository>()
+				.Decorate<IPostCommentCommandRepository, PostCommentCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<PostComment>(cm =>
 			{

@@ -10,14 +10,13 @@ public class GetPostLikeByIdControllerIntegrationTests : BasePostLikePresentatio
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetPostLikeByIdAsync(
 			Users,
 			Post,
 			PostLikes,

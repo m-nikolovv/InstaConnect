@@ -13,12 +13,12 @@ public class UpdateUserCommandHandlerUnitTests : BaseUserApplicationCommandUnitT
 	public UpdateUserCommandHandlerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_handler = new(Mapper, UserService);
 
-		UserService.SetupUpdateAsync(_request, User, CancellationToken);
+		UserService.SetupUpdateAsync(_request, ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
@@ -28,7 +28,7 @@ public class UpdateUserCommandHandlerUnitTests : BaseUserApplicationCommandUnitT
 		var response = await _handler.Handle(_request, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User);
+		response.ShouldSatisfy(_request, ParticipantOne);
 	}
 
 	[Fact]

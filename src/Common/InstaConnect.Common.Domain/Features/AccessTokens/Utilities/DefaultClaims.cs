@@ -13,4 +13,6 @@ public static class DefaultClaims
 	public const string LastName = ClaimTypes.Surname;
 
 	public const string Name = ClaimTypes.Name;
+
+	public const string Roles = "roles";
 }

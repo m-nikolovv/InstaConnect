@@ -6,12 +6,12 @@ public class GetAllPostLikesForUserControllerUnitTests : BasePostLikePresentatio
 	private readonly GetAllPostLikesForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostLikesForUserApiRequest _request;
 
-	private readonly UserPostLikeController _controller;
+	private readonly UserPostLikeQueryController _controller;
 
 	public GetAllPostLikesForUserControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

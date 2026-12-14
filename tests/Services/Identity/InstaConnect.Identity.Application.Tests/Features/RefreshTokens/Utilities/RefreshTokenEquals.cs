@@ -26,7 +26,7 @@ public static class RefreshTokenEquals
 
 	extension(DeleteRefreshTokenCommand command)
 	{
-		public bool Matches(DeleteCurrentRefreshTokenCommandRequest request)
+		public bool Matches(DeleteRefreshTokenCommandRequest request)
 		{
 			return command.Id.Matches(request.Id, request.Value);
 		}

@@ -1,5 +1,7 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entities;
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Requests;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.Page;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.PageSize;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.SortOrder;
@@ -13,18 +15,25 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	private readonly GetAllPostCommentLikesForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentLikesForUserApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetAllPostCommentLikesForUserFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllForUserAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostCommentLikesForUserAsync(
 			Users,
 			Posts,
 			PostLikes,
@@ -45,7 +54,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -61,7 +70,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
@@ -74,9 +83,10 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -89,9 +99,10 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
@@ -106,7 +117,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -121,7 +132,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -136,7 +147,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -151,7 +162,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -167,7 +178,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -183,7 +194,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -199,7 +210,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -215,7 +226,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -228,7 +239,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -241,7 +252,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(_request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -251,7 +262,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	public async Task GetAllForUserAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -266,7 +277,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -280,9 +291,10 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -298,7 +310,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -314,7 +326,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -324,7 +336,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	public async Task GetAllForUserAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserAsync(_request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, User, PostCommentLikes);
@@ -339,7 +351,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithUserId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, PostCommentLikes);
@@ -353,9 +365,10 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, PostCommentLikes);
@@ -371,7 +384,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, PostCommentLikes, termTransformer);
@@ -387,7 +400,7 @@ public class GetAllPostCommentLikesForUserFunctionalTests : BasePostCommentLikeP
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentLikeApiClient.GetAllForUserAsync(request, CancellationToken);
+		var response = await CommentLikeApiClient.GetAllForUserAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User, PostCommentLikes, termTransformer);

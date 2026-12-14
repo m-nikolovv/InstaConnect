@@ -22,7 +22,7 @@ public class IssueRefreshTokenCommandHandlerIntegrationTests : BaseRefreshTokenA
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddRefreshTokenAsync(User, CancellationToken);
 	}
 
 	[Theory]

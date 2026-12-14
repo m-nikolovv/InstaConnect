@@ -1,5 +1,7 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Domain.Features.PostComments.Models.Entities;
 using InstaConnect.Posts.Domain.Features.PostComments.Models.Requests;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.Page;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.PageSize;
@@ -15,18 +17,25 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	private readonly GetAllPostCommentsApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentsApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetAllPostCommentsFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(PostComment);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostCommentsAsync(
 			Users,
 			Posts,
 			PostLikes,
@@ -47,7 +56,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -63,7 +72,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -78,7 +87,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -93,7 +102,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForUserName(request, messageTransformer);
@@ -106,9 +115,10 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -121,9 +131,10 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
@@ -138,7 +149,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -154,7 +165,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortOrder(request, messageTransformer);
@@ -169,7 +180,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -185,7 +196,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForSortTerm(request, messageTransformer);
@@ -201,7 +212,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -217,7 +228,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithPage(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPage(request, messageTransformer);
@@ -233,7 +244,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -249,7 +260,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithPageSize(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForPageSize(request, messageTransformer);
@@ -262,7 +273,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		await ServiceScope.DeleteAsync(Post, CancellationToken);
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -272,7 +283,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -287,7 +298,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -304,7 +315,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -318,9 +329,10 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -336,7 +348,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -352,7 +364,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllStatusCodeAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -362,7 +374,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await CommentApiClient.GetAllAsync(_request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Post, PostComments);
@@ -377,7 +389,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostComments);
@@ -394,7 +406,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithUserName(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostComments);
@@ -408,9 +420,10 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostComments);
@@ -426,7 +439,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortOrder(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostComments, termTransformer);
@@ -442,7 +455,7 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 		var request = _requestBuilder.WithSortTerm(transformer).Build();
 
 		// Act
-		var response = await CommentApiClient.GetAllAsync(request, CancellationToken);
+		var response = await CommentApiClient.GetAllAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Post, PostComments, termTransformer);

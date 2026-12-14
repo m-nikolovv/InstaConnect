@@ -19,8 +19,7 @@ public class GetPostCommentByIdQueryServiceIntegrationTests : BasePostCommentDom
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetPostCommentByIdAsync(
 			Users,
 			Post,
 			PostLikes,

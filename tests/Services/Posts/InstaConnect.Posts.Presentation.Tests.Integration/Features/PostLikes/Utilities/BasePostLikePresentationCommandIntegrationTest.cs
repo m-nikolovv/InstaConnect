@@ -6,7 +6,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.PostLikes.U
 
 public abstract class BasePostLikePresentationCommandIntegrationTest : BasePostLikeWebCommandTest
 {
-	protected PostLikeController Controller { get; }
+	protected PostLikeCommandController Controller { get; }
 
 	protected IPostLikeEventClient LikeEventClient { get; }
 
@@ -14,7 +14,7 @@ public abstract class BasePostLikePresentationCommandIntegrationTest : BasePostL
 
 	protected BasePostLikePresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetPostLikeController();
+		Controller = ServiceScope.GetPostLikeCommandController();
 		LikeEventClient = webApplicationFactory.CreateLikeEventClient();
 		LikeNotificationClient = webApplicationFactory.CreateLikeNotificationClient(UserId);
 	}

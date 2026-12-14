@@ -13,6 +13,16 @@ public static class RefreshTokenReference
 
 			return refreshTokens;
 		}
+
+		public RefreshToken FirstNot(RefreshToken refreshToken)
+		{
+			return refreshTokens.First(r => r.Id != refreshToken.Id);
+		}
+
+		public RefreshToken FirstByNotUser(User user)
+		{
+			return refreshTokens.First(r => r.Id.Id != user.Id);
+		}
 	}
 
 	extension(RefreshToken? refreshToken)

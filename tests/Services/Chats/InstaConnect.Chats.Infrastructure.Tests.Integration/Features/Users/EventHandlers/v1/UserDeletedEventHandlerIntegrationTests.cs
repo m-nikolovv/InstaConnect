@@ -18,7 +18,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_handler = ServiceScope.GetUserDeletedEventHandler();
@@ -27,13 +27,13 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			CancellationToken);
@@ -59,7 +59,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		await _handler.ShouldThrowUserNotFoundExceptionAsync(_request, CancellationToken);
@@ -70,7 +70,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -86,7 +86,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -97,7 +97,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -113,7 +113,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -124,7 +124,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -140,7 +140,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -151,7 +151,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -167,7 +167,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -178,7 +178,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userChats = await ServiceScope.GetByIdRangeAsync(UserChatIds, CancellationToken);
+		var userChats = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		userChats.ShouldBeEmpty();
@@ -194,7 +194,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userChats = await ServiceScope.GetByIdRangeAsync(UserChatIds, CancellationToken);
+		var userChats = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		userChats.ShouldBeEmpty();
@@ -205,7 +205,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessageIds, CancellationToken);
+		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessages.ShouldBeEmpty();
@@ -221,7 +221,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessageIds, CancellationToken);
+		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessages.ShouldBeEmpty();
@@ -232,7 +232,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -248,7 +248,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -259,7 +259,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatMessageIds, CancellationToken);
+		var userChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatMessages.ShouldBeEmpty();
@@ -275,7 +275,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatMessageIds, CancellationToken);
+		var userChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatMessages.ShouldBeEmpty();
@@ -286,7 +286,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -302,7 +302,7 @@ public class UserDeletedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatMessagesChatMessageImageIds, CancellationToken);
+		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatMessagesChatMessageImages.ShouldBeEmpty();

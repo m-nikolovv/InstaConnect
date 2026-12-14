@@ -3,7 +3,6 @@ using InstaConnect.Chats.Infrastructure.Tests.Features.Users.Builders;
 using InstaConnect.Chats.Infrastructure.Tests.Functional.Features.Users.Utilities;
 using InstaConnect.Chats.Tests.Features.Common.Utilities;
 using InstaConnect.Chats.Tests.Features.Users.Assertions;
-using InstaConnect.Chats.Tests.Features.Users.Builders;
 using InstaConnect.Chats.Tests.Features.Users.DataAttributes.CreatedAtUtc;
 using InstaConnect.Chats.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Chats.Tests.Features.Users.DataAttributes.FirstName;
@@ -30,12 +29,13 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
+		await ServiceScope.SetupAddUserAsync(ParticipantOnes.FirstNot(ParticipantOne), CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -187,9 +187,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id).Build();
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
+		var request = _requestBuilder.WithId(userId).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -205,9 +204,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithId(newUser.Id, transformer).Build();
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
+		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -221,9 +219,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -239,9 +236,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -255,9 +251,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	public async Task PublishAsync_ShouldFaultUserAddedEvent_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -273,9 +268,8 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
@@ -318,7 +312,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 	{
 		// Act
 		await EventPublisher.PublishAsync(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -335,7 +329,7 @@ public class AddUserInfrastructureFunctionalTests : BaseUserInfrastructureComman
 
 		// Act
 		await EventPublisher.PublishAsync(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);

@@ -14,9 +14,9 @@ public static class UserMatchAssertions
 		}
 	}
 
-	extension(UpdateCurrentUserCommandResponse response)
+	extension(UpdateUserCommandResponse response)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request, User user)
+		public void ShouldSatisfy(UpdateUserCommandRequest request, User user)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, user));
 		}
@@ -30,25 +30,9 @@ public static class UserMatchAssertions
 		}
 	}
 
-	extension(GetCurrentUserByIdQueryResponse response)
-	{
-		public void ShouldSatisfy(GetCurrentUserByIdQueryRequest request, User user)
-		{
-			response.ShouldSatisfy(p => p.Matches(request, user));
-		}
-	}
-
 	extension(GetUserDetailsByIdQueryResponse response)
 	{
 		public void ShouldSatisfy(GetUserDetailsByIdQueryRequest request, User user)
-		{
-			response.ShouldSatisfy(p => p.Matches(request, user));
-		}
-	}
-
-	extension(GetCurrentUserDetailsByIdQueryResponse response)
-	{
-		public void ShouldSatisfy(GetCurrentUserDetailsByIdQueryRequest request, User user)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, user));
 		}
@@ -79,7 +63,7 @@ public static class UserMatchAssertions
 			user.ShouldSatisfy(p => p.Matches(request, passwordHasher));
 		}
 
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request)
+		public void ShouldSatisfy(UpdateUserCommandRequest request)
 		{
 			user.ShouldSatisfy(p => p.Matches(request));
 		}
@@ -92,7 +76,7 @@ public static class UserMatchAssertions
 			emailConfirmationTokens.ShouldSatisfy(p => p.Matches(request));
 		}
 
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request)
+		public void ShouldSatisfy(UpdateUserCommandRequest request)
 		{
 			emailConfirmationTokens.ShouldSatisfy(p => p.Matches(request));
 		}
@@ -108,7 +92,7 @@ public static class UserMatchAssertions
 
 	extension(UserUpdatedEventRequest r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request, User entity)
+		public void ShouldSatisfy(UpdateUserCommandRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -117,11 +101,6 @@ public static class UserMatchAssertions
 	extension(UserDeletedEventRequest r)
 	{
 		public void ShouldSatisfy(DeleteUserCommandRequest request, User entity)
-		{
-			r.ShouldSatisfy(r => r.Matches(request, entity));
-		}
-
-		public void ShouldSatisfy(DeleteCurrentUserCommandRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -137,7 +116,7 @@ public static class UserMatchAssertions
 
 	extension(ICollection<EmailConfirmationTokenDeletedEventRequest> r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request, ICollection<EmailConfirmationToken> entities)
+		public void ShouldSatisfy(UpdateUserCommandRequest request, ICollection<EmailConfirmationToken> entities)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entities));
 		}
@@ -153,21 +132,7 @@ public static class UserMatchAssertions
 		}
 
 		public void ShouldSatisfy(
-		GetCurrentUserByIdQueryRequest request,
-		User user)
-		{
-			response.ShouldSatisfy(p => p.Matches(request, user));
-		}
-
-		public void ShouldSatisfy(
 		GetUserDetailsByIdQueryRequest request,
-		User user)
-		{
-			response.ShouldSatisfy(p => p.Matches(request, user));
-		}
-
-		public void ShouldSatisfy(
-		GetCurrentUserDetailsByIdQueryRequest request,
 		User user)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, user));
@@ -176,7 +141,7 @@ public static class UserMatchAssertions
 
 	extension(UserUpdatedNotificationRequest r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserCommandRequest request, User entity)
+		public void ShouldSatisfy(UpdateUserCommandRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -185,11 +150,6 @@ public static class UserMatchAssertions
 	extension(UserDeletedNotificationRequest r)
 	{
 		public void ShouldSatisfy(DeleteUserCommandRequest request, User entity)
-		{
-			r.ShouldSatisfy(r => r.Matches(request, entity));
-		}
-
-		public void ShouldSatisfy(DeleteCurrentUserCommandRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}

@@ -2,8 +2,8 @@ namespace InstaConnect.Posts.Application.Tests.Features.PostLikes.Builders;
 
 public class GetAllPostLikesForUserQueryRequestBuilderFactory
 {
-	public GetAllPostLikesForUserQueryRequestBuilder Create(PostLike postLike, UserId currentUserId)
+	public GetAllPostLikesForUserQueryRequestBuilder Create(PostLike postLike)
 	{
-		return new(postLike, currentUserId);
+		return new(postLike);
 	}
 }

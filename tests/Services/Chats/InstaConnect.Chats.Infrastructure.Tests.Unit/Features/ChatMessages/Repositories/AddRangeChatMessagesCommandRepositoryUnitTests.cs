@@ -6,7 +6,7 @@ public class AddRangeChatMessagesCommandRepositoryUnitTests : BaseChatMessageInf
 
 	public AddRangeChatMessagesCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection, MessageCacheHandler, MessageIncludeBuilderFactory);
+		_repository = new(Collection, MessageIncludeBuilderFactory);
 	}
 
 	[Fact]
@@ -17,15 +17,5 @@ public class AddRangeChatMessagesCommandRepositoryUnitTests : BaseChatMessageInf
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddRangeAsync(ChatMessages, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddRangeAsync_ShouldCallTheCacheHandlerDeleteRangeAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddRangeAsync(ChatMessages, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteRangeAsync(ChatMessages, CancellationToken);
 	}
 }

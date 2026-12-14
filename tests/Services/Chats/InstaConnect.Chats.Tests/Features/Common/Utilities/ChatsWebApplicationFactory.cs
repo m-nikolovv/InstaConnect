@@ -1,7 +1,6 @@
 using InstaConnect.Chats.Infrastructure.Features.Common.Extensions;
 using InstaConnect.Chats.Infrastructure.Features.Common.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
-using InstaConnect.Chats.Tests.Features.Common.Extensions;
 using InstaConnect.Common.Tests.Features.Extensions;
 
 using Microsoft.AspNetCore.Hosting;
@@ -45,8 +44,6 @@ public class ChatsWebApplicationFactory : WebApplicationFactory<Program>, IAsync
 		builder.UpdateOpenTelemetryConfiguration();
 		builder.UpdateCorsConfiguration();
 		builder.UpdateMainConfiguration();
-		builder.UpdateChatConfiguration();
-		builder.UpdateChatMessageConfiguration();
 	}
 
 	public async Task InitializeAsync()

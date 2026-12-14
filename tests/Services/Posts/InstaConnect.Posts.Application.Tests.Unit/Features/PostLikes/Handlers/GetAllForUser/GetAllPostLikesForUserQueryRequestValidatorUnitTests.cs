@@ -18,7 +18,7 @@ public class GetAllPostLikesForUserQueryRequestValidatorUnitTests : BasePostLike
 	public GetAllPostLikesForUserQueryRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostLike);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

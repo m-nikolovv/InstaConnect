@@ -1,6 +1,6 @@
 using InstaConnect.Identity.Presentation.Features.RefreshTokens.Models.Responses;
 using InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Utilities;
-using InstaConnect.Identity.Presentation.Tests.Features.UserClaims.Utilities;
+using InstaConnect.Identity.Presentation.Tests.Features.UserRoles.Utilities;
 
 namespace InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Assertions;
 

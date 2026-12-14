@@ -12,16 +12,17 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "users";
 
-			serviceCollection.AddImplementationsOf<IUsersSortTermer>(IdentityInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IUserIncluder>(IdentityInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IUserIncluder>(IdentityInfrastructureReference.Assembly)
+				.AddImplementationsOf<IUsersSortTermer>(IdentityInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<UserCacheOptions>(UserCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<User, UserId>(CollectionName);
 
-			serviceCollection.AddScoped<IUserCommandRepository, UserCommandRepository>();
-
-			serviceCollection.AddScoped<IUserQueryRepository, UserQueryRepository>();
+			serviceCollection
+				.Decorate<IUserQueryRepository, UserCacheQueryRepository>()
+				.Decorate<IUserCommandRepository, UserCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<User>(cm =>
 			{
@@ -38,7 +39,7 @@ internal static class ServiceCollectionExtensions
 				cm.MapDateTimeMember(c => c.CreatedAtUtc);
 				cm.MapDateTimeMember(c => c.UpdatedAtUtc);
 
-				cm.MapMemberWithoutSerialization(c => c.UserClaims);
+				cm.MapMemberWithoutSerialization(c => c.UserRoles);
 				cm.MapMemberWithoutSerialization(c => c.RefreshTokens);
 				cm.MapMemberWithoutSerialization(c => c.ForgotPasswordTokens);
 				cm.MapMemberWithoutSerialization(c => c.EmailConfirmationTokens);

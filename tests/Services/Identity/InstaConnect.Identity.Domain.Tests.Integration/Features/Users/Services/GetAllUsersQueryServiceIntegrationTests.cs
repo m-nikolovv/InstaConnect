@@ -1,5 +1,4 @@
 using InstaConnect.Identity.Domain.Features.Users.Models.Entities;
-using InstaConnect.Identity.Domain.Tests.Features.Users.Utilities;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.FirstName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.LastName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.SortOrder;
@@ -17,13 +16,13 @@ public class GetAllUsersQueryServiceIntegrationTests : BaseUserDomainQueryIntegr
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(User, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(User);
 		_query = _queryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(_query, Users, CancellationToken);
+		await ServiceScope.SetupGetAllUsersAsync(Users, CancellationToken);
 	}
 
 	[Fact]

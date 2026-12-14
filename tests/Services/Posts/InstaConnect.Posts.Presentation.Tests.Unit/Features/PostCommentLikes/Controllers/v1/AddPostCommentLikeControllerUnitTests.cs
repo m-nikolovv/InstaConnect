@@ -6,7 +6,7 @@ public class AddPostCommentLikeControllerUnitTests : BasePostCommentLikePresenta
 	private readonly AddPostCommentLikeApiRequestBuilder _requestBuilder;
 	private readonly AddPostCommentLikeApiRequest _request;
 
-	private readonly PostCommentLikeController _controller;
+	private readonly PostCommentLikeCommandController _controller;
 
 	public AddPostCommentLikeControllerUnitTests()
 	{
@@ -20,13 +20,13 @@ public class AddPostCommentLikeControllerUnitTests : BasePostCommentLikePresenta
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await _controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

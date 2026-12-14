@@ -2,8 +2,8 @@ namespace InstaConnect.Chats.Domain.Tests.Features.Chats.Builders;
 
 public class GetChatByIdQueryBuilderFactory
 {
-	public GetChatByIdQueryBuilder Create(Chat chat, UserId currentUserId)
+	public GetChatByIdQueryBuilder Create(Chat chat)
 	{
-		return new(chat, currentUserId);
+		return new(chat);
 	}
 }

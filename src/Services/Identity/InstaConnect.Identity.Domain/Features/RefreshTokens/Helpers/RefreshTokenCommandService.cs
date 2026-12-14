@@ -34,7 +34,7 @@ internal class RefreshTokenCommandService : IRefreshTokenCommandService
 
 	public async Task<SessionToken> IssueAsync(IssueRefreshTokenCommand command, CancellationToken cancellationToken)
 	{
-		var include = _includeBuilderFactory.Create().WithUserClaims().Build();
+		var include = _includeBuilderFactory.Create().WithUserRoles().Build();
 		var user = await _repository.GetByNameAsync(command.Name, include, cancellationToken);
 
 		if (user == null)
@@ -62,7 +62,7 @@ internal class RefreshTokenCommandService : IRefreshTokenCommandService
 
 	public async Task<SessionToken> RotateAsync(RotateRefreshTokenCommand command, CancellationToken cancellationToken)
 	{
-		var include = _includeBuilderFactory.Create().WithUserClaims().Build();
+		var include = _includeBuilderFactory.Create().WithUserRoles().Build();
 		var user = await _repository.GetByIdAsync(command.Id.Id, include, cancellationToken);
 
 		if (user == null)

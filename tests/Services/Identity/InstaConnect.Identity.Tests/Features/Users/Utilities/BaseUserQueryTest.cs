@@ -2,7 +2,7 @@ namespace InstaConnect.Identity.Tests.Features.Users.Utilities;
 
 public abstract class BaseUserQueryTest : BaseUserTest
 {
-	protected BaseUserQueryTest(IPasswordHasher passwordHasher, bool isEmailConfirmed = true) : base(passwordHasher, isEmailConfirmed)
+	protected BaseUserQueryTest(IPasswordHasher passwordHasher) : base(passwordHasher)
 	{
 	}
 }

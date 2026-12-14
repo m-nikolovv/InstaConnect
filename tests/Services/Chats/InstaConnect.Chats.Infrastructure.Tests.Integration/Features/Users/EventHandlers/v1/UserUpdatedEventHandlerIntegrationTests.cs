@@ -24,7 +24,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(ParticipantOne);
 		_request = _requestBuilder.Build();
 
 		_handler = ServiceScope.GetUserUpdatedEventHandler();
@@ -32,9 +32,9 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateUserAsync(User, CancellationToken);
+		await ServiceScope.SetupUpdateUserAsync(ParticipantOnes, CancellationToken);
 		await ServiceScope.SetupUpdateUserCacheAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			CancellationToken);
@@ -145,7 +145,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		await _handler.ShouldThrowUserNotFoundExceptionAsync(_request, CancellationToken);
@@ -155,9 +155,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -169,9 +168,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithEmail(newUser.Email, transformer).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -181,9 +179,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -195,9 +192,8 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var newUser = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(newUser, CancellationToken);
-		var request = _requestBuilder.WithName(newUser.Name, transformer).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await _handler.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -208,7 +204,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(_request);
@@ -224,7 +220,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -240,7 +236,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -250,11 +246,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldUpdateUser_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -266,11 +262,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -286,7 +282,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -296,11 +292,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldUpdateUser_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -312,11 +308,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -333,7 +329,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldSatisfy(request);
@@ -344,7 +340,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -360,7 +356,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -376,7 +372,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -386,11 +382,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUser_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -402,11 +398,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -422,7 +418,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -432,11 +428,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUser_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -448,11 +444,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -469,7 +465,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -480,7 +476,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -496,7 +492,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -512,7 +508,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -522,11 +518,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUserChats_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -538,11 +534,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -558,7 +554,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -568,11 +564,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUserChats_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -584,11 +580,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -605,7 +601,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -616,7 +612,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	{
 		// Act
 		await _handler.Consume(_request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -632,7 +628,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -648,7 +644,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -658,11 +654,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUserChatsChatMessages_WhenNameHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -674,11 +670,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var request = _requestBuilder.WithName(ParticipantOne.Name, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -694,7 +690,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -704,11 +700,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 	public async Task Consume_ShouldDeleteCachedUserChatsChatMessages_WhenEmailHasNotChanged()
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -720,11 +716,11 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var request = _requestBuilder.WithEmail(ParticipantOne.Email, transformer).Build();
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -741,7 +737,7 @@ public class UserUpdatedEventHandlerIntegrationTests : BaseUserInfrastructureEve
 
 		// Act
 		await _handler.Consume(request, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();

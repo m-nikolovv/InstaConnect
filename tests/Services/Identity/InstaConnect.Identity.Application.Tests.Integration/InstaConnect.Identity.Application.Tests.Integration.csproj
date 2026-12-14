@@ -21,11 +21,11 @@
     <Using Include="InstaConnect.Identity.Tests.Features.Users.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Utilities" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Utilities" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">

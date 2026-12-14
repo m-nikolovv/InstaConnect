@@ -18,14 +18,13 @@ public class GetAllPostCommentLikesQueryHandlerIntegrationTests : BasePostCommen
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(PostCommentLike);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllPostCommentLikesAsync(
 			Users,
 			Posts,
 			PostLikes,

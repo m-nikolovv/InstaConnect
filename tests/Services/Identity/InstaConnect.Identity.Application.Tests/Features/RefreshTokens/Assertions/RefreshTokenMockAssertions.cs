@@ -37,7 +37,7 @@ public static class RefreshTokenMockAssertions
 		}
 
 		public async Task ShouldHaveReceivedOneDeleteAsync(
-			DeleteCurrentRefreshTokenCommandRequest request,
+			DeleteRefreshTokenCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			await refreshTokenService.ShouldHaveReceivedOneDeleteAsync(request.IsDeleteRefreshTokenCommand(), cancellationToken);

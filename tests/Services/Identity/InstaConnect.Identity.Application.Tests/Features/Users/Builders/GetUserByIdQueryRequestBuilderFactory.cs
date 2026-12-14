@@ -2,8 +2,8 @@ namespace InstaConnect.Identity.Application.Tests.Features.Users.Builders;
 
 public class GetUserByIdQueryRequestBuilderFactory
 {
-	public GetUserByIdQueryRequestBuilder Create(User user, UserId currentId)
+	public GetUserByIdQueryRequestBuilder Create(User user)
 	{
-		return new(user, currentId);
+		return new(user);
 	}
 }

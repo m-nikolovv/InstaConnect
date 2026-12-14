@@ -14,8 +14,8 @@
     <Using Include="InstaConnect.Identity.Domain.Features.Users.Models.Requests" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Requests" />
   </ItemGroup>
 
 </Project>

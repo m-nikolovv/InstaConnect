@@ -6,7 +6,7 @@ public class AddUserControllerUnitTests : BaseUserPresentationCommandUnitTest
 	private readonly AddUserApiRequestBuilder _requestBuilder;
 	private readonly AddUserApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserCommandController _controller;
 
 	public AddUserControllerUnitTests()
 	{
@@ -20,13 +20,13 @@ public class AddUserControllerUnitTests : BaseUserPresentationCommandUnitTest
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await _controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

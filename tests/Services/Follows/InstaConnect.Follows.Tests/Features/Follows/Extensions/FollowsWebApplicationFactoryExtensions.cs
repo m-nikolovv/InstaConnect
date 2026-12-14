@@ -1,5 +1,6 @@
 using InstaConnect.Common.Tests.Features.Extensions;
-using InstaConnect.Follows.Presentation.Features.Follows.Models.Options;
+using InstaConnect.Common.Tests.Features.Helpers;
+using InstaConnect.Follows.Presentation.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Common.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.Abstractions;
 using InstaConnect.Follows.Tests.Features.Follows.Helpers;
@@ -12,13 +13,9 @@ public static class FollowsWebApplicationFactoryExtensions
 	{
 		public IFollowNotificationClient CreateNotificationClient(UserId followingId)
 		{
-			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<FollowOptions>()
-				.HubRoute;
+			var connection = webApplicationFactory.CreateHubConnection(followingId.Id, FollowRoutes.Hub);
 
-			var connection = webApplicationFactory.CreateHubConnection(followingId.Id, hubRoute.TrimLeadingSlash());
-
-			return new FollowNotificationClient(connection);
+			return new FollowNotificationClient(new NotificationClient(connection));
 		}
 
 		public IFollowEventClient CreateEventClient()

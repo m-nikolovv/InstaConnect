@@ -8,7 +8,7 @@ public abstract class BaseEmailConfirmationTokenPresentationCommandUnitTest : Ba
 
 	protected IApplicationMapper Mapper { get; }
 
-	protected BaseEmailConfirmationTokenPresentationCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher(), false)
+	protected BaseEmailConfirmationTokenPresentationCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
 	{
 		Sender = MockFactory.CreateApplicationSender();
 		Mapper = MockFactory.CreateMapper(IdentityPresentationReference.Assembly);

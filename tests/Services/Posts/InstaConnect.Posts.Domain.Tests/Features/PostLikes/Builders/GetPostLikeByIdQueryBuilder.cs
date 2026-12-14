@@ -6,11 +6,11 @@ public class GetPostLikeByIdQueryBuilder
 	private string _userId;
 	private string _currentUserId;
 
-	public GetPostLikeByIdQueryBuilder(PostLike postLike, UserId currentUserId)
+	public GetPostLikeByIdQueryBuilder(PostLike postLike)
 	{
 		_id = postLike.Id.Id.Id;
 		_userId = postLike.Id.UserId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = postLike.Id.UserId.Id;
 	}
 
 	public GetPostLikeByIdQueryBuilder WithId(PostId id, IStringTransformer? transformer = null)

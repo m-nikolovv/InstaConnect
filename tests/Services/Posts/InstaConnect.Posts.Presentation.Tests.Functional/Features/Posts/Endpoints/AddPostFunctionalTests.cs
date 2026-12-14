@@ -1,4 +1,6 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFileCollections.Base;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Content;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Images;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Title;
@@ -11,17 +13,25 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	private readonly AddPostApiRequestBuilder _requestBuilder;
 	private readonly AddPostApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public AddPostFunctionalTests(PostsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddPostAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -29,7 +39,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	public async Task AddAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ApiClient.AddUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
@@ -44,9 +54,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -61,9 +72,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForUserId(request, messageTransformer);
@@ -81,7 +93,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -99,7 +111,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithTitle(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForTitle(request, messageTransformer);
@@ -117,7 +129,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithContent(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -135,7 +147,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithContent(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForContent(request, messageTransformer);
@@ -152,7 +164,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -169,7 +181,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForImages(request, messageTransformer);
@@ -182,7 +194,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -195,35 +207,36 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+		var response = await ApiClient.AddProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndUserIdAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndUserIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Theory]
@@ -234,24 +247,24 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	[PostImagesJpegDifferentCaseData]
 	[PostImagesPngDifferentCaseData]
 	[PostImagesWebpDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndImagesAreValid(
+	public async Task AddAsync_ShouldHaveCreatedStatusCode_WhenRequestAndImagesAreValid(
 		IFormFileCollectionTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeOk();
+		response.ShouldBeCreated();
 	}
 
 	[Fact]
 	public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var response = await ApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -265,9 +278,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -289,7 +303,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -300,7 +314,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	public async Task AddAsync_ShouldAddPost_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var response = await ApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -314,9 +328,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -338,7 +353,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -349,7 +364,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	public async Task AddAsync_ShouldPublishPostAddedEvent_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var response = await ApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedAddedAsync(CancellationToken);
@@ -365,9 +380,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedAddedAsync(CancellationToken);
@@ -391,7 +407,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var eventRequest = await EventClient.PublishedAddedAsync(CancellationToken);
@@ -404,7 +420,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	public async Task AddAsync_ShouldPublishPostAddedNotification_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var response = await ApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
@@ -420,9 +436,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
@@ -446,7 +463,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		var notificationRequest = await NotificationClient.PublishedAddedAsync(CancellationToken);
@@ -459,7 +476,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	public async Task AddAsync_ShouldAddPostImages_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.AddAsync(_request, CancellationToken);
+		var response = await ApiClient.AddAsync(_request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -473,9 +490,10 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 	{
 		// Arrange
 		var request = _requestBuilder.WithUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert
@@ -497,7 +515,7 @@ public class AddPostFunctionalTests : BasePostPresentationCommandFunctionalTest
 		var request = _requestBuilder.WithImages(transformer).Build();
 
 		// Act
-		var response = await ApiClient.AddAsync(request, CancellationToken);
+		var response = await ApiClient.AddAsync(request, _accessToken, CancellationToken);
 		var post = await ServiceScope.GetByIdAsync(response, CancellationToken);
 
 		// Assert

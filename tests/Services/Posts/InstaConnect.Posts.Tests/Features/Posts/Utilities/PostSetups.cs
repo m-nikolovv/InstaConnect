@@ -152,12 +152,12 @@ public static class PostSetups
 		}
 
 		public async Task SetupUpdatePostAsync(
-			User user,
+			ICollection<User> users,
 			Post post,
 			ICollection<PostImage> postImages,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 			await serviceScope.AddAsync(post, cancellationToken);
 			await serviceScope.AddRangeAsync(postImages, cancellationToken);
 		}

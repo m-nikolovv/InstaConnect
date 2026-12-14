@@ -1,5 +1,4 @@
 using InstaConnect.Posts.Domain.Features.Posts.Models.Entities;
-using InstaConnect.Posts.Domain.Tests.Features.Posts.Utilities;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.SortOrder;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.SortTerm;
 using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.Title;
@@ -22,8 +21,7 @@ public class GetAllPostsQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_query,
+		await ServiceScope.SetupGetAllPostsAsync(
 			Users,
 			Posts,
 			PostLikes,

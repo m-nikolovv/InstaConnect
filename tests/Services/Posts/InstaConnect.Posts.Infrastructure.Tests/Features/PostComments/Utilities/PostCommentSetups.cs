@@ -14,14 +14,6 @@ public static class PostCommentSetups
 	extension(IServiceScope serviceScope)
 	{
 		public async Task<PostCommentResponse?> GetCacheByIdAsync(
-			PostCommentId id,
-			CurrentUserQuery currentUserQuery,
-			CancellationToken cancellationToken)
-		{
-			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
-		}
-
-		public async Task<PostCommentResponse?> GetCacheByIdAsync(
 			PostComment postComment,
 			CancellationToken cancellationToken)
 		{
@@ -36,6 +28,14 @@ public static class PostCommentSetups
 			return await serviceScope.GetCacheByIdAsync(id, postComment.UserId, cancellationToken);
 		}
 
+		public async Task<PostCommentResponse?> GetCacheByIdAsync(
+			PostCommentId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
 		public async Task SetupAddPostCommentCacheAsync(
 			Post post,
 			ICollection<PostLike> postLikes,
@@ -44,24 +44,6 @@ public static class PostCommentSetups
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.SetupAddPostCommentCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
-		}
-
-		public async Task SetupUpdatePostCommentCacheAsync(
-			PostComment postComment,
-			ICollection<PostCommentLike> postCommentLikes,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupUpdatePostCommentCacheAsync(postComment, postCommentLikes, postComment.UserId, cancellationToken);
-		}
-
-		public async Task SetupDeletePostCommentCacheAsync(
-			Post post,
-			ICollection<PostLike> postLikes,
-			ICollection<PostComment> postComments,
-			ICollection<PostCommentLike> postCommentLikes,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupDeletePostCommentCacheAsync(post, postLikes, postComments, postCommentLikes, post.UserId, cancellationToken);
 		}
 
 		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(

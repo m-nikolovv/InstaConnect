@@ -7,7 +7,7 @@ public class DeleteUserControllerUnitTests : BaseUserPresentationCommandUnitTest
 	private readonly DeleteUserApiRequestBuilder _requestBuilder;
 	private readonly DeleteUserApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserCommandController _controller;
 
 	public DeleteUserControllerUnitTests()
 	{

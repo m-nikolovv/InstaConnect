@@ -8,7 +8,7 @@ public class PostExistsByIdCommandRepositoryUnitTests : BasePostInfrastructureCo
 
 	public PostExistsByIdCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostId, Fluent);
 		Fluent.SetupMatch(PostId);

@@ -143,7 +143,7 @@ public static class PostLikeMatchAssertions
 
 	extension(PostLikeDeletedEventRequest r)
 	{
-		public void ShouldSatisfy(DeletePostLikeApiRequest request, PostLike entity)
+		public void ShouldSatisfy(DeleteCurrentPostLikeApiRequest request, PostLike entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -169,7 +169,7 @@ public static class PostLikeMatchAssertions
 
 	extension(PostLikeDeletedNotificationRequest r)
 	{
-		public void ShouldSatisfy(DeletePostLikeApiRequest request, PostLike entity)
+		public void ShouldSatisfy(DeleteCurrentPostLikeApiRequest request, PostLike entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
