@@ -51,7 +51,7 @@ public abstract class BaseEmailConfirmationTokenTest : BaseTest
 	protected EmailConfirmationTokenIdRangeBuilder EmailConfirmationTokenIdRangeBuilder { get; }
 	protected ICollection<EmailConfirmationTokenId> EmailConfirmationTokenIds { get; }
 
-protected ICollection<UserRole> UserUserRoles { get; }
+	protected ICollection<UserRole> UserUserRoles { get; }
 	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
 	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
 	protected ICollection<UserRoleId> UserUserRoleIds { get; }
@@ -104,7 +104,7 @@ protected ICollection<UserRole> UserUserRoles { get; }
 		EmailConfirmationTokenExpiredDate = EmailConfirmationTokenDataFaker.GetExpired(EmailConfirmationToken.ExpiresAtUtc);
 		EmailConfirmationTokenUnexpiredDate = EmailConfirmationTokenDataFaker.GetUnexpired(EmailConfirmationToken.ExpiresAtUtc);
 
-UserUserRoles = [.. User.UserRoles];
+		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
 		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();

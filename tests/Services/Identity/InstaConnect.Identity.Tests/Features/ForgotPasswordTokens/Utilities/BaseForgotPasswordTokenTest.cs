@@ -51,7 +51,7 @@ public abstract class BaseForgotPasswordTokenTest : BaseTest
 	protected ForgotPasswordTokenIdRangeBuilder ForgotPasswordTokenIdRangeBuilder { get; }
 	protected ICollection<ForgotPasswordTokenId> ForgotPasswordTokenIds { get; }
 
-protected ICollection<UserRole> UserUserRoles { get; }
+	protected ICollection<UserRole> UserUserRoles { get; }
 	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
 	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
 	protected ICollection<UserRoleId> UserUserRoleIds { get; }
@@ -104,7 +104,7 @@ protected ICollection<UserRole> UserUserRoles { get; }
 		ForgotPasswordTokenExpiredDate = ForgotPasswordTokenDataFaker.GetExpired(ForgotPasswordToken.ExpiresAtUtc);
 		ForgotPasswordTokenUnexpiredDate = ForgotPasswordTokenDataFaker.GetUnexpired(ForgotPasswordToken.ExpiresAtUtc);
 
-UserUserRoles = [.. User.UserRoles];
+		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
 		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();

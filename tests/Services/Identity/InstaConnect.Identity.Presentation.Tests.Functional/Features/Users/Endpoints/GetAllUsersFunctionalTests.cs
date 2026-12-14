@@ -1,6 +1,5 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.FirstName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.LastName;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Page;

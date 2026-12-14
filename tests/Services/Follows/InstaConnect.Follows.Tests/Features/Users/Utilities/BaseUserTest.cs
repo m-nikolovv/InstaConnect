@@ -45,7 +45,7 @@ public abstract class BaseUserTest : BaseTest
 	protected FollowIdRangeBuilder FollowIdRangeBuilder { get; }
 	protected ICollection<FollowId> FollowIds { get; }
 
-protected ICollection<Follow> FollowerFollowFollowers { get; }
+	protected ICollection<Follow> FollowerFollowFollowers { get; }
 	protected FollowIdRangeBuilderFactory FollowerFollowFollowerIdRangeBuilderFactory { get; }
 	protected FollowIdRangeBuilder FollowerFollowFollowerIdRangeBuilder { get; }
 	protected ICollection<FollowId> FollowerFollowFollowerIds { get; }
@@ -98,7 +98,7 @@ protected ICollection<Follow> FollowerFollowFollowers { get; }
 		FollowIdRangeBuilder = FollowIdRangeBuilderFactory.Create(Follows.Ids);
 		FollowIds = FollowIdRangeBuilder.Build();
 
-FollowerFollowFollowers = [.. Follower.FollowFollowers];
+		FollowerFollowFollowers = [.. Follower.FollowFollowers];
 		FollowerFollowFollowerIdRangeBuilderFactory = new();
 		FollowerFollowFollowerIdRangeBuilder = FollowerFollowFollowerIdRangeBuilderFactory.Create(FollowerFollowFollowers.Ids);
 		FollowerFollowFollowerIds = FollowerFollowFollowerIdRangeBuilder.Build();

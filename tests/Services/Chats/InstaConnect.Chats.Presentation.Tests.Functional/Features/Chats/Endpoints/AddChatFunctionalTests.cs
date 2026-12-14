@@ -3,7 +3,7 @@ using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Presentation.Tests.Features.Chats.Builders;
 using InstaConnect.Chats.Presentation.Tests.Features.Chats.Utilities;
 using InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Utilities;
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Chats.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 
 namespace InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Endpoints;

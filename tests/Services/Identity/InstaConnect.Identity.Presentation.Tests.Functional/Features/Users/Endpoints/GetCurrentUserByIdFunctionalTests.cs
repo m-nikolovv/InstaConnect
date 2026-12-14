@@ -1,5 +1,4 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Builders;
 
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;

@@ -1,7 +1,7 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entities;
 using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Requests;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.Page;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.PageSize;
 using InstaConnect.Posts.Tests.Features.PostCommentLikes.DataAttributes.SortOrder;

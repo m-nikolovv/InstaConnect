@@ -3,12 +3,9 @@ using System.Text.Json;
 
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Common.Domain.Features.AccessTokens.Utilities;
-using InstaConnect.Common.Domain.Features.Common.Extensions;
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Tests.Features.DataAttributes.RoleCollections.Base;
-using InstaConnect.Follows.Domain.Features.Users.Models.Entities;
 
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
+namespace InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 
 public class AccessTokenBuilder
 {
@@ -21,6 +18,13 @@ public class AccessTokenBuilder
 		_id = user.Id.Id;
 		_roles = [];
 		_baseAccessTokenGenerator = baseAccessTokenGenerator;
+	}
+
+	public AccessTokenBuilder WithId(UserId id)
+	{
+		_id = id.Id;
+
+		return this;
 	}
 
 	public AccessTokenBuilder WithId(IStringTransformer transformer)

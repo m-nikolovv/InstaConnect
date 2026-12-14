@@ -1,5 +1,5 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.PostLikes.Endpoints;
 

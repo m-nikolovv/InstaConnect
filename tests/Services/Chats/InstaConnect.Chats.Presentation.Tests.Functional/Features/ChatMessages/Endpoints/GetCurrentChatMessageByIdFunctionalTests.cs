@@ -1,5 +1,5 @@
 using InstaConnect.Chats.Presentation.Tests.Features.ChatMessages.Utilities;
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Chats.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Chats.Tests.Features.ChatMessages.DataAttributes.Id;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 

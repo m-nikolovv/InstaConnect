@@ -1,7 +1,4 @@
-using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
-using InstaConnect.Follows.Domain.Features.Users.Models.Entities;
-
-namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Users.Builders;
+namespace InstaConnect.Chats.Presentation.Tests.Features.Users.Builders;
 
 public class AccessTokenBuilderFactory
 {

@@ -102,7 +102,7 @@ public abstract class BasePostCommentTest : BaseTest
 	protected PostCommentLikeIdRangeBuilder PostCommentLikeIdRangeBuilder { get; }
 	protected ICollection<PostCommentLikeId> PostCommentLikeIds { get; }
 
-protected ICollection<PostCommentImage> PostCommentPostCommentImages { get; }
+	protected ICollection<PostCommentImage> PostCommentPostCommentImages { get; }
 	protected PostCommentImageIdRangeBuilderFactory PostCommentPostCommentImageIdRangeBuilderFactory { get; }
 	protected PostCommentImageIdRangeBuilder PostCommentPostCommentImageIdRangeBuilder { get; }
 	protected ICollection<PostCommentImageId> PostCommentPostCommentImageIds { get; }
@@ -225,7 +225,7 @@ protected ICollection<PostCommentImage> PostCommentPostCommentImages { get; }
 		PostCommentLikeIdRangeBuilder = PostCommentLikeIdRangeBuilderFactory.Create(PostCommentLikes.Ids);
 		PostCommentLikeIds = PostCommentLikeIdRangeBuilder.Build();
 
-PostCommentPostCommentImages = [.. PostComment.PostCommentImages];
+		PostCommentPostCommentImages = [.. PostComment.PostCommentImages];
 		PostCommentPostCommentImageIdRangeBuilderFactory = new();
 		PostCommentPostCommentImageIdRangeBuilder = PostCommentPostCommentImageIdRangeBuilderFactory.Create(PostCommentPostCommentImages.Ids);
 		PostCommentPostCommentImageIds = PostCommentPostCommentImageIdRangeBuilder.Build();

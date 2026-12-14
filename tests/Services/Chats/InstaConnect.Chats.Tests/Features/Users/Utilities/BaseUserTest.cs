@@ -88,7 +88,7 @@ public abstract class BaseUserTest : BaseTest
 	protected ChatMessageImageIdRangeBuilder ChatMessageImageIdRangeBuilder { get; }
 	protected ICollection<ChatMessageImageId> ChatMessageImageIds { get; }
 
-protected ICollection<Chat> ParticipantOneChats { get; }
+	protected ICollection<Chat> ParticipantOneChats { get; }
 	protected ChatIdRangeBuilderFactory ParticipantOneChatIdRangeBuilderFactory { get; }
 	protected ChatIdRangeBuilder ParticipantOneChatIdRangeBuilder { get; }
 	protected ICollection<ChatId> ParticipantOneChatIds { get; }
@@ -197,7 +197,7 @@ protected ICollection<Chat> ParticipantOneChats { get; }
 		ChatMessageImageIdRangeBuilder = ChatMessageImageIdRangeBuilderFactory.Create(ChatMessageImages.Ids);
 		ChatMessageImageIds = ChatMessageImageIdRangeBuilder.Build();
 
-ParticipantOneChats = [.. ParticipantOne.Chats];
+		ParticipantOneChats = [.. ParticipantOne.Chats];
 		ParticipantOneChatIdRangeBuilderFactory = new();
 		ParticipantOneChatIdRangeBuilder = ParticipantOneChatIdRangeBuilderFactory.Create(ParticipantOneChats.Ids);
 		ParticipantOneChatIds = ParticipantOneChatIdRangeBuilder.Build();

@@ -1,5 +1,5 @@
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Posts.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Posts.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Posts.Tests.Features.PostCommentImages.Utilities;
 using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.Content;
 

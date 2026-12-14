@@ -3,7 +3,7 @@ using InstaConnect.Chats.Domain.Features.Chats.Models.Requests;
 using InstaConnect.Chats.Presentation.Features.Chats.Models.Requests;
 using InstaConnect.Chats.Presentation.Tests.Features.Chats.Builders;
 using InstaConnect.Chats.Presentation.Tests.Functional.Features.Chats.Utilities;
-using InstaConnect.Chats.Presentation.Tests.Functional.Features.Users.Builders;
+using InstaConnect.Chats.Presentation.Tests.Features.Users.Builders;
 using InstaConnect.Chats.Tests.Features.Chats.DataAttributes.Page;
 using InstaConnect.Chats.Tests.Features.Chats.DataAttributes.PageSize;
 using InstaConnect.Chats.Tests.Features.Chats.DataAttributes.SortOrder;

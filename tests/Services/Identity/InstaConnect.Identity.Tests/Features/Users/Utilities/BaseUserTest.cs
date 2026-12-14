@@ -76,7 +76,7 @@ public abstract class BaseUserTest : BaseTest
 	protected EmailConfirmationTokenIdRangeBuilder EmailConfirmationTokenIdRangeBuilder { get; }
 	protected ICollection<EmailConfirmationTokenId> EmailConfirmationTokenIds { get; }
 
-protected ICollection<UserRole> UserUserRoles { get; }
+	protected ICollection<UserRole> UserUserRoles { get; }
 	protected UserRoleIdRangeBuilderFactory UserUserRoleIdRangeBuilderFactory { get; }
 	protected UserRoleIdRangeBuilder UserUserRoleIdRangeBuilder { get; }
 	protected ICollection<UserRoleId> UserUserRoleIds { get; }
@@ -167,7 +167,7 @@ protected ICollection<UserRole> UserUserRoles { get; }
 		EmailConfirmationTokenIdRangeBuilder = EmailConfirmationTokenIdRangeBuilderFactory.Create(EmailConfirmationTokens.Ids);
 		EmailConfirmationTokenIds = EmailConfirmationTokenIdRangeBuilder.Build();
 
-UserUserRoles = [.. User.UserRoles];
+		UserUserRoles = [.. User.UserRoles];
 		UserUserRoleIdRangeBuilderFactory = new();
 		UserUserRoleIdRangeBuilder = UserUserRoleIdRangeBuilderFactory.Create(UserUserRoles.Ids);
 		UserUserRoleIds = UserUserRoleIdRangeBuilder.Build();
