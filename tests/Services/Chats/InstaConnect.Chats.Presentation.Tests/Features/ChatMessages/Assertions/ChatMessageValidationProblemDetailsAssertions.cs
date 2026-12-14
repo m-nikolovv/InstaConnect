@@ -27,7 +27,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantOneId(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -37,7 +37,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantOneId(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -47,7 +47,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantOneId(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -67,7 +67,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantTwoId(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -77,7 +77,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantTwoId(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -87,7 +87,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForParticipantTwoId(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -117,7 +117,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForMessageId(
-			DeleteChatMessageApiRequest request,
+			DeleteCurrentChatMessageApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -127,7 +127,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForMessageId(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -157,7 +157,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForCurrentUserId(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -167,7 +167,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForCurrentUserId(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -177,7 +177,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForPage(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IIntMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -187,7 +187,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForPageSize(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IIntMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -197,7 +197,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForSortOrder(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IEnumMessageTransformer<CommonSortOrder> messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -207,7 +207,7 @@ public static class ChatMessageValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForSortTerm(
-			GetAllChatMessagesApiRequest request,
+			GetAllCurrentChatMessagesApiRequest request,
 			IEnumMessageTransformer<ChatMessagesSortTerm> messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

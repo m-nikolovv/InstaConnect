@@ -20,9 +20,9 @@ internal static class ServiceCollectionExtensions
 
 			serviceCollection.AddCollection<User, UserId>(CollectionName);
 
-			serviceCollection.AddScoped<IUserCommandRepository, UserCommandRepository>();
-
-			serviceCollection.AddScoped<IUserQueryRepository, UserQueryRepository>();
+			serviceCollection
+				.Decorate<IUserQueryRepository, UserCacheQueryRepository>()
+				.Decorate<IUserCommandRepository, UserCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<User>(cm =>
 			{

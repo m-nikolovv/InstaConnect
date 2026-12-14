@@ -22,12 +22,18 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 		_command = _commandBuilder.Build();
 	}
 
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddUserAsync(ParticipantOnes.FirstNot(ParticipantOne), CancellationToken);
+		await base.InitializeAsync();
+	}
+
 	[Fact]
 	public async Task AddAsync_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithId(UserId).Build();
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
+		var command = _commandBuilder.WithId(userId).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -39,8 +45,8 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithId(UserId, transformer).Build();
+		var userId = ParticipantOnes.FirstNot(ParticipantOne).Id;
+		var command = _commandBuilder.WithId(userId, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -50,8 +56,8 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 	public async Task AddAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithEmail(User.Email).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -63,8 +69,8 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
+		var email = ParticipantOnes.FirstNot(ParticipantOne).Email;
+		var command = _commandBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -74,8 +80,8 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 	public async Task AddAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithName(User.Name).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var command = _commandBuilder.WithName(name).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -87,8 +93,8 @@ public class AddUserCommandServiceIntegrationTests : BaseUserDomainCommandIntegr
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var command = _commandBuilder.WithName(User.Name, transformer).Build();
+		var name = ParticipantOnes.FirstNot(ParticipantOne).Name;
+		var command = _commandBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);

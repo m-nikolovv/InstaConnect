@@ -44,6 +44,16 @@ public class GetChatMessagesTotalCountQueryRepositoryIntegrationTests : BaseChat
 		response.ShouldSatisfy(_filterQuery, ChatMessages);
 	}
 
+	[Fact]
+	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
+	{
+		// Act
+		var response = await Repository.GetTotalCountAsync(_invertedFilterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_invertedFilterQuery, ChatMessages);
+	}
+
 	[Theory]
 	[UserIdDifferentCaseData]
 	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenQueryAndParticipantOneIdAreValid(
@@ -61,31 +71,6 @@ public class GetChatMessagesTotalCountQueryRepositoryIntegrationTests : BaseChat
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var filterQuery = _filterQueryBuilder.WithParticipantTwoId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetTotalCountAsync(filterQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(filterQuery, ChatMessages);
-	}
-
-	[Fact]
-	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
-	{
-		// Act
-		var response = await Repository.GetTotalCountAsync(_invertedFilterQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_invertedFilterQuery, ChatMessages);
-	}
-
-	[Theory]
-	[UserIdDifferentCaseData]
 	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenInvertedQueryAndParticipantOneIdAreValid(
 		IStringTransformer transformer)
 	{
@@ -97,6 +82,21 @@ public class GetChatMessagesTotalCountQueryRepositoryIntegrationTests : BaseChat
 
 		// Assert
 		response.ShouldSatisfy(invertedFilterQuery, ChatMessages);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenQueryAndParticipantTwoIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var filterQuery = _filterQueryBuilder.WithParticipantTwoId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetTotalCountAsync(filterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(filterQuery, ChatMessages);
 	}
 
 	[Theory]

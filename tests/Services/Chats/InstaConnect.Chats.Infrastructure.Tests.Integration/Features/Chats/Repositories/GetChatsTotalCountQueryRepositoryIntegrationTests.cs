@@ -43,6 +43,16 @@ public class GetChatsTotalCountQueryRepositoryIntegrationTests : BaseChatInfrast
 		response.ShouldSatisfy(_filterQuery, Chats);
 	}
 
+	[Fact]
+	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
+	{
+		// Act
+		var response = await Repository.GetTotalCountAsync(_invertedFilterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_invertedFilterQuery, Chats);
+	}
+
 	[Theory]
 	[UserNameNullData]
 	[UserNameEmptyData]
@@ -61,31 +71,6 @@ public class GetChatsTotalCountQueryRepositoryIntegrationTests : BaseChatInfrast
 	}
 
 	[Theory]
-	[UserIdDifferentCaseData]
-	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenQueryAndParticipantOneIdAreValid(
-		IStringTransformer transformer)
-	{
-		// Arrange
-		var filterQuery = _filterQueryBuilder.WithParticipantOneId(transformer).Build();
-
-		// Act
-		var response = await Repository.GetTotalCountAsync(filterQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(filterQuery, Chats);
-	}
-
-	[Fact]
-	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenInvertedQueryIsValid()
-	{
-		// Act
-		var response = await Repository.GetTotalCountAsync(_invertedFilterQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(_invertedFilterQuery, Chats);
-	}
-
-	[Theory]
 	[UserNameNullData]
 	[UserNameEmptyData]
 	[UserNameDifferentCaseData]
@@ -100,6 +85,21 @@ public class GetChatsTotalCountQueryRepositoryIntegrationTests : BaseChatInfrast
 
 		// Assert
 		response.ShouldSatisfy(invertedFilterQuery, Chats);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetTotalCountAsync_ShouldReturnResponse_WhenQueryAndParticipantOneIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var filterQuery = _filterQueryBuilder.WithParticipantOneId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetTotalCountAsync(filterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(filterQuery, Chats);
 	}
 
 	[Theory]

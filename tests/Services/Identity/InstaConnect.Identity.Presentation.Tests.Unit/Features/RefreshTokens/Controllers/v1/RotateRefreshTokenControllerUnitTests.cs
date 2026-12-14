@@ -15,7 +15,7 @@ public class RotateRefreshTokenControllerUnitTests : BaseRefreshTokenPresentatio
 
 	private readonly RefreshToken _refreshToken;
 
-	private readonly RefreshTokenController _controller;
+	private readonly RefreshTokenCommandController _controller;
 
 	public RotateRefreshTokenControllerUnitTests()
 	{

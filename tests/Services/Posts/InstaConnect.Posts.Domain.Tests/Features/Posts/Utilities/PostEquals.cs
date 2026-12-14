@@ -43,7 +43,6 @@ public static class PostEquals
 		public bool Matches(UpdatePostCommand command)
 		{
 			return p.Id.Matches(command.Id) &&
-				   p.UserId.Matches(command.UserId) &&
 				   p.Title == command.Title &&
 				   p.Content == command.Content &&
 				   p.Summary.Matches(p.GetSummary(command)) &&
@@ -54,7 +53,6 @@ public static class PostEquals
 		public bool Matches(DeletePostCommand command)
 		{
 			return p.Id.Matches(command.Id) &&
-				   p.UserId.Matches(command.UserId) &&
 				   p.Title.IsNotNullOrEmptyOrWhiteSpace() &&
 				   p.Content.IsNotNullOrEmptyOrWhiteSpace() &&
 				   p.CreatedAtUtc != default &&
@@ -162,7 +160,7 @@ public static class PostEquals
 		{
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.User.Matches(command, entity.User) &&
 				   request.PostImages.Matches(command, entity.PostImages) &&
 				   request.Title == command.Title &&
@@ -176,7 +174,7 @@ public static class PostEquals
 		{
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.User.Matches(command, entity.User) &&
 				   request.PostImages.Matches(command, entity.PostImages) &&
 				   request.Title == entity.Title &&
@@ -266,7 +264,7 @@ public static class PostEquals
 		public bool Matches(UpdatePostCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -279,7 +277,7 @@ public static class PostEquals
 		public bool Matches(DeletePostCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -467,7 +465,7 @@ public static class PostEquals
 		{
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.User.Matches(command, entity.User) &&
 				   request.PostImages.Matches(command, entity.PostImages) &&
 				   request.Title == command.Title &&
@@ -481,7 +479,7 @@ public static class PostEquals
 		{
 			return entity != null &&
 				   request.Id.EqualsOrdinalIgnoreCase(command.Id.Id) &&
-				   request.UserId.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.UserId.EqualsOrdinalIgnoreCase(entity.UserId.Id) &&
 				   request.User.Matches(command, entity.User) &&
 				   request.PostImages.Matches(command, entity.PostImages) &&
 				   request.Title == entity.Title &&
@@ -571,7 +569,7 @@ public static class PostEquals
 		public bool Matches(UpdatePostCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&
@@ -584,7 +582,7 @@ public static class PostEquals
 		public bool Matches(DeletePostCommand command, User? entity)
 		{
 			return entity != null &&
-				   request.Id.EqualsOrdinalIgnoreCase(command.UserId.Id) &&
+				   request.Id.EqualsOrdinalIgnoreCase(entity.Id.Id) &&
 				   request.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   request.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   request.FirstName == entity.FirstName &&

@@ -4,7 +4,7 @@ namespace InstaConnect.Follows.Presentation.Tests.Features.Follows.Assertions;
 
 public static class FollowValidationExceptionAssertions
 {
-	extension(FollowController controller)
+	extension(FollowCommandController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForFollowerIdAsync(
 			AddFollowApiRequest request,
@@ -21,11 +21,11 @@ public static class FollowValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForFollowerIdAsync(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)
 		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
 
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
@@ -34,6 +34,37 @@ public static class FollowValidationExceptionAssertions
 				cancellationToken);
 		}
 
+		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
+			AddFollowApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.AddAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.Body.FollowingId,
+				messageTransformer,
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
+			DeleteCurrentFollowApiRequest request,
+			IStringMessageTransformer messageTransformer,
+			CancellationToken cancellationToken)
+		{
+			var func = () => controller.DeleteCurrentAsync(request, cancellationToken);
+
+			await func.ShouldThrowInvalidValidationExceptionAsync(
+				request,
+				r => r.FollowingId,
+				messageTransformer,
+				cancellationToken);
+		}
+	}
+
+	extension(FollowQueryController controller)
+	{
 		public async Task ShouldThrowInvalidValidationExceptionForFollowerIdAsync(
 			GetFollowByIdApiRequest request,
 			IStringMessageTransformer messageTransformer,
@@ -58,34 +89,6 @@ public static class FollowValidationExceptionAssertions
 			await func.ShouldThrowInvalidValidationExceptionAsync(
 				request,
 				r => r.FollowerId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
-			AddFollowApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.AddAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.Body.FollowingId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
-			DeleteFollowApiRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => controller.DeleteAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				r => r.FollowingId,
 				messageTransformer,
 				cancellationToken);
 		}
@@ -203,7 +206,7 @@ public static class FollowValidationExceptionAssertions
 		}
 	}
 
-	extension(FollowingFollowController controller)
+	extension(FollowingFollowQueryController controller)
 	{
 		public async Task ShouldThrowInvalidValidationExceptionForFollowingIdAsync(
 			GetAllFollowsForFollowingApiRequest request,

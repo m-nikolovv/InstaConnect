@@ -20,7 +20,7 @@ public class UpdateUserCommandRequestValidatorUnitTests : BaseUserApplicationCom
 	public UpdateUserCommandRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User);
+		_requestBuilder = _requestBuilderFactory.Create(Follower);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

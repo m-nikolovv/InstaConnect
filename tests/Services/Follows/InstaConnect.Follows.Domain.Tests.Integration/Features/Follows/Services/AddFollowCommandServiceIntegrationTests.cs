@@ -1,4 +1,3 @@
-using InstaConnect.Follows.Domain.Tests.Features.Follows.Utilities;
 using InstaConnect.Follows.Tests.Features.Follows.Assertions;
 
 namespace InstaConnect.Follows.Domain.Tests.Integration.Features.Follows.Services;
@@ -19,8 +18,7 @@ public class AddFollowCommandServiceIntegrationTests : BaseFollowDomainCommandIn
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(
-			_command,
+		await ServiceScope.SetupAddFollowAsync(
 			Follower,
 			Following,
 			CancellationToken);

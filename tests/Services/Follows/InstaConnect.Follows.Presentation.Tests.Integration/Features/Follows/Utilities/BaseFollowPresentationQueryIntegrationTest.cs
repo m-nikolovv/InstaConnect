@@ -5,13 +5,13 @@ namespace InstaConnect.Follows.Presentation.Tests.Integration.Features.Follows.U
 
 public abstract class BaseFollowPresentationQueryIntegrationTest : BaseFollowWebQueryTest
 {
-	protected FollowController Controller { get; }
+	protected FollowQueryController Controller { get; }
 
-	protected FollowingFollowController FollowingController { get; }
+	protected FollowingFollowQueryController FollowingController { get; }
 
 	protected BaseFollowPresentationQueryIntegrationTest(FollowsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetFollowController();
-		FollowingController = ServiceScope.GetFollowingFollowController();
+		Controller = ServiceScope.GetFollowQueryController();
+		FollowingController = ServiceScope.GetFollowingFollowQueryController();
 	}
 }

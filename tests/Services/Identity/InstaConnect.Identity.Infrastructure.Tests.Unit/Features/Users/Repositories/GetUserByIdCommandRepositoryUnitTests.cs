@@ -8,9 +8,9 @@ public class GetUserByIdCommandRepositoryUnitTests : BaseUserInfrastructureComma
 
 	public GetUserByIdCommandRepositoryUnitTests()
 	{
-		_include = IncludeBuilderFactory.Create().WithUserClaims().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(UserId, Fluent);
 		Fluent.SetupInclude(UserId, _include);

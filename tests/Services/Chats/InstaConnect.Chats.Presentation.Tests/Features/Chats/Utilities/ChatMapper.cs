@@ -54,7 +54,7 @@ public static class ChatMapper
 		}
 
 		public GetChatByIdQueryResponse ToResponse(
-			GetChatByIdApiRequest request)
+			GetCurrentChatByIdApiRequest request)
 		{
 			return new(chat.ToFullQueryResponse());
 		}
@@ -83,7 +83,7 @@ public static class ChatMapper
 		}
 
 		public GetAllChatsQueryResponse ToResponse(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			User participantOne)
 		{
 			return new(chats.ToQueryResponseWithoutParticipantTwo(

@@ -53,7 +53,7 @@ internal class PostLikePresentationMappings : IRegister
 		config.NewConfig<AddPostLikeCommandResponse, AddPostLikeApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<PostLikeIdApiResponse>(config)));
 
-		config.NewConfig<DeletePostLikeApiRequest, DeletePostLikeCommandRequest>()
+		config.NewConfig<DeleteCurrentPostLikeApiRequest, DeletePostLikeCommandRequest>()
 			.ConstructUsing(src => new(src.Id,
 									   src.UserId));
 

@@ -1,7 +1,6 @@
 using InstaConnect.Common.Tests.Features.DataAttributes.FormFiles.Base;
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Extensions;
 using InstaConnect.Identity.Domain.Tests.Features.EmailConfirmationTokens.Assertions;
-using InstaConnect.Identity.Domain.Tests.Features.Users.Utilities;
 using InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Assertions;
 using InstaConnect.Identity.Tests.Features.Users.Assertions;
 using InstaConnect.Identity.Tests.Features.Users.DataAttributes.Email;
@@ -25,15 +24,14 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(
-			_command,
-			User,
+		await ServiceScope.SetupUpdateUserAsync(
+			Users,
 			EmailConfirmationTokens,
 			CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_command,
+		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
-			UserClaims,
+			UserRoles,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -52,10 +50,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyTakenException_WhenUserEmailAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 
 		// Assert
 		await Service.ShouldThrowUserEmailAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -67,10 +63,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await Service.ShouldThrowUserEmailAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -80,10 +74,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyTakenException_WhenUserNameAlreadyTaken()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name).Build();
 
 		// Assert
 		await Service.ShouldThrowUserNameAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -95,10 +87,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create(User.PasswordHash).Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await Service.ShouldThrowUserNameAlreadyTakenExceptionAsync(command, CancellationToken);
@@ -379,7 +369,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -392,11 +382,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -409,11 +398,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -424,11 +412,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -441,11 +428,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -458,11 +444,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -473,11 +458,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -490,11 +474,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -507,157 +490,148 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandIsValid()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandIsValid()
 	{
 		// Act
 		await Service.UpdateAsync(_command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(_command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndIdAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndNameAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndNameAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenNameHasNotChanged()
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenNameIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenNameIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndEmailAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndEmailAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailHasNotChanged()
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenEmailHasNotChanged()
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserEmailDifferentCaseData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenEmailIsValidAndHasNotChanged(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenEmailIsValidAndHasNotChanged(
 		IStringTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Theory]
 	[UserProfileImageNullData]
-	public async Task UpdateAsync_ShouldDeleteCachedUserUserClaims_WhenCommandAndProfileImageAreValid(
+	public async Task UpdateAsync_ShouldDeleteCachedUserUserRoles_WhenCommandAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserClaimCacheRangeAsync(command, UserUserClaims, CancellationToken);
 
 		// Act
 		await Service.UpdateAsync(command, CancellationToken);
-		var cachedUserUserClaims = await ServiceScope.GetCacheByIdRangeAsync(command, UserUserClaimIds, CancellationToken);
+		var cachedUserUserRoles = await ServiceScope.GetCacheByIdRangeAsync(UserUserRoleIds, UserId, CancellationToken);
 
 		// Assert
-		cachedUserUserClaims.ShouldBeEmpty();
+		cachedUserUserRoles.ShouldBeEmpty();
 	}
 
 	[Fact]

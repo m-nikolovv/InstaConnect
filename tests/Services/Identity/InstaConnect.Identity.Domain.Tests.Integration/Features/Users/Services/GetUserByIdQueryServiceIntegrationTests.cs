@@ -12,13 +12,13 @@ public class GetUserByIdQueryServiceIntegrationTests : BaseUserDomainQueryIntegr
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(User, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(User);
 		_query = _queryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(_query, User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Users, CancellationToken);
 	}
 
 	[Fact]

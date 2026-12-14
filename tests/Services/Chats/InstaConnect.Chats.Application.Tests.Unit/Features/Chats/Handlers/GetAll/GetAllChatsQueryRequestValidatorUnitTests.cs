@@ -19,7 +19,7 @@ public class GetAllChatsQueryRequestValidatorUnitTests : BaseChatApplicationQuer
 	public GetAllChatsQueryRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Chat, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Chat);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

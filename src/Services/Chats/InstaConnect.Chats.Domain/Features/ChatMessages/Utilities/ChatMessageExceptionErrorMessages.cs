@@ -9,13 +9,6 @@ public static class ChatMessageExceptionErrorMessages
 		return Format.FormatCurrentCulture(id.Id.ParticipantOneId.Id, id.Id.ParticipantTwoId.Id, id.MessageId);
 	}
 
-	public static string GetForbiddenMessage(ChatMessageId id, UserId senderId)
-	{
-		const string Format = "ChatMessage(participantOneId: {0}, participantTwoId: {1}, messageId: {2}) is not owned by Sender(id: {3})";
-
-		return Format.FormatCurrentCulture(id.Id.ParticipantOneId.Id, id.Id.ParticipantTwoId.Id, id.MessageId, senderId.Id);
-	}
-
 	public static string GetSortTermNotSupportedMessage(ChatMessagesSortTerm sortTerm)
 	{
 		const string Format = "ChatMessagesSortTerm(type: {0}) is not supported";

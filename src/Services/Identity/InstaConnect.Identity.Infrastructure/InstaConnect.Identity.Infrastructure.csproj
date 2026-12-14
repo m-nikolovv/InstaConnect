@@ -24,12 +24,12 @@
     <Using Include="InstaConnect.Identity.Infrastructure.Features.Users.Extensions" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Entities" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Requests" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.Responses" />
-    <Using Include="InstaConnect.Identity.Domain.Features.UserClaims.Models.ValueObjects" />
-    <Using Include="InstaConnect.Identity.Infrastructure.Features.UserClaims.Abstractions" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Entities" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Requests" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.Responses" />
+    <Using Include="InstaConnect.Identity.Domain.Features.UserRoles.Models.ValueObjects" />
+    <Using Include="InstaConnect.Identity.Infrastructure.Features.UserRoles.Abstractions" />
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">

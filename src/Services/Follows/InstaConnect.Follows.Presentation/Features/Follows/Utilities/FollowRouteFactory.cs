@@ -77,7 +77,7 @@ public static class FollowRouteFactory
 		return GetCurrentDefault();
 	}
 
-	public static string GetRoute(DeleteFollowApiRequest request)
+	public static string GetRoute(DeleteCurrentFollowApiRequest request)
 	{
 		return GetCurrentId(request.FollowingId);
 	}

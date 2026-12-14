@@ -14,17 +14,17 @@ public class GetUserByIdCommandRepositoryIntegrationTests : BaseUserInfrastructu
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenIdIsInvalid()
 	{
 		// Arrange
-		await ServiceScope.DeleteAsync(User, CancellationToken);
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
 
 		// Act
-		var response = await Repository.GetByIdAsync(UserId, _include, CancellationToken);
+		var response = await Repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
 		response.ShouldBeNull();
@@ -34,10 +34,10 @@ public class GetUserByIdCommandRepositoryIntegrationTests : BaseUserInfrastructu
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act
-		var response = await Repository.GetByIdAsync(UserId, _include, CancellationToken);
+		var response = await Repository.GetByIdAsync(ParticipantOneId, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(UserId, User);
+		response.ShouldSatisfy(ParticipantOneId, ParticipantOne);
 	}
 
 	[Theory]
@@ -46,12 +46,12 @@ public class GetUserByIdCommandRepositoryIntegrationTests : BaseUserInfrastructu
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var id = UserIdBuilder.WithId(transformer).Build();
+		var id = ParticipantOneIdBuilder.WithId(transformer).Build();
 
 		// Act
 		var response = await Repository.GetByIdAsync(id, _include, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(id, User);
+		response.ShouldSatisfy(id, ParticipantOne);
 	}
 }

@@ -9,10 +9,10 @@ public class GetAllChatsQueryBuilder
 	private CommonSortOrder _sortOrder;
 	private ChatsSortTerm _sortTerm;
 
-	public GetAllChatsQueryBuilder(Chat chat, UserId currentUserId)
+	public GetAllChatsQueryBuilder(Chat chat)
 	{
 		_participantTwoName = DataFaker.GetPrefixString(chat.ParticipantTwo!.Name.Value);
-		_currentUserId = currentUserId.Id;
+		_currentUserId = chat.Id.ParticipantOneId.Id;
 		_page = ChatDataFaker.GetPage();
 		_pageSize = ChatDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

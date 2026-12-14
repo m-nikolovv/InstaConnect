@@ -5,71 +5,226 @@ using InstaConnect.Chats.Tests.Features.ChatMessageImages.Builders;
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Builders;
 using InstaConnect.Chats.Tests.Features.Chats.Builders;
+using InstaConnect.Chats.Tests.Features.Users.Builders;
 
 namespace InstaConnect.Chats.Tests.Features.Users.Utilities;
 
-public abstract class BaseUserTest : BaseChatsTest
+public abstract class BaseUserTest : BaseTest
 {
-	protected ICollection<Chat> UserChats { get; }
-	protected ChatIdRangeBuilderFactory UserChatIdRangeBuilderFactory { get; }
-	protected ChatIdRangeBuilder UserChatIdRangeBuilder { get; }
-	protected ICollection<ChatId> UserChatIds { get; }
-	protected ICollection<ChatResponse> UserChatResponses { get; }
+	protected UserBuilderFactory ParticipantOneBuilderFactory { get; }
+	protected UserBuilder ParticipantOneBuilder { get; }
+	protected User ParticipantOne { get; }
+	protected ICollection<User> ParticipantOnes { get; }
 
-	protected ICollection<ChatMessage> UserChatsChatMessages { get; }
-	protected ChatMessageIdRangeBuilderFactory UserChatsChatMessageIdRangeBuilderFactory { get; }
-	protected ChatMessageIdRangeBuilder UserChatsChatMessageIdRangeBuilder { get; }
-	protected ICollection<ChatMessageId> UserChatsChatMessageIds { get; }
-	protected ICollection<ChatMessageResponse> UserChatsChatMessageResponses { get; }
+	protected UserIdBuilderFactory ParticipantOneIdBuilderFactory { get; }
+	protected UserIdBuilder ParticipantOneIdBuilder { get; }
+	protected UserId ParticipantOneId { get; }
 
-	protected ICollection<ChatMessageImage> UserChatsChatMessagesChatMessageImages { get; }
-	protected ChatMessageImageIdRangeBuilderFactory UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory { get; }
-	protected ChatMessageImageIdRangeBuilder UserChatsChatMessagesChatMessageImageIdRangeBuilder { get; }
-	protected ICollection<ChatMessageImageId> UserChatsChatMessagesChatMessageImageIds { get; }
-	protected ICollection<ChatMessageImageResponse> UserChatsChatMessagesChatMessageImageResponses { get; }
+	protected UserIdRangeBuilderFactory ParticipantOneIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder ParticipantOneIdRangeBuilder { get; }
+	protected ICollection<UserId> ParticipantOneIds { get; }
 
-	protected ICollection<ChatMessage> UserChatMessages { get; }
-	protected ChatMessageIdRangeBuilderFactory UserChatMessageIdRangeBuilderFactory { get; }
-	protected ChatMessageIdRangeBuilder UserChatMessageIdRangeBuilder { get; }
-	protected ICollection<ChatMessageId> UserChatMessageIds { get; }
-	protected ICollection<ChatMessageResponse> UserChatMessageResponses { get; }
+	protected UserBuilderFactory ParticipantTwoBuilderFactory { get; }
+	protected UserBuilder ParticipantTwoBuilder { get; }
+	protected User ParticipantTwo { get; }
+	protected ICollection<User> ParticipantTwos { get; }
 
-	protected ICollection<ChatMessageImage> UserChatMessagesChatMessageImages { get; }
-	protected ChatMessageImageIdRangeBuilderFactory UserChatMessagesChatMessageImageIdRangeBuilderFactory { get; }
-	protected ChatMessageImageIdRangeBuilder UserChatMessagesChatMessageImageIdRangeBuilder { get; }
-	protected ICollection<ChatMessageImageId> UserChatMessagesChatMessageImageIds { get; }
-	protected ICollection<ChatMessageImageResponse> UserChatMessagesChatMessageImageResponses { get; }
+	protected UserIdBuilderFactory ParticipantTwoIdBuilderFactory { get; }
+	protected UserIdBuilder ParticipantTwoIdBuilder { get; }
+	protected UserId ParticipantTwoId { get; }
+
+	protected UserIdRangeBuilderFactory ParticipantTwoIdRangeBuilderFactory { get; }
+	protected UserIdRangeBuilder ParticipantTwoIdRangeBuilder { get; }
+	protected ICollection<UserId> ParticipantTwoIds { get; }
+
+	protected ChatBuilderFactory ChatBuilderFactory { get; }
+	protected ChatBuilder ChatBuilder { get; }
+	protected Chat Chat { get; }
+	protected ICollection<Chat> Chats { get; }
+	protected ChatBuilder InvertedChatBuilder { get; }
+	protected Chat InvertedChat { get; }
+	protected ICollection<Chat> InvertedChats { get; }
+
+	protected ChatIdBuilderFactory ChatIdBuilderFactory { get; }
+	protected ChatIdBuilder ChatIdBuilder { get; }
+	protected ChatId ChatId { get; }
+	protected ChatIdBuilder InvertedChatIdBuilder { get; }
+	protected ChatId InvertedChatId { get; }
+
+	protected ChatIdRangeBuilderFactory ChatIdRangeBuilderFactory { get; }
+	protected ChatIdRangeBuilder ChatIdRangeBuilder { get; }
+	protected ICollection<ChatId> ChatIds { get; }
+	protected ChatIdRangeBuilder InvertedChatIdRangeBuilder { get; }
+	protected ICollection<ChatId> InvertedChatIds { get; }
+
+	protected ChatMessageBuilderFactory ChatMessageBuilderFactory { get; }
+	protected ChatMessageBuilder ChatMessageBuilder { get; }
+	protected ChatMessage ChatMessage { get; }
+	protected ICollection<ChatMessage> ChatMessages { get; }
+	protected ChatMessage InvertedChatMessage { get; }
+
+	protected ChatMessageIdBuilderFactory ChatMessageIdBuilderFactory { get; }
+	protected ChatMessageIdBuilder ChatMessageIdBuilder { get; }
+	protected ChatMessageId ChatMessageId { get; }
+	protected ChatMessageIdBuilder InvertedChatMessageIdBuilder { get; }
+	protected ChatMessageId InvertedChatMessageId { get; }
+
+	protected ChatMessageIdRangeBuilderFactory ChatMessageIdRangeBuilderFactory { get; }
+	protected ChatMessageIdRangeBuilder ChatMessageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageId> ChatMessageIds { get; }
+	protected ChatMessageIdRangeBuilder InvertedChatMessageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageId> InvertedChatMessageIds { get; }
+
+	protected ChatMessageImageBuilderFactory ChatMessageImageBuilderFactory { get; }
+	protected ChatMessageImageBuilder ChatMessageImageBuilder { get; }
+	protected ChatMessageImage ChatMessageImage { get; }
+	protected ICollection<ChatMessageImage> ChatMessageImages { get; }
+
+	protected ChatMessageImageIdBuilderFactory ChatMessageImageIdBuilderFactory { get; }
+	protected ChatMessageImageIdBuilder ChatMessageImageIdBuilder { get; }
+	protected ChatMessageImageId ChatMessageImageId { get; }
+
+	protected ChatMessageImageIdRangeBuilderFactory ChatMessageImageIdRangeBuilderFactory { get; }
+	protected ChatMessageImageIdRangeBuilder ChatMessageImageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageImageId> ChatMessageImageIds { get; }
+
+	protected ICollection<Chat> ParticipantOneChats { get; }
+	protected ChatIdRangeBuilderFactory ParticipantOneChatIdRangeBuilderFactory { get; }
+	protected ChatIdRangeBuilder ParticipantOneChatIdRangeBuilder { get; }
+	protected ICollection<ChatId> ParticipantOneChatIds { get; }
+	protected ICollection<ChatResponse> ParticipantOneChatResponses { get; }
+
+	protected ICollection<ChatMessage> ParticipantOneChatsChatMessages { get; }
+	protected ChatMessageIdRangeBuilderFactory ParticipantOneChatsChatMessageIdRangeBuilderFactory { get; }
+	protected ChatMessageIdRangeBuilder ParticipantOneChatsChatMessageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageId> ParticipantOneChatsChatMessageIds { get; }
+	protected ICollection<ChatMessageResponse> ParticipantOneChatsChatMessageResponses { get; }
+
+	protected ICollection<ChatMessageImage> ParticipantOneChatsChatMessagesChatMessageImages { get; }
+	protected ChatMessageImageIdRangeBuilderFactory ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilderFactory { get; }
+	protected ChatMessageImageIdRangeBuilder ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageImageId> ParticipantOneChatsChatMessagesChatMessageImageIds { get; }
+	protected ICollection<ChatMessageImageResponse> ParticipantOneChatsChatMessagesChatMessageImageResponses { get; }
+
+	protected ICollection<ChatMessage> ParticipantOneChatMessages { get; }
+	protected ChatMessageIdRangeBuilderFactory ParticipantOneChatMessageIdRangeBuilderFactory { get; }
+	protected ChatMessageIdRangeBuilder ParticipantOneChatMessageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageId> ParticipantOneChatMessageIds { get; }
+	protected ICollection<ChatMessageResponse> ParticipantOneChatMessageResponses { get; }
+
+	protected ICollection<ChatMessageImage> ParticipantOneChatMessagesChatMessageImages { get; }
+	protected ChatMessageImageIdRangeBuilderFactory ParticipantOneChatMessagesChatMessageImageIdRangeBuilderFactory { get; }
+	protected ChatMessageImageIdRangeBuilder ParticipantOneChatMessagesChatMessageImageIdRangeBuilder { get; }
+	protected ICollection<ChatMessageImageId> ParticipantOneChatMessagesChatMessageImageIds { get; }
+	protected ICollection<ChatMessageImageResponse> ParticipantOneChatMessagesChatMessageImageResponses { get; }
 
 	protected BaseUserTest()
 	{
-		UserChats = [.. User.Chats];
-		UserChatIdRangeBuilderFactory = new();
-		UserChatIdRangeBuilder = UserChatIdRangeBuilderFactory.Create([.. UserChats.Select(c => c.Id)]);
-		UserChatIds = UserChatIdRangeBuilder.Build();
-		UserChatResponses = UserChats.ToFullResponse();
+		ParticipantOneBuilderFactory = new();
+		ParticipantOneBuilder = ParticipantOneBuilderFactory.Create();
+		ParticipantOne = ParticipantOneBuilder.Build();
+		ParticipantOnes = ParticipantOne.Generate();
 
-		UserChatsChatMessages = [.. User.Chats.SelectMany(c => c.ChatMessages)];
-		UserChatsChatMessageIdRangeBuilderFactory = new();
-		UserChatsChatMessageIdRangeBuilder = UserChatsChatMessageIdRangeBuilderFactory.Create([.. UserChatsChatMessages.Select(c => c.Id)]);
-		UserChatsChatMessageIds = UserChatsChatMessageIdRangeBuilder.Build();
-		UserChatsChatMessageResponses = UserChatsChatMessages.ToFullResponse();
+		ParticipantOneIdBuilderFactory = new();
+		ParticipantOneIdBuilder = ParticipantOneIdBuilderFactory.Create(ParticipantOne.Id);
+		ParticipantOneId = ParticipantOneIdBuilder.Build();
 
-		UserChatsChatMessagesChatMessageImages = [.. User.Chats.SelectMany(c => c.ChatMessages).SelectMany(c => c.ChatMessageImages)];
-		UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory = new();
-		UserChatsChatMessagesChatMessageImageIdRangeBuilder = UserChatsChatMessagesChatMessageImageIdRangeBuilderFactory.Create([.. UserChatsChatMessagesChatMessageImages.Select(c => c.Id)]);
-		UserChatsChatMessagesChatMessageImageIds = UserChatsChatMessagesChatMessageImageIdRangeBuilder.Build();
-		UserChatsChatMessagesChatMessageImageResponses = UserChatsChatMessagesChatMessageImages.ToFullResponse();
+		ParticipantOneIdRangeBuilderFactory = new();
+		ParticipantOneIdRangeBuilder = ParticipantOneIdRangeBuilderFactory.Create(ParticipantOnes.Ids);
+		ParticipantOneIds = ParticipantOneIdRangeBuilder.Build();
 
-		UserChatMessages = [.. User.ChatMessages];
-		UserChatMessageIdRangeBuilderFactory = new();
-		UserChatMessageIdRangeBuilder = UserChatMessageIdRangeBuilderFactory.Create([.. UserChatMessages.Select(c => c.Id)]);
-		UserChatMessageIds = UserChatMessageIdRangeBuilder.Build();
-		UserChatMessageResponses = UserChatMessages.ToFullResponse();
+		ParticipantTwoBuilderFactory = new();
+		ParticipantTwoBuilder = ParticipantTwoBuilderFactory.Create();
+		ParticipantTwo = ParticipantTwoBuilder.Build();
+		ParticipantTwos = ParticipantTwo.Generate();
 
-		UserChatMessagesChatMessageImages = [.. User.ChatMessages.SelectMany(c => c.ChatMessageImages)];
-		UserChatMessagesChatMessageImageIdRangeBuilderFactory = new();
-		UserChatMessagesChatMessageImageIdRangeBuilder = UserChatMessagesChatMessageImageIdRangeBuilderFactory.Create([.. UserChatMessagesChatMessageImages.Select(c => c.Id)]);
-		UserChatMessagesChatMessageImageIds = UserChatMessagesChatMessageImageIdRangeBuilder.Build();
-		UserChatMessagesChatMessageImageResponses = UserChatMessagesChatMessageImages.ToFullResponse();
+		ParticipantTwoIdBuilderFactory = new();
+		ParticipantTwoIdBuilder = ParticipantTwoIdBuilderFactory.Create(ParticipantTwo.Id);
+		ParticipantTwoId = ParticipantTwoIdBuilder.Build();
+
+		ParticipantTwoIdRangeBuilderFactory = new();
+		ParticipantTwoIdRangeBuilder = ParticipantTwoIdRangeBuilderFactory.Create(ParticipantTwos.Ids);
+		ParticipantTwoIds = ParticipantTwoIdRangeBuilder.Build();
+
+		ChatBuilderFactory = new();
+		ChatBuilder = ChatBuilderFactory.Create(ParticipantOne, ParticipantTwo);
+		Chat = ChatBuilder.BuildAttached();
+		Chats = Chat.GenerateAttached(ParticipantOnes, ParticipantTwos);
+		InvertedChatBuilder = ChatBuilderFactory.Create(ParticipantTwo, ParticipantOne);
+		InvertedChat = InvertedChatBuilder.BuildAttached();
+		InvertedChats = InvertedChat.GenerateAttached(ParticipantTwos, ParticipantOnes);
+
+		ChatIdBuilderFactory = new();
+		ChatIdBuilder = ChatIdBuilderFactory.Create(Chat.Id);
+		ChatId = ChatIdBuilder.Build();
+		InvertedChatIdBuilder = ChatIdBuilderFactory.Create(InvertedChat.Id);
+		InvertedChatId = InvertedChatIdBuilder.Build();
+
+		ChatIdRangeBuilderFactory = new();
+		ChatIdRangeBuilder = ChatIdRangeBuilderFactory.Create(Chats.Ids);
+		ChatIds = ChatIdRangeBuilder.Build();
+		InvertedChatIdRangeBuilder = ChatIdRangeBuilderFactory.Create(InvertedChats.Ids);
+		InvertedChatIds = InvertedChatIdRangeBuilder.Build();
+
+		ChatMessageBuilderFactory = new();
+		ChatMessageBuilder = ChatMessageBuilderFactory.Create(Chat);
+		ChatMessage = ChatMessageBuilder.BuildAttached();
+		ChatMessages = ChatMessage.GenerateAttached(Chats);
+
+		ChatMessageIdBuilderFactory = new();
+		ChatMessageIdBuilder = ChatMessageIdBuilderFactory.Create(ChatMessage.Id);
+		ChatMessageId = ChatMessageIdBuilder.Build();
+		InvertedChatMessageIdBuilder = ChatMessageIdBuilderFactory.Create(ChatMessage.Id).WithParticipantOneId(ParticipantTwoId).WithParticipantTwoId(ParticipantOneId);
+		InvertedChatMessageId = InvertedChatMessageIdBuilder.Build();
+
+		ChatMessageIdRangeBuilderFactory = new();
+		ChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create(ChatMessages.Ids);
+		ChatMessageIds = ChatMessageIdRangeBuilder.Build();
+		InvertedChatMessageIdRangeBuilder = ChatMessageIdRangeBuilderFactory.Create([.. ChatMessageIds.Select(id => ChatMessageIdBuilderFactory.Create(id).WithParticipantOneId(id.Id.ParticipantTwoId).WithParticipantTwoId(id.Id.ParticipantOneId).Build())]);
+		InvertedChatMessageIds = InvertedChatMessageIdRangeBuilder.Build();
+
+		ChatMessageImageBuilderFactory = new();
+		ChatMessageImageBuilder = ChatMessageImageBuilderFactory.Create(ChatMessage);
+		ChatMessageImage = ChatMessageImageBuilder.BuildAttached();
+		ChatMessageImages = ChatMessageImage.GenerateAttached(ChatMessages);
+		InvertedChatMessage = ChatMessageBuilderFactory.Create(ChatMessage).WithSender(ParticipantTwo).Build();
+
+		ChatMessageImageIdBuilderFactory = new();
+		ChatMessageImageIdBuilder = ChatMessageImageIdBuilderFactory.Create(ChatMessageImage.Id);
+		ChatMessageImageId = ChatMessageImageIdBuilder.Build();
+
+		ChatMessageImageIdRangeBuilderFactory = new();
+		ChatMessageImageIdRangeBuilder = ChatMessageImageIdRangeBuilderFactory.Create(ChatMessageImages.Ids);
+		ChatMessageImageIds = ChatMessageImageIdRangeBuilder.Build();
+
+		ParticipantOneChats = [.. ParticipantOne.Chats];
+		ParticipantOneChatIdRangeBuilderFactory = new();
+		ParticipantOneChatIdRangeBuilder = ParticipantOneChatIdRangeBuilderFactory.Create(ParticipantOneChats.Ids);
+		ParticipantOneChatIds = ParticipantOneChatIdRangeBuilder.Build();
+		ParticipantOneChatResponses = ParticipantOneChats.ToFullResponse();
+
+		ParticipantOneChatsChatMessages = ParticipantOne.Chats.ChatMessages;
+		ParticipantOneChatsChatMessageIdRangeBuilderFactory = new();
+		ParticipantOneChatsChatMessageIdRangeBuilder = ParticipantOneChatsChatMessageIdRangeBuilderFactory.Create(ParticipantOneChatsChatMessages.Ids);
+		ParticipantOneChatsChatMessageIds = ParticipantOneChatsChatMessageIdRangeBuilder.Build();
+		ParticipantOneChatsChatMessageResponses = ParticipantOneChatsChatMessages.ToFullResponse();
+
+		ParticipantOneChatsChatMessagesChatMessageImages = ParticipantOne.Chats.ChatMessages.ChatMessageImages;
+		ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilderFactory = new();
+		ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilder = ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilderFactory.Create(ParticipantOneChatsChatMessagesChatMessageImages.Ids);
+		ParticipantOneChatsChatMessagesChatMessageImageIds = ParticipantOneChatsChatMessagesChatMessageImageIdRangeBuilder.Build();
+		ParticipantOneChatsChatMessagesChatMessageImageResponses = ParticipantOneChatsChatMessagesChatMessageImages.ToFullResponse();
+
+		ParticipantOneChatMessages = [.. ParticipantOne.ChatMessages];
+		ParticipantOneChatMessageIdRangeBuilderFactory = new();
+		ParticipantOneChatMessageIdRangeBuilder = ParticipantOneChatMessageIdRangeBuilderFactory.Create(ParticipantOneChatMessages.Ids);
+		ParticipantOneChatMessageIds = ParticipantOneChatMessageIdRangeBuilder.Build();
+		ParticipantOneChatMessageResponses = ParticipantOneChatMessages.ToFullResponse();
+
+		ParticipantOneChatMessagesChatMessageImages = ParticipantOne.ChatMessages.ChatMessageImages;
+		ParticipantOneChatMessagesChatMessageImageIdRangeBuilderFactory = new();
+		ParticipantOneChatMessagesChatMessageImageIdRangeBuilder = ParticipantOneChatMessagesChatMessageImageIdRangeBuilderFactory.Create(ParticipantOneChatMessagesChatMessageImages.Ids);
+		ParticipantOneChatMessagesChatMessageImageIds = ParticipantOneChatMessagesChatMessageImageIdRangeBuilder.Build();
+		ParticipantOneChatMessagesChatMessageImageResponses = ParticipantOneChatMessagesChatMessageImages.ToFullResponse();
 	}
 }

@@ -25,13 +25,6 @@ public static class StringExtensions
 
 	extension(string str)
 	{
-		public string TrimLeadingSlash()
-		{
-			const char Slash = '/';
-
-			return str.TrimStart(Slash);
-		}
-
 		public string FormatCurrentCulture(params object?[] args)
 		{
 			return string.Format(CultureInfo.CurrentCulture, str, args);

@@ -1,5 +1,5 @@
 using InstaConnect.Common.Tests.Features.Extensions;
-using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Issue;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Rotate;
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.ValueObjects;
@@ -46,7 +46,7 @@ public static class RefreshTokenEquals
 		}
 	}
 
-	extension(DeleteCurrentRefreshTokenCommandRequest command)
+	extension(DeleteRefreshTokenCommandRequest command)
 	{
 		public bool Matches(DeleteCurrentRefreshTokenApiRequest request)
 		{

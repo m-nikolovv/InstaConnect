@@ -12,13 +12,13 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public override async Task InitializeAsync()
 	{
 		await ServiceScope.SetupDeleteUserAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			ChatMessageImages,
 			CancellationToken);
 		await ServiceScope.SetupDeleteUserCacheAsync(
-			User,
+			ParticipantOne,
 			Chats,
 			ChatMessages,
 			CancellationToken);
@@ -28,8 +28,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUser_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(ParticipantOneId, CancellationToken);
 
 		// Assert
 		user.ShouldBeNull();
@@ -39,8 +39,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUser_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(User, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(ParticipantOne, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -50,8 +50,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUserChats_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var cachedUserChats = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		cachedUserChats.ShouldBeEmpty();
@@ -61,8 +61,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteCachedUserChatsChatMessages_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(User, UserChatsChatMessageIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var cachedUserChatsChatMessages = await ServiceScope.GetCacheByIdRangeAsync(ParticipantOne, ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		cachedUserChatsChatMessages.ShouldBeEmpty();
@@ -72,8 +72,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserChats_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userChats = await ServiceScope.GetByIdRangeAsync(UserChatIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var userChats = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatIds, CancellationToken);
 
 		// Assert
 		userChats.ShouldBeEmpty();
@@ -83,8 +83,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserChatsChatMessages_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessageIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var userChatsChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessages.ShouldBeEmpty();
@@ -94,8 +94,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserChatsChatMessagesChatMessageImages_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatsChatMessagesChatMessageImageIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var userChatsChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatsChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatsChatMessagesChatMessageImages.ShouldBeEmpty();
@@ -105,8 +105,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserChatMessages_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userChatMessages = await ServiceScope.GetByIdRangeAsync(UserChatMessageIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var userChatMessages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessageIds, CancellationToken);
 
 		// Assert
 		userChatMessages.ShouldBeEmpty();
@@ -116,8 +116,8 @@ public class DeleteUserCommandRepositoryIntegrationTests : BaseUserInfrastructur
 	public async Task DeleteAsync_ShouldDeleteUserChatMessagesChatMessageImages_WhenCommandIsValid()
 	{
 		// Act
-		await Repository.DeleteAsync(User, CancellationToken);
-		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(UserChatMessagesChatMessageImageIds, CancellationToken);
+		await Repository.DeleteAsync(ParticipantOne, CancellationToken);
+		var userChatMessagesChatMessageImages = await ServiceScope.GetByIdRangeAsync(ParticipantOneChatMessagesChatMessageImageIds, CancellationToken);
 
 		// Assert
 		userChatMessagesChatMessageImages.ShouldBeEmpty();

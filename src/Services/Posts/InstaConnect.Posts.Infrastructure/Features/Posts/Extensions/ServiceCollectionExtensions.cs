@@ -11,17 +11,18 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "posts";
 
-			serviceCollection.AddImplementationsOf<IPostsSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostsForUserSortTermer>(PostsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IPostIncluder>(PostsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IPostIncluder>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostsSortTermer>(PostsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IPostsForUserSortTermer>(PostsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<PostCacheOptions>(PostCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<Post, PostId>(CollectionName);
 
-			serviceCollection.AddScoped<IPostCommandRepository, PostCommandRepository>();
-
-			serviceCollection.AddScoped<IPostQueryRepository, PostQueryRepository>();
+			serviceCollection
+				.Decorate<IPostQueryRepository, PostCacheQueryRepository>()
+				.Decorate<IPostCommandRepository, PostCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<Post>(cm =>
 			{

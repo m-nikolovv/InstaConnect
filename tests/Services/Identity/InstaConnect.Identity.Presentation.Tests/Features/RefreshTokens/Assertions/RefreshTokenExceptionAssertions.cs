@@ -4,7 +4,7 @@ namespace InstaConnect.Identity.Presentation.Tests.Features.RefreshTokens.Assert
 
 public static class RefreshTokenExceptionAssertions
 {
-	extension(RefreshTokenController controller)
+	extension(RefreshTokenCommandController controller)
 	{
 		public async Task ShouldThrowUserInvalidDetailsExceptionAsync(
 			IssueRefreshTokenApiRequest request,

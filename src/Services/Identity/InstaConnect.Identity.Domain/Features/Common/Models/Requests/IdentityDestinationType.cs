@@ -4,7 +4,7 @@ public enum IdentityDestinationType
 {
 	None,
 	User,
-	UserClaim,
+	UserRole,
 	RefreshToken,
 	ForgotPasswordToken,
 	EmailConfirmationToken

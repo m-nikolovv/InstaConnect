@@ -19,14 +19,13 @@ public class GetAllFollowsForFollowingQueryHandlerIntegrationTests : BaseFollowA
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Follow);
 		_request = _requestBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetAllAsync(
-			_request,
+		await ServiceScope.SetupGetAllFollowsAsync(
 			Followers,
 			Followings,
 			Follows,

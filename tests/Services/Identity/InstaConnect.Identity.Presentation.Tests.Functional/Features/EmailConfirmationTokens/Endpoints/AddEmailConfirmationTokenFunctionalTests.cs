@@ -1,6 +1,5 @@
 using InstaConnect.Identity.Presentation.Features.EmailConfirmationTokens.Models.Requests;
 using InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Builders;
-using InstaConnect.Identity.Presentation.Tests.Features.EmailConfirmationTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Utilities;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.EmailConfirmationTokens.Endpoints;
@@ -21,7 +20,7 @@ public class AddEmailConfirmationTokenFunctionalTests : BaseEmailConfirmationTok
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddEmailConfirmationTokenAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -112,7 +111,7 @@ public class AddEmailConfirmationTokenFunctionalTests : BaseEmailConfirmationTok
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldHaveNoContentStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await EmailConfirmationTokenApiClient.AddStatusCodeAsync(_request, CancellationToken);
@@ -123,7 +122,7 @@ public class AddEmailConfirmationTokenFunctionalTests : BaseEmailConfirmationTok
 
 	[Theory]
 	[UserNameDifferentCaseData]
-	public async Task AddAsync_ShouldHaveOkStatusCode_WhenRequestAndNameAreValid(IStringTransformer transformer)
+	public async Task AddAsync_ShouldHaveNoContentStatusCode_WhenRequestAndNameAreValid(IStringTransformer transformer)
 	{
 		// Arrange
 		var request = _requestBuilder.WithName(transformer).Build();

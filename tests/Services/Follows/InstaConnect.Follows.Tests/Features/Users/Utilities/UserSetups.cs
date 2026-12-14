@@ -135,15 +135,20 @@ public static class UserSetups
 			return await serviceScope.GetUserCacheHandler().GetByIdAsync(id, currentUserId, cancellationToken);
 		}
 
+		public async Task SetupAddUserAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.AddAsync(user, cancellationToken);
+		}
+
 		public async Task SetupDeleteUserAsync(
 			User user,
-			User follower,
 			User following,
 			ICollection<Follow> follows,
 			CancellationToken cancellationToken)
 		{
 			await serviceScope.AddAsync(user, cancellationToken);
-			await serviceScope.AddAsync(follower, cancellationToken);
 			await serviceScope.AddAsync(following, cancellationToken);
 			await serviceScope.AddRangeAsync(follows, cancellationToken);
 		}
@@ -175,10 +180,10 @@ public static class UserSetups
 		}
 
 		public async Task SetupUpdateUserAsync(
-			User user,
+			ICollection<User> users,
 			CancellationToken cancellationToken)
 		{
-			await serviceScope.AddAsync(user, cancellationToken);
+			await serviceScope.AddRangeAsync(users, cancellationToken);
 		}
 
 		public async Task SetupUpdateUserCacheAsync(

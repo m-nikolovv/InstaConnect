@@ -1,4 +1,6 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 using InstaConnect.Follows.Presentation.Tests.Features.Follows.Utilities;
+using InstaConnect.Follows.Presentation.Tests.Features.Users.Builders;
 
 namespace InstaConnect.Follows.Presentation.Tests.Functional.Features.Follows.Endpoints;
 
@@ -8,18 +10,25 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	private readonly GetFollowByIdApiRequestBuilder _requestBuilder;
 	private readonly GetFollowByIdApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetFollowByIdFunctionalTests(FollowsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Follow);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(Follower);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_request,
+		await ServiceScope.SetupGetFollowByIdAsync(
 			Follower,
 			Following,
 			Follow,
@@ -36,7 +45,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -52,7 +61,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForFollowerId(request, messageTransformer);
@@ -68,7 +77,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -84,7 +93,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForFollowingId(request, messageTransformer);
@@ -97,9 +106,10 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -112,9 +122,10 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentUserId(request, messageTransformer);
@@ -127,7 +138,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		await ServiceScope.DeleteAsync(Follow, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -140,7 +151,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		await ServiceScope.DeleteAsync(Follow, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyFollowNotFound(_request);
@@ -150,7 +161,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	public async Task GetByIdAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -165,7 +176,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -180,7 +191,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -194,9 +205,10 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -206,7 +218,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, Follow);
@@ -221,7 +233,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Follow);
@@ -236,7 +248,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Follow);
@@ -250,9 +262,10 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, Follow);
@@ -262,7 +275,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	public async Task GetByIdAsync_ShouldCacheFollow_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.GetByIdAsync(_request, CancellationToken);
+		await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
@@ -278,7 +291,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, CancellationToken);
+		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
@@ -294,7 +307,7 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, CancellationToken);
+		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
@@ -309,9 +322,10 @@ public class GetFollowByIdFunctionalTests : BaseFollowPresentationQueryFunctiona
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, CancellationToken);
+		await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert

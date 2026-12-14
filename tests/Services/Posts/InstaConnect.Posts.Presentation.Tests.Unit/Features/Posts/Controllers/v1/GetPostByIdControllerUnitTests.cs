@@ -6,7 +6,7 @@ public class GetPostByIdControllerUnitTests : BasePostPresentationQueryUnitTest
 	private readonly GetPostByIdApiRequestBuilder _requestBuilder;
 	private readonly GetPostByIdApiRequest _request;
 
-	private readonly PostController _controller;
+	private readonly PostQueryController _controller;
 
 	public GetPostByIdControllerUnitTests()
 	{

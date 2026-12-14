@@ -13,16 +13,17 @@ internal static class ServiceCollectionExtensions
 		{
 			const string CollectionName = "chat_messages";
 
-			serviceCollection.AddImplementationsOf<IChatMessagesSortTermer>(ChatsInfrastructureReference.Assembly);
-			serviceCollection.AddImplementationsOf<IChatMessageIncluder>(ChatsInfrastructureReference.Assembly);
+			serviceCollection
+				.AddImplementationsOf<IChatMessageIncluder>(ChatsInfrastructureReference.Assembly)
+				.AddImplementationsOf<IChatMessagesSortTermer>(ChatsInfrastructureReference.Assembly);
 
 			serviceCollection.AddValidatedOptions<ChatMessageCacheOptions>(ChatMessageCacheOptions.SectionName);
 
 			serviceCollection.AddCollection<ChatMessage, ChatMessageId>(CollectionName);
 
-			serviceCollection.AddScoped<IChatMessageCommandRepository, ChatMessageCommandRepository>();
-
-			serviceCollection.AddScoped<IChatMessageQueryRepository, ChatMessageQueryRepository>();
+			serviceCollection
+				.Decorate<IChatMessageQueryRepository, ChatMessageCacheQueryRepository>()
+				.Decorate<IChatMessageCommandRepository, ChatMessageCacheCommandRepository>();
 
 			BsonClassMap.TryRegisterClassMap<ChatMessage>(cm =>
 			{

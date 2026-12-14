@@ -61,9 +61,9 @@ public class PostComment : IEntityWithId<PostCommentId>
 		Summary = summary;
 	}
 
-	public bool IsNotOwnedByUser(UserId userId)
+	public bool IsOwnedByUser(UserId userId)
 	{
-		return UserId.IsNot(userId);
+		return UserId.Is(userId);
 	}
 
 	public PostComment AddUser(User? user)

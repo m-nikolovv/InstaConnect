@@ -13,6 +13,16 @@ public static class EmailConfirmationTokenReference
 
 			return emailConfirmationTokens;
 		}
+
+		public EmailConfirmationToken FirstNot(EmailConfirmationToken emailConfirmationToken)
+		{
+			return emailConfirmationTokens.First(e => e.Id != emailConfirmationToken.Id);
+		}
+
+		public EmailConfirmationToken FirstByNotUser(User user)
+		{
+			return emailConfirmationTokens.First(e => e.Id.Id != user.Id);
+		}
 	}
 
 	extension(EmailConfirmationToken? emailConfirmationToken)

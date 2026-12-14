@@ -19,9 +19,9 @@ public class GetUserByNameCommandRepositoryUnitTests : BaseUserInfrastructureCom
 		_nameBuilder = _nameBuilderFactory.Create(User.Name);
 		_name = _nameBuilder.Build();
 
-		_include = IncludeBuilderFactory.Create().WithUserClaims().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
+		_include = IncludeBuilderFactory.Create().WithUserRoles().WithRefreshTokens().WithForgotPasswordTokens().WithEmailConfirmationTokens().Build();
 
-		_repository = new(Collection, CacheHandler, IncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(_name, Fluent);
 		Fluent.SetupInclude(_name, _include);

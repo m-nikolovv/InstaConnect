@@ -1,7 +1,6 @@
 using InstaConnect.Common.Tests.Features.Extensions;
 using InstaConnect.Follows.Infrastructure.Features.Common.Extensions;
 using InstaConnect.Follows.Infrastructure.Features.Common.Utilities;
-using InstaConnect.Follows.Tests.Features.Common.Extensions;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -37,7 +36,6 @@ public class FollowsWebApplicationFactory : WebApplicationFactory<Program>, IAsy
 		builder.UpdateOpenTelemetryConfiguration();
 		builder.UpdateCorsConfiguration();
 		builder.UpdateMainConfiguration();
-		builder.UpdateFollowConfiguration();
 	}
 
 	public async Task InitializeAsync()

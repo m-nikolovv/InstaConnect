@@ -5,7 +5,7 @@ public static class PostCommentLikeValidationProblemDetailsAssertions
 	extension(ApplicationProblemDetails problemDetails)
 	{
 		public void ShouldSatisfyInvalidValidationForId(
-		DeletePostCommentLikeApiRequest request,
+		DeleteCurrentPostCommentLikeApiRequest request,
 		IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -45,7 +45,7 @@ public static class PostCommentLikeValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForCommentId(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -125,7 +125,7 @@ public static class PostCommentLikeValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForUserId(
-			DeletePostCommentLikeApiRequest request,
+			DeleteCurrentPostCommentLikeApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

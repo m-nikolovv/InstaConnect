@@ -17,19 +17,19 @@ public class DeleteUserCommandServiceUnitTests : BaseUserDomainCommandUnitTest
 	public DeleteUserCommandServiceUnitTests()
 	{
 		_commandBuilderFactory = new();
-		_commandBuilder = _commandBuilderFactory.Create(User);
+		_commandBuilder = _commandBuilderFactory.Create(Follower);
 		_command = _commandBuilder.Build();
 
 		_service = new(UserFactory, UserRepository);
 
-		UserRepository.SetupGetByIdAsync(_command, User, CancellationToken);
+		UserRepository.SetupGetByIdAsync(_command, Follower, CancellationToken);
 	}
 
 	[Fact]
 	public async Task DeleteAsync_ShouldThrowUserNotFoundException_WhenUserNotFound()
 	{
 		// Arrange
-		UserRepository.RemoveGetByIdAsync(_command, User, CancellationToken);
+		UserRepository.RemoveGetByIdAsync(_command, Follower, CancellationToken);
 
 		// Assert
 		await _service.ShouldThrowUserNotFoundExceptionAsync(_command, CancellationToken);

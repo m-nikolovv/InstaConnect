@@ -7,7 +7,7 @@ public static class ChatMessageMockSetups
 	extension(IApplicationSender sender)
 	{
 		public void SetupSendAsync(
-		GetAllChatMessagesApiRequest request,
+		GetAllCurrentChatMessagesApiRequest request,
 		Chat chat,
 		ICollection<ChatMessage> chatMessages,
 		CancellationToken cancellationToken)
@@ -16,7 +16,7 @@ public static class ChatMessageMockSetups
 		}
 
 		public void SetupSendAsync(
-			GetChatMessageByIdApiRequest request,
+			GetCurrentChatMessageByIdApiRequest request,
 			ChatMessage chatMessage,
 			CancellationToken cancellationToken)
 		{

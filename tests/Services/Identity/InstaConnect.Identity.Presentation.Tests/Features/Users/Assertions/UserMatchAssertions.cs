@@ -17,10 +17,10 @@ public static class UserMatchAssertions
 		}
 	}
 
-	extension(UpdateCurrentUserApiResponse response)
+	extension(UpdateUserApiResponse response)
 	{
 		public void ShouldSatisfy(
-		UpdateCurrentUserApiRequest request,
+		UpdateUserApiRequest request,
 		User user)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, user));
@@ -95,10 +95,10 @@ public static class UserMatchAssertions
 		}
 	}
 
-	extension(ActionResult<UpdateCurrentUserApiResponse> response)
+	extension(ActionResult<UpdateUserApiResponse> response)
 	{
 		public void ShouldSatisfy(
-		UpdateCurrentUserApiRequest request,
+		UpdateUserApiRequest request,
 		User user)
 		{
 			response.ShouldBeActionResultAndSatisfy(p => p.Matches(request, user));
@@ -170,7 +170,7 @@ public static class UserMatchAssertions
 			user.ShouldSatisfy(p => p.Matches(request, passwordHasher));
 		}
 
-		public void ShouldSatisfy(UpdateCurrentUserApiRequest request)
+		public void ShouldSatisfy(UpdateUserApiRequest request)
 		{
 			user.ShouldSatisfy(p => p.Matches(request));
 		}
@@ -183,7 +183,7 @@ public static class UserMatchAssertions
 			emailConfirmationTokens.ShouldSatisfy(p => p.Matches(request));
 		}
 
-		public void ShouldSatisfy(UpdateCurrentUserApiRequest request)
+		public void ShouldSatisfy(UpdateUserApiRequest request)
 		{
 			emailConfirmationTokens.ShouldSatisfy(p => p.Matches(request));
 		}
@@ -199,7 +199,7 @@ public static class UserMatchAssertions
 
 	extension(UserUpdatedEventRequest r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserApiRequest request, User entity)
+		public void ShouldSatisfy(UpdateUserApiRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}
@@ -228,7 +228,7 @@ public static class UserMatchAssertions
 
 	extension(ICollection<EmailConfirmationTokenDeletedEventRequest> r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserApiRequest request, ICollection<EmailConfirmationToken> entities)
+		public void ShouldSatisfy(UpdateUserApiRequest request, ICollection<EmailConfirmationToken> entities)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entities));
 		}
@@ -267,7 +267,7 @@ public static class UserMatchAssertions
 
 	extension(UserUpdatedNotificationRequest r)
 	{
-		public void ShouldSatisfy(UpdateCurrentUserApiRequest request, User entity)
+		public void ShouldSatisfy(UpdateUserApiRequest request, User entity)
 		{
 			r.ShouldSatisfy(r => r.Matches(request, entity));
 		}

@@ -6,11 +6,11 @@ public class GetChatMessageByIdQueryRequestBuilder
 	private string _messageId;
 	private string _currentUserId;
 
-	public GetChatMessageByIdQueryRequestBuilder(ChatMessage chatMessage, UserId currentUserId)
+	public GetChatMessageByIdQueryRequestBuilder(ChatMessage chatMessage)
 	{
 		_participantTwoId = chatMessage.Id.Id.ParticipantTwoId.Id;
 		_messageId = chatMessage.Id.MessageId;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = chatMessage.Id.Id.ParticipantOneId.Id;
 	}
 
 	public GetChatMessageByIdQueryRequestBuilder WithParticipantTwoId(UserId participantTwoId, IStringTransformer? transformer = null)

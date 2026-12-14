@@ -5,14 +5,14 @@ public static class ChatMockAssertions
 	extension(IApplicationSender sender)
 	{
 		public async Task ShouldHaveReceivedOneSendAsync(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		CancellationToken cancellationToken)
 		{
 			await sender.ShouldHaveReceivedOneSendAsync(request.IsGetAllChatsQueryRequest(), cancellationToken);
 		}
 
 		public async Task ShouldHaveReceivedOneSendAsync(
-			GetChatByIdApiRequest request,
+			GetCurrentChatByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			await sender.ShouldHaveReceivedOneSendAsync(request.IsGetChatByIdQueryRequest(), cancellationToken);

@@ -8,12 +8,12 @@ public class GetAllFollowsControllerUnitTests : BaseFollowPresentationQueryUnitT
 	private readonly GetAllFollowsApiRequestBuilder _requestBuilder;
 	private readonly GetAllFollowsApiRequest _request;
 
-	private readonly FollowController _controller;
+	private readonly FollowQueryController _controller;
 
 	public GetAllFollowsControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(Follow, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(Follow);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

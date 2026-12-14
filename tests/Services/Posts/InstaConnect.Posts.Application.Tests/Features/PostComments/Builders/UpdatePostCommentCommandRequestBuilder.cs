@@ -4,14 +4,12 @@ public class UpdatePostCommentCommandRequestBuilder
 {
 	private string _id;
 	private string _commentId;
-	private string _userId;
 	private string _content;
 
 	public UpdatePostCommentCommandRequestBuilder(PostComment postComment)
 	{
 		_id = postComment.Id.Id.Id;
 		_commentId = postComment.Id.CommentId;
-		_userId = postComment.UserId.Id;
 		_content = PostCommentDataFaker.GetContent();
 	}
 
@@ -43,20 +41,6 @@ public class UpdatePostCommentCommandRequestBuilder
 		return this;
 	}
 
-	public UpdatePostCommentCommandRequestBuilder WithUserId(UserId userId, IStringTransformer? transformer = null)
-	{
-		_userId = transformer.TryTransform(userId.Id);
-
-		return this;
-	}
-
-	public UpdatePostCommentCommandRequestBuilder WithUserId(IStringTransformer transformer)
-	{
-		_userId = transformer.Transform(_userId);
-
-		return this;
-	}
-
 	public UpdatePostCommentCommandRequestBuilder WithContent(IStringTransformer transformer)
 	{
 		_content = transformer.Transform(_content);
@@ -66,6 +50,6 @@ public class UpdatePostCommentCommandRequestBuilder
 
 	public UpdatePostCommentCommandRequest Build()
 	{
-		return new(_id, _commentId, _userId, _content);
+		return new(_id, _commentId, _content);
 	}
 }

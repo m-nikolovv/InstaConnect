@@ -18,8 +18,7 @@ public class GetPostByIdQueryServiceIntegrationTests : BasePostDomainQueryIntegr
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetPostByIdAsync(
 			Users,
 			Post,
 			PostLikes,

@@ -10,7 +10,7 @@ public static class UserGenerator
 			.Select(_ => new User(new(UserDataFaker.GetId()),
 								  UserDataFaker.GetFirstNameWithPrefix(baseUser.FirstName),
 								  UserDataFaker.GetLastNameWithPrefix(baseUser.LastName),
-								  new(UserDataFaker.GetEmailWithPrefix(baseUser.Email.Value)),
+								  new(UserDataFaker.GetEmail()),
 								  new(UserDataFaker.GetNameWithPrefix(baseUser.Name.Value)),
 								  baseUser.PasswordHash,
 								  baseUser.IsEmailConfirmed,

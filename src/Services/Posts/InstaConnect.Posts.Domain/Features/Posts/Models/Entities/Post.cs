@@ -57,9 +57,9 @@ public class Post : IEntityWithId<PostId>
 
 	public DateTimeOffset UpdatedAtUtc { get; private set; }
 
-	public bool IsNotOwnedByUser(UserId userId)
+	public bool IsOwnedByUser(UserId userId)
 	{
-		return UserId.IsNot(userId);
+		return UserId.Is(userId);
 	}
 
 	public void Update(string title, string content, DateTimeOffset updatedAtUtc)

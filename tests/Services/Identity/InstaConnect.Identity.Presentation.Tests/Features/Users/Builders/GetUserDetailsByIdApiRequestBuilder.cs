@@ -5,10 +5,10 @@ public class GetUserDetailsByIdApiRequestBuilder
 	private string _id;
 	private string _currentId;
 
-	public GetUserDetailsByIdApiRequestBuilder(User user, UserId currentId)
+	public GetUserDetailsByIdApiRequestBuilder(User user)
 	{
 		_id = user.Id.Id;
-		_currentId = currentId.Id;
+		_currentId = user.Id.Id;
 	}
 
 	public GetUserDetailsByIdApiRequestBuilder WithId(UserId id, IStringTransformer? transformer = null)

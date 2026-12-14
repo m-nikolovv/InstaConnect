@@ -2,7 +2,6 @@ using InstaConnect.Common.Tests.Features.DataAttributes.DateTimeOffsets.Base;
 using InstaConnect.Follows.Application.Features.Users.Commands.Add;
 using InstaConnect.Follows.Application.Tests.Features.Users.Builders;
 using InstaConnect.Follows.Application.Tests.Integration.Features.Users.Utilities;
-using InstaConnect.Follows.Domain.Features.Users.Models.Entities;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.CreatedAtUtc;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Follows.Tests.Features.Users.DataAttributes.FirstName;
@@ -24,6 +23,12 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		_requestBuilderFactory = new();
 		_requestBuilder = _requestBuilderFactory.Create();
 		_request = _requestBuilder.Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddUserAsync(Followers.FirstNot(Follower), CancellationToken);
+		await base.InitializeAsync();
 	}
 
 	[Theory]
@@ -144,8 +149,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserAlreadyExistsException_WhenUserAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithId(UserId).Build();
+		var userId = Followers.FirstNot(Follower).Id;
+		var request = _requestBuilder.WithId(userId).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -157,8 +162,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithId(UserId, transformer).Build();
+		var userId = Followers.FirstNot(Follower).Id;
+		var request = _requestBuilder.WithId(userId, transformer).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -168,8 +173,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithEmail(User.Email).Build();
+		var email = Followers.FirstNot(Follower).Email;
+		var request = _requestBuilder.WithEmail(email).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -181,8 +186,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithEmail(User.Email, transformer).Build();
+		var email = Followers.FirstNot(Follower).Email;
+		var request = _requestBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserEmailAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -192,8 +197,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 	public async Task SendAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithName(User.Name).Build();
+		var name = Followers.FirstNot(Follower).Name;
+		var request = _requestBuilder.WithName(name).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);
@@ -205,8 +210,8 @@ public class AddUserCommandHandlerIntegrationTests : BaseUserApplicationCommandI
 		IStringTransformer transformer)
 	{
 		// Arrange
-		await ServiceScope.AddAsync(User, CancellationToken);
-		var request = _requestBuilder.WithName(User.Name, transformer).Build();
+		var name = Followers.FirstNot(Follower).Name;
+		var request = _requestBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await Sender.ShouldThrowUserNameAlreadyExistsExceptionAsync(request, CancellationToken);

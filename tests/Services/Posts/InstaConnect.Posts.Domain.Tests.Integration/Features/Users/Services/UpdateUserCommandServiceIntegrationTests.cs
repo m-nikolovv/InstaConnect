@@ -1,7 +1,6 @@
 using InstaConnect.Posts.Domain.Features.Users.Models.Requests;
 using InstaConnect.Posts.Domain.Tests.Features.Users.Assertions;
 using InstaConnect.Posts.Domain.Tests.Features.Users.Builders;
-using InstaConnect.Posts.Domain.Tests.Features.Users.Utilities;
 using InstaConnect.Posts.Domain.Tests.Integration.Features.Users.Utilities;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.Email;
 using InstaConnect.Posts.Tests.Features.Users.DataAttributes.ProfileImage;
@@ -24,14 +23,14 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupUpdateAsync(_command, User, CancellationToken);
-		await ServiceScope.SetupUpdateCacheAsync(
-			_command,
+		await ServiceScope.SetupUpdateUserAsync(Users, CancellationToken);
+		await ServiceScope.SetupUpdateUserCacheAsync(
 			User,
 			Posts,
 			PostLikes,
 			PostComments,
 			PostCommentLikes,
+			UserId,
 			CancellationToken);
 		await base.InitializeAsync();
 	}
@@ -50,10 +49,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserEmailAlreadyExistsException_WhenUserEmailAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -65,10 +62,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithEmail(user.Email, transformer).Build();
+		var email = Users.FirstNot(User).Email;
+		var command = _commandBuilder.WithEmail(email, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserEmailAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -78,10 +73,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	public async Task UpdateAsync_ShouldThrowUserNameAlreadyExistsException_WhenUserNameAlreadyExists()
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -93,10 +86,8 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		await ServiceScope.AddAsync(user, CancellationToken);
-
-		var command = _commandBuilder.WithName(user.Name, transformer).Build();
+		var name = Users.FirstNot(User).Name;
+		var command = _commandBuilder.WithName(name, transformer).Build();
 
 		// Assert
 		await UserService.ShouldThrowUserNameAlreadyExistsExceptionAsync(command, CancellationToken);
@@ -379,7 +370,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(_command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -392,11 +383,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -409,11 +399,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -424,11 +413,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -441,11 +429,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -458,11 +445,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -473,11 +459,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -490,11 +475,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -508,11 +492,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddUserCacheAsync(command, User, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUser = await ServiceScope.GetCacheByIdAsync(command, CancellationToken);
+		var cachedUser = await ServiceScope.GetCacheByIdAsync(UserId, UserId, CancellationToken);
 
 		// Assert
 		cachedUser.ShouldBeNull();
@@ -523,7 +506,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -536,11 +519,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -553,11 +535,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -568,11 +549,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -585,11 +565,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -602,11 +581,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -617,11 +595,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -634,11 +611,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -652,11 +628,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCacheRangeAsync(command, UserPosts, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostIds, CancellationToken);
+		var cachedUserPosts = await ServiceScope.GetCacheByIdRangeAsync(UserPostIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPosts.ShouldBeEmpty();
@@ -667,7 +642,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -680,11 +655,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -697,11 +671,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -712,11 +685,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -729,11 +701,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -746,11 +717,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -761,11 +731,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -778,11 +747,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -796,11 +764,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostLikeIds, CancellationToken);
+		var cachedUserPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostLikes.ShouldBeEmpty();
@@ -811,7 +778,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -824,11 +791,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -841,11 +807,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -856,11 +821,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -873,11 +837,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -890,11 +853,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -905,11 +867,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -922,11 +883,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -940,11 +900,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentIds, CancellationToken);
+		var cachedUserPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostComments.ShouldBeEmpty();
@@ -955,7 +914,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -968,11 +927,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -985,11 +943,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1000,11 +957,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1017,11 +973,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1034,11 +989,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1049,11 +1003,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1066,11 +1019,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1084,11 +1036,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentLikes.ShouldBeEmpty();
@@ -1099,7 +1050,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1112,11 +1063,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1129,11 +1079,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1144,11 +1093,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1161,11 +1109,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1178,11 +1125,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1193,11 +1139,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1210,11 +1155,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1228,11 +1172,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostLikeCacheRangeAsync(command, UserPostsPostLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostLikeIds, CancellationToken);
+		var cachedUserPostsPostLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostLikes.ShouldBeEmpty();
@@ -1243,7 +1186,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1256,11 +1199,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1273,11 +1215,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1288,11 +1229,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1305,11 +1245,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1322,11 +1261,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1337,11 +1275,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1354,11 +1291,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1372,11 +1308,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCommentCacheRangeAsync(command, UserPostsPostComments, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentIds, CancellationToken);
+		var cachedUserPostsPostComments = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostComments.ShouldBeEmpty();
@@ -1387,7 +1322,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1400,11 +1335,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1417,11 +1351,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1432,11 +1365,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1449,11 +1381,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1466,11 +1397,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1481,11 +1411,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1498,11 +1427,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1516,11 +1444,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostsPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostsPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostsPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostsPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostsPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1531,7 +1458,7 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Act
 		await UserService.UpdateAsync(_command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(_command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1544,11 +1471,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithId(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1561,11 +1487,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1576,11 +1501,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1593,11 +1517,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithName(User.Name, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1610,11 +1533,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1625,11 +1547,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1642,11 +1563,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithEmail(User.Email, transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();
@@ -1660,11 +1580,10 @@ public class UpdateUserCommandServiceIntegrationTests : BaseUserDomainCommandInt
 	{
 		// Arrange
 		var command = _commandBuilder.WithProfileImage(transformer).Build();
-		await ServiceScope.AddPostCommentLikeCacheRangeAsync(command, UserPostCommentsPostCommentLikes, CancellationToken);
 
 		// Act
 		await UserService.UpdateAsync(command, CancellationToken);
-		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(command, UserPostCommentsPostCommentLikeIds, CancellationToken);
+		var cachedUserPostCommentsPostCommentLikes = await ServiceScope.GetCacheByIdRangeAsync(UserPostCommentsPostCommentLikeIds, UserId, CancellationToken);
 
 		// Assert
 		cachedUserPostCommentsPostCommentLikes.ShouldBeEmpty();

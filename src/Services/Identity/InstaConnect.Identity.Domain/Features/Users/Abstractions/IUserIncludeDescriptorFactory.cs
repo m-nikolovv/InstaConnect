@@ -2,7 +2,7 @@ namespace InstaConnect.Identity.Domain.Features.Users.Abstractions;
 
 public interface IUserIncludeDescriptorFactory
 {
-	public IdentityIncludeDescriptor CreateUserClaims();
+	public IdentityIncludeDescriptor CreateUserRoles();
 
 	public IdentityIncludeDescriptor CreateRefreshTokens();
 

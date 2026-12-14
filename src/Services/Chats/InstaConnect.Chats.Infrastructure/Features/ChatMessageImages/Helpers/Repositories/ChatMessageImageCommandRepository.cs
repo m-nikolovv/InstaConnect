@@ -6,14 +6,11 @@ namespace InstaConnect.Chats.Infrastructure.Features.ChatMessageImages.Helpers.R
 internal class ChatMessageImageCommandRepository : IChatMessageImageCommandRepository
 {
 	private readonly IChatMessageImageCollection _collection;
-	private readonly IChatMessageCacheHandler _messageCacheHandler;
 
 	public ChatMessageImageCommandRepository(
-		IChatMessageImageCollection collection,
-		IChatMessageCacheHandler messageCacheHandler)
+		IChatMessageImageCollection collection)
 	{
 		_collection = collection;
-		_messageCacheHandler = messageCacheHandler;
 	}
 
 	public async Task<ChatMessageImage?> GetByIdAsync(
@@ -39,24 +36,20 @@ internal class ChatMessageImageCommandRepository : IChatMessageImageCommandRepos
 	public async Task AddAsync(ChatMessageImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _messageCacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<ChatMessageImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _messageCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task DeleteAsync(ChatMessageImage entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _messageCacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task DeleteRangeAsync(IEnumerable<ChatMessageImage> entities, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteRangeAsync(entities, cancellationToken);
-		await _messageCacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 }

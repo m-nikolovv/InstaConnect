@@ -19,7 +19,7 @@ public class AddUserCommandHandlerUnitTests : BaseUserApplicationCommandUnitTest
 
 		_handler = new(Mapper, UserService);
 
-		UserService.SetupAddAsync(_request, User, CancellationToken);
+		UserService.SetupAddAsync(_request, Follower, CancellationToken);
 	}
 
 	[Fact]
@@ -29,7 +29,7 @@ public class AddUserCommandHandlerUnitTests : BaseUserApplicationCommandUnitTest
 		var response = await _handler.Handle(_request, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfy(_request, User);
+		response.ShouldSatisfy(_request, Follower);
 	}
 
 	[Fact]

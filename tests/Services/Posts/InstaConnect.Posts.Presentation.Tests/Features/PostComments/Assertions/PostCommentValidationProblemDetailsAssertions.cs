@@ -156,26 +156,6 @@ public static class PostCommentValidationProblemDetailsAssertions
 				messageTransformer);
 		}
 
-		public void ShouldSatisfyInvalidValidationForUserId(
-			UpdatePostCommentApiRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			problemDetails.ShouldSatisfyInvalidValidation(
-				request,
-				p => p.UserId,
-				messageTransformer);
-		}
-
-		public void ShouldSatisfyInvalidValidationForUserId(
-			DeletePostCommentApiRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			problemDetails.ShouldSatisfyInvalidValidation(
-				request,
-				p => p.UserId,
-				messageTransformer);
-		}
-
 		public void ShouldSatisfyInvalidValidationForUserName(
 			GetAllPostCommentsApiRequest request,
 			IStringMessageTransformer messageTransformer)

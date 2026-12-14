@@ -9,7 +9,7 @@ public abstract class BaseEmailConfirmationTokenInfrastructureCommandIntegration
 	protected IEmailConfirmationTokenIncludeBuilderFactory IncludeBuilderFactory { get; }
 
 	protected BaseEmailConfirmationTokenInfrastructureCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory)
-		: base(webApplicationFactory, isEmailConfirmed: false)
+		: base(webApplicationFactory)
 	{
 		Repository = ServiceScope.GetEmailConfirmationTokenCommandRepository();
 		IncludeBuilderFactory = ServiceScope.GetEmailConfirmationTokenIncludeBuilderFactory();

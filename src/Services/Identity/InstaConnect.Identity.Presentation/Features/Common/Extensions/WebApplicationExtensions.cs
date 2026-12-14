@@ -2,7 +2,7 @@ using InstaConnect.Common.Presentation.Features.AccessTokens.Extensions;
 using InstaConnect.Common.Presentation.Features.Controllers.Extensions;
 using InstaConnect.Common.Presentation.Features.Databases.Extensions;
 using InstaConnect.Common.Presentation.Features.Exceptions.Extensions;
-using InstaConnect.Identity.Presentation.Features.UserClaims.Extensions;
+using InstaConnect.Identity.Presentation.Features.UserRoles.Extensions;
 using InstaConnect.Identity.Presentation.Features.Users.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Features.Common.Extensions;
@@ -22,7 +22,7 @@ public static class WebApplicationExtensions
 				.MapApiControllers()
 				.MapHealthCheckEndpoints()
 				.MapUserHub()
-				.MapUserClaimHub();
+				.MapUserRoleHub();
 		}
 
 		public async Task RunPresentationAsync(CancellationToken cancellationToken)

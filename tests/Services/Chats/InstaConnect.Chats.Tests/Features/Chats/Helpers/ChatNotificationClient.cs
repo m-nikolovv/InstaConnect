@@ -1,38 +1,32 @@
-using System.Threading.Channels;
-
 using InstaConnect.Chats.Presentation.Features.Chats.Abstractions;
 using InstaConnect.Chats.Tests.Features.Chats.Abstractions;
-
-using Microsoft.AspNetCore.SignalR.Client;
+using InstaConnect.Common.Tests.Features.Abstractions;
 
 namespace InstaConnect.Chats.Tests.Features.Chats.Helpers;
 
 public class ChatNotificationClient : IChatNotificationClient
 {
-	private readonly HubConnection _connection;
-	private readonly Channel<ChatAddedNotificationRequest> _addedChannel = Channel.CreateUnbounded<ChatAddedNotificationRequest>();
+	private readonly INotificationClient _notificationClient;
 
-	public ChatNotificationClient(HubConnection connection)
+	public ChatNotificationClient(INotificationClient notificationClient)
 	{
-		_connection = connection;
-		_connection.On<ChatAddedNotificationRequest>(nameof(IChatHubClient.Added), request =>
-			_addedChannel.Writer.TryWrite(request));
+		_notificationClient = notificationClient;
+		_notificationClient
+			.On<ChatAddedNotificationRequest>(nameof(IChatHubClient.Added));
 	}
 
 	public async Task StartAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StartAsync(cancellationToken);
+		await _notificationClient.StartAsync(cancellationToken);
 	}
 
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StopAsync(cancellationToken);
+		await _notificationClient.StopAsync(cancellationToken);
 	}
 
 	public async Task<ChatAddedNotificationRequest> PublishedAddedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _addedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<ChatAddedNotificationRequest>(cancellationToken);
 	}
 }

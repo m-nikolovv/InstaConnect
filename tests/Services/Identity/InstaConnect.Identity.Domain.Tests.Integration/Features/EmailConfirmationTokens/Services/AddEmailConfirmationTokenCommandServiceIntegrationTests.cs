@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Domain.Features.EmailConfirmationTokens.Models.Requests;
 using InstaConnect.Identity.Domain.Tests.Features.EmailConfirmationTokens.Assertions;
 using InstaConnect.Identity.Domain.Tests.Features.EmailConfirmationTokens.Builders;
-using InstaConnect.Identity.Domain.Tests.Features.EmailConfirmationTokens.Utilities;
 using InstaConnect.Identity.Domain.Tests.Integration.Features.EmailConfirmationTokens.Utilities;
 
 namespace InstaConnect.Identity.Domain.Tests.Integration.Features.EmailConfirmationTokens.Services;
@@ -22,7 +21,7 @@ public class AddEmailConfirmationTokenCommandServiceIntegrationTests : BaseEmail
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_command, User, CancellationToken);
+		await ServiceScope.SetupAddEmailConfirmationTokenAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 

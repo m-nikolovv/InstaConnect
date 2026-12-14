@@ -10,7 +10,7 @@ internal class ChatPresentationMappings : IRegister
 {
 	public void Register(TypeAdapterConfig config)
 	{
-		config.NewConfig<GetAllChatsApiRequest, GetAllChatsQueryRequest>()
+		config.NewConfig<GetAllCurrentChatsApiRequest, GetAllChatsQueryRequest>()
 			.ConstructUsing(src => new(
 				src.ParticipantTwoName,
 				src.CurrentUserId,
@@ -19,15 +19,15 @@ internal class ChatPresentationMappings : IRegister
 				src.Page,
 				src.PageSize));
 
-		config.NewConfig<GetAllChatsQueryResponse, GetAllChatsApiResponse>()
+		config.NewConfig<GetAllChatsQueryResponse, GetAllCurrentChatsApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<ChatCollectionApiResponse>(config)));
 
-		config.NewConfig<GetChatByIdApiRequest, GetChatByIdQueryRequest>()
+		config.NewConfig<GetCurrentChatByIdApiRequest, GetChatByIdQueryRequest>()
 			.ConstructUsing(src => new(
 				src.ParticipantTwoId,
 				src.CurrentUserId));
 
-		config.NewConfig<GetChatByIdQueryResponse, GetChatByIdApiResponse>()
+		config.NewConfig<GetChatByIdQueryResponse, GetCurrentChatByIdApiResponse>()
 			.ConstructUsing(src => new(src.Response.Adapt<ChatApiResponse>(config)));
 
 		config.NewConfig<AddChatApiRequest, AddChatCommandRequest>()

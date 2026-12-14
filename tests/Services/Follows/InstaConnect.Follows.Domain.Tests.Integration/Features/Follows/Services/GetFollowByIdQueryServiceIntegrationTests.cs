@@ -12,14 +12,13 @@ public class GetFollowByIdQueryServiceIntegrationTests : BaseFollowDomainQueryIn
 		: base(webApplicationFactory)
 	{
 		_queryBuilderFactory = new();
-		_queryBuilder = _queryBuilderFactory.Create(Follow, UserId);
+		_queryBuilder = _queryBuilderFactory.Create(Follow);
 		_query = _queryBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(
-			_query,
+		await ServiceScope.SetupGetFollowByIdAsync(
 			Follower,
 			Following,
 			Follow,

@@ -8,7 +8,7 @@ public class AddChatMessageImageCommandRepositoryUnitTests : BaseChatMessageImag
 
 	public AddChatMessageImageCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, MessageCacheHandler);
+		_repository = new(Collection);
 	}
 
 	[Fact]
@@ -19,15 +19,5 @@ public class AddChatMessageImageCommandRepositoryUnitTests : BaseChatMessageImag
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddAsync(ChatMessageImage, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldCallTheMessageCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddAsync(ChatMessageImage, CancellationToken);
-
-		// Assert
-		await MessageCacheHandler.ShouldHaveReceivedOneDeleteAsync(ChatMessageImage, CancellationToken);
 	}
 }

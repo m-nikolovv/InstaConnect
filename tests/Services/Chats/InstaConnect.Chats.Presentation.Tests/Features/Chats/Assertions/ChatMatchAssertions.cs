@@ -18,27 +18,27 @@ public static class ChatMatchAssertions
 		}
 	}
 
-	extension(GetChatByIdApiResponse response)
+	extension(GetCurrentChatByIdApiResponse response)
 	{
 		public void ShouldSatisfy(
-		GetChatByIdApiRequest request,
+		GetCurrentChatByIdApiRequest request,
 		Chat chat)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, chat));
 		}
 
 		public void ShouldSatisfyInverted(
-		GetChatByIdApiRequest request,
+		GetCurrentChatByIdApiRequest request,
 		Chat chat)
 		{
 			response.ShouldSatisfy(p => p.MatchesInverted(request, chat));
 		}
 	}
 
-	extension(GetAllChatsApiResponse response)
+	extension(GetAllCurrentChatsApiResponse response)
 	{
 		public void ShouldSatisfy(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantOne,
 		ICollection<Chat> chats)
 		{
@@ -46,7 +46,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfy(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			User participantOne,
 			ICollection<Chat> chats,
 			ISortEnumTermTransformer<Chat> termTransformer)
@@ -55,7 +55,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantTwo,
 		ICollection<Chat> chats)
 		{
@@ -63,7 +63,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-			GetAllChatsApiRequest request,
+			GetAllCurrentChatsApiRequest request,
 			User participantTwo,
 			ICollection<Chat> chats,
 			ISortEnumTermTransformer<Chat> termTransformer)
@@ -82,27 +82,27 @@ public static class ChatMatchAssertions
 		}
 	}
 
-	extension(ActionResult<GetChatByIdApiResponse> response)
+	extension(ActionResult<GetCurrentChatByIdApiResponse> response)
 	{
 		public void ShouldSatisfy(
-		GetChatByIdApiRequest request,
+		GetCurrentChatByIdApiRequest request,
 		Chat chat)
 		{
 			response.ShouldBeActionResultAndSatisfy(p => p.Matches(request, chat));
 		}
 
 		public void ShouldSatisfyInverted(
-		GetChatByIdApiRequest request,
+		GetCurrentChatByIdApiRequest request,
 		Chat chat)
 		{
 			response.ShouldBeActionResultAndSatisfy(p => p.MatchesInverted(request, chat));
 		}
 	}
 
-	extension(ActionResult<GetAllChatsApiResponse> response)
+	extension(ActionResult<GetAllCurrentChatsApiResponse> response)
 	{
 		public void ShouldSatisfy(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantOne,
 		ICollection<Chat> chats)
 		{
@@ -110,7 +110,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfy(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantOne,
 		ICollection<Chat> chats,
 		ISortEnumTermTransformer<Chat> termTransformer)
@@ -119,7 +119,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantTwo,
 		ICollection<Chat> chats)
 		{
@@ -127,7 +127,7 @@ public static class ChatMatchAssertions
 		}
 
 		public void ShouldSatisfyInverted(
-		GetAllChatsApiRequest request,
+		GetAllCurrentChatsApiRequest request,
 		User participantTwo,
 		ICollection<Chat> chats,
 		ISortEnumTermTransformer<Chat> termTransformer)
@@ -155,7 +155,7 @@ public static class ChatMatchAssertions
 	extension(ChatResponse? response)
 	{
 		public void ShouldSatisfy(
-		GetChatByIdApiRequest request,
+		GetCurrentChatByIdApiRequest request,
 		Chat chat)
 		{
 			response.ShouldSatisfy(p => p.Matches(request, chat));

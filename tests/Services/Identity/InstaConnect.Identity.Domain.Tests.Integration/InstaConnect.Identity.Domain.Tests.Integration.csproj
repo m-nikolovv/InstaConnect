@@ -12,8 +12,8 @@
     <Using Include="InstaConnect.Identity.Tests.Features.EmailConfirmationTokens.Utilities" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Utilities" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Utilities" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

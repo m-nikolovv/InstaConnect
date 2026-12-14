@@ -1,3 +1,5 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
@@ -7,24 +9,32 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	private readonly GetCurrentUserDetailsByIdApiRequestBuilder _requestBuilder;
 	private readonly GetCurrentUserDetailsByIdApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetCurrentUserDetailsByIdFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Users, CancellationToken);
 	}
 
 	[Fact]
 	public async Task GetCurrentDetailsByIdAsync_ShouldReturnUnauthorizedStatusCode_WhenRequestIsUnauthorized()
 	{
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdUnauthorizedStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, CancellationToken);
 
 		// Assert
 		response.ShouldBeUnauthorized();
@@ -33,14 +43,15 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	[Theory]
 	[UserIdTooShortData]
 	[UserIdTooLongData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldHaveBadRequestStatusCode_WhenCurrentIdIsInvalid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldHaveBadRequestStatusCode_WhenIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -49,17 +60,18 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	[Theory]
 	[UserIdTooShortWithMessageData]
 	[UserIdTooLongWithMessageData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldHaveBadRequestProblemDetails_WhenCurrentIdIsInvalid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldHaveBadRequestProblemDetails_WhenIdIsInvalid(
 		IStringTransformer transformer, IStringMessageTransformer messageTransformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
+		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
 	}
 
 	[Fact]
@@ -69,7 +81,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -82,7 +94,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(_request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -92,7 +104,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	public async Task GetCurrentDetailsByIdAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -100,14 +112,15 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldHaveOkStatusCode_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldHaveOkStatusCode_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -117,7 +130,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	public async Task GetCurrentDetailsByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdAsync(_request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, User);
@@ -125,14 +138,15 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldReturnResponse_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldReturnResponse_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetCurrentDetailsByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetCurrentDetailsByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User);
@@ -142,7 +156,7 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 	public async Task GetCurrentDetailsByIdAsync_ShouldCacheUser_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.GetCurrentDetailsByIdAsync(_request, CancellationToken);
+		await ApiClient.GetCurrentDetailsByIdAsync(_request, _accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
@@ -151,14 +165,15 @@ public class GetCurrentUserDetailsByIdFunctionalTests : BaseUserPresentationQuer
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task GetCurrentDetailsByIdAsync_ShouldCacheUser_WhenRequestAndCurrentIdAreValid(
+	public async Task GetCurrentDetailsByIdAsync_ShouldCacheUser_WhenRequestAndIdAreValid(
 		IStringTransformer transformer)
 	{
 		// Arrange
-		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var request = _requestBuilder.WithId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetCurrentDetailsByIdAsync(request, CancellationToken);
+		await ApiClient.GetCurrentDetailsByIdAsync(request, accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert

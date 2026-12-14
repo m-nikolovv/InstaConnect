@@ -11,7 +11,7 @@ public class IssueRefreshTokenControllerUnitTests : BaseRefreshTokenPresentation
 	private readonly IssueRefreshTokenApiRequestBuilder _requestBuilder;
 	private readonly IssueRefreshTokenApiRequest _request;
 
-	private readonly RefreshTokenController _controller;
+	private readonly RefreshTokenCommandController _controller;
 
 	public IssueRefreshTokenControllerUnitTests()
 	{

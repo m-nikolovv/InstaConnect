@@ -6,7 +6,7 @@ namespace InstaConnect.Posts.Presentation.Tests.Integration.Features.PostComment
 
 public abstract class BasePostCommentLikePresentationCommandIntegrationTest : BasePostCommentLikeWebCommandTest
 {
-	protected PostCommentLikeController Controller { get; }
+	protected PostCommentLikeCommandController Controller { get; }
 
 	protected IPostCommentLikeEventClient CommentLikeEventClient { get; }
 
@@ -14,7 +14,7 @@ public abstract class BasePostCommentLikePresentationCommandIntegrationTest : Ba
 
 	protected BasePostCommentLikePresentationCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetPostCommentLikeController();
+		Controller = ServiceScope.GetPostCommentLikeCommandController();
 		CommentLikeEventClient = webApplicationFactory.CreateCommentLikeEventClient();
 		CommentLikeNotificationClient = webApplicationFactory.CreateCommentLikeNotificationClient(UserId);
 	}

@@ -8,17 +8,27 @@ public static class ChatSetups
 {
 	extension(IServiceProvider serviceProvider)
 	{
-		public ChatController GetChatController()
+		public ChatCommandController GetChatCommandController()
 		{
-			return serviceProvider.GetRequiredService<ChatController>();
+			return serviceProvider.GetRequiredService<ChatCommandController>();
+		}
+
+		public ChatQueryController GetChatQueryController()
+		{
+			return serviceProvider.GetRequiredService<ChatQueryController>();
 		}
 	}
 
 	extension(IServiceScope serviceScope)
 	{
-		public ChatController GetChatController()
+		public ChatCommandController GetChatCommandController()
 		{
-			return serviceScope.ServiceProvider.GetChatController();
+			return serviceScope.ServiceProvider.GetChatCommandController();
+		}
+
+		public ChatQueryController GetChatQueryController()
+		{
+			return serviceScope.ServiceProvider.GetChatQueryController();
 		}
 
 		internal async Task<Chat?> GetByIdAsync(
@@ -49,41 +59,10 @@ public static class ChatSetups
 		}
 
 		public async Task<ChatResponse?> GetCacheByIdAsync(
-			GetChatByIdApiRequest request,
+			GetCurrentChatByIdApiRequest request,
 			CancellationToken cancellationToken)
 		{
 			return await serviceScope.GetCacheByIdAsync(new ChatId(new UserId(request.CurrentUserId), new UserId(request.ParticipantTwoId)), new UserId(request.CurrentUserId), cancellationToken);
-		}
-
-		public async Task SetupAddAsync(
-			AddChatApiRequest request,
-			User participantOne,
-			User participantTwo,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupAddChatAsync(participantOne, participantTwo, cancellationToken);
-		}
-
-		public async Task SetupGetAllAsync(
-			GetAllChatsApiRequest request,
-			ICollection<User> participantOnes,
-			ICollection<User> participantTwos,
-			ICollection<Chat> chats,
-			ICollection<ChatMessage> chatMessages,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupGetAllChatsAsync(participantOnes, participantTwos, chats, chatMessages, cancellationToken);
-		}
-
-		public async Task SetupGetByIdAsync(
-			GetChatByIdApiRequest request,
-			User participantOne,
-			User participantTwo,
-			Chat chat,
-			ICollection<ChatMessage> chatMessages,
-			CancellationToken cancellationToken)
-		{
-			await serviceScope.SetupGetChatByIdAsync(participantOne, participantTwo, chat, chatMessages, cancellationToken);
 		}
 	}
 }

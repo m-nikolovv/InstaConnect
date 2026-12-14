@@ -161,34 +161,6 @@ public static class PostCommentValidationExceptionAssertions
 		}
 
 		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			UpdatePostCommentCommandRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
-			DeletePostCommentCommandRequest request,
-			IStringMessageTransformer messageTransformer,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowInvalidValidationExceptionAsync(
-				request,
-				p => p.UserId,
-				messageTransformer,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowInvalidValidationExceptionForUserIdAsync(
 			GetAllPostCommentsForUserQueryRequest request,
 			IStringMessageTransformer messageTransformer,
 			CancellationToken cancellationToken)

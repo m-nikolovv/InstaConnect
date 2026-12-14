@@ -1,64 +1,84 @@
+using InstaConnect.Common.Presentation.Tests.Features.Abstractions;
+using InstaConnect.Identity.Presentation.Features.ForgotPasswordTokens.Utilities;
 using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Abstractions;
-using InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Extensions;
 
 namespace InstaConnect.Identity.Presentation.Tests.Features.ForgotPasswordTokens.Helpers;
 
 internal class ForgotPasswordTokenApiClient : IForgotPasswordTokenApiClient
 {
-	private readonly HttpClient _httpClient;
+	private readonly IApiClient _apiClient;
 
-	public ForgotPasswordTokenApiClient(HttpClient httpClient)
+	public ForgotPasswordTokenApiClient(IApiClient apiClient)
 	{
-		_httpClient = httpClient;
+		_apiClient = apiClient;
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
 		AddForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await _httpClient.AddResponseMessageAsync(request, cancellationToken);
+		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task AddAsync(
 		AddForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		await _httpClient.AddResponseMessageAsync(request, cancellationToken);
+		await AddResponseMessageAsync(request, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
 		AddForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await _httpClient.AddResponseMessageAsync(request, cancellationToken);
+		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
+	}
+
+	private async Task<HttpResponseMessage> AddResponseMessageAsync(
+		AddForgotPasswordTokenApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var route = ForgotPasswordTokenRouteFactory.GetRoute(request);
+
+		return await _apiClient
+			.PostAsync(route, null, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> VerifyProblemDetailsAsync(
 		VerifyForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await _httpClient.VerifyResponseMessageAsync(request, cancellationToken);
+		var response = await VerifyResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
+		return await _apiClient.GetProblemDetailsFromJsonAsync(response, cancellationToken);
 	}
 
 	public async Task VerifyAsync(
 		VerifyForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		await _httpClient.VerifyResponseMessageAsync(request, cancellationToken);
+		await VerifyResponseMessageAsync(request, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> VerifyStatusCodeAsync(
 		VerifyForgotPasswordTokenApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var response = await _httpClient.VerifyResponseMessageAsync(request, cancellationToken);
+		var response = await VerifyResponseMessageAsync(request, cancellationToken);
 
-		return response.GetStatusCode();
+		return _apiClient.GetStatusCode(response);
+	}
+	private async Task<HttpResponseMessage> VerifyResponseMessageAsync(
+		VerifyForgotPasswordTokenApiRequest request,
+		CancellationToken cancellationToken)
+	{
+		var route = ForgotPasswordTokenRouteFactory.GetRoute(request);
+
+		return await _apiClient
+			.PutAsJsonAsync(route, request.Body, cancellationToken);
 	}
 }

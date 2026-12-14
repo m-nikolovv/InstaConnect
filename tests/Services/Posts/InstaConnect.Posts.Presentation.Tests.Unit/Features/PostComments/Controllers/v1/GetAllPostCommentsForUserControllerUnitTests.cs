@@ -6,7 +6,7 @@ public class GetAllPostCommentsForUserControllerUnitTests : BasePostCommentPrese
 	private readonly GetAllPostCommentsForUserApiRequestBuilder _requestBuilder;
 	private readonly GetAllPostCommentsForUserApiRequest _request;
 
-	private readonly UserPostCommentController _controller;
+	private readonly UserPostCommentQueryController _controller;
 
 	public GetAllPostCommentsForUserControllerUnitTests()
 	{

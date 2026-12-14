@@ -7,7 +7,7 @@ namespace InstaConnect.Follows.Presentation.Tests.Integration.Features.Follows.U
 
 public abstract class BaseFollowPresentationCommandIntegrationTest : BaseFollowWebCommandTest
 {
-	protected FollowController Controller { get; }
+	protected FollowCommandController Controller { get; }
 
 	protected IFollowEventClient EventClient { get; }
 
@@ -15,7 +15,7 @@ public abstract class BaseFollowPresentationCommandIntegrationTest : BaseFollowW
 
 	protected BaseFollowPresentationCommandIntegrationTest(FollowsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetFollowController();
+		Controller = ServiceScope.GetFollowCommandController();
 		EventClient = webApplicationFactory.CreateEventClient();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(FollowingId);
 	}

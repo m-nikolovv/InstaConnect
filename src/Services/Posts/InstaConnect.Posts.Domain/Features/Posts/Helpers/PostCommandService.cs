@@ -94,11 +94,6 @@ internal class PostCommandService : IPostCommandService
 			throw new PostNotFoundException(command.Id);
 		}
 
-		if (post.IsNotOwnedByUser(command.UserId))
-		{
-			throw new PostForbiddenException(command.Id, command.UserId);
-		}
-
 		post.Update(command.Title, command.Content, _dateTimeProvider.GetOffsetUtcNow());
 
 		var summary = await _summarizer.SummarizeAsync(post, cancellationToken);
@@ -123,11 +118,6 @@ internal class PostCommandService : IPostCommandService
 		if (post == null)
 		{
 			throw new PostNotFoundException(command.Id);
-		}
-
-		if (post.IsNotOwnedByUser(command.UserId))
-		{
-			throw new PostForbiddenException(command.Id, command.UserId);
 		}
 
 		await _repository.DeleteAsync(post, cancellationToken);

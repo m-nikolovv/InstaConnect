@@ -2,8 +2,8 @@ namespace InstaConnect.Posts.Presentation.Tests.Features.PostCommentLikes.Builde
 
 public class GetPostCommentLikeByIdApiRequestBuilderFactory
 {
-	public GetPostCommentLikeByIdApiRequestBuilder Create(PostCommentLike postCommentLike, UserId currentUserId)
+	public GetPostCommentLikeByIdApiRequestBuilder Create(PostCommentLike postCommentLike)
 	{
-		return new GetPostCommentLikeByIdApiRequestBuilder(postCommentLike, currentUserId);
+		return new GetPostCommentLikeByIdApiRequestBuilder(postCommentLike);
 	}
 }

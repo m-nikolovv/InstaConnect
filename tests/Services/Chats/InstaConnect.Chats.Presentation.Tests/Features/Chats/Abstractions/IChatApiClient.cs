@@ -1,20 +1,27 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
+
 namespace InstaConnect.Chats.Presentation.Tests.Features.Chats.Abstractions;
 
 public interface IChatApiClient
 {
-	public Task<AddChatApiResponse> AddAsync(AddChatApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(GetAllCurrentChatsApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(GetAllCurrentChatsApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetAllCurrentChatsApiResponse> GetAllCurrentAsync(GetAllCurrentChatsApiRequest request, CancellationToken cancellationToken);
+	public Task<GetAllCurrentChatsApiResponse> GetAllCurrentAsync(GetAllCurrentChatsApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(GetAllCurrentChatsApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(GetAllCurrentChatsApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
+	public Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(GetCurrentChatByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(GetCurrentChatByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetCurrentChatByIdApiResponse> GetCurrentByIdAsync(GetCurrentChatByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<GetCurrentChatByIdApiResponse> GetCurrentByIdAsync(GetCurrentChatByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(GetCurrentChatByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(GetCurrentChatByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
 	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddChatApiRequest request, CancellationToken cancellationToken);
-	public Task<ApplicationProblemDetails> AddUnauthorizedProblemDetailsAsync(AddChatApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddChatApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<AddChatApiResponse> AddAsync(AddChatApiRequest request, CancellationToken cancellationToken);
+	public Task<AddChatApiResponse> AddAsync(AddChatApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
 	public Task<HttpStatusCode> AddStatusCodeAsync(AddChatApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> AddUnauthorizedStatusCodeAsync(AddChatApiRequest request, CancellationToken cancellationToken);
-
-	public Task<GetAllChatsApiResponse> GetAllAsync(GetAllChatsApiRequest request, CancellationToken cancellationToken);
-	public Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(GetAllChatsApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> GetAllStatusCodeAsync(GetAllChatsApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> GetAllUnauthorizedStatusCodeAsync(GetAllChatsApiRequest request, CancellationToken cancellationToken);
-
-	public Task<GetChatByIdApiResponse> GetByIdAsync(GetChatByIdApiRequest request, CancellationToken cancellationToken);
-	public Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(GetChatByIdApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> GetByIdStatusCodeAsync(GetChatByIdApiRequest request, CancellationToken cancellationToken);
-	public Task<HttpStatusCode> GetByIdUnauthorizedStatusCodeAsync(GetChatByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> AddStatusCodeAsync(AddChatApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
 }

@@ -20,12 +20,12 @@
     <Using Include="InstaConnect.Identity.Tests.Features.Users.DataAttributes.Name" />
   </ItemGroup>
 
-  <ItemGroup Label="UserClaims">
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Assertions" />
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Builders" />
-    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserClaims.Utilities" />
-    <Using Include="InstaConnect.Identity.Application.Tests.Unit.Features.UserClaims.Utilities" />
-    <Using Include="InstaConnect.Identity.Tests.Features.UserClaims.Assertions" />
+  <ItemGroup Label="UserRoles">
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Assertions" />
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Builders" />
+    <Using Include="InstaConnect.Identity.Application.Tests.Features.UserRoles.Utilities" />
+    <Using Include="InstaConnect.Identity.Application.Tests.Unit.Features.UserRoles.Utilities" />
+    <Using Include="InstaConnect.Identity.Tests.Features.UserRoles.Assertions" />
   </ItemGroup>
 
   <ItemGroup Label="RefreshTokens">

@@ -1,3 +1,4 @@
+using InstaConnect.Common.Domain.Features.AccessTokens.Models;
 
 namespace InstaConnect.Identity.Presentation.Tests.Functional.Features.Users.Endpoints;
 
@@ -7,17 +8,25 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	private readonly GetUserByIdApiRequestBuilder _requestBuilder;
 	private readonly GetUserByIdApiRequest _request;
 
+	private readonly AccessTokenBuilderFactory _accessTokenBuilderFactory;
+	private readonly AccessTokenBuilder _accessTokenBuilder;
+	private readonly AccessToken _accessToken;
+
 	public GetUserByIdFunctionalTests(IdentityWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
+
+		_accessTokenBuilderFactory = new(BaseAccessTokenGenerator);
+		_accessTokenBuilder = _accessTokenBuilderFactory.Create(User);
+		_accessToken = _accessTokenBuilder.Build();
 	}
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupGetByIdAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupGetUserByIdAsync(Users, CancellationToken);
 	}
 
 	[Theory]
@@ -30,7 +39,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -46,7 +55,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForId(request, messageTransformer);
@@ -59,9 +68,10 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeBadRequest();
@@ -74,9 +84,10 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyInvalidValidationForCurrentId(request, messageTransformer);
@@ -89,7 +100,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeNotFound();
@@ -102,7 +113,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		await ServiceScope.DeleteAsync(User, CancellationToken);
 
 		// Act
-		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdProblemDetailsAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfyUserNotFound(_request);
@@ -112,7 +123,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -127,7 +138,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -141,9 +152,10 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdStatusCodeAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldBeOk();
@@ -153,7 +165,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
 	{
 		// Act
-		var response = await ApiClient.GetByIdAsync(_request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(_request, User);
@@ -168,7 +180,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User);
@@ -182,9 +194,10 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		var response = await ApiClient.GetByIdAsync(request, CancellationToken);
+		var response = await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 
 		// Assert
 		response.ShouldSatisfy(request, User);
@@ -194,7 +207,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	public async Task GetByIdAsync_ShouldCacheUser_WhenRequestIsValid()
 	{
 		// Act
-		await ApiClient.GetByIdAsync(_request, CancellationToken);
+		await ApiClient.GetByIdAsync(_request, _accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
 
 		// Assert
@@ -210,7 +223,7 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 		var request = _requestBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, CancellationToken);
+		await ApiClient.GetByIdAsync(request, _accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert
@@ -225,9 +238,10 @@ public class GetUserByIdFunctionalTests : BaseUserPresentationQueryFunctionalTes
 	{
 		// Arrange
 		var request = _requestBuilder.WithCurrentId(transformer).Build();
+		var accessToken = _accessTokenBuilder.WithId(transformer).Build();
 
 		// Act
-		await ApiClient.GetByIdAsync(request, CancellationToken);
+		await ApiClient.GetByIdAsync(request, accessToken, CancellationToken);
 		var cachedUser = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
 
 		// Assert

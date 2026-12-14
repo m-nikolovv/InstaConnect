@@ -16,7 +16,7 @@ public class GetUsersTotalCountQueryRepositoryUnitTests : BaseUserInfrastructure
 		_filterQueryBuilder = _filterQueryBuilderFactory.Create(User);
 		_filterQuery = _filterQueryBuilder.Build();
 
-		_repository = new(Collection, CacheHandler);
+		_repository = new(Collection);
 
 		Collection.SetupAggregateFluent(_filterQuery, Fluent);
 		Fluent.SetupMatch(_filterQuery);

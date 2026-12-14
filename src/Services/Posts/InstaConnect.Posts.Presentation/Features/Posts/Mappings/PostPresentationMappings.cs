@@ -58,7 +58,6 @@ internal class PostPresentationMappings : IRegister
 		config.NewConfig<UpdatePostApiRequest, UpdatePostCommandRequest>()
 			.ConstructUsing(src => new(
 				src.Id,
-				src.UserId,
 				src.Body.Title,
 				src.Body.Content));
 

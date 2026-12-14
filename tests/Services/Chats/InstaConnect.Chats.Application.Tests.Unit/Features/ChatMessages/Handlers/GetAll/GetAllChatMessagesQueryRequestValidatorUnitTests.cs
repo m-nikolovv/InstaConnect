@@ -18,7 +18,7 @@ public class GetAllChatMessagesQueryRequestValidatorUnitTests : BaseChatMessageA
 	public GetAllChatMessagesQueryRequestValidatorUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(ChatMessage, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(ChatMessage);
 		_request = _requestBuilder.Build();
 
 		_requestValidator = new();

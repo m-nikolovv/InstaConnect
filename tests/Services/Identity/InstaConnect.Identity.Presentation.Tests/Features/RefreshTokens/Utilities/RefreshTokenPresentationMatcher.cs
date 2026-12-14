@@ -1,4 +1,4 @@
-using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.DeleteCurrent;
+using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Delete;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Issue;
 using InstaConnect.Identity.Application.Features.RefreshTokens.Commands.Rotate;
 
@@ -34,9 +34,9 @@ public static class RefreshTokenPresentationMatcher
 
 	extension(DeleteCurrentRefreshTokenApiRequest request)
 	{
-		public DeleteCurrentRefreshTokenCommandRequest IsDeleteCurrentRefreshTokenCommandRequest()
+		public DeleteRefreshTokenCommandRequest IsDeleteRefreshTokenCommandRequest()
 		{
-			return Matcher.Is<DeleteCurrentRefreshTokenCommandRequest>(p => p.Matches(request));
+			return Matcher.Is<DeleteRefreshTokenCommandRequest>(p => p.Matches(request));
 		}
 	}
 }

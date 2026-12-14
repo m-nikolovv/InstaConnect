@@ -9,13 +9,6 @@ public static class PostExceptionErrorMessages
 		return Format.FormatCurrentCulture(id.Id);
 	}
 
-	public static string GetForbiddenMessage(PostId id, UserId userId)
-	{
-		const string Format = "Post(id: {0}) is not owned by User(id: {1})";
-
-		return Format.FormatCurrentCulture(id.Id, userId.Id);
-	}
-
 	public static string GetSortTermNotSupportedMessage(PostsSortTerm sortTerm)
 	{
 		const string Format = "PostsSortTerm(type: {0}) is not supported";

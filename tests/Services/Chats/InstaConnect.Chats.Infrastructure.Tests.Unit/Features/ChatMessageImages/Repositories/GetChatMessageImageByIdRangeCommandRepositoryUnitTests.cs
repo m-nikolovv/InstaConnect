@@ -9,7 +9,7 @@ public class GetChatMessageImageByIdRangeCommandRepositoryUnitTests : BaseChatMe
 
 	public GetChatMessageImageByIdRangeCommandRepositoryUnitTests()
 	{
-		_repository = new(Collection, MessageCacheHandler);
+		_repository = new(Collection);
 
 		Collection.SetupAggregateFluent(ChatMessageImageIds, Fluent);
 		Fluent.SetupMatch(ChatMessageImageIds);

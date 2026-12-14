@@ -7,7 +7,7 @@ public static class UserProblemDetailsAssertions
 	extension(ApplicationProblemDetails problemDetails)
 	{
 		public void ShouldSatisfyUserNotFound(
-			UpdateCurrentUserApiRequest request)
+			UpdateUserApiRequest request)
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
@@ -35,7 +35,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNotFound(
@@ -43,7 +43,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNotFound(
@@ -59,7 +59,7 @@ public static class UserProblemDetailsAssertions
 		{
 			problemDetails.ShouldSatisfyUserNotFound(
 				request,
-				r => r.CurrentId);
+				r => r.Id);
 		}
 
 		public void ShouldSatisfyUserNameAlreadyTaken(
@@ -71,7 +71,7 @@ public static class UserProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyUserNameAlreadyTaken(
-			UpdateCurrentUserApiRequest request)
+			UpdateUserApiRequest request)
 		{
 			problemDetails.ShouldSatisfyUserNameAlreadyTaken(
 				request,
@@ -87,7 +87,7 @@ public static class UserProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyUserEmailAlreadyTaken(
-			UpdateCurrentUserApiRequest request)
+			UpdateUserApiRequest request)
 		{
 			problemDetails.ShouldSatisfyUserEmailAlreadyTaken(
 				request,

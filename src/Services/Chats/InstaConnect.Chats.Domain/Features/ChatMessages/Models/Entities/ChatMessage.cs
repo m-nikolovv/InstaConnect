@@ -57,6 +57,11 @@ public class ChatMessage : IEntityWithId<ChatMessageId>
 		Summary = summary;
 	}
 
+	public bool IsOwnedByUser(UserId userId)
+	{
+		return SenderId.Is(userId);
+	}
+
 	public ChatMessage AddSender(User? sender)
 	{
 		Sender = sender;

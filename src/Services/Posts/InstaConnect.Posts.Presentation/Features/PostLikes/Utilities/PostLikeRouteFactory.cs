@@ -69,7 +69,7 @@ public static class PostLikeRouteFactory
 		return GetDefault(request.Id);
 	}
 
-	public static string GetRoute(DeletePostLikeApiRequest request)
+	public static string GetRoute(DeleteCurrentPostLikeApiRequest request)
 	{
 		return GetCurrent(request.Id);
 	}

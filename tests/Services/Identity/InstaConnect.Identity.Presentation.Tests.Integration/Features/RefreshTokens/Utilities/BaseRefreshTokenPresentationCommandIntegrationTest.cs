@@ -4,10 +4,10 @@ namespace InstaConnect.Identity.Presentation.Tests.Integration.Features.RefreshT
 
 public abstract class BaseRefreshTokenPresentationCommandIntegrationTest : BaseRefreshTokenWebCommandTest
 {
-	protected RefreshTokenController Controller { get; }
+	protected RefreshTokenCommandController Controller { get; }
 
 	protected BaseRefreshTokenPresentationCommandIntegrationTest(IdentityWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetRefreshTokenController();
+		Controller = ServiceScope.GetRefreshTokenCommandController();
 	}
 }

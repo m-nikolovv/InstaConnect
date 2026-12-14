@@ -11,7 +11,7 @@ public class AddForgotPasswordTokenControllerUnitTests : BaseForgotPasswordToken
 	private readonly AddForgotPasswordTokenApiRequestBuilder _requestBuilder;
 	private readonly AddForgotPasswordTokenApiRequest _request;
 
-	private readonly ForgotPasswordTokenController _controller;
+	private readonly ForgotPasswordTokenCommandController _controller;
 
 	public AddForgotPasswordTokenControllerUnitTests()
 	{

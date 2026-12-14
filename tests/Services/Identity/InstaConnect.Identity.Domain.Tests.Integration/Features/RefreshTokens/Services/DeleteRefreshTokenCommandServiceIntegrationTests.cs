@@ -1,7 +1,6 @@
 using InstaConnect.Identity.Domain.Features.RefreshTokens.Models.Requests;
 using InstaConnect.Identity.Domain.Tests.Features.RefreshTokens.Assertions;
 using InstaConnect.Identity.Domain.Tests.Features.RefreshTokens.Builders;
-using InstaConnect.Identity.Domain.Tests.Features.RefreshTokens.Utilities;
 using InstaConnect.Identity.Domain.Tests.Integration.Features.RefreshTokens.Utilities;
 using InstaConnect.Identity.Tests.Features.RefreshTokens.DataAttributes.Value;
 using InstaConnect.Identity.Tests.Features.RefreshTokens.Utilities;
@@ -24,8 +23,7 @@ public class DeleteRefreshTokenCommandServiceIntegrationTests : BaseRefreshToken
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_command,
+		await ServiceScope.SetupDeleteRefreshTokenAsync(
 			User,
 			RefreshToken,
 			CancellationToken);

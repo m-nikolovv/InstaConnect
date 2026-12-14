@@ -1,6 +1,6 @@
 using InstaConnect.Common.Application.Features.Requests.Abstractions;
 using InstaConnect.Common.Domain.Features.AccessTokens.Models;
-using InstaConnect.Identity.Application.Features.UserClaims.Commands.Add;
+using InstaConnect.Identity.Application.Features.UserRoles.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Domain.Features.Users.Abstractions;
 using InstaConnect.Identity.Infrastructure.Features.Common.Models.Options;
@@ -43,8 +43,8 @@ internal class UserCollectionSeeder : IMongoDbCollectionSeeder
 
 		var response = await _sender.SendAsync(addRequest, cancellationToken);
 
-		var addClaimRequest = new AddUserClaimCommandRequest(response.Response.Id, ApplicationClaims.Admin);
+		var addRoleRequest = new AddUserRoleCommandRequest(response.Response.Id, Role.Admin);
 
-		await _sender.SendAsync(addClaimRequest, cancellationToken);
+		await _sender.SendAsync(addRoleRequest, cancellationToken);
 	}
 }

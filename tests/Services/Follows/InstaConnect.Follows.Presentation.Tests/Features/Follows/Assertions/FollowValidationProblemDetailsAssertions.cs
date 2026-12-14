@@ -5,7 +5,7 @@ public static class FollowValidationProblemDetailsAssertions
 	extension(ApplicationProblemDetails problemDetails)
 	{
 		public void ShouldSatisfyInvalidValidationForFollowerId(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(
@@ -105,7 +105,7 @@ public static class FollowValidationProblemDetailsAssertions
 		}
 
 		public void ShouldSatisfyInvalidValidationForFollowingId(
-			DeleteFollowApiRequest request,
+			DeleteCurrentFollowApiRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			problemDetails.ShouldSatisfyInvalidValidation(

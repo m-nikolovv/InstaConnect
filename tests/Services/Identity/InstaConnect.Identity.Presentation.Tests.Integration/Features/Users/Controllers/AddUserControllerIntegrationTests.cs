@@ -27,7 +27,7 @@ public class AddUserControllerIntegrationTests : BaseUserPresentationCommandInte
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupAddAsync(_request, User, CancellationToken);
+		await ServiceScope.SetupAddUserAsync(User, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -184,13 +184,13 @@ public class AddUserControllerIntegrationTests : BaseUserPresentationCommandInte
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestIsValid()
 	{
 		// Act
 		var response = await Controller.AddAsync(_request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Theory]
@@ -201,7 +201,7 @@ public class AddUserControllerIntegrationTests : BaseUserPresentationCommandInte
 	[UserProfileImageJpegDifferentCaseData]
 	[UserProfileImagePngDifferentCaseData]
 	[UserProfileImageWebpDifferentCaseData]
-	public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestAndProfileImageAreValid(
+	public async Task AddAsync_ShouldReturnCreatedStatusCode_WhenRequestAndProfileImageAreValid(
 		IFormFileTransformer transformer)
 	{
 		// Arrange
@@ -211,7 +211,7 @@ public class AddUserControllerIntegrationTests : BaseUserPresentationCommandInte
 		var response = await Controller.AddAsync(request, CancellationToken);
 
 		// Assert
-		response.ShouldBeActionResultWithOkStatusCode();
+		response.ShouldBeActionResultWithCreatedStatusCode();
 	}
 
 	[Fact]

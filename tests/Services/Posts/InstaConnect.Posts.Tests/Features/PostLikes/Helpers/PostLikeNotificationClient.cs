@@ -1,48 +1,38 @@
-using System.Threading.Channels;
-
+using InstaConnect.Common.Tests.Features.Abstractions;
 using InstaConnect.Posts.Presentation.Features.PostLikes.Abstractions;
 using InstaConnect.Posts.Tests.Features.PostLikes.Abstractions;
-
-using Microsoft.AspNetCore.SignalR.Client;
 
 namespace InstaConnect.Posts.Tests.Features.PostLikes.Helpers;
 
 public class PostLikeNotificationClient : IPostLikeNotificationClient
 {
-	private readonly HubConnection _connection;
-	private readonly Channel<PostLikeAddedNotificationRequest> _addedChannel = Channel.CreateUnbounded<PostLikeAddedNotificationRequest>();
-	private readonly Channel<PostLikeDeletedNotificationRequest> _deletedChannel = Channel.CreateUnbounded<PostLikeDeletedNotificationRequest>();
+	private readonly INotificationClient _notificationClient;
 
-	public PostLikeNotificationClient(HubConnection connection)
+	public PostLikeNotificationClient(INotificationClient notificationClient)
 	{
-		_connection = connection;
-		_connection.On<PostLikeAddedNotificationRequest>(nameof(IPostLikeHubClient.Added), request =>
-			_addedChannel.Writer.TryWrite(request));
-		_connection.On<PostLikeDeletedNotificationRequest>(nameof(IPostLikeHubClient.Deleted), request =>
-			_deletedChannel.Writer.TryWrite(request));
+		_notificationClient = notificationClient;
+		_notificationClient
+			.On<PostLikeAddedNotificationRequest>(nameof(IPostLikeHubClient.Added))
+			.On<PostLikeDeletedNotificationRequest>(nameof(IPostLikeHubClient.Deleted));
 	}
 
 	public async Task StartAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StartAsync(cancellationToken);
+		await _notificationClient.StartAsync(cancellationToken);
 	}
 
 	public async Task StopAsync(CancellationToken cancellationToken)
 	{
-		await _connection.StopAsync(cancellationToken);
+		await _notificationClient.StopAsync(cancellationToken);
 	}
 
 	public async Task<PostLikeAddedNotificationRequest> PublishedAddedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _addedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<PostLikeAddedNotificationRequest>(cancellationToken);
 	}
 
 	public async Task<PostLikeDeletedNotificationRequest> PublishedDeletedAsync(CancellationToken cancellationToken)
 	{
-		const int Timeout = 10;
-
-		return await _deletedChannel.Reader.ReadAsync(cancellationToken).AsTask().WaitAsync(TimeSpan.FromSeconds(Timeout), cancellationToken);
+		return await _notificationClient.PublishedAsync<PostLikeDeletedNotificationRequest>(cancellationToken);
 	}
 }

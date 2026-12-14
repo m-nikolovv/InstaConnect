@@ -1,0 +1,66 @@
+using InstaConnect.Common.Domain.Features.ValueObjects.Models;
+using InstaConnect.Common.Infrastructure.Tests.Features.Builders;
+
+namespace InstaConnect.Follows.Infrastructure.Tests.Unit.Features.Users.Repositories;
+
+public class IsUserEmailUniqueCacheCommandRepositoryUnitTests : BaseUserInfrastructureCommandUnitTest
+{
+	private readonly EmailBuilderFactory _emailBuilderFactory;
+	private readonly EmailBuilder _emailBuilder;
+	private readonly Email _email;
+
+	private readonly UserCacheCommandRepository _repository;
+
+	public IsUserEmailUniqueCacheCommandRepositoryUnitTests()
+	{
+		_emailBuilderFactory = new();
+		_emailBuilder = _emailBuilderFactory.Create(Follower.Email);
+		_email = _emailBuilder.Build();
+
+		_repository = new(CacheHandler, new UserCommandRepository(Collection, IncludeBuilderFactory));
+
+		Collection.SetupAggregateFluent(_email, Fluent);
+		Fluent.SetupMatch(_email);
+		Fluent.SetupAnyAsync(_email, Follower, CancellationToken);
+	}
+
+	[Fact]
+	public async Task IsEmailUniqueAsync_ShouldReturnResponse_WhenCommandIsValid()
+	{
+		// Act
+		var response = await _repository.IsEmailUniqueAsync(_email, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_email, Follower);
+	}
+
+	[Fact]
+	public async Task IsEmailUniqueAsync_ShouldCallTheCollectionAggregateFluent_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.IsEmailUniqueAsync(_email, CancellationToken);
+
+		// Assert
+		Collection.ShouldHaveReceivedOneAggregateFluent(_email);
+	}
+
+	[Fact]
+	public async Task IsEmailUniqueAsync_ShouldCallTheFluentMatch_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.IsEmailUniqueAsync(_email, CancellationToken);
+
+		// Assert
+		Fluent.ShouldHaveReceivedOneMatch(_email);
+	}
+
+	[Fact]
+	public async Task IsEmailUniqueAsync_ShouldCallTheFluentAnyAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.IsEmailUniqueAsync(_email, CancellationToken);
+
+		// Assert
+		await Fluent.ShouldHaveReceivedOneAnyAsync(_email, CancellationToken);
+	}
+}

@@ -9,7 +9,7 @@ public abstract class BaseEmailConfirmationTokenApplicationCommandUnitTest : Bas
 
 	protected IEmailConfirmationTokenCommandService Service { get; }
 
-	protected BaseEmailConfirmationTokenApplicationCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher(), false)
+	protected BaseEmailConfirmationTokenApplicationCommandUnitTest() : base(IdentityMockFactory.CreatePasswordHasher())
 	{
 		Mapper = MockFactory.CreateMapper(IdentityApplicationReference.Assembly);
 		Service = EmailConfirmationTokenApplicationMockFactory.CreateCommandService();

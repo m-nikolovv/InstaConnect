@@ -1,7 +1,8 @@
-using InstaConnect.Chats.Presentation.Features.ChatMessages.Models.Options;
+using InstaConnect.Chats.Presentation.Features.ChatMessages.Utilities;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Abstractions;
 using InstaConnect.Chats.Tests.Features.ChatMessages.Helpers;
 using InstaConnect.Common.Tests.Features.Extensions;
+using InstaConnect.Common.Tests.Features.Helpers;
 
 namespace InstaConnect.Chats.Tests.Features.ChatMessages.Extensions;
 
@@ -18,13 +19,9 @@ public static class ChatsWebApplicationFactoryExtensions
 
 		public IChatMessageNotificationClient CreateMessageNotificationClient(UserId participantTwoId)
 		{
-			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<ChatMessageOptions>()
-				.HubRoute;
+			var connection = webApplicationFactory.CreateHubConnection(participantTwoId.Id, ChatMessageRoutes.Hub);
 
-			var connection = webApplicationFactory.CreateHubConnection(participantTwoId.Id, hubRoute.TrimLeadingSlash());
-
-			return new ChatMessageNotificationClient(connection);
+			return new ChatMessageNotificationClient(new NotificationClient(connection));
 		}
 	}
 }

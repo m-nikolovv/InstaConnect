@@ -35,17 +35,6 @@ public class UpdatePostCommandServiceUnitTests : BasePostDomainCommandUnitTest
 	}
 
 	[Fact]
-	public async Task UpdateAsync_ShouldThrowPostForbiddenException_WhenPostForbidden()
-	{
-		// Arrange
-		var user = UserBuilderFactory.Create().Build();
-		var command = _commandBuilder.WithUserId(user.Id).Build();
-
-		// Assert
-		await _service.ShouldThrowPostForbiddenExceptionAsync(command, CancellationToken);
-	}
-
-	[Fact]
 	public async Task UpdateAsync_ShouldReturnResponse_WhenCommandIsValid()
 	{
 		// Act

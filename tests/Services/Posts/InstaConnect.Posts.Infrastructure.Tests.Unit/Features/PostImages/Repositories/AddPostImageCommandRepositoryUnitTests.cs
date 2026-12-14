@@ -8,7 +8,7 @@ public class AddPostImageCommandRepositoryUnitTests : BasePostImageInfrastructur
 
 	public AddPostImageCommandRepositoryUnitTests()
 	{
-		_repository = new(CacheHandler, Collection);
+		_repository = new(Collection);
 	}
 
 	[Fact]
@@ -19,15 +19,5 @@ public class AddPostImageCommandRepositoryUnitTests : BasePostImageInfrastructur
 
 		// Assert
 		await Collection.ShouldHaveReceivedOneAddAsync(PostImage, CancellationToken);
-	}
-
-	[Fact]
-	public async Task AddAsync_ShouldCallTheCacheHandlerDeleteAsync_WhenCommandIsValid()
-	{
-		// Act
-		await _repository.AddAsync(PostImage, CancellationToken);
-
-		// Assert
-		await CacheHandler.ShouldHaveReceivedOneDeleteAsync(PostImage, CancellationToken);
 	}
 }

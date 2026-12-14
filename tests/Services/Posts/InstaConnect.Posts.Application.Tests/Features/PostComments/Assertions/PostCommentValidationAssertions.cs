@@ -43,11 +43,6 @@ public static class PostCommentValidationAssertions
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Content, messageTransformer);
 		}
-
-		public void ShouldHaveValidationErrorForUserId(UpdatePostCommentCommandRequest request, IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.UserId, messageTransformer);
-		}
 	}
 
 	extension(TestValidationResult<DeletePostCommentCommandRequest> response)
@@ -60,11 +55,6 @@ public static class PostCommentValidationAssertions
 		public void ShouldHaveValidationErrorForCommentId(DeletePostCommentCommandRequest request, IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.CommentId, messageTransformer);
-		}
-
-		public void ShouldHaveValidationErrorForUserId(DeletePostCommentCommandRequest request, IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.UserId, messageTransformer);
 		}
 	}
 

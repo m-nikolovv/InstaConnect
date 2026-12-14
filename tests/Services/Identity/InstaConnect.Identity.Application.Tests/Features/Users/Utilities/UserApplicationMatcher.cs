@@ -18,23 +18,7 @@ public static class UserApplicationMatcher
 		}
 	}
 
-	extension(GetCurrentUserByIdQueryRequest request)
-	{
-		public GetUserByIdQuery IsGetUserByIdQuery()
-		{
-			return Matcher.Is<GetUserByIdQuery>(p => p.Matches(request));
-		}
-	}
-
 	extension(GetUserDetailsByIdQueryRequest request)
-	{
-		public GetUserByIdQuery IsGetUserByIdQuery()
-		{
-			return Matcher.Is<GetUserByIdQuery>(p => p.Matches(request));
-		}
-	}
-
-	extension(GetCurrentUserDetailsByIdQueryRequest request)
 	{
 		public GetUserByIdQuery IsGetUserByIdQuery()
 		{
@@ -50,7 +34,7 @@ public static class UserApplicationMatcher
 		}
 	}
 
-	extension(UpdateCurrentUserCommandRequest request)
+	extension(UpdateUserCommandRequest request)
 	{
 		public UpdateUserCommand IsUpdateUserCommand()
 		{
@@ -59,14 +43,6 @@ public static class UserApplicationMatcher
 	}
 
 	extension(DeleteUserCommandRequest request)
-	{
-		public DeleteUserCommand IsDeleteUserCommand()
-		{
-			return Matcher.Is<DeleteUserCommand>(p => p.Matches(request));
-		}
-	}
-
-	extension(DeleteCurrentUserCommandRequest request)
 	{
 		public DeleteUserCommand IsDeleteUserCommand()
 		{

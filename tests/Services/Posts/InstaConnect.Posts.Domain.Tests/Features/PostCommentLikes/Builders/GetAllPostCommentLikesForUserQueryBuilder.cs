@@ -9,10 +9,10 @@ public class GetAllPostCommentLikesForUserQueryBuilder
 	private CommonSortOrder _sortOrder;
 	private PostCommentLikesForUserSortTerm _sortTerm;
 
-	public GetAllPostCommentLikesForUserQueryBuilder(PostCommentLike postCommentLike, UserId currentUserId)
+	public GetAllPostCommentLikesForUserQueryBuilder(PostCommentLike postCommentLike)
 	{
 		_userId = postCommentLike.Id.UserId.Id;
-		_currentUserId = currentUserId.Id;
+		_currentUserId = postCommentLike.Id.UserId.Id;
 		_page = PostCommentLikeDataFaker.GetPage();
 		_pageSize = PostCommentLikeDataFaker.GetPageSize();
 		_sortOrder = DataFaker.GetSortOrder();

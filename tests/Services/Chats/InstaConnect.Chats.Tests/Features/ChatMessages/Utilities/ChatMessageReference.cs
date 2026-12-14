@@ -23,6 +23,23 @@ public static class ChatMessageReference
 
 			return chatMessages;
 		}
+
+		public ICollection<ChatMessageImage> ChatMessageImages => [.. chatMessages.SelectMany(c => c.ChatMessageImages)];
+
+		public ChatMessage FirstNot(ChatMessage chatMessage)
+		{
+			return chatMessages.First(c => c.Id != chatMessage.Id);
+		}
+
+		public ChatMessage FirstByChatAndNotSender(Chat chat, User sender)
+		{
+			return chatMessages.First(c => c.Id.Id == chat.Id && c.SenderId != sender.Id);
+		}
+
+		public ChatMessage FirstBySenderAndNotChat(User sender, Chat chat)
+		{
+			return chatMessages.First(c => c.SenderId == sender.Id && c.Id.Id != chat.Id);
+		}
 	}
 
 	extension(ChatMessage? chatMessage)

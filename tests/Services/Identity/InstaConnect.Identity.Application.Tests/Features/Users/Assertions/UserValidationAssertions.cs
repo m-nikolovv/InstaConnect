@@ -4,45 +4,45 @@ namespace InstaConnect.Identity.Application.Tests.Features.Users.Assertions;
 
 public static class UserValidationAssertions
 {
-	extension(TestValidationResult<UpdateCurrentUserCommandRequest> response)
+	extension(TestValidationResult<UpdateUserCommandRequest> response)
 	{
 		public void ShouldHaveValidationErrorForId(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Id, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForFirstName(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.FirstName, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForLastName(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.LastName, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForName(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Name, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForEmail(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Email, messageTransformer);
 		}
 
 		public void ShouldHaveValidationErrorForProfileImage(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			IFormFileMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.ProfileImage, messageTransformer);
@@ -56,16 +56,6 @@ public static class UserValidationAssertions
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.Id, messageTransformer);
-		}
-	}
-
-	extension(TestValidationResult<DeleteCurrentUserCommandRequest> response)
-	{
-		public void ShouldHaveValidationErrorForId(
-			DeleteCurrentUserCommandRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.CurrentId, messageTransformer);
 		}
 	}
 
@@ -86,16 +76,6 @@ public static class UserValidationAssertions
 		}
 	}
 
-	extension(TestValidationResult<GetCurrentUserByIdQueryRequest> response)
-	{
-		public void ShouldHaveValidationErrorForCurrentId(
-			GetCurrentUserByIdQueryRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.CurrentId, messageTransformer);
-		}
-	}
-
 	extension(TestValidationResult<GetUserDetailsByIdQueryRequest> response)
 	{
 		public void ShouldHaveValidationErrorForId(
@@ -107,16 +87,6 @@ public static class UserValidationAssertions
 
 		public void ShouldHaveValidationErrorForCurrentId(
 			GetUserDetailsByIdQueryRequest request,
-			IStringMessageTransformer messageTransformer)
-		{
-			response.ShouldHaveValidationErrorForProperty(request, p => p.CurrentId, messageTransformer);
-		}
-	}
-
-	extension(TestValidationResult<GetCurrentUserDetailsByIdQueryRequest> response)
-	{
-		public void ShouldHaveValidationErrorForCurrentId(
-			GetCurrentUserDetailsByIdQueryRequest request,
 			IStringMessageTransformer messageTransformer)
 		{
 			response.ShouldHaveValidationErrorForProperty(request, p => p.CurrentId, messageTransformer);

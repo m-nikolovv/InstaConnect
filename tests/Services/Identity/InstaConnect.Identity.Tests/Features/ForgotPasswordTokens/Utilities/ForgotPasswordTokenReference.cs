@@ -13,6 +13,16 @@ public static class ForgotPasswordTokenReference
 
 			return forgotPasswordTokens;
 		}
+
+		public ForgotPasswordToken FirstNot(ForgotPasswordToken forgotPasswordToken)
+		{
+			return forgotPasswordTokens.First(f => f.Id != forgotPasswordToken.Id);
+		}
+
+		public ForgotPasswordToken FirstByNotUser(User user)
+		{
+			return forgotPasswordTokens.First(f => f.Id.Id != user.Id);
+		}
 	}
 
 	extension(ForgotPasswordToken? forgotPasswordToken)

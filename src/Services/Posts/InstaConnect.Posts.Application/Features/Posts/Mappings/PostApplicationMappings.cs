@@ -95,7 +95,6 @@ internal class PostApplicationMappings : IRegister
 		config.NewConfig<UpdatePostCommandRequest, UpdatePostCommand>()
 			.ConstructUsing(src => new(
 				new(src.Id),
-				new(src.UserId),
 				src.Title,
 				src.Content));
 
@@ -104,8 +103,7 @@ internal class PostApplicationMappings : IRegister
 
 		config.NewConfig<DeletePostCommandRequest, DeletePostCommand>()
 			.ConstructUsing(src => new(
-				new(src.Id),
-				new(src.UserId)));
+				new(src.Id)));
 
 		config.NewConfig<PostId, PostIdCommandResponse>()
 			.ConstructUsing(src => new(src.Id));

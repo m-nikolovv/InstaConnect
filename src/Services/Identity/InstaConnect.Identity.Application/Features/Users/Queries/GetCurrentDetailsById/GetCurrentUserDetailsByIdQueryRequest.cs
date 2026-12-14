@@ -1,3 +1,0 @@
-namespace InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
-
-public record GetCurrentUserDetailsByIdQueryRequest(string CurrentId) : IQueryRequest<GetCurrentUserDetailsByIdQueryResponse>, ICurrentUserableQueryRequest;

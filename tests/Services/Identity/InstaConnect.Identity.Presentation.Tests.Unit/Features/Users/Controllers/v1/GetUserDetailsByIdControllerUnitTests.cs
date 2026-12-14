@@ -6,12 +6,12 @@ public class GetUserDetailsByIdControllerUnitTests : BaseUserPresentationQueryUn
 	private readonly GetUserDetailsByIdApiRequestBuilder _requestBuilder;
 	private readonly GetUserDetailsByIdApiRequest _request;
 
-	private readonly UserController _controller;
+	private readonly UserQueryController _controller;
 
 	public GetUserDetailsByIdControllerUnitTests()
 	{
 		_requestBuilderFactory = new();
-		_requestBuilder = _requestBuilderFactory.Create(User, UserId);
+		_requestBuilder = _requestBuilderFactory.Create(User);
 		_request = _requestBuilder.Build();
 
 		_controller = new(Mapper, Sender);

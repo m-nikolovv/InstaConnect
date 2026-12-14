@@ -5,7 +5,7 @@ public static class UserExceptionAssertions
 	extension(IApplicationSender sender)
 	{
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);
@@ -41,30 +41,6 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			GetCurrentUserByIdQueryRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.CurrentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			GetCurrentUserDetailsByIdQueryRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.CurrentId,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
 			DeleteUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
@@ -73,18 +49,6 @@ public static class UserExceptionAssertions
 			await func.ShouldThrowUserNotFoundExceptionAsync(
 				request,
 				r => r.Id,
-				cancellationToken);
-		}
-
-		public async Task ShouldThrowUserNotFoundExceptionAsync(
-			DeleteCurrentUserCommandRequest request,
-			CancellationToken cancellationToken)
-		{
-			var func = () => sender.SendAsync(request, cancellationToken);
-
-			await func.ShouldThrowUserNotFoundExceptionAsync(
-				request,
-				r => r.CurrentId,
 				cancellationToken);
 		}
 
@@ -101,7 +65,7 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserNameAlreadyTakenExceptionAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);
@@ -125,7 +89,7 @@ public static class UserExceptionAssertions
 		}
 
 		public async Task ShouldThrowUserEmailAlreadyTakenExceptionAsync(
-			UpdateCurrentUserCommandRequest request,
+			UpdateUserCommandRequest request,
 			CancellationToken cancellationToken)
 		{
 			var func = () => sender.SendAsync(request, cancellationToken);

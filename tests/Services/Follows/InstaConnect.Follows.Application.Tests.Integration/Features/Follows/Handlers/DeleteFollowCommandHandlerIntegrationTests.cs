@@ -18,13 +18,12 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 
 	public override async Task InitializeAsync()
 	{
-		await ServiceScope.SetupDeleteAsync(
-			_request,
+		await ServiceScope.SetupDeleteFollowAsync(
 			Follower,
 			Following,
 			Follow,
 			CancellationToken);
-		await ServiceScope.SetupDeleteCacheAsync(_request, Follow, CancellationToken);
+		await ServiceScope.SetupDeleteFollowCacheAsync(Follow, FollowerId, CancellationToken);
 		await base.InitializeAsync();
 	}
 
@@ -118,7 +117,7 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 	{
 		// Act
 		await Sender.SendAsync(_request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(_request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -131,11 +130,10 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowerId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(request, Follow, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();
@@ -148,11 +146,10 @@ public class DeleteFollowCommandHandlerIntegrationTests : BaseFollowApplicationC
 	{
 		// Arrange
 		var request = _requestBuilder.WithFollowingId(transformer).Build();
-		await ServiceScope.AddFollowCacheAsync(request, Follow, CancellationToken);
 
 		// Act
 		await Sender.SendAsync(request, CancellationToken);
-		var cachedFollow = await ServiceScope.GetCacheByIdAsync(request, CancellationToken);
+		var cachedFollow = await ServiceScope.GetCacheByIdAsync(FollowId, FollowerId, CancellationToken);
 
 		// Assert
 		cachedFollow.ShouldBeNull();

@@ -5,16 +5,13 @@ namespace InstaConnect.Posts.Infrastructure.Features.PostLikes.Helpers.Repositor
 internal class PostLikeCommandRepository : IPostLikeCommandRepository
 {
 	private readonly IPostLikeCollection _collection;
-	private readonly IPostCacheHandler _cacheHandler;
 	private readonly IPostLikeIncludeBuilderFactory _includeBuilderFactory;
 
 	public PostLikeCommandRepository(
 		IPostLikeCollection collection,
-		IPostCacheHandler cacheHandler,
 		IPostLikeIncludeBuilderFactory includeBuilderFactory)
 	{
 		_collection = collection;
-		_cacheHandler = cacheHandler;
 		_includeBuilderFactory = includeBuilderFactory;
 	}
 
@@ -73,18 +70,15 @@ internal class PostLikeCommandRepository : IPostLikeCommandRepository
 	public async Task AddAsync(PostLike entity, CancellationToken cancellationToken)
 	{
 		await _collection.AddAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 
 	public async Task AddRangeAsync(IEnumerable<PostLike> entities, CancellationToken cancellationToken)
 	{
 		await _collection.AddRangeAsync(entities, cancellationToken);
-		await _cacheHandler.DeleteRangeAsync(entities.Select(p => p.Id.Id), cancellationToken);
 	}
 
 	public async Task DeleteAsync(PostLike entity, CancellationToken cancellationToken)
 	{
 		await _collection.DeleteAsync(entity, cancellationToken);
-		await _cacheHandler.DeleteAsync(entity.Id.Id, cancellationToken);
 	}
 }

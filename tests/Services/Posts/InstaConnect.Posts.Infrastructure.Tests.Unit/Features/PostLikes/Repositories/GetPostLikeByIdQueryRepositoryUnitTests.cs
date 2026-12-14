@@ -18,7 +18,7 @@ public class GetPostLikeByIdQueryRepositoryUnitTests : BasePostLikeInfrastructur
 
 		_include = LikeIncludeBuilderFactory.Create().WithUser().WithPost(IncludeBuilderFactory.Create().WithUser().WithPostLikes().WithPostComments().WithPostImages().Build()).Build();
 
-		_repository = new(Collection, LikeCacheHandler, IncludeBuilderFactory, LikeIncludeBuilderFactory);
+		_repository = new(Collection, IncludeBuilderFactory, LikeIncludeBuilderFactory);
 
 		Collection.SetupAggregateFluent(PostLikeId, _currentUserQuery, Fluent);
 		Fluent.SetupInclude(PostLikeId, _currentUserQuery, _include);
@@ -35,16 +35,6 @@ public class GetPostLikeByIdQueryRepositoryUnitTests : BasePostLikeInfrastructur
 
 		// Assert
 		response.ShouldSatisfy(PostLikeId, _currentUserQuery, PostLike);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheLikeCacheHandlerGetByIdAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -98,120 +88,6 @@ public class GetPostLikeByIdQueryRepositoryUnitTests : BasePostLikeInfrastructur
 	}
 
 	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheLikeCacheHandlerAddAsync_WhenResponseIsNotCached()
-	{
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedOneAddAsync(PostLike, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldReturnResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		var response = await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		response.ShouldSatisfy(PostLikeId, _currentUserQuery, PostLike);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheLikeCacheHandlerGetByIdAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheCollectionAggregateFluent_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Collection.ShouldHaveReceivedZeroAggregateFluent(PostLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentInclude_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroInclude(PostLikeId, _currentUserQuery, _include);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentMatch_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroMatch(PostLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheFluentProjectToFullResponse_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		Fluent.ShouldHaveReceivedZeroProjectToFullResponse(PostLikeId, _currentUserQuery);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheResponseFluentFirstOrDefaultAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await ResponseFluent.ShouldHaveReceivedZeroFirstOrDefaultAsync(PostLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheLikeCacheHandlerAddAsync_WhenResponseIsCached()
-	{
-		// Arrange
-		LikeCacheHandler.SetupGetByIdAsync(PostLikeId, _currentUserQuery, PostLike, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedZeroAddAsync(PostLike, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
 	public async Task GetByIdAsync_ShouldReturnNull_WhenPostLikeIsNotFound()
 	{
 		// Arrange
@@ -222,19 +98,6 @@ public class GetPostLikeByIdQueryRepositoryUnitTests : BasePostLikeInfrastructur
 
 		// Assert
 		response.ShouldBeNull();
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldCallTheLikeCacheHandlerGetByIdAsync_WhenPostLikeIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedOneGetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
 	}
 
 	[Fact]
@@ -300,18 +163,5 @@ public class GetPostLikeByIdQueryRepositoryUnitTests : BasePostLikeInfrastructur
 
 		// Assert
 		await ResponseFluent.ShouldHaveReceivedOneFirstOrDefaultAsync(PostLikeId, _currentUserQuery, CancellationToken);
-	}
-
-	[Fact]
-	public async Task GetByIdAsync_ShouldNotCallTheLikeCacheHandlerAddAsync_WhenPostLikeIsNotFound()
-	{
-		// Arrange
-		ResponseFluent.RemoveFirstOrDefaultAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Act
-		await _repository.GetByIdAsync(PostLikeId, _currentUserQuery, CancellationToken);
-
-		// Assert
-		await LikeCacheHandler.ShouldHaveReceivedZeroAddAsync(PostLike, _currentUserQuery, CancellationToken);
 	}
 }

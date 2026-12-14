@@ -11,7 +11,7 @@ public class AddEmailConfirmationTokenControllerUnitTests : BaseEmailConfirmatio
 	private readonly AddEmailConfirmationTokenApiRequestBuilder _requestBuilder;
 	private readonly AddEmailConfirmationTokenApiRequest _request;
 
-	private readonly EmailConfirmationTokenController _controller;
+	private readonly EmailConfirmationTokenCommandController _controller;
 
 	public AddEmailConfirmationTokenControllerUnitTests()
 	{

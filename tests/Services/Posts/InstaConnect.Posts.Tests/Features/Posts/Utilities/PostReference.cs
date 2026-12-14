@@ -13,6 +13,22 @@ public static class PostReference
 
 			return posts;
 		}
+
+		public ICollection<PostLike> PostLikes => [.. posts.SelectMany(p => p.PostLikes)];
+
+		public ICollection<PostImage> PostImages => [.. posts.SelectMany(p => p.PostImages)];
+
+		public ICollection<PostComment> PostComments => [.. posts.SelectMany(p => p.PostComments)];
+
+		public Post FirstNot(Post post)
+		{
+			return posts.First(p => p.Id != post.Id);
+		}
+
+		public Post FirstByNotUser(User user)
+		{
+			return posts.First(p => p.UserId != user.Id);
+		}
 	}
 
 	extension(Post? post)

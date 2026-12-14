@@ -2,12 +2,9 @@ using InstaConnect.Common.Tests.Features.Extensions;
 using InstaConnect.Identity.Application.Features.Users.Abstractions;
 using InstaConnect.Identity.Application.Features.Users.Commands.Add;
 using InstaConnect.Identity.Application.Features.Users.Commands.Delete;
-using InstaConnect.Identity.Application.Features.Users.Commands.DeleteCurrent;
-using InstaConnect.Identity.Application.Features.Users.Commands.UpdateCurrent;
+using InstaConnect.Identity.Application.Features.Users.Commands.Update;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetAll;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentById;
-using InstaConnect.Identity.Application.Features.Users.Queries.GetCurrentDetailsById;
 using InstaConnect.Identity.Application.Features.Users.Queries.GetDetailsById;
 using InstaConnect.Identity.Domain.Features.Common.Helpers;
 using InstaConnect.Identity.Domain.Features.Users.Models.Requests;
@@ -29,7 +26,7 @@ public static class UserEquals
 
 	extension(UserUpdatedEventRequest r)
 	{
-		public bool Matches(UpdateCurrentUserApiRequest request, User entity)
+		public bool Matches(UpdateUserApiRequest request, User entity)
 		{
 			return r.User.Matches(request, entity);
 		}
@@ -63,7 +60,7 @@ public static class UserEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(UpdateCurrentUserApiRequest request, User? entity)
+		public bool Matches(UpdateUserApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -92,7 +89,7 @@ public static class UserEquals
 		public bool Matches(DeleteCurrentUserApiRequest request, User? entity)
 		{
 			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
 				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   r.FirstName == entity.FirstName &&
@@ -128,6 +125,12 @@ public static class UserEquals
 			return query.Id == request.Id &&
 				   query.MatchesCurrentUserable(request);
 		}
+
+		public bool Matches(GetCurrentUserByIdApiRequest request)
+		{
+			return query.Id == request.Id &&
+				   query.CurrentId == request.Id;
+		}
 	}
 
 	extension(GetUserDetailsByIdQueryRequest query)
@@ -137,23 +140,11 @@ public static class UserEquals
 			return query.Id == request.Id &&
 				   query.MatchesCurrentUserable(request);
 		}
-	}
 
-	extension(GetCurrentUserByIdQueryRequest query)
-	{
-		public bool Matches(GetCurrentUserByIdApiRequest request)
-		{
-			return query.CurrentId == request.CurrentId &&
-				   query.MatchesCurrentUserable(request);
-		}
-	}
-
-	extension(GetCurrentUserDetailsByIdQueryRequest query)
-	{
 		public bool Matches(GetCurrentUserDetailsByIdApiRequest request)
 		{
-			return query.CurrentId == request.CurrentId &&
-				   query.MatchesCurrentUserable(request);
+			return query.Id == request.Id &&
+				   query.CurrentId == request.Id;
 		}
 	}
 
@@ -171,9 +162,9 @@ public static class UserEquals
 		}
 	}
 
-	extension(UpdateCurrentUserCommandRequest command)
+	extension(UpdateUserCommandRequest command)
 	{
-		public bool Matches(UpdateCurrentUserApiRequest request)
+		public bool Matches(UpdateUserApiRequest request)
 		{
 			return command.Id == request.Id &&
 				   command.Email == request.Form.Email &&
@@ -190,13 +181,10 @@ public static class UserEquals
 		{
 			return command.Id == request.Id;
 		}
-	}
 
-	extension(DeleteCurrentUserCommandRequest command)
-	{
 		public bool Matches(DeleteCurrentUserApiRequest request)
 		{
-			return command.CurrentId == request.CurrentId;
+			return command.Id == request.Id;
 		}
 	}
 
@@ -210,10 +198,10 @@ public static class UserEquals
 		}
 	}
 
-	extension(UpdateCurrentUserApiResponse response)
+	extension(UpdateUserApiResponse response)
 	{
 		public bool Matches(
-		UpdateCurrentUserApiRequest request,
+		UpdateUserApiRequest request,
 		User user)
 		{
 			return response.Response.Matches(user.Id);
@@ -295,7 +283,7 @@ public static class UserEquals
 				   user.UpdatedAtUtc != default;
 		}
 
-		public bool Matches(UpdateCurrentUserApiRequest request)
+		public bool Matches(UpdateUserApiRequest request)
 		{
 			return user.Id.Matches(request.Id) &&
 				   user.FirstName == request.Form.FirstName &&
@@ -413,7 +401,7 @@ public static class UserEquals
 				   r.CreatedAtUtc == entity.CreatedAtUtc;
 		}
 
-		public bool Matches(UpdateCurrentUserApiRequest request, EmailConfirmationToken? entity)
+		public bool Matches(UpdateUserApiRequest request, EmailConfirmationToken? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -437,7 +425,7 @@ public static class UserEquals
 
 	extension(EmailConfirmationTokenDeletedEventRequest r)
 	{
-		public bool Matches(UpdateCurrentUserApiRequest request, EmailConfirmationToken entity)
+		public bool Matches(UpdateUserApiRequest request, EmailConfirmationToken entity)
 		{
 			return r.EmailConfirmationToken.Matches(request, entity);
 		}
@@ -445,7 +433,7 @@ public static class UserEquals
 
 	extension(ICollection<EmailConfirmationTokenDeletedEventRequest> r)
 	{
-		public bool Matches(UpdateCurrentUserApiRequest request, ICollection<EmailConfirmationToken> entities)
+		public bool Matches(UpdateUserApiRequest request, ICollection<EmailConfirmationToken> entities)
 		{
 			return r.MatchesCollectionAndNotEmpty(entities,
 											  e => new(new(e.EmailConfirmationToken.Id), e.EmailConfirmationToken.Value),
@@ -472,7 +460,7 @@ public static class UserEquals
 			return entities.AllAndNotEmpty(entity => entity.Matches(request));
 		}
 
-		public bool Matches(UpdateCurrentUserApiRequest request)
+		public bool Matches(UpdateUserApiRequest request)
 		{
 			return entities.AllAndNotEmpty(entity => entity.Id.Id.Matches(request.Id));
 		}
@@ -513,7 +501,7 @@ public static class UserEquals
 
 	extension(UserUpdatedNotificationRequest r)
 	{
-		public bool Matches(UpdateCurrentUserApiRequest request, User entity)
+		public bool Matches(UpdateUserApiRequest request, User entity)
 		{
 			return r.User.Matches(request, entity);
 		}
@@ -547,7 +535,7 @@ public static class UserEquals
 				   r.UpdatedAtUtc == entity.UpdatedAtUtc;
 		}
 
-		public bool Matches(UpdateCurrentUserApiRequest request, User? entity)
+		public bool Matches(UpdateUserApiRequest request, User? entity)
 		{
 			return entity != null &&
 				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
@@ -576,7 +564,7 @@ public static class UserEquals
 		public bool Matches(DeleteCurrentUserApiRequest request, User? entity)
 		{
 			return entity != null &&
-				   r.Id.EqualsOrdinalIgnoreCase(request.CurrentId) &&
+				   r.Id.EqualsOrdinalIgnoreCase(request.Id) &&
 				   r.Name.EqualsOrdinalIgnoreCase(entity.Name.Value) &&
 				   r.Email.EqualsOrdinalIgnoreCase(entity.Email.Value) &&
 				   r.FirstName == entity.FirstName &&

@@ -6,7 +6,7 @@ namespace InstaConnect.Chats.Presentation.Tests.Integration.Features.Chats.Utili
 
 public abstract class BaseChatPresentationCommandIntegrationTest : BaseChatWebCommandTest
 {
-	protected ChatController Controller { get; }
+	protected ChatCommandController Controller { get; }
 
 	protected IChatEventClient EventClient { get; }
 
@@ -14,7 +14,7 @@ public abstract class BaseChatPresentationCommandIntegrationTest : BaseChatWebCo
 
 	protected BaseChatPresentationCommandIntegrationTest(ChatsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
 	{
-		Controller = ServiceScope.GetChatController();
+		Controller = ServiceScope.GetChatCommandController();
 		EventClient = webApplicationFactory.CreateEventClient();
 		NotificationClient = webApplicationFactory.CreateNotificationClient(ParticipantTwoId);
 	}

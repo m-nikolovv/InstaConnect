@@ -1,5 +1,6 @@
 using InstaConnect.Common.Tests.Features.Extensions;
-using InstaConnect.Identity.Presentation.Features.Users.Models.Options;
+using InstaConnect.Common.Tests.Features.Helpers;
+using InstaConnect.Identity.Presentation.Features.Users.Utilities;
 using InstaConnect.Identity.Tests.Features.Users.Abstractions;
 using InstaConnect.Identity.Tests.Features.Users.Helpers;
 
@@ -18,13 +19,9 @@ public static class IdentityWebApplicationFactoryExtensions
 
 		public IUserNotificationClient CreateNotificationClient(UserId userId)
 		{
-			var hubRoute = webApplicationFactory.Services
-				.GetRequiredService<UserOptions>()
-				.HubRoute;
+			var connection = webApplicationFactory.CreateHubConnection(userId.Id, UserRoutes.Hub);
 
-			var connection = webApplicationFactory.CreateHubConnection(userId.Id, hubRoute.TrimLeadingSlash());
-
-			return new UserNotificationClient(connection);
+			return new UserNotificationClient(new NotificationClient(connection));
 		}
 	}
 }
